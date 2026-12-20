@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chân Dung 14 Chính Tinh — Cung Đình Thổ Kim Đường</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-obsidian: #16090b;
+      --bg-card: rgba(38, 13, 17, 0.90);
+      --gold-light: #f3d289;
+      --gold-main: #d4a34c;
+      --gold-deep: #9c6e24;
+      --ivory: #f8efe0;
+      --muted: #d3bfa2;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Inter', sans-serif;
+      background:
+        radial-gradient(circle at 75% 15%, rgba(168, 42, 36, 0.22), transparent 45%),
+        radial-gradient(circle at 20% 80%, rgba(156, 110, 36, 0.14), transparent 50%),
+        linear-gradient(180deg, #1b0b0e 0%, #14080a 100%);
+      color: var(--ivory);
+      min-height: 100vh;
+    }
+
+    .font-serif-vn { font-family: 'Cormorant Garamond', Georgia, serif; }
+
+    .text-gold-gradient {
+      background: linear-gradient(180deg, #fae09f 0%, #d4a34c 68%, #b17b24 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .gold-card {
+      background: linear-gradient(165deg, rgba(44, 16, 20, 0.92), rgba(24, 9, 12, 0.95));
+      border: 1px solid rgba(212, 163, 76, 0.28);
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(243, 210, 137, 0.1);
+    }
+
+    .scroll-paper {
+      background: linear-gradient(180deg, #f6eedc 0%, #ede0c4 100%);
+      color: #2b1d15;
+      border: 2px solid #c9a45f;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+    }
+
+    .gold-btn {
+      background: linear-gradient(135deg, #e5ba67 0%, #c08c32 58%, #9c6b1f 100%);
+      color: #1f0a0c;
+      font-weight: 700;
+      transition: transform .18s ease, filter .18s ease;
+    }
+    .gold-btn:hover { transform: translateY(-1px); filter: brightness(1.06); }
+
+    .outline-btn {
+      border: 1px solid rgba(212, 163, 76, 0.42);
+      color: var(--gold-light);
+      background: rgba(34, 11, 15, 0.5);
+      transition: all .18s ease;
+    }
+    .outline-btn:hover, .outline-btn.active {
+      background: rgba(212, 163, 76, 0.18);
+      border-color: var(--gold-light);
+    }
+
+    .star-tile {
+      border: 1px solid rgba(212, 163, 76, 0.2);
+      background: rgba(22, 8, 11, 0.65);
+      transition: all .18s ease;
+      cursor: pointer;
+    }
+    .star-tile:hover { border-color: rgba(243, 210, 137, 0.55); background: rgba(60, 20, 24, 0.65); }
+    .star-tile.active {
+      border-color: #f3d289;
+      background: linear-gradient(145deg, rgba(140, 29, 36, 0.55), rgba(84, 52, 16, 0.45));
+      box-shadow: 0 0 0 1px rgba(243, 210, 137, 0.35);
+    }
+
+    .stage-tab {
+      position: relative;
+      color: rgba(211, 191, 162, 0.72);
+      transition: color .18s ease;
+    }
+    .stage-tab:hover, .stage-tab.active { color: var(--gold-light); }
+    .stage-tab.active::after {
+      content: "";
+      position: absolute;
+      left: 0; right: 0; bottom: -1px;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, #f3d289, transparent);
+    }
+
+    /* Brightness matrix colors */
+    .lv-M { background: linear-gradient(145deg, #e5be6a, #b38028); color: #1b0c09; border: 1px solid #fae09f; }
+    .lv-V { background: linear-gradient(145deg, #b68c3e, #7d591b); color: #fdf4e3; border: 1px solid #d4a34c; }
+    .lv-D { background: rgba(168, 126, 56, 0.45); color: #f6e7c8; border: 1px solid rgba(212, 163, 76, 0.5); }
+    .lv-B { background: rgba(74, 54, 48, 0.55); color: #d8c8b6; border: 1px solid rgba(212, 163, 76, 0.22); }
+    .lv-H { background: rgba(54, 18, 21, 0.75); color: #c49c98; border: 1px solid rgba(185, 76, 68, 0.42); }
+
+    .palace-cell {
+      cursor: pointer;
+      transition: transform .15s ease, box-shadow .15s ease;
+    }
+    .palace-cell:hover { transform: scale(1.04); z-index: 2; }
+    .palace-cell.selected { box-shadow: 0 0 0 2px #fff, 0 0 14px rgba(243, 210, 137, 0.6); }
+
+    .seal {
+      border: 2px solid #9f2a2a;
+      color: #9f2a2a;
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 700;
+      transform: rotate(-7deg);
+      background: rgba(159, 42, 42, 0.06);
+    }
+
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: #14080a; }
+    ::-webkit-scrollbar-thumb { background: #6b4b1e; border-radius: 99px; }
+  </style>
+</head>
+<body class="antialiased">
+
+  <!-- Header -->
+  <header class="sticky top-0 z-30 border-b border-amber-500/20 bg-[#16090b]/90 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-full border border-amber-400/50 bg-gradient-to-br from-red-900 to-amber-900/70 flex items-center justify-center font-serif-vn text-lg font-bold text-amber-200">
+          圖
+        </div>
+        <div>
+          <div class="font-serif-vn text-xl font-bold text-gold-gradient leading-none">Chân Dung Các · 14 Chính Tinh</div>
+          <div class="text-[10px] tracking-[0.18em] uppercase text-amber-200/60 mt-0.5">Thổ Kim Đường · Cung đình &amp; Cổ thư</div>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button type="button" onclick="openCompareModal()" class="outline-btn rounded-lg px-3 py-1.5 text-xs flex items-center gap-1.5">
+          <i data-lucide="git-compare" class="w-3.5 h-3.5"></i>
+          <span class="hidden sm:inline">So sánh 2 sao</span>
+        </button>
+        <button type="button" onclick="copyArchetype()" class="gold-btn rounded-lg px-3 py-1.5 text-xs flex items-center gap-1.5">
+          <i data-lucide="share-2" class="w-3.5 h-3.5"></i>
+          <span class="hidden sm:inline">Sao chép thẻ</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 py-6">
+    <nav aria-label="Điều hướng" class="flex flex-wrap gap-4 text-sm mb-4"><a class="text-amber-200 underline" href="./">← Bộ sưu tập Chân Dung Cổ Tự</a><a class="text-amber-200 underline" href="https://ducphuoc618.github.io/tho-kim-duong/#tu-vi">Lập lá số Thổ Kim Đường</a></nav>
+    <!-- Hero intro bar -->
+    <div class="gold-card rounded-2xl p-4 sm:p-5 mb-6 flex flex-wrap items-center justify-between gap-4">
+      <div>
+        <p class="text-[11px] uppercase tracking-[0.2em] text-amber-300/80">Mười lăm bức chân dung Tử Vi</p>
+        <h1 class="font-serif-vn text-2xl sm:text-3xl font-bold text-gold-gradient">Bạn mang dáng dấp bậc nào nơi triều đình xưa?</h1>
+      </div>
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="text-xs text-amber-200/70">Gợi ý nhanh theo năm sinh:</span>
+        <input id="quickYear" type="number" min="1950" max="2026" placeholder="VD: 1995"
+          class="w-24 rounded-lg bg-[#16090b] border border-amber-500/35 px-2.5 py-1.5 text-xs text-amber-50 focus:outline-none focus:border-amber-300" />
+        <button type="button" onclick="suggestByYear()" class="outline-btn rounded-lg px-3 py-1.5 text-xs font-semibold">Xem thử</button>
+      </div>
+    </div>
+
+    <div class="grid lg:grid-cols-[290px_1fr] gap-6 items-start">
+      <!-- Left Gallery Sidebar -->
+      <aside class="gold-card rounded-2xl p-4 lg:sticky lg:top-20 space-y-3">
+        <div class="flex items-center justify-between">
+          <h2 class="font-serif-vn text-xl font-bold text-amber-200">15 Chân Dung</h2>
+          <span class="text-[11px] text-amber-200/55" id="sidebarCount">15 sao</span>
+        </div>
+        <div class="flex flex-wrap gap-1.5">
+          <button type="button" class="outline-btn active rounded-md px-2.5 py-1 text-[11px] filter-btn" data-f="all" onclick="setFilter('all')">Tất cả</button>
+          <button type="button" class="outline-btn rounded-md px-2.5 py-1 text-[11px] filter-btn" data-f="Bắc Đẩu" onclick="setFilter('Bắc Đẩu')">Bắc Đẩu</button>
+          <button type="button" class="outline-btn rounded-md px-2.5 py-1 text-[11px] filter-btn" data-f="Nam Đẩu" onclick="setFilter('Nam Đẩu')">Nam Đẩu</button>
+          <button type="button" class="outline-btn rounded-md px-2.5 py-1 text-[11px] filter-btn" data-f="Sát Phá Liêm Tham" onclick="setFilter('Sát Phá Liêm Tham')">Sát Phá Tham</button>
+        </div>
+        <div id="starGrid" class="grid grid-cols-3 gap-2 max-h-[540px] overflow-y-auto pr-1"></div>
+      </aside>
+
+      <!-- Main Portrait Stage -->
+      <section id="portraitStage" class="space-y-6"></section>
+    </div>
+  </main>
+
+  <!-- Compare Modal -->
+  <div id="compareModal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="gold-card rounded-2xl max-w-3xl w-full max-h-[88vh] overflow-y-auto p-5 sm:p-7 space-y-5">
+      <div class="flex items-center justify-between border-b border-amber-500/20 pb-3">
+        <h3 class="font-serif-vn text-2xl sm:text-3xl font-bold text-gold-gradient">So Sánh 2 Chính Tinh</h3>
+        <button type="button" onclick="closeCompareModal()" class="outline-btn rounded-lg p-1.5"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
+      <div class="grid sm:grid-cols-2 gap-3">
+        <div>
+          <label class="text-xs text-amber-200/75 block mb-1">Sao thứ nhất</label>
+          <select id="cmpA" onchange="renderCompare()" class="w-full rounded-xl bg-[#16090b] border border-amber-500/35 px-3 py-2 text-sm text-amber-50"></select>
+        </div>
+        <div>
+          <label class="text-xs text-amber-200/75 block mb-1">Sao thứ hai</label>
+          <select id="cmpB" onchange="renderCompare()" class="w-full rounded-xl bg-[#16090b] border border-amber-500/35 px-3 py-2 text-sm text-amber-50"></select>
+        </div>
+      </div>
+      <div id="compareOut"></div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden rounded-xl gold-card border border-amber-300/60 px-4 py-2.5 text-sm text-amber-100 shadow-xl"></div>
+
+  <script>
+    const PALACES = ['TỴ','NGỌ','MÙI','THÂN','THÌN','DẬU','MÃO','TUẤT','DẦN','SỬU','TÝ','HỢI'];
+    const PALACE_META = {
+      'TÝ': 'Tý (Chính Bắc · Thủy)',
+      'SỬU': 'Sửu (Đông Bắc · Thổ)',
+      'DẦN': 'Dần (Đông Bắc · Mộc)',
+      'MÃO': 'Mão (Chính Đông · Mộc)',
+      'THÌN': 'Thìn (Đông Nam · Thổ)',
+      'TỴ': 'Tỵ (Đông Nam · Hỏa)',
+      'NGỌ': 'Ngọ (Chính Nam · Hỏa)',
+      'MÙI': 'Mùi (Tây Nam · Thổ)',
+      'THÂN': 'Thân (Tây Nam · Kim)',
+      'DẬU': 'Dậu (Chính Tây · Kim)',
+      'TUẤT': 'Tuất (Tây Bắc · Thổ)',
+      'HỢI': 'Hợi (Tây Bắc · Thủy)'
+    };
+    const LV_LABEL = {
+      M: ['Miếu địa', 'Sáng rực nhất — tài năng và khí chất phát huy trọn vẹn, ít gặp lực cản.'],
+      V: ['Vượng địa', 'Rất sáng — dễ nắm bắt cơ hội và tạo ảnh hưởng tích cực bền vững.'],
+      D: ['Đắc địa', 'Sáng ổn định — biết tận dụng sở trường sẽ đạt thành quả chắc chắn.'],
+      B: ['Bình hòa', 'Trung tính — tùy thuộc nhiều vào môi trường và nỗ lực cá nhân.'],
+      H: ['Hãm địa', 'Tạm khuất sáng — cần rèn kỷ luật, kiên nhẫn và tránh nóng vội.']
+    };
+
+    const IMG_TU_VI = "portraits/tu-vi.jpg";
+    const IMG_THAM_LANG = "portraits/tham-lang.jpg";
+    const IMG_THIEN_CO = "portraits/thien-co.jpg";
+    const IMG_THAI_DUONG = "portraits/thai-duong.jpg";
+    const IMG_VU_KHUC = "portraits/vu-khuc.jpg";
+    const IMG_THIEN_DONG = "portraits/thien-dong.jpg";
+    const IMG_LIEM_TRINH = "portraits/liem-trinh.jpg";
+    const IMG_THIEN_PHU = "portraits/thien-phu.jpg";
+    const IMG_THAI_AM = "portraits/thai-am.jpg";
+    const IMG_CU_MON = "portraits/cu-mon.jpg";
+    const IMG_THIEN_TUONG = "portraits/thien-tuong.jpg";
+    const IMG_THIEN_LUONG = "portraits/thien-luong.jpg";
+    const IMG_THAT_SAT = "portraits/that-sat.jpg";
+    const IMG_PHA_QUAN = "portraits/pha-quan.jpg";
+    const IMG_VO_CHINH_DIEU = "portraits/vo-chinh-dieu.jpg";
+
+    const STARS = [
+      {
+        id: 'tu-vi', name: 'Tử Vi', role: 'Đế Vương', han: '紫微', element: 'Thổ', group: 'Bắc Đẩu',
+        chom: 'Tử Phủ Vũ Tướng', peers: ['thien-phu','vu-khuc','thien-tuong'],
+        img: IMG_TU_VI,
+        tagline: 'Bậc tôn quý tự chủ, sinh ra để giữ thế trung tâm và định hướng đại cục.',
+        quote: 'Không phải ta muốn đứng trên thiên hạ, mà khi sóng nổi lên, mọi ánh mắt tự tìm về chỗ đứng vững nhất.',
+        portrait: 'Trong sân rồng uy nghiêm, Tử Vi không cần cao giọng vẫn khiến bá quan lắng nghe. Vị ấy mang khí chất điềm tĩnh, coi trọng danh dự và có khả năng nhìn toàn cảnh trước khi ra lệnh.',
+        courtRole: 'Bậc quân vương giữ trục cân bằng giữa các phái văn võ. Khi đặt đúng vị trí, Tử Vi không tự làm hết mọi việc mà biết dùng đúng người đúng chỗ.',
+        peace: 'Biết lắng nghe hiền thần, mở rộng tầm nhìn và tạo dựng cơ nghiệp vững bền cho nhiều người cùng hưởng.',
+        chaos: 'Dễ trở nên cô độc trên cao hoặc cố chấp giữ thể diện khiến cơ hội xoay chuyển trôi qua.',
+        cost: 'Áp lực gánh vác kỳ vọng rất lớn; khó tìm được người thật sự hiểu hết nỗi cô đơn phía sau sự điềm tĩnh.',
+        ancientNote: 'Tử Vi thuộc Thổ, là đế tinh của Bắc Đẩu. Thích hợp đi cùng quần thần (Tả Hữu, Xương Khúc, Khôi Việt) để thực sự tỏa sáng.',
+        life: { career: 'Quản trị, điều hành chiến lược, chủ doanh nghiệp, xây dựng thương hiệu dẫn đầu.', money: 'Thích giữ vị thế dài hạn, ghét manh mún lướt sóng.', love: 'Cần người bạn đời biết tôn trọng lý tưởng và chia sẻ gánh nặng thầm lặng.' },
+        growth: ['Học cách ủy quyền thay vì tự gánh mọi trách nhiệm.', 'Giữ lòng khiêm hạ để nghe được lời nói thật.', 'Phân biệt rõ giữ nguyên tắc và cố chấp bảo thủ.'],
+        traits: { 'Lãnh đạo': 96, 'Tự chủ': 92, 'Sáng tạo': 72, 'Kỷ luật': 86 },
+        brightness: { 'TÝ':'B','SỬU':'D','DẦN':'M','MÃO':'V','THÌN':'D','TỴ':'V','NGỌ':'M','MÙI':'D','THÂN':'M','DẬU':'V','TUẤT':'D','HỢI':'B' }
+      },
+      {
+        id: 'tham-lang', name: 'Tham Lang', role: 'Lãng Tử Kỳ Tài', han: '貪狼', element: 'Thủy', group: 'Bắc Đẩu',
+        chom: 'Sát Phá Liêm Tham', peers: ['liem-trinh','that-sat','pha-quan'],
+        img: IMG_THAM_LANG,
+        tagline: 'Bậc tài hoa phóng khoáng, ứng biến linh hoạt qua nhiều ngón nghề.',
+        quote: 'Đời người như một khúc đàn muôn điệu, điệu nào ta cũng muốn gảy thử một lần trước khi rời cuộc chơi.',
+        portrait: 'Giữa triều nghi đầy quy củ, người ta vẫn nhớ bóng dáng một văn nhân phong nhã ôm cây đàn nguyệt, bước chân thong dong. Vị ấy không mang vẻ cứng nhắc mà chạm vào lòng người bằng cái duyên ngầm và trí tò mò vô tận.',
+        courtRole: 'Không giữ một chức quan cố định mà là nhịp cầu giao hảo, dùng ngón đàn, nét bút và tài ứng biến để gỡ những nút thắt ngoại giao mà phép tắc cứng nhắc khó giải.',
+        peace: 'Như đóa hoa rực rỡ nhất giữa vườn ngự uyển — khởi xướng giao lưu văn hóa, sáng tạo và gắn kết cộng đồng.',
+        chaos: 'Dễ xoay xở làm sứ giả hòa giải, nhưng cũng dễ chật vật khi thời cuộc đòi hỏi kỷ luật sắt đá lặp đi lặp lại.',
+        cost: 'Tính tò mò khiến bạn khó gắn bó với việc đơn điệu; dễ mang tiếng biết nhiều thứ nhưng ngại đi đến cùng một chuyên môn.',
+        ancientNote: 'Tham Lang mang hành Thủy (đới Mộc), thuộc Bắc Đẩu. Miếu ở Sửu/Mùi nên tài năng có độ đằm; hãm ở Tý/Mão/Tỵ/Ngọ/Dậu/Hợi dễ để sự hào hứng trôi nhanh.',
+        life: { career: 'Marketing, truyền thông, sáng tạo nội dung, kinh doanh đa ngành, nghệ thuật & ngoại giao.', money: 'Nhạy bén nắm bắt cơ hội mới, nhưng cần kỷ luật quản lý chi tiêu và chốt lời.', love: 'Đào hoa, cuốn hút và giàu cảm xúc; hạnh phúc nhất khi gặp người tôn trọng không gian tự do.' },
+        growth: ['Chọn 1 mũi nhọn chuyên sâu trước khi mở rộng thêm nhánh mới.', 'Đặt lịch kỷ luật nhỏ mỗi ngày để ý tưởng thành sản phẩm thật.', 'Học cách nói “không” với cuộc vui không mang lại giá trị dài hạn.'],
+        traits: { 'Lãnh đạo': 76, 'Tự chủ': 84, 'Sáng tạo': 96, 'Kỷ luật': 62 },
+        brightness: { 'TÝ':'H','SỬU':'M','DẦN':'D','MÃO':'H','THÌN':'V','TỴ':'H','NGỌ':'H','MÙI':'M','THÂN':'D','DẬU':'H','TUẤT':'V','HỢI':'H' }
+      },
+      {
+        id: 'thien-co', name: 'Thiên Cơ', role: 'Quân Sư', han: '天機', element: 'Mộc', group: 'Nam Đẩu',
+        chom: 'Cơ Nguyệt Đồng Lương', peers: ['thai-am','thien-dong','thien-luong'],
+        img: IMG_THIEN_CO,
+        tagline: 'Bộ óc mưu lược nhạy bén, luôn nhìn thấy nước cờ thứ ba trước khi người khác kịp hỏi.',
+        quote: 'Kẻ mạnh dùng sức để phá tường, bậc mưu sĩ dùng một nét bút để mở cửa.',
+        portrait: 'Ẩn sau bức bình phong thư phòng, Thiên Cơ ít khi khoe thanh thế nhưng luôn là người giữ bản đồ đường đi. Tư duy linh hoạt, thích phân tích logic và xử lý vấn đề phức tạp.',
+        courtRole: 'Quân sư hoạch định kế hoạch, bày binh bố trận, dự báo rủi ro và tối ưu nguồn lực cho triều đình.',
+        peace: 'Phát minh quy trình mới, nâng cấp hệ thống và tìm ra giải pháp tối ưu tốn ít công sức nhất.',
+        chaos: 'Nghĩ quá nhiều dễ thành do dự; khi thiếu người quyết đoán bên cạnh sẽ mệt mỏi vì tự cân nhắc quá lâu.',
+        cost: 'Tâm trí hiếm khi thật sự nghỉ ngơi, dễ căng thẳng vì lo xa.',
+        ancientNote: 'Thiên Cơ thuộc Mộc, là thiện tinh của Nam Đẩu. Rất thích hợp nghiên cứu, kỹ thuật, chiến lược và dữ liệu.',
+        life: { career: 'Phân tích dữ liệu, chiến lược, công nghệ, tư vấn, tối ưu vận hành.', money: 'Kiếm tiền bằng chất xám và hệ thống hơn là liều lĩnh may rủi.', love: 'Tinh tế, thích chia sẻ trí tuệ nhưng đôi khi suy diễn hơi nhiều.' },
+        growth: ['Giới hạn thời gian suy nghĩ rồi bắt tay thử nghiệm nhỏ.', 'Tập thói quen xả stress cho não (vận động, thiền).', 'Diễn đạt ý tưởng ngắn gọn để người khác dễ theo kịp.'],
+        traits: { 'Lãnh đạo': 70, 'Tự chủ': 80, 'Sáng tạo': 90, 'Kỷ luật': 82 },
+        brightness: { 'TÝ':'D','SỬU':'H','DẦN':'V','MÃO':'M','THÌN':'M','TỴ':'B','NGỌ':'D','MÙI':'H','THÂN':'V','DẬU':'M','TUẤT':'M','HỢI':'B' }
+      },
+      {
+        id: 'thai-duong', name: 'Thái Dương', role: 'Minh Chủ', han: '太陽', element: 'Hỏa', group: 'Bắc Đẩu',
+        chom: 'Cự Nhật', peers: ['cu-mon','thien-luong'],
+        img: IMG_THAI_DUONG,
+        tagline: 'Ánh sáng hào sảng sưởi ấm xung quanh, trọng danh dự và tinh thần cống hiến.',
+        quote: 'Mặt trời chẳng chọn nơi để chiếu sáng; chỉ cần đứng thẳng, bóng tối tự khắc lùi sau.',
+        portrait: 'Ấm áp, thẳng thắn và nhiệt huyết. Thái Dương thường là người chủ động gánh phần đầu sóng ngọn gió trong nhóm, thích minh bạch và ghét sự úp mở.',
+        courtRole: 'Bậc minh chủ soi rọi công lý, khuyến khích nhân tài và mang lại niềm tin chung cho trăm họ.',
+        peace: 'Truyền cảm hứng mạnh mẽ, xây dựng tập thể cởi mở và đầy sinh khí.',
+        chaos: 'Dễ kiệt sức vì cho đi quá nhiều mà quên nạp lại năng lượng cho bản thân.',
+        cost: 'Tính thẳng dễ làm mất lòng người thích khéo léo; đôi khi ôm việc vì muốn bảo vệ người khác.',
+        ancientNote: 'Thái Dương hành Hỏa. Ban ngày (Dần→Ngọ) sáng rực hơn ban đêm (Thân→Sửu).',
+        life: { career: 'Truyền thông, giáo dục, lãnh đạo cộng đồng, bán hàng, ngoại giao.', money: 'Hào phóng, tiền đến nhanh nhưng cần quỹ tích lũy riêng.', love: 'Chân thành, nhiệt tình và thích chăm lo cho người thương.' },
+        growth: ['Học cách giữ ranh giới năng lượng.', 'Lắng nghe nhiều hơn khi nóng ruột muốn giải quyết ngay.', 'Kiểm soát chi tiêu hào phóng bốc đồng.'],
+        traits: { 'Lãnh đạo': 90, 'Tự chủ': 85, 'Sáng tạo': 78, 'Kỷ luật': 76 },
+        brightness: { 'TÝ':'H','SỬU':'H','DẦN':'V','MÃO':'V','THÌN':'V','TỴ':'M','NGỌ':'M','MÙI':'D','THÂN':'B','DẬU':'B','TUẤT':'H','HỢI':'H' }
+      },
+      {
+        id: 'vu-khuc', name: 'Vũ Khúc', role: 'Quan Chấp Cán', han: '武曲', element: 'Kim', group: 'Bắc Đẩu',
+        chom: 'Tử Phủ Vũ Tướng', peers: ['tu-vi','thien-phu','thien-tuong'],
+        img: IMG_VU_KHUC,
+        tagline: 'Người cầm cân thực thi chuẩn xác, trọng kết quả thật và kỷ luật thép.',
+        quote: 'Lời hứa đẹp mấy cũng không bằng con số rõ ràng nằm trên bàn nghị sự.',
+        portrait: 'Trầm ổn, thực tế và cực kỳ kiên quyết. Vũ Khúc không thích nói vòng vo, hễ đã nhận việc là theo đến cùng cho tới khi có kết quả đo đếm được.',
+        courtRole: 'Quan tài chính & thực thi pháp lệnh — giữ ngân khố minh bạch và đảm bảo tiến độ công trình lớn.',
+        peace: 'Tạo ra tài sản bền vững, quản lý chi phí tối ưu và uy tín rất cao.',
+        chaos: 'Dễ trở nên khô khan, cứng nhắc trong cách giao tiếp với người nhạy cảm.',
+        cost: 'Đôi lúc đặt hiệu quả lên trên cảm xúc khiến người xung quanh thấy khó gần.',
+        ancientNote: 'Vũ Khúc hành Kim, là tài tinh thực chiến bậc nhất của Bắc Đẩu.',
+        life: { career: 'Tài chính, kinh doanh, vận hành, kỹ thuật, quản lý dự án.', money: 'Quản lý tiền sắc bén, giỏi tích lũy và đầu tư dài hạn.', love: 'Không khéo lời mật ngọt nhưng rất đáng tin và chung thủy.' },
+        growth: ['Thêm chút mềm mỏng khi góp ý cho người thân.', 'Cho phép bản thân nghỉ ngơi mà không thấy tội lỗi.', 'Trân trọng quá trình chứ không chỉ kết quả cuối.'],
+        traits: { 'Lãnh đạo': 86, 'Tự chủ': 94, 'Sáng tạo': 64, 'Kỷ luật': 97 },
+        brightness: { 'TÝ':'V','SỬU':'M','DẦN':'D','MÃO':'B','THÌN':'M','TỴ':'B','NGỌ':'V','MÙI':'M','THÂN':'D','DẬU':'B','TUẤT':'M','HỢI':'B' }
+      },
+      {
+        id: 'thien-dong', name: 'Thiên Đồng', role: 'Phúc Vương', han: '天同', element: 'Thủy', group: 'Nam Đẩu',
+        chom: 'Cơ Nguyệt Đồng Lương', peers: ['thien-co','thai-am','thien-luong'],
+        img: IMG_THIEN_DONG,
+        tagline: 'Trái tim hiền hòa thích bình yên, giỏi hóa giải căng thẳng bằng sự dịu dàng.',
+        quote: 'Giữa chốn tranh đua mệt mỏi, đôi khi người giữ được nụ cười nhẹ mới là người giàu có nhất.',
+        portrait: 'Lạc quan, dễ mến và rất có duyên với mọi người. Thiên Đồng mang năng lượng chữa lành, giúp không khí nặng nề trở nên nhẹ nhõm.',
+        courtRole: 'Vị phúc vương mang lại sự khoan dung và an dân giữa triều đình căng thẳng.',
+        peace: 'Cuộc sống êm ái, dễ được người giúp đỡ đúng lúc.',
+        chaos: 'Dễ cả nể, thiếu quyết đoán hoặc trì hoãn khi gặp áp lực lớn.',
+        cost: 'Ngại va chạm nên đôi lúc bỏ lỡ cơ hội vàng cần sự dứt khoát.',
+        ancientNote: 'Thiên Đồng hành Thủy, là phúc tinh giải ách hàng đầu.',
+        life: { career: 'Dịch vụ khách hàng, nghệ thuật, chăm sóc sức khỏe, nhân sự, giáo dục.', money: 'Đủ đầy nhờ duyên lành, cần rèn kỷ luật tiết kiệm.', love: 'Dịu dàng, giàu cảm xúc và rất biết quan tâm.' },
+        growth: ['Chủ động đối mặt việc khó thay vì né tránh.', 'Đặt deadline rõ ràng để không trì hoãn.', 'Giữ vững ranh giới cá nhân trước người đòi hỏi quá mức.'],
+        traits: { 'Lãnh đạo': 60, 'Tự chủ': 68, 'Sáng tạo': 84, 'Kỷ luật': 58 },
+        brightness: { 'TÝ':'V','SỬU':'H','DẦN':'B','MÃO':'M','THÌN':'B','TỴ':'M','NGỌ':'H','MÙI':'H','THÂN':'V','DẬU':'B','TUẤT':'B','HỢI':'M' }
+      },
+      {
+        id: 'liem-trinh', name: 'Liêm Trinh', role: 'Quan Giữ Pháp', han: '廉貞', element: 'Hỏa', group: 'Bắc Đẩu',
+        chom: 'Sát Phá Liêm Tham', peers: ['tham-lang','that-sat','pha-quan'],
+        img: IMG_LIEM_TRINH,
+        tagline: 'Sắc sảo, ngay thẳng nhưng ẩn chứa sức hút mãnh liệt và lòng tự tôn cao.',
+        quote: 'Kỷ luật không phải để trói buộc ta, mà để giữ ngọn lửa trong lòng không thiêu rụi chính mình.',
+        portrait: 'Trách nhiệm cao, rạch ròi trắng đen và có trực giác xã hội rất nhạy. Liêm Trinh vừa có chất cứng của pháp luật, vừa có nét mềm của nghệ sĩ.',
+        courtRole: 'Quan giữ kỷ cương triều chính, thẳng thắn phê phán sai phạm nhưng biết linh hoạt xử lý tình thế.',
+        peace: 'Quản trị sắc bén, xây dựng tập thể công bằng và có uy tín mạnh.',
+        chaos: 'Dễ nóng nảy hoặc gồng quá mức khi cảm thấy bị đối xử bất công.',
+        cost: 'Nội tâm hay mâu thuẫn giữa lý trí nghiêm khắc và cảm xúc mãnh liệt.',
+        ancientNote: 'Liêm Trinh hành Hỏa, là tù tinh kiêm đào hoa thứ tinh.',
+        life: { career: 'Pháp lý, quản trị, truyền thông, chính sách, kinh doanh có nguyên tắc.', money: 'Kiếm tiền chắc bằng uy tín và năng lực thực.', love: 'Yêu sâu đậm, chung tình nhưng khá nhạy cảm với sự thiếu tôn trọng.' },
+        growth: ['Hạ bớt kỳ vọng tuyệt đối với người xung quanh.', 'Biến cảm xúc mạnh thành động lực sáng tạo.', 'Giữ sự bình tĩnh trước khi phản hồi lúc tức giận.'],
+        traits: { 'Lãnh đạo': 88, 'Tự chủ': 86, 'Sáng tạo': 80, 'Kỷ luật': 88 },
+        brightness: { 'TÝ':'B','SỬU':'D','DẦN':'M','MÃO':'B','THÌN':'D','TỴ':'H','NGỌ':'B','MÙI':'D','THÂN':'M','DẬU':'B','TUẤT':'D','HỢI':'H' }
+      },
+      {
+        id: 'thien-phu', name: 'Thiên Phủ', role: 'Thủ Khố Đại Thần', han: '天府', element: 'Thổ', group: 'Nam Đẩu',
+        chom: 'Tử Phủ Vũ Tướng', peers: ['tu-vi','vu-khuc','thien-tuong'],
+        img: IMG_THIEN_PHU,
+        tagline: 'Người giữ kho tàng cẩn mật, bền bỉ tích lũy và tạo cảm giác an tâm tuyệt đối.',
+        quote: 'Kẻ giỏi thắng một trận là hào kiệt; người giữ được kho đầy qua ba mùa mất mùa mới là rường cột.',
+        portrait: 'Điềm đạm, bao dung và cực kỳ vững vàng. Thiên Phủ thích sự chắc chắn, có khả năng sắp xếp trật tự và che chở cho cả gia đình/đội nhóm.',
+        courtRole: 'Quan coi kho quốc gia — cẩn trọng giữ gìn nguồn lực, dự phòng cho những năm biến động.',
+        peace: 'Tích lũy tài sản bền vững, xây dựng nền tảng gia đình êm ấm.',
+        chaos: 'Dễ thận trọng quá mức, bỏ lỡ cơ hội đổi mới cần tốc độ.',
+        cost: 'Ít khi dám bước khỏi vùng an toàn dù tiềm năng còn rất lớn.',
+        ancientNote: 'Thiên Phủ hành Thổ, là lệnh tinh tài khố của Nam Đẩu.',
+        life: { career: 'Ngân hàng, tài chính, bất động sản, hậu cần, quản lý vận hành.', money: 'Giỏi giữ tiền và phân bổ rủi ro xuất sắc.', love: 'Chu đáo, ấm áp, luôn muốn xây tổ ấm ổn định.' },
+        growth: ['Thử nghiệm những bước đổi mới có kiểm soát.', 'Nói rõ nhu cầu cá nhân thay vì âm thầm chịu đựng.', 'Tin tưởng trao quyền cho lớp kế cận.'],
+        traits: { 'Lãnh đạo': 84, 'Tự chủ': 88, 'Sáng tạo': 66, 'Kỷ luật': 92 },
+        brightness: { 'TÝ':'M','SỬU':'M','DẦN':'M','MÃO':'B','THÌN':'M','TỴ':'D','NGỌ':'V','MÙI':'M','THÂN':'D','DẬU':'B','TUẤT':'M','HỢI':'D' }
+      },
+      {
+        id: 'thai-am', name: 'Thái Âm', role: 'Nguyệt Chủ', han: '太陰', element: 'Thủy', group: 'Bắc Đẩu',
+        chom: 'Cơ Nguyệt Đồng Lương', peers: ['thien-co','thien-dong','thien-luong'],
+        img: IMG_THAI_AM,
+        tagline: 'Ánh trăng tinh tế giàu nội tâm, cảm thụ sâu sắc và âm thầm tích tụ phúc lộc.',
+        quote: 'Không cần ồn ào giữa ban trưa; ánh trăng lặng lẽ vẫn soi sáng trọn cả khu vườn đêm.',
+        portrait: 'Nhẹ nhàng, sâu lắng và thẩm mỹ cao. Thái Âm để ý những chi tiết tinh vi mà người khác thường bỏ sót.',
+        courtRole: 'Người gìn giữ hậu phương, nghệ thuật, tri thức và vẻ đẹp thanh nhã nơi cung cấm.',
+        peace: 'Tích lũy tài sản êm thấm, sống tinh tế và giàu sự đồng cảm.',
+        chaos: 'Dễ đa sầu đa cảm, ôm nỗi buồn vào trong thay vì chia sẻ.',
+        cost: 'Nhạy cảm quá mức với lời nhận xét của người khác.',
+        ancientNote: 'Thái Âm hành Thủy. Ban đêm (Thân→Sửu) sáng đẹp nhất.',
+        life: { career: 'Thiết kế, nghệ thuật, tài chính, viết lách, tư vấn tâm lý.', money: 'Tích tiểu thành đại, rất hợp tài sản dài hạn.', love: 'Chân thành, dịu dàng nhưng cần sự thấu hiểu sâu.' },
+        growth: ['Diễn đạt cảm xúc bằng lời thay vì kỳ vọng người kia tự đoán.', 'Duy trì thói quen vận động để cân bằng nội tâm.', 'Tập buông những chuyện đã qua.'],
+        traits: { 'Lãnh đạo': 64, 'Tự chủ': 76, 'Sáng tạo': 90, 'Kỷ luật': 80 },
+        brightness: { 'TÝ':'M','SỬU':'M','DẦN':'H','MÃO':'H','THÌN':'H','TỴ':'H','NGỌ':'H','MÙI':'B','THÂN':'D','DẬU':'V','TUẤT':'M','HỢI':'M' }
+      },
+      {
+        id: 'cu-mon', name: 'Cự Môn', role: 'Ngự Sử Đại Phu', han: '巨門', element: 'Thủy', group: 'Bắc Đẩu',
+        chom: 'Cự Nhật', peers: ['thai-duong','thien-luong'],
+        img: IMG_CU_MON,
+        tagline: 'Bậc phản biện sắc sảo, nhìn thẳng vào lỗ hổng và bảo vệ lẽ phải bằng lý lẽ.',
+        quote: 'Đôi khi lời nói thẳng nghe không êm tai, nhưng chính nó ngăn cả con thuyền lao vào đá ngầm.',
+        portrait: 'Sâu sắc, đa nghi có cơ sở và ăn nói có trọng lượng. Cự Môn không dễ bị thuyết phục bởi lời hoa mỹ suông.',
+        courtRole: 'Ngự sử giám sát triều chính, chất vấn sai sót và tìm ra sự thật ẩn sau lớp màn.',
+        peace: 'Xuất sắc trong đàm phán, phân tích, nghiên cứu và giảng dạy.',
+        chaos: 'Dễ vướng thị phi hiểu lầm nếu nói quá thẳng khi chưa đúng thời điểm.',
+        cost: 'Người ngoài đôi lúc thấy khó tính, trong khi bên trong chỉ mong mọi chuyện minh bạch.',
+        ancientNote: 'Cự Môn hành Thủy, chủ ngôn ngữ, phản biện và khám phá sâu.',
+        life: { career: 'Luật, kiểm toán, báo chí, marketing chiến lược, đào tạo.', money: 'Tốt khi dùng chuyên môn và uy tín tư vấn.', love: 'Chung thủy nhưng cần học cách dịu lại khi tranh luận.' },
+        growth: ['Chọn cách góp ý xây dựng thay vì chỉ trích trực diện.', 'Cho người khác cơ hội giải thích trước khi kết luận.', 'Giảm bớt thói quen tự hoài nghi quá mức.'],
+        traits: { 'Lãnh đạo': 74, 'Tự chủ': 82, 'Sáng tạo': 82, 'Kỷ luật': 84 },
+        brightness: { 'TÝ':'V','SỬU':'H','DẦN':'M','MÃO':'M','THÌN':'H','TỴ':'B','NGỌ':'V','MÙI':'H','THÂN':'D','DẬU':'M','TUẤT':'H','HỢI':'V' }
+      },
+      {
+        id: 'thien-tuong', name: 'Thiên Tướng', role: 'Tể Tướng', han: '天相', element: 'Thủy', group: 'Nam Đẩu',
+        chom: 'Tử Phủ Vũ Tướng', peers: ['tu-vi','thien-phu','vu-khuc'],
+        img: IMG_THIEN_TUONG,
+        tagline: 'Bậc phò tá thanh lịch, giữ chữ tín và làm cầu nối cân bằng mọi phía.',
+        quote: 'Người giỏi nhất không nhất thiết phải cầm ấn đầu tiên, mà là người giữ cho ấn ấy luôn sạch.',
+        portrait: 'Chuẩn mực, lịch thiệp và rất có trách nhiệm với lời hứa. Thiên Tướng có con mắt thẩm mỹ và khiếu tổ chức hài hòa.',
+        courtRole: 'Tể tướng điều phối các bộ ngành, dung hòa lợi ích giữa vua và quần thần.',
+        peace: 'Hợp tác bền vững, được đồng nghiệp và cấp trên tin cậy tuyệt đối.',
+        chaos: 'Dễ bị ảnh hưởng bởi môi trường xung quanh nếu chọn nhầm người đồng hành.',
+        cost: 'Đôi khi quá để ý hình thức hoặc cố làm hài lòng nhiều phía.',
+        ancientNote: 'Thiên Tướng hành Thủy, là ấn tinh chủ uy tín và sự trợ tá.',
+        life: { career: 'Quản lý điều phối, HR, ngoại giao, thẩm mỹ, dịch vụ cao cấp.', money: 'Ổn định nhờ uy tín và hợp tác đúng đối tác.', love: 'Lịch thiệp, chu đáo và đề cao sự công bằng.' },
+        growth: ['Chọn kỹ người cùng đi đường dài.', 'Tập nói thẳng nhu cầu riêng thay vì nhường mãi.', 'Giữ chính kiến độc lập khi có áp lực số đông.'],
+        traits: { 'Lãnh đạo': 80, 'Tự chủ': 78, 'Sáng tạo': 76, 'Kỷ luật': 88 },
+        brightness: { 'TÝ':'M','SỬU':'D','DẦN':'M','MÃO':'H','THÌN':'B','TỴ':'D','NGỌ':'M','MÙI':'D','THÂN':'M','DẬU':'H','TUẤT':'B','HỢI':'D' }
+      },
+      {
+        id: 'thien-luong', name: 'Thiên Lương', role: 'Thái Phó', han: '天梁', element: 'Mộc', group: 'Nam Đẩu',
+        chom: 'Cơ Nguyệt Đồng Lương', peers: ['thien-co','thien-dong','thai-am'],
+        img: IMG_THIEN_LUONG,
+        tagline: 'Bậc thầy trầm mặc, sống có nguyên tắc đạo lý và che chở người yếu thế.',
+        quote: 'Cây cổ thụ che bóng mát chẳng hỏi tên người dừng chân nghỉ dưới tán.',
+        portrait: 'Chững chạc hơn tuổi, giàu lòng trắc ẩn và có tư duy hệ thống đạo đức rõ ràng.',
+        courtRole: 'Thái phó giảng dạy kinh sử, giữ gìn chuẩn mực đạo lý và cứu giúp dân lành.',
+        peace: 'Được kính trọng, hay gặp may mắn hóa giải tai ương.',
+        chaos: 'Dễ bảo thủ hoặc mang tâm thế “thầy giáo” khi nói chuyện với người trẻ.',
+        cost: 'Tự đặt chuẩn mực quá cao khiến bản thân hay mệt vì thất vọng.',
+        ancientNote: 'Thiên Lương hành Mộc (đới Thổ), là ấm tinh giải ách và thọ tinh.',
+        life: { career: 'Giáo dục, y dược, tư vấn, quản trị rủi ro, cộng đồng.', money: 'Vững chắc theo thời gian, không hợp chụp giật.', love: 'Ấm áp, thích chăm sóc nhưng cần lắng nghe ngang hàng.' },
+        growth: ['Lắng nghe mà không vội khuyên dạy.', 'Linh hoạt thích ứng với góc nhìn thế hệ mới.', 'Chăm sóc bản thân tốt như cách lo cho người khác.'],
+        traits: { 'Lãnh đạo': 78, 'Tự chủ': 86, 'Sáng tạo': 72, 'Kỷ luật': 90 },
+        brightness: { 'TÝ':'V','SỬU':'D','DẦN':'M','MÃO':'M','THÌN':'V','TỴ':'H','NGỌ':'M','MÙI':'D','THÂN':'H','DẬU':'B','TUẤT':'V','HỢI':'H' }
+      },
+      {
+        id: 'that-sat', name: 'Thất Sát', role: 'Đại Tướng Quân', han: '七殺', element: 'Kim', group: 'Nam Đẩu',
+        chom: 'Sát Phá Liêm Tham', peers: ['tham-lang','liem-trinh','pha-quan'],
+        img: IMG_THAT_SAT,
+        tagline: 'Uy dũng, dứt khoát và độc lập — dám bước vào vùng đất khó chưa ai dám đi.',
+        quote: 'Gió ngược không làm ta chùn bước; chỉ có đứng yên chờ đợi mới khiến thanh gươm cùn đi.',
+        portrait: 'Bản lĩnh thép, không thích lệ thuộc và hành động rất nhanh. Thất Sát tỏa sáng nhất khi phải giải quyết khủng hoảng hoặc mở đường mới.',
+        courtRole: 'Đại tướng cầm quân nơi biên ải, xông pha trực diện và ra quyết định sống còn trong tích tắc.',
+        peace: 'Dễ lập công lớn, thăng tiến thần tốc nhờ năng lực tự thân.',
+        chaos: 'Dễ cô độc, căng thẳng hoặc quyết định quá mạnh tay làm người khác sợ.',
+        cost: 'Khó buông cảnh giác nên ít khi thật sự thả lỏng.',
+        ancientNote: 'Thất Sát hành Kim (đới Hỏa), chủ uy quyền, khai phá và hành động dứt khoát.',
+        life: { career: 'Khởi nghiệp, điều hành khủng hoảng, kinh doanh cạnh tranh cao, kỹ thuật.', money: 'Biến động mạnh theo bản lĩnh; biết chốt lời sẽ rất giàu.', love: 'Quyết liệt, chân thành nhưng cần đối phương hiểu sự độc lập.' },
+        growth: ['Giảm tốc độ một nhịp trước các quyết định lớn.', 'Luyện sự kiên nhẫn khi làm việc nhóm.', 'Học cách tin tưởng và chia sẻ gánh nặng.'],
+        traits: { 'Lãnh đạo': 92, 'Tự chủ': 96, 'Sáng tạo': 80, 'Kỷ luật': 88 },
+        brightness: { 'TÝ':'V','SỬU':'M','DẦN':'M','MÃO':'H','THÌN':'D','TỴ':'B','NGỌ':'V','MÙI':'M','THÂN':'M','DẬU':'H','TUẤT':'D','HỢI':'B' }
+      },
+      {
+        id: 'pha-quan', name: 'Phá Quân', role: 'Tiên Phong Phá Trận', han: '破軍', element: 'Thủy', group: 'Bắc Đẩu',
+        chom: 'Sát Phá Liêm Tham', peers: ['tham-lang','liem-trinh','that-sat'],
+        img: IMG_PHA_QUAN,
+        tagline: 'Kẻ tiên phong phá vỡ lối mòn cũ để dựng nên trật tự hoàn toàn mới.',
+        quote: 'Không dám đập bỏ bức tường đã nứt, làm sao xây được tòa thành vững hơn?',
+        portrait: 'Sáng tạo bứt phá, dám nghĩ dám làm và ghét sự trì trệ. Phá Quân luôn mang tinh thần cải cách mạnh mẽ.',
+        courtRole: 'Tướng tiên phong mở lối qua trận địa khó, tạo bước ngoặt lịch sử cho cả triều đại.',
+        peace: 'Khai sinh ý tưởng, mô hình hoặc sản phẩm đột phá.',
+        chaos: 'Dễ phá nhanh hơn xây nếu thiếu kế hoạch hậu kỳ vững chắc.',
+        cost: 'Đời sống thường nhiều sóng gió đổi thay trước khi yên ổn.',
+        ancientNote: 'Phá Quân hành Thủy, là hao tinh chủ phá cũ lập mới.',
+        life: { career: 'Khởi nghiệp, tái cấu trúc, sản phẩm mới, sáng tạo, nghệ thuật.', money: 'Lên xuống mạnh; cần cộng tác với người giữ kho (Thiên Phủ/Vũ Khúc).', love: 'Mãnh liệt, ghét giả dối và yêu sự mới mẻ.' },
+        growth: ['Luôn chuẩn bị phương án dự phòng trước khi cắt bỏ cái cũ.', 'Đi cùng một người giỏi giữ nhịp và kiểm soát chi phí.', 'Kiên nhẫn hoàn thiện nốt 20% cuối cùng của dự án.'],
+        traits: { 'Lãnh đạo': 86, 'Tự chủ': 92, 'Sáng tạo': 95, 'Kỷ luật': 60 },
+        brightness: { 'TÝ':'M','SỬU':'V','DẦN':'H','MÃO':'H','THÌN':'V','TỴ':'B','NGỌ':'M','MÙI':'V','THÂN':'H','DẬU':'H','TUẤT':'V','HỢI':'B' }
+      },
+      {
+        id: 'vo-chinh-dieu', name: 'Vô Chính Diệu', role: 'Ẩn Sĩ', han: '無正曜', element: 'Linh hoạt', group: 'Bắc Đẩu',
+        chom: 'Mượn sao đối cung', peers: ['thien-co','thai-am','thien-dong'],
+        img: IMG_VO_CHINH_DIEU,
+        tagline: 'Tấm gương trong phản chiếu hoàn cảnh, linh hoạt biến hóa không bị đóng khung.',
+        quote: 'Không mang sẵn một màu sắc cố định, ta học được cách hòa cùng bầu trời của từng mùa.',
+        portrait: 'Nhạy bén với môi trường, dễ thích nghi và có khả năng tiếp thu đa chiều cực nhanh. Sức mạnh của Ẩn Sĩ nằm ở khả năng chọn đúng môi trường.',
+        courtRole: 'Bậc ẩn sĩ thông tuệ ngoài chốn triều nghi, không vướng phe phái nhưng nhìn thấu cục diện.',
+        peace: 'Học cực nhanh từ người giỏi xung quanh và phát triển vượt bậc.',
+        chaos: 'Dễ mất phương hướng hoặc bị cuốn theo ý kiến người khác khi thiếu điểm tựa.',
+        cost: 'Phải mất thời gian dài hơn để thật sự hiểu mình muốn gì.',
+        ancientNote: 'Cung Mệnh không có 14 chính tinh, phải mượn sáng từ đối cung và xét Tuần/Triệt, phụ tinh.',
+        life: { career: 'Đa lĩnh vực, thích hợp môi trường có mentor giỏi và học hỏi liên tục.', money: 'Ổn định dần theo độ chín của môi trường.', love: 'Hòa hợp tốt khi gặp người có bản lĩnh rõ ràng.' },
+        growth: ['Chọn môi trường và thầy/bạn chất lượng cao.', 'Viết ra 3 giá trị cốt lõi không thay đổi để làm la bàn.', 'Tránh đổi hướng chỉ vì thấy người khác làm tốt.'],
+        traits: { 'Lãnh đạo': 68, 'Tự chủ': 72, 'Sáng tạo': 88, 'Kỷ luật': 70 },
+        brightness: { 'TÝ':'B','SỬU':'B','DẦN':'D','MÃO':'D','THÌN':'B','TỴ':'B','NGỌ':'D','MÙI':'D','THÂN':'B','DẬU':'B','TUẤT':'D','HỢI':'D' }
+      }
+    ];
+
+    let state = {
+      activeId: 'tham-lang',
+      activeTab: 'portrait',
+      filter: 'all',
+      selectedPalace: 'SỬU'
+    };
+
+    const starById = (id) => STARS.find(s => s.id === id) || STARS[0];
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(window._t);
+      window._t = setTimeout(() => el.classList.add('hidden'), 2600);
+    }
+
+    function setFilter(f) {
+      state.filter = f;
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.toggle('active', b.dataset.f === f));
+      renderSidebar();
+    }
+
+    function renderSidebar() {
+      const list = STARS.filter(s => state.filter === 'all' || s.group === state.filter || s.chom === state.filter);
+      document.getElementById('sidebarCount').textContent = `${list.length} sao`;
+      document.getElementById('starGrid').innerHTML = list.map(s => `
+        <button type="button" onclick="selectStar('${s.id}')" class="star-tile rounded-xl p-2 text-center ${s.id === state.activeId ? 'active' : ''}">
+          ${s.img
+            ? `<img src="${s.img}" alt="${s.name}" class="w-full aspect-[3/4] object-cover rounded-lg mb-1.5 border border-amber-500/30" />`
+            : `<div class="w-full aspect-[3/4] rounded-lg mb-1.5 border border-amber-500/25 bg-gradient-to-b from-[#3d171a] to-[#1a0a0d] flex items-center justify-center font-serif-vn text-xl font-bold text-amber-200/90">${s.han[0]}</div>`
+          }
+          <div class="text-[10px] font-bold tracking-wide text-amber-200 leading-tight uppercase">${s.name}</div>
+          <div class="text-[9px] text-amber-100/60 leading-tight mt-0.5 line-clamp-1">${s.role}</div>
+        </button>
+      `).join('');
+    }
+
+    function selectStar(id) {
+      state.activeId = id;
+      const st = starById(id);
+      const firstM = Object.entries(st.brightness).find(([, v]) => v === 'M');
+      state.selectedPalace = firstM ? firstM[0] : 'DẦN';
+      renderSidebar();
+      renderStage();
+    }
+
+    function setTab(t) {
+      state.activeTab = t;
+      renderStage();
+    }
+
+    function pickPalace(p) {
+      state.selectedPalace = p;
+      renderStage();
+    }
+
+    function traitBar(label, val) {
+      return `
+        <div>
+          <div class="flex justify-between text-xs mb-1">
+            <span class="text-amber-200/80">${label}</span>
+            <span class="font-semibold text-amber-100">${val}%</span>
+          </div>
+          <div class="h-2 rounded-full bg-[#16090b] border border-amber-500/25 overflow-hidden">
+            <div class="h-full rounded-full bg-gradient-to-r from-red-800 via-amber-500 to-yellow-200" style="width:${val}%"></div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderStage() {
+      const s = starById(state.activeId);
+      const tabs = [
+        ['portrait', 'Chân dung'],
+        ['court', 'Triều đình'],
+        ['ancient', 'Cổ thư & 12 cung'],
+        ['life', 'Đời sống'],
+        ['growth', 'Trưởng thành']
+      ];
+
+      let body = '';
+      if (state.activeTab === 'portrait') {
+        body = `
+          <div class="space-y-6">
+            <div>
+              <h3 class="font-serif-vn text-3xl text-gold-gradient font-bold mb-2">I · Chân dung</h3>
+              <p class="text-sm sm:text-base text-amber-50/90 leading-relaxed">${s.portrait}</p>
+            </div>
+            <div class="grid sm:grid-cols-2 gap-4 pt-2 border-t border-amber-500/20">
+              ${Object.entries(s.traits).map(([k, v]) => traitBar(k, v)).join('')}
+            </div>
+          </div>
+        `;
+      } else if (state.activeTab === 'court') {
+        const peerHTML = s.peers.map(pid => {
+          const p = starById(pid);
+          return `<button type="button" onclick="selectStar('${p.id}')" class="outline-btn rounded-xl px-3 py-2 text-left">
+            <div class="text-xs font-bold text-amber-100">${p.role}</div>
+            <div class="text-[11px] text-amber-300/75">${p.name}</div>
+          </button>`;
+        }).join('');
+
+        body = `
+          <div class="space-y-5">
+            <div>
+              <h3 class="font-serif-vn text-3xl text-gold-gradient font-bold mb-2">II · Ở triều đình</h3>
+              <p class="text-sm sm:text-base text-amber-50/90 leading-relaxed">${s.courtRole}</p>
+            </div>
+            <div>
+              <div class="text-xs uppercase tracking-widest text-amber-300/80 mb-2">Cùng chòm (${s.chom}) — bấm để xem chéo</div>
+              <div class="flex flex-wrap gap-2">${peerHTML}</div>
+            </div>
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div class="rounded-xl bg-[#1a0a0d] border border-amber-500/25 p-4">
+                <div class="text-[11px] uppercase tracking-widest text-emerald-300 font-bold mb-1.5">Thái bình</div>
+                <p class="text-sm text-amber-50/85 leading-relaxed">${s.peace}</p>
+              </div>
+              <div class="rounded-xl bg-[#1a0a0d] border border-red-400/25 p-4">
+                <div class="text-[11px] uppercase tracking-widest text-red-300 font-bold mb-1.5">Biến loạn</div>
+                <p class="text-sm text-amber-50/85 leading-relaxed">${s.chaos}</p>
+              </div>
+            </div>
+            <div class="rounded-xl border-l-4 border-amber-400 bg-amber-950/30 p-4">
+              <div class="text-xs uppercase tracking-widest text-amber-300 font-bold mb-1">Cái giá của chức vị</div>
+              <p class="text-sm italic text-amber-100/90 leading-relaxed">${s.cost}</p>
+            </div>
+          </div>
+        `;
+      } else if (state.activeTab === 'ancient') {
+        const order = [
+          ['TỴ','NGỌ','MÙI','THÂN'],
+          ['THÌN',null,null,'DẬU'],
+          ['MÃO',null,null,'TUẤT'],
+          ['DẦN','SỬU','TÝ','HỢI']
+        ];
+        const mList = Object.entries(s.brightness).filter(([,v])=>v==='M').map(([k])=>k).join(', ') || 'Tùy cục';
+        const hList = Object.entries(s.brightness).filter(([,v])=>v==='H').map(([k])=>k).join(', ') || 'Ít hãm';
+        const selLv = s.brightness[state.selectedPalace] || 'B';
+
+        const gridHTML = order.flatMap((row, rIdx) => row.map((cell, cIdx) => {
+          if (cell === null) {
+            if (rIdx === 1 && cIdx === 1) {
+              return `<div class="col-span-2 row-span-2 rounded-xl border border-amber-500/25 bg-[#120608] flex flex-col items-center justify-center p-2 text-center">
+                <div class="font-serif-vn text-2xl font-bold text-gold-gradient">${s.name}</div>
+                <div class="text-[10px] text-amber-200/60 mt-0.5">${s.element} · ${s.group}</div>
+              </div>`;
+            }
+            return '';
+          }
+          const lv = s.brightness[cell] || 'B';
+          const isSel = cell === state.selectedPalace;
+          return `<button type="button" onclick="pickPalace('${cell}')" class="palace-cell lv-${lv} ${isSel ? 'selected' : ''} rounded-lg p-2 text-left min-h-[62px] flex flex-col justify-between">
+            <span class="text-[10px] font-bold opacity-85">${cell}</span>
+            <span class="text-xs font-semibold">${LV_LABEL[lv][0].split(' ')[0]}</span>
+          </button>`;
+        })).join('');
+
+        body = `
+          <div class="grid md:grid-cols-[1.05fr_1fr] gap-5 items-start">
+            <div class="scroll-paper rounded-xl p-5 space-y-3 relative">
+              <div class="flex justify-between text-xs border-b border-amber-900/20 pb-2"><span class="uppercase tracking-wider text-amber-900/70">Chính tinh</span><strong class="text-lg font-serif-vn text-[#24405c]">${s.name}</strong></div>
+              <div class="flex justify-between text-xs border-b border-amber-900/20 pb-2"><span class="uppercase tracking-wider text-amber-900/70">Ngũ hành</span><strong>${s.element}</strong></div>
+              <div class="flex justify-between text-xs border-b border-amber-900/20 pb-2"><span class="uppercase tracking-wider text-amber-900/70">Thuộc</span><strong>${s.group}</strong></div>
+              <div class="flex justify-between text-xs border-b border-amber-900/20 pb-2"><span class="uppercase tracking-wider text-amber-900/70">Chòm</span><strong>${s.chom}</strong></div>
+              <div class="flex justify-between text-xs border-b border-amber-900/20 pb-2"><span class="uppercase tracking-wider text-amber-900/70">Miếu ở</span><strong class="text-right">${mList}</strong></div>
+              <div class="flex justify-between text-xs border-b border-amber-900/20 pb-2"><span class="uppercase tracking-wider text-amber-900/70">Hãm ở</span><strong class="text-right">${hList}</strong></div>
+              <p class="text-xs leading-relaxed text-[#3a281d] pt-1">${s.ancientNote}</p>
+              <div class="flex justify-end pt-1"><span class="seal px-2 py-1 text-xs leading-none">${s.name}</span></div>
+            </div>
+
+            <div class="space-y-3">
+              <div class="text-xs uppercase tracking-widest text-amber-300/80">Bản đồ độ sáng 12 cung (bấm từng cung để xem)</div>
+              <div class="grid grid-cols-4 gap-1.5">${gridHTML}</div>
+              <div class="rounded-xl bg-[#1a0a0d] border border-amber-500/30 p-3.5 text-xs">
+                <div class="font-bold text-amber-200">${PALACE_META[state.selectedPalace]} — ${LV_LABEL[selLv][0]}</div>
+                <p class="text-amber-100/80 mt-1 leading-relaxed">${LV_LABEL[selLv][1]}</p>
+              </div>
+              <div class="flex flex-wrap gap-2 text-[10px] text-amber-200/70">
+                <span class="px-2 py-0.5 rounded lv-M">Miếu</span>
+                <span class="px-2 py-0.5 rounded lv-V">Vượng</span>
+                <span class="px-2 py-0.5 rounded lv-D">Đắc</span>
+                <span class="px-2 py-0.5 rounded lv-B">Bình</span>
+                <span class="px-2 py-0.5 rounded lv-H">Hãm</span>
+              </div>
+            </div>
+          </div>
+        `;
+      } else if (state.activeTab === 'life') {
+        body = `
+          <div class="space-y-4">
+            <h3 class="font-serif-vn text-3xl text-gold-gradient font-bold">IV · Đời sống hiện đại</h3>
+            <div class="grid sm:grid-cols-3 gap-4">
+              <div class="rounded-xl bg-[#1a0a0d] border border-amber-500/25 p-4 space-y-1.5">
+                <div class="text-xs font-bold text-amber-300">Sự nghiệp phù hợp</div>
+                <p class="text-sm text-amber-50/85 leading-relaxed">${s.life.career}</p>
+              </div>
+              <div class="rounded-xl bg-[#1a0a0d] border border-amber-500/25 p-4 space-y-1.5">
+                <div class="text-xs font-bold text-amber-300">Phong cách tài chính</div>
+                <p class="text-sm text-amber-50/85 leading-relaxed">${s.life.money}</p>
+              </div>
+              <div class="rounded-xl bg-[#1a0a0d] border border-amber-500/25 p-4 space-y-1.5">
+                <div class="text-xs font-bold text-amber-300">Tình cảm &amp; kết nối</div>
+                <p class="text-sm text-amber-50/85 leading-relaxed">${s.life.love}</p>
+              </div>
+            </div>
+          </div>
+        `;
+      } else {
+        body = `
+          <div class="space-y-4">
+            <h3 class="font-serif-vn text-3xl text-gold-gradient font-bold">V · Con đường trưởng thành</h3>
+            <div class="space-y-3">
+              ${s.growth.map((g, i) => `
+                <div class="rounded-xl bg-[#1a0a0d] border border-amber-500/25 p-4 flex items-start gap-3.5">
+                  <div class="w-8 h-8 rounded-full bg-amber-500/20 border border-amber-400/50 text-amber-200 font-bold text-sm flex items-center justify-center shrink-0">${i + 1}</div>
+                  <p class="text-sm text-amber-50/90 leading-relaxed pt-1">${g}</p>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }
+
+      document.getElementById('portraitStage').innerHTML = `
+        <div class="gold-card rounded-2xl p-5 sm:p-8 space-y-6">
+          <div class="grid sm:grid-cols-[200px_1fr] gap-6 items-center">
+            <div class="mx-auto sm:mx-0 w-44 sm:w-full">
+              ${s.img
+                ? `<img src="${s.img}" alt="${s.name} - ${s.role}" class="w-full aspect-[3/4] object-cover rounded-xl border-2 border-amber-400/60 shadow-2xl" />`
+                : `<div class="w-full aspect-[3/4] rounded-xl border-2 border-amber-400/50 bg-gradient-to-br from-[#4b181d] via-[#2b0d11] to-[#17080a] flex flex-col items-center justify-center p-4 text-center shadow-2xl">
+                     <span class="font-serif-vn text-6xl font-bold text-gold-gradient">${s.han}</span>
+                     <span class="text-xs tracking-[0.2em] uppercase text-amber-200/75 mt-3">${s.element}</span>
+                   </div>`
+              }
+            </div>
+            <div class="space-y-3">
+              <div class="flex flex-wrap items-center gap-2 text-[11px] uppercase tracking-[0.18em] text-amber-300/80">
+                <span>Tử Vi · Chính tinh ${s.name}</span>
+                <span class="px-2 py-0.5 rounded-full bg-amber-500/15 border border-amber-400/35">${s.element}</span>
+              </div>
+              <h2 class="font-serif-vn text-4xl sm:text-5xl font-bold text-gold-gradient leading-none">${s.role}</h2>
+              <p class="font-serif-vn italic text-xl text-amber-100/85 leading-snug">${s.tagline}</p>
+              <blockquote class="border-l-2 border-amber-400/60 pl-4 font-serif-vn italic text-lg sm:text-xl text-amber-50/90 pt-1">
+                “${s.quote}”
+              </blockquote>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap gap-5 border-b border-amber-500/20 pb-2 text-xs sm:text-sm font-medium">
+            ${tabs.map(([id, label]) => `
+              <button type="button" onclick="setTab('${id}')" class="stage-tab pb-2 ${state.activeTab === id ? 'active' : ''}">${label}</button>
+            `).join('')}
+          </div>
+
+          <div>${body}</div>
+        </div>
+      `;
+      lucide.createIcons();
+    }
+
+    function suggestByYear() {
+      const y = parseInt(document.getElementById('quickYear').value, 10);
+      if (!y || y < 1940 || y > 2030) {
+        showToast('Nhập năm sinh hợp lệ (ví dụ: 1995).');
+        return;
+      }
+      const picked = STARS[Math.abs(y) % STARS.length];
+      selectStar(picked.id);
+      showToast(`Gợi ý chân dung chiêm nghiệm cho năm ${y}: ${picked.name} — ${picked.role}.`);
+    }
+
+    function copyArchetype() {
+      const s = starById(state.activeId);
+      const txt = `${s.name} · ${s.role}\n"${s.quote}"\nNgũ hành: ${s.element} | Chòm: ${s.chom}\nĐiểm sáng: ${s.peace}\nCái giá: ${s.cost}`;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(() => showToast('Đã sao chép thẻ chân dung!')).catch(() => fallbackCopy(txt));
+      } else {
+        fallbackCopy(txt);
+      }
+    }
+
+    function fallbackCopy(t) {
+      const ta = document.createElement('textarea');
+      ta.value = t;
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); showToast('Đã sao chép thẻ chân dung!'); } catch {}
+      document.body.removeChild(ta);
+    }
+
+    function openCompareModal() {
+      const opts = STARS.map(s => `<option value="${s.id}">${s.name} — ${s.role}</option>`).join('');
+      document.getElementById('cmpA').innerHTML = opts;
+      document.getElementById('cmpB').innerHTML = opts;
+      document.getElementById('cmpA').value = state.activeId;
+      document.getElementById('cmpB').value = state.activeId === 'tu-vi' ? 'tham-lang' : 'tu-vi';
+      renderCompare();
+      document.getElementById('compareModal').classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    function closeCompareModal() {
+      document.getElementById('compareModal').classList.add('hidden');
+    }
+
+    function renderCompare() {
+      const a = starById(document.getElementById('cmpA').value);
+      const b = starById(document.getElementById('cmpB').value);
+      document.getElementById('compareOut').innerHTML = `
+        <div class="grid sm:grid-cols-2 gap-4">
+          ${[a, b].map(x => `
+            <div class="rounded-xl bg-[#1a0a0d] border border-amber-500/25 p-4 space-y-2.5">
+              <div>
+                <div class="text-[11px] uppercase tracking-widest text-amber-300/80">${x.element} · ${x.chom}</div>
+                <div class="font-serif-vn text-2xl font-bold text-gold-gradient">${x.name} · ${x.role}</div>
+              </div>
+              <p class="text-xs italic text-amber-100/80">“${x.quote}”</p>
+              <div class="space-y-1.5 pt-1">
+                ${Object.entries(x.traits).map(([k,v]) => traitBar(k, v)).join('')}
+              </div>
+              <div class="text-xs text-amber-100/85 pt-2 border-t border-amber-500/15">
+                <strong>Cái giá:</strong> ${x.cost}
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    document.getElementById('compareModal').addEventListener('click', (e) => {
+      if (e.target.id === 'compareModal') closeCompareModal();
+    });
+
+    window.addEventListener('DOMContentLoaded', () => {
+      renderSidebar();
+      renderStage();
+      lucide.createIcons();
+    });
+  </script>
+</body>
+</html>

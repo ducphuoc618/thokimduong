@@ -1,0 +1,230 @@
+{
+  "version": 58,
+  "items": [
+    {
+      "cat": "tuvi",
+      "slug": "tu-vi",
+      "name": "Tử Vi",
+      "role": "Đế Vương",
+      "elem": "Thổ",
+      "male": "portraits/tu-vi.jpg",
+      "female": null
+    },
+    {
+      "cat": "tuvi",
+      "slug": "thien-phu",
+      "name": "Thiên Phủ",
+      "role": "Thủ Khố Đại Thần",
+      "elem": "Thổ",
+      "male": "portraits/thien-phu.jpg",
+      "female": null
+    },
+    {
+      "cat": "tuvi",
+      "slug": "thien-co",
+      "name": "Thiên Cơ",
+      "role": "Quân Sư",
+      "elem": "Mộc",
+      "male": "portraits/thien-co.jpg",
+      "female": null
+    },
+    {
+      "cat": "tuvi",
+      "slug": "thai-duong",
+      "name": "Thái Dương",
+      "role": "Minh Chủ",
+      "elem": "Hỏa",
+      "male": "portraits/thai-duong.jpg",
+      "female": null
+    },
+    {
+      "cat": "tuvi",
+      "slug": "vu-khuc",
+      "name": "Vũ Khúc",
+      "role": "Quan Chấp Cán",
+      "elem": "Kim",
+      "male": "portraits/vu-khuc.jpg",
+      "female": null
+    },
+    {
+      "cat": "tuvi",
+      "slug": "liem-trinh",
+      "name": "Liêm Trinh",
+      "role": "Quan Giữ Pháp",
+      "elem": "Hỏa",
+      "male": "portraits/liem-trinh.jpg",
+      "female": null
+    },
+    {
+      "cat": "tuvi",
+      "slug": "thien-dong",
+      "name": "Thiên Đồng",
+      "role": "Phúc Vương",
+      "elem": "Thủy",
+      "male": "portraits/thien-dong.jpg",
+      "female": null
+    },
+    {
+      "cat": "tuvi",
+      "slug": "thai-am",
+      "name": "Thái Âm",
+      "role": "Nguyệt Chủ",
+      "elem": "Thủy",
+      "male": "portraits/thai-am.jpg",
+      "female": null
+    },
+    {
+      "cat": "tuvi",
+      "slug": "tham-lang",
+      "name": "Tham Lang",
+      "role": "Lãng Tử Kỳ Tài",
+      "elem": "Thủy",
+      "male": "portraits/tham-lang.jpg",
+      "female": null
+    },
+    {
+      "cat": "tuvi",
+      "slug": "cu-mon",
+      "name": "Cự Môn",
+      "role": "Ngự Sử Đại Phu",
+      "elem": "Thủy",
+      "male": "portraits/cu-mon.jpg",
+      "female": null
+    },
+    {
+      "cat": "tuvi",
+      "slug": "thien-tuong",
+      "name": "Thiên Tướng",
+      "role": "Tể Tướng",
+      "elem": "Thủy",
+      "male": "portraits/thien-tuong.jpg",
+      "female": null
+    },
+    {
+      "cat": "tuvi",
+      "slug": "thien-luong",
+      "name": "Thiên Lương",
+      "role": "Thái Phó",
+      "elem": "Mộc",
+      "male": "portraits/thien-luong.jpg",
+      "female": null
+    },
+    {
+      "cat": "tuvi",
+      "slug": "that-sat",
+      "name": "Thất Sát",
+      "role": "Đại Tướng Quân",
+      "elem": "Kim",
+      "male": "portraits/that-sat.jpg",
+      "female": null
+    },
+    {
+      "cat": "tuvi",
+      "slug": "pha-quan",
+      "name": "Phá Quân",
+      "role": "Tiên Phong Phá Trận",
+      "elem": "Thủy",
+      "male": "portraits/pha-quan.jpg",
+      "female": null
+    },
+    {
+      "cat": "tuvi",
+      "slug": "vo-chinh-dieu",
+      "name": "Vô Chính Diệu",
+      "role": "Ẩn Sĩ",
+      "elem": "Không",
+      "male": "portraits/vo-chinh-dieu.jpg",
+      "female": null
+    },
+    {
+      "cat": "battu",
+      "slug": "giap",
+      "name": "Giáp",
+      "role": "Trụ Quốc",
+      "elem": "Mộc dương",
+      "male": "portraits/giap.jpg",
+      "female": null
+    },
+    {
+      "cat": "battu",
+      "slug": "at",
+      "name": "Ất",
+      "role": "Thuyết Khách",
+      "elem": "Mộc âm",
+      "male": "portraits/at.jpg",
+      "female": null
+    },
+    {
+      "cat": "battu",
+      "slug": "binh",
+      "name": "Bính",
+      "role": "Tông Chủ",
+      "elem": "Hỏa dương",
+      "male": "portraits/binh.jpg",
+      "female": null
+    },
+    {
+      "cat": "battu",
+      "slug": "dinh",
+      "name": "Đinh",
+      "role": "Trạng Nguyên",
+      "elem": "Hỏa âm",
+      "male": "portraits/dinh.jpg",
+      "female": null
+    },
+    {
+      "cat": "battu",
+      "slug": "mau",
+      "name": "Mậu",
+      "role": "Thành Chủ",
+      "elem": "Thổ dương",
+      "male": "portraits/mau.jpg",
+      "female": null
+    },
+    {
+      "cat": "battu",
+      "slug": "ky",
+      "name": "Kỷ",
+      "role": "Quan Coi Kho Lương",
+      "elem": "Thổ âm",
+      "male": "portraits/ky.jpg",
+      "female": null
+    },
+    {
+      "cat": "battu",
+      "slug": "canh",
+      "name": "Canh",
+      "role": "Mãnh Tướng",
+      "elem": "Kim dương",
+      "male": "portraits/canh.jpg",
+      "female": null
+    },
+    {
+      "cat": "battu",
+      "slug": "tan",
+      "name": "Tân",
+      "role": "Giám Định Quan",
+      "elem": "Kim âm",
+      "male": "portraits/tan.jpg",
+      "female": null
+    },
+    {
+      "cat": "battu",
+      "slug": "nham",
+      "name": "Nhâm",
+      "role": "Thủy Sư Đô Đốc",
+      "elem": "Thủy dương",
+      "male": "portraits/nham.jpg",
+      "female": null
+    },
+    {
+      "cat": "battu",
+      "slug": "quy",
+      "name": "Quý",
+      "role": "Thái Y",
+      "elem": "Thủy âm",
+      "male": "portraits/quy.jpg",
+      "female": null
+    }
+  ]
+}
