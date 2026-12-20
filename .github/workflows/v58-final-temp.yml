@@ -17,7 +17,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          test "$(git rev-parse HEAD^)" = "9e49cbcac3da01f6ed5c2fd3668bab380f234dd4"
+          test "$(git rev-parse HEAD^)" = "9e8b7e33c05bba23a422025cee4a85e6d1a381d0"
           test "$(git diff-tree --no-commit-id --name-only -r HEAD)" = ".github/workflows/v58-final-temp.yml"
           python3 - <<'PYTHON'
           import base64, hashlib, io, json, pathlib, urllib.request, zipfile
@@ -1525,7 +1525,7 @@ jobs:
               target = pathlib.Path(path)
               assert not target.is_absolute() and '..' not in target.parts and target.parts[0] not in ('.git', '.github')
               if path in remote:
-                  url = "https://raw.githubusercontent.com/ducphuoc618/tho-kim-duong/144262ab4a4a75ccb9bdc081e34400f4de51634b/" + path
+                  url = "https://raw.githubusercontent.com/ducphuoc618/tho-kim-duong/144262ab4a4a75ccb9bdc081e34400f4de51634b/" + pathlib.Path(path).name
                   with urllib.request.urlopen(url, timeout=25) as response:
                       data = response.read()
               else:
