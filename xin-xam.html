@@ -220,7 +220,7 @@ function showFortune(idx, fromRitual) {
   document.getElementById('resLove').textContent = d[4] || '';
   const pad = String(idx + 1).padStart(2, '0');
   const oimg = document.getElementById('resOrigImg');
-  oimg.src = 'xam-goc/que-' + pad + '.webp';
+  oimg.src = 'que-' + pad + '.webp';
   oimg.alt = 'Bản gốc Quẻ số ' + (idx + 1) + ' — ' + d[0];
   document.getElementById('resOrigCap').textContent = 'Quẻ số ' + (idx + 1) + ' · ' + d[0] + ' (' + d[1] + ') — Tổng thi, Thơ dịch, Chú giải gốc & Tổng đoán thời vận.';
   const box = document.getElementById('resultBox');
