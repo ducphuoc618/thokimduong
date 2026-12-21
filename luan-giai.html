@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Luận Giải Lá Số — Thổ Kim Đường</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f2ede0;--bg2:#eae3d0;--card:#fbf8f2;--ink:#2b231c;--muted:#675a4c;
+  --bronze:#8a7246;--terra:#913524;--terra-d:#74281a;--hair:#dcd2bc;
+  --espresso:#2d2219;--espresso2:#3b2d21;--gold:#e6cb8e;--gold-m:#c9a662;
+  --kim:#5c6166;--moc:#2e6b46;--thuy:#245a7a;--hoa:#9c2d23;--tho:#7c562c;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,system-ui,sans-serif;background:radial-gradient(circle at 20% 0%,rgba(255,253,246,.75),transparent 52%),var(--bg);color:var(--ink);line-height:1.55}
+.serif{font-family:"Cormorant Garamond",Georgia,serif}
+header{position:sticky;top:0;z-index:40;background:rgba(242,237,224,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--hair)}
+.nav{max-width:1160px;margin:0 auto;padding:0 20px;height:62px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-family:"Cormorant Garamond",Georgia,serif;font-weight:700;font-size:1.3rem;letter-spacing:.04em}
+.mark{width:32px;height:32px;border-radius:50%;border:1px solid var(--bronze);display:grid;place-items:center;color:var(--terra);background:var(--card);font-size:.95rem}
+.nav-links{display:flex;gap:10px;align-items:center}
+.nbtn{cursor:pointer;background:transparent;border:1px solid var(--hair);color:var(--ink);padding:7px 13px;font-size:.8rem;font-weight:500;border-radius:2px}
+.nbtn:hover{border-color:var(--bronze);color:var(--terra)}
+.nbtn.solid{background:var(--terra);border-color:var(--terra);color:#fff}
+
+.wrap{max-width:1120px;margin:0 auto;padding:34px 20px 72px}
+.step-view{display:none;animation:fadeUp .32s ease}
+.step-view.active{display:block}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+/* Progress bar */
+.stepper{display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:28px;font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.sdot{display:inline-flex;align-items:center;gap:7px;padding:5px 12px;border-radius:999px;border:1px solid var(--hair);background:var(--card)}
+.sdot.on{border-color:var(--terra);color:var(--terra);font-weight:700;background:#fffaf2}
+.sdot.done{border-color:var(--bronze);color:var(--bronze)}
+
+/* Step 1 & 2 Split Layout */
+.split{display:grid;grid-template-columns:minmax(320px,1.18fr) minmax(260px,.82fr);gap:clamp(28px,5vw,60px);align-items:center}
+.sheet{background:repeating-linear-gradient(180deg,var(--card) 0 31px,#efe9da 31px 32px);border:1px solid var(--hair);padding:clamp(24px,4vw,40px);box-shadow:0 18px 46px rgba(43,35,28,.08);position:relative}
+.eyebrow{font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--bronze);font-weight:700;text-align:center}
+.sheet h1{font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(2rem,4vw,2.75rem);line-height:1.08;font-weight:500;text-align:center;margin:8px 0 10px}
+.sheet h1 em{color:var(--bronze);font-style:italic}
+.sheet-sub{text-align:center;font-size:.82rem;color:var(--muted);max-width:46ch;margin:0 auto 22px}
+
+.lbl{display:block;font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:700;margin:16px 0 7px}
+.seg{display:grid;gap:8px}
+.seg.c3{grid-template-columns:repeat(3,1fr)}
+.seg.c2{grid-template-columns:repeat(2,1fr)}
+.seg button{cursor:pointer;padding:11px 10px;border:1px solid var(--hair);background:rgba(255,255,255,.7);color:var(--ink);font-size:.88rem;font-weight:500;transition:all .16s}
+.seg button.on{border-color:var(--terra);background:#f9eee9;color:var(--terra);font-weight:700}
+.field{width:100%;border:0;border-bottom:1px solid #c9bea7;background:transparent;padding:9px 2px;font-size:.96rem;color:var(--ink);font-family:Inter,sans-serif;outline:none}
+.field:focus{border-bottom-color:var(--terra)}
+.date-row{display:grid;grid-template-columns:1fr 1fr 1.3fr;gap:12px}
+.hour-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.hint{font-size:.76rem;color:var(--muted);margin:8px 0 0;line-height:1.5}
+.preset{display:inline-flex;align-items:center;gap:6px;margin-top:12px;font-size:.78rem;color:var(--terra);cursor:pointer;background:none;border:none;padding:0;text-decoration:underline;font-weight:600}
+.cta{display:block;width:100%;margin-top:22px;padding:14px 20px;background:var(--terra);color:#fff;border:0;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;font-weight:700;cursor:pointer;border-radius:2px}
+.cta:hover{background:var(--terra-d)}
+.link-back{display:block;margin:12px auto 0;background:none;border:none;color:var(--muted);text-decoration:underline;cursor:pointer;font-size:.84rem}
+
+/* Live Book Cover */
+.book-wrap{display:flex;flex-direction:column;align-items:center;justify-content:center}
+.cover{width:236px;aspect-ratio:3/4.15;background:linear-gradient(155deg,#3d2f24 0%,#261d15 100%);border-radius:3px 6px 6px 3px;padding:24px 18px;box-shadow:-6px 0 0 #1b140f,18px 24px 48px rgba(34,24,16,.28);border:1px solid #594433;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center;color:var(--gold)}
+.cover::before{content:"";position:absolute;inset:10px;border:1px solid rgba(230,203,142,.28);pointer-events:none}
+.cover-top{font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:#d6b97c}
+.cover-emblem{width:54px;height:54px;border-radius:50%;border:1px solid rgba(230,203,142,.55);display:grid;place-items:center;font-family:"Cormorant Garamond",Georgia,serif;font-size:1.8rem;color:var(--gold);background:rgba(230,203,142,.08)}
+.cover-title{font-family:"Cormorant Garamond",Georgia,serif;font-size:1.52rem;line-height:1.15;color:#f3d89b}
+.cover-title em{font-style:italic;font-weight:500}
+.cover-name{width:85%;font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-size:1.12rem;color:#fae5b8;padding:6px 0;border-top:1px dashed rgba(230,203,142,.35);border-bottom:1px dashed rgba(230,203,142,.35);min-height:36px}
+.cover-sys{font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;color:#bfa572}
+.book-cap{margin-top:16px;font-size:.86rem;color:var(--muted);text-align:center;max-width:26ch}
+
+/* Review Card */
+.rev-list{margin:18px 0 8px;border-top:1px solid var(--hair)}
+.rev-row{display:flex;justify-content:space-between;gap:14px;padding:12px 0;border-bottom:1px solid var(--hair);font-size:.92rem}
+.rev-row span{color:var(--muted)}
+.rev-row strong{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-size:1.12rem;color:var(--ink)}
+
+/* Report Banner */
+.rep-banner{background:linear-gradient(160deg,var(--espresso2),#221912);color:#f3e7c9;padding:clamp(34px,5vw,56px) 24px;text-align:center;border-radius:3px;box-shadow:0 20px 44px rgba(34,24,16,.2)}
+.rep-banner .eyebrow{color:#c9a662}
+.rep-banner h1{margin:10px 0 8px;font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(2.4rem,5vw,3.6rem);font-weight:500;color:#f5e4bc}
+.rep-banner p{margin:0;color:#d6c7a9;font-size:.94rem}
+.rep-pill{display:inline-block;margin-top:14px;font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:#e6cb8e;border-top:1px solid rgba(230,203,142,.3);padding-top:10px}
+
+.sec{margin-top:52px}
+.sec-head{text-align:center;margin-bottom:22px}
+.sec-head h2{margin:6px 0 8px;font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(1.9rem,3.6vw,2.6rem);font-weight:500}
+.sec-head p{margin:0;color:var(--muted);font-size:.9rem}
+
+/* 12-Palace Chart */
+.chart-shell{background:var(--card);border:1px solid var(--hair);padding:18px;box-shadow:0 12px 34px rgba(43,35,28,.07)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.chip{font-size:.76rem;padding:5px 12px;border-radius:999px;border:1px solid var(--hair);background:#fff;color:var(--ink)}
+.chip b{color:var(--terra)}
+.grid12{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:#cfc4ac;border:1px solid #bcae92}
+.palace{background:#fbf8f1;padding:9px 10px 8px;min-height:132px;display:flex;flex-direction:column;justify-content:space-between;cursor:pointer;transition:background .16s;position:relative}
+.palace:hover{background:#f3ebda}
+.palace.menh{background:#f7ece6;box-shadow:inset 3px 0 0 var(--terra)}
+.palace.luu{outline:2px solid var(--bronze);outline-offset:-2px;background:#f5eedc}
+.p-top{display:flex;justify-content:space-between;align-items:baseline;font-size:.66rem;color:var(--muted)}
+.p-name{font-size:.72rem;font-weight:700;letter-spacing:.06em;color:var(--ink);text-align:center;margin:2px 0 1px}
+.p-star{font-size:.82rem;font-weight:700;text-align:center;margin-bottom:4px}
+.p-sub{display:grid;grid-template-columns:1fr 1fr;gap:4px;font-size:.64rem;line-height:1.3;margin-top:auto}
+.p-sub .bad{text-align:right;color:var(--hoa)}
+.p-sub .good{color:var(--moc)}
+.p-bot{display:flex;justify-content:space-between;font-size:.61rem;color:#786a5a;border-top:1px solid #ebe3d1;padding-top:4px;margin-top:5px}
+.than-tag{background:var(--espresso);color:#fff;padding:1px 5px;font-size:.58rem;letter-spacing:.08em;font-weight:700}
+.luu-tag{background:var(--bronze);color:#fff;padding:1px 5px;font-size:.58rem;letter-spacing:.06em;font-weight:700}
+.center-box{grid-column:2/4;grid-row:2/4;background:#f4ede0;padding:16px 18px;display:flex;flex-direction:column;justify-content:center;text-align:center}
+.center-box h3{margin:0;font-family:"Cormorant Garamond",Georgia,serif;font-size:1.55rem;color:var(--espresso)}
+.center-box .sub{font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;color:var(--bronze);margin-bottom:10px}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:5px 12px;text-align:left;font-size:.76rem;max-width:300px;margin:0 auto 12px}
+.kv span{color:var(--muted)}
+.kv strong{color:var(--ink)}
+.yr-badge{display:inline-block;margin:0 auto;padding:7px 18px;background:#e8dec8;border:1px solid #cbbca0;font-size:.82rem}
+.yr-badge strong{display:block;font-family:"Cormorant Garamond",Georgia,serif;font-size:1.25rem;color:var(--terra)}
+
+.palace-detail{margin-top:14px;background:#f7f1e4;border:1px solid var(--hair);border-left:3px solid var(--terra);padding:14px 18px;font-size:.9rem}
+.palace-detail h4{margin:0 0 6px;font-family:"Cormorant Garamond",Georgia,serif;font-size:1.3rem;color:var(--espresso)}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:.74rem;color:var(--muted);margin-top:12px}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:4px}
+
+.slider-bar{margin-top:18px;padding-top:14px;border-top:1px solid var(--hair)}
+.slider-top{display:flex;justify-content:space-between;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.years{display:grid;grid-template-columns:repeat(13,1fr);gap:4px}
+.ybtn{cursor:pointer;padding:7px 2px;border:1px solid transparent;background:transparent;font-size:.74rem;color:var(--muted);border-radius:2px}
+.ybtn:hover{background:#efe8d6;color:var(--ink)}
+.ybtn.on{background:var(--espresso);color:var(--gold);font-weight:700}
+
+/* Archetype Section */
+.arch-grid{display:grid;grid-template-columns:minmax(220px,300px) 1fr;gap:32px;align-items:start;background:var(--card);border:1px solid var(--hair);padding:clamp(22px,4vw,34px)}
+.arch-img{border:2px solid #c9a966;background:#f3ead7;overflow:hidden;box-shadow:0 12px 28px rgba(43,35,28,.12)}
+.arch-img img{display:block;width:100%;height:auto}
+.arch-copy .k{font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:var(--bronze);font-weight:700}
+.arch-copy h3{margin:4px 0 6px;font-family:"Cormorant Garamond",Georgia,serif;font-size:2.3rem;font-weight:500}
+.arch-copy .quote{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-size:1.25rem;color:var(--bronze);margin:0 0 14px}
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
+.tbox{padding:12px 14px;background:#f6f0e3;border:1px solid var(--hair);border-top:2px solid var(--bronze);font-size:.82rem}
+.tbox.good{border-top-color:var(--moc)}
+.tbox.warn{border-top-color:var(--terra)}
+.tbox b{display:block;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;margin-bottom:4px;color:var(--ink)}
+
+/* KPI Strip */
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--hair);background:var(--card);margin-top:20px}
+.kpi{padding:18px 14px;text-align:center;border-right:1px solid var(--hair)}
+.kpi:last-child{border-right:none}
+.kpi strong{display:block;font-family:"Cormorant Garamond",Georgia,serif;font-size:1.5rem;color:var(--espresso)}
+.kpi span{display:block;font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-top:4px}
+
+/* Rarity / Structure 2x2 */
+.rare{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:18px}
+.rcard{background:var(--card);border:1px solid var(--hair);padding:20px 22px}
+.rcard .big{font-family:"Cormorant Garamond",Georgia,serif;font-size:2.1rem;font-weight:700;color:var(--bronze);line-height:1}
+.rcard h4{margin:6px 0 8px;font-size:.98rem;color:var(--ink)}
+.rcard p{margin:0;font-size:.84rem;color:var(--muted);line-height:1.55}
+.rcard small{display:block;margin-top:10px;font-size:.72rem;color:#8a7d6c}
+
+/* Interactive 5-Part Catalog */
+.toc-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:14px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px}
+.tab{cursor:pointer;padding:7px 12px;border:1px solid var(--hair);background:var(--card);font-size:.78rem;color:var(--ink)}
+.tab.on{background:var(--espresso);color:var(--gold);border-color:var(--espresso);font-weight:600}
+.search-in{padding:8px 12px;border:1px solid var(--hair);background:#fff;font-size:.84rem;min-width:210px;color:var(--ink)}
+.toc-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:0 28px;border-top:1px solid #cbbca0}
+.titem{display:flex;gap:12px;align-items:baseline;padding:11px 6px;border-bottom:1px solid var(--hair);cursor:pointer;text-align:left;background:none;border-left:none;border-right:none;border-top:none;width:100%;font-family:Inter,sans-serif}
+.titem:hover{background:rgba(201,166,98,.12)}
+.tnum{font-family:"Cormorant Garamond",Georgia,serif;font-weight:700;color:var(--bronze);min-width:26px;font-size:1rem}
+.ttxt{font-size:.9rem;color:var(--ink)}
+.tstar{color:var(--terra);margin-left:4px;font-size:.78rem}
+
+/* Topic Drawer Modal */
+.modal{position:fixed;inset:0;z-index:60;background:rgba(28,20,14,.62);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;padding:18px}
+.modal.open{display:flex}
+.mbox{max-width:540px;width:100%;background:var(--card);border:1px solid var(--bronze);border-top:4px solid var(--terra);padding:26px;box-shadow:0 24px 60px rgba(0,0,0,.35)}
+.mbox .k{font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--bronze);font-weight:700}
+.mbox h3{margin:6px 0 12px;font-family:"Cormorant Garamond",Georgia,serif;font-size:1.75rem;color:var(--ink)}
+.mblock{padding:10px 14px;background:#f5efe2;border-left:3px solid var(--bronze);margin-bottom:10px;font-size:.88rem}
+.mblock b{display:block;font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--terra);margin-bottom:3px}
+.mclose{margin-top:10px;padding:9px 18px;background:var(--espresso);color:var(--gold);border:0;cursor:pointer;font-size:.8rem;font-weight:600}
+
+@media(max-width:860px){
+  .split,.arch-grid,.rare,.toc-grid,.trio{grid-template-columns:1fr}
+  .kpis{grid-template-columns:repeat(2,1fr)}
+  .grid12{grid-template-columns:repeat(2,1fr)}
+  .center-box{grid-column:1/-1;grid-row:auto;order:-1}
+  .years{grid-template-columns:repeat(7,1fr)}
+}
+@media print{header,.stepper,.slider-bar,.toc-bar{display:none!important}body{background:#fff}}
+</style>
+</head>
+<body>
+<header><div class="nav">
+  <a class="brand" href="index.html"><span class="mark">圖</span>Thổ Kim Đường</a>
+  <div class="nav-links">
+    <a class="nbtn" href="index.html" style="text-decoration:none">Trang chủ</a>
+    <a class="nbtn" href="bo-25-chan-dung.html" style="text-decoration:none">Chân dung</a>
+    <button class="nbtn" onclick="goStep(1)">Tờ khai mới</button>
+    <button class="nbtn solid" id="printTopBtn" style="display:none" onclick="window.print()">In / Lưu PDF</button>
+  </div>
+</div></header>
+
+<main class="wrap">
+  <div class="stepper">
+    <span class="sdot on" id="sd1">1. Tờ khai</span>
+    <span>—</span>
+    <span class="sdot" id="sd2">2. Soát lại</span>
+    <span>—</span>
+    <span class="sdot" id="sd3">3. Luận giải</span>
+  </div>
+
+  <!-- STEP 1: FORM -->
+  <section class="step-view active" id="step1">
+    <div class="split">
+      <div class="sheet">
+        <div class="eyebrow">Luận giải Tử Vi · Bát Tự · Dễ đọc &amp; Thực tế</div>
+        <h1>Bài luận giải viết về <em>cuộc đời bạn</em></h1>
+        <p class="sheet-sub">Không cần tạo tài khoản hay nhập email bắt buộc. Thông tin chỉ chạy ngay trên trình duyệt để dựng lá số và gợi ý đọc dễ hiểu.</p>
+
+        <span class="lbl">Xem theo hệ</span>
+        <div class="seg c3" id="sysSeg">
+          <button type="button" class="on" data-v="Tử Vi">Tử Vi</button>
+          <button type="button" data-v="Bát Tự">Bát Tự</button>
+          <button type="button" data-v="Hai Hệ">Hai Hệ</button>
+        </div>
+
+        <label class="lbl" for="fName">Bạn muốn được gọi là</label>
+        <input class="field" id="fName" type="text" placeholder="Ví dụ: Minh Anh (không cần đủ họ tên)" oninput="syncBook()">
+
+        <span class="lbl">Giới tính</span>
+        <div class="seg c2" id="sexSeg">
+          <button type="button" class="on" data-v="Nam">Nam</button>
+          <button type="button" data-v="Nữ">Nữ</button>
+        </div>
+
+        <span class="lbl">Ngày sinh (dương lịch)</span>
+        <div class="date-row">
+          <input class="field" id="fDay" type="number" min="1" max="31" placeholder="14">
+          <input class="field" id="fMonth" type="number" min="1" max="12" placeholder="03">
+          <input class="field" id="fYear" type="number" min="1920" max="2026" placeholder="1990">
+        </div>
+
+        <span class="lbl">Giờ sinh</span>
+        <div class="hour-row">
+          <select class="field" id="fHour"></select>
+          <select class="field" id="fMin">
+            <option value="00">00 phút</option><option value="15">15 phút</option>
+            <option value="30">30 phút</option><option value="45">45 phút</option>
+          </select>
+        </div>
+        <p class="hint">Ghi giờ sinh thật; nếu sinh từ 23:00–23:59 hệ thống tự tính sang giờ Tý. Không nhớ chính xác vẫn có thể chọn khung giờ gần nhất để xem trước.</p>
+
+        <button type="button" class="preset" onclick="loadSample()">Dùng lá số mẫu (Nam · 14/03/1990 · 21:00)</button>
+        <button type="button" class="cta" onclick="toReview()">Xem lại một lượt →</button>
+      </div>
+
+      <div class="book-wrap">
+        <div class="cover">
+          <div class="cover-top">Thổ Kim Đường</div>
+          <div class="cover-emblem">圖</div>
+          <div class="cover-title">Một Đời Người<br><em>trên</em> Một Lá Số</div>
+          <div class="cover-name" id="bookName">Tên của bạn</div>
+          <div class="cover-sys" id="bookSys">Hệ Tử Vi · 12 Cung</div>
+        </div>
+        <p class="book-cap">Bản luận giải cá nhân hóa, gom gọn điểm mạnh, điểm dễ vấp và gợi ý hành động rõ ràng.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 2: REVIEW -->
+  <section class="step-view" id="step2">
+    <div class="split">
+      <div class="sheet">
+        <div class="eyebrow">Nhìn lại một lượt</div>
+        <h1>Sai một chi tiết nhỏ, <em>lá số sẽ lệch.</em></h1>
+        <p class="sheet-sub">Bạn soát lại ngày giờ sinh lần cuối trước khi dựng 12 cung mệnh bàn.</p>
+        <div class="rev-list" id="revList"></div>
+        <button type="button" class="cta" onclick="generateReport()">Lập lá số của tôi →</button>
+        <button type="button" class="link-back" onclick="goStep(1)">Sửa lại thông tin</button>
+      </div>
+      <div class="book-wrap">
+        <div class="cover">
+          <div class="cover-top">Thổ Kim Đường</div>
+          <div class="cover-emblem">圖</div>
+          <div class="cover-title">Một Đời Người<br><em>trên</em> Một Lá Số</div>
+          <div class="cover-name" id="bookName2">Tên của bạn</div>
+          <div class="cover-sys" id="bookSys2">Hệ Tử Vi · 12 Cung</div>
+        </div>
+        <p class="book-cap">Bấm "Lập lá số của tôi" để mở toàn bộ 12 cung, chân dung cổ phục và mục lục 5 phần.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 3: FULL REPORT -->
+  <section class="step-view" id="step3">
+    <div class="rep-banner">
+      <div class="eyebrow" id="repEyebrow">Bản luận giải Tử Vi</div>
+      <h1 id="repName">Nguyễn Đức Phước</h1>
+      <p id="repMeta">Dương Nam · sinh 14/03/1990 · giờ Quý Hợi (21:00)</p>
+      <div class="rep-pill" id="repPill">Cung Mệnh Canh Thìn · Vũ Khúc (Miếu)</div>
+    </div>
+
+    <!-- 12 PALACES -->
+    <div class="sec">
+      <div class="sec-head">
+        <div class="eyebrow">Bản đồ gốc</div>
+        <h2>Mười hai cung đã an từ ngày giờ sinh</h2>
+        <p>Bấm vào từng cung để đọc giải nghĩa ngắn gọn bằng tiếng Việt đời thường, hoặc kéo thước năm xem để đổi cung Lưu Niên.</p>
+      </div>
+      <div class="chart-shell">
+        <div class="chips" id="metaChips"></div>
+        <div class="grid12" id="grid12"></div>
+        <div class="palace-detail" id="palaceDetail">
+          <h4>Bấm vào bất kỳ cung nào để xem diễn giải nhanh</h4>
+          <p style="margin:0;color:var(--muted)">Ô có viền đỏ bên trái là <b>cung Mệnh</b> (tính cách &amp; cách phản xạ đầu tiên). Nhãn đen <b>THÂN</b> là nơi nửa sau cuộc đời bạn dồn nhiều sức nhất.</p>
+        </div>
+        <div class="legend">
+          <span><i class="dot" style="background:var(--kim)"></i>Kim</span>
+          <span><i class="dot" style="background:var(--moc)"></i>Mộc</span>
+          <span><i class="dot" style="background:var(--thuy)"></i>Thủy</span>
+          <span><i class="dot" style="background:var(--hoa)"></i>Hỏa</span>
+          <span><i class="dot" style="background:var(--tho)"></i>Thổ</span>
+          <span><b>(M)</b> Miếu · <b>(V)</b> Vượng · <b>(Đ)</b> Đắc · <b>(B)</b> Bình · <b>(H)</b> Hãm</span>
+        </div>
+        <div class="slider-bar">
+          <div class="slider-top"><span>Thước năm xem (Lưu Niên)</span><span id="yrNote">Đang xem: 2026 · Bính Ngọ</span></div>
+          <div class="years" id="yearsBar"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ARCHETYPE -->
+    <div class="sec">
+      <div class="arch-grid">
+        <div class="arch-img"><img id="archImg" alt=""></div>
+        <div class="arch-copy">
+          <div class="k">Hình mẫu cổ phục của bạn</div>
+          <h3 id="archTitle">Quan Chấp Cán</h3>
+          <div class="quote" id="archQuote">"Mọi phán quyết đều phải tựa trên giá trị thật."</div>
+          <p id="archDesc" style="margin:0;color:#4a3f35"></p>
+          <div class="trio">
+            <div class="tbox good"><b>Điểm mạnh</b><span id="archGood"></span></div>
+            <div class="tbox warn"><b>Dễ vấp</b><span id="archWarn"></span></div>
+            <div class="tbox"><b>Gợi ý thực tế</b><span id="archTip"></span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="kpis" id="kpiStrip"></div>
+      <div class="rare" id="rareGrid"></div>
+    </div>
+
+    <!-- 5-PART CATALOG -->
+    <div class="sec">
+      <div class="sec-head">
+        <div class="eyebrow">Mục lục có lọc &amp; tra cứu</div>
+        <h2>Năm phần, đọc thẳng điều bạn cần</h2>
+        <p>Thay vì đọc một mạch dài khó nhớ, hãy lọc theo chủ đề hoặc chỉ mở các mục ★ Trọng điểm.</p>
+      </div>
+      <div class="toc-bar">
+        <div class="tabs" id="partTabs"></div>
+        <input class="search-in" id="tocSearch" type="search" placeholder="Tìm nhanh (tiền, hôn nhân, nghề...)" oninput="renderToc()">
+      </div>
+      <div class="toc-grid" id="tocGrid"></div>
+      <p class="hint" style="margin-top:14px"><i>Lưu ý minh bạch:</i> Lá số mẫu <b>Nam · 14/03/1990 · 21:00</b> hiển thị đầy đủ bố cục 12 cung đối chiếu chuẩn. Với các ngày sinh khác, công cụ tự tính Can Chi năm &amp; dựng bố cục mô phỏng gợi ý đọc — để an sao tuyệt đối theo từng phút sinh, đối chiếu thêm với động cơ an sao gốc của Thổ Kim Đường.</p>
+    </div>
+  </section>
+</main>
+
+<div class="modal" id="topicModal">
+  <div class="mbox">
+    <div class="k" id="mPart"></div>
+    <h3 id="mTitle"></h3>
+    <div class="mblock"><b>Căn cứ trên lá số</b><span id="mBasis"></span></div>
+    <div class="mblock"><b>Diễn giải đời thường</b><span id="mMeaning"></span></div>
+    <div class="mblock"><b>Gợi ý hành động</b><span id="mAction"></span></div>
+    <button class="mclose" onclick="document.getElementById('topicModal').classList.remove('open')">Đóng</button>
+  </div>
+</div>
+
+<script>
+const PORTRAITS = {"tu-vi": "portraits/tu-vi.jpg", "thien-phu": "portraits/thien-phu.jpg", "thien-co": "portraits/thien-co.jpg", "thai-duong": "portraits/thai-duong.jpg", "vu-khuc": "portraits/vu-khuc.jpg", "liem-trinh": "portraits/liem-trinh.jpg", "thien-dong": "portraits/thien-dong.jpg", "thai-am": "portraits/thai-am.jpg", "tham-lang": "portraits/tham-lang.jpg", "cu-mon": "portraits/cu-mon.jpg", "thien-tuong": "portraits/thien-tuong.jpg", "thien-luong": "portraits/thien-luong.jpg", "that-sat": "portraits/that-sat.jpg", "pha-quan": "portraits/pha-quan.jpg", "vo-chinh-dieu": "portraits/vo-chinh-dieu.jpg", "giap": "portraits/giap.jpg", "dinh": "portraits/dinh.jpg", "tan": "portraits/tan.jpg"};
+const CHI = ['Tý','Sửu','Dần','Mão','Thìn','Tỵ','Ngọ','Mùi','Thân','Dậu','Tuất','Hợi'];
+const CAN = ['Canh','Tân','Nhâm','Quý','Giáp','Ất','Bính','Đinh','Mậu','Kỷ'];
+
+const ARCHETYPES = {
+  'Vũ Khúc': { title:'Quan Chấp Cán', img:'vu-khuc', quote:'Mọi phán quyết đều phải tựa trên giá trị thật.', desc:'Đại diện cho sự tỉnh táo, kỷ luật và trọng kết quả thực tế. Bạn thường làm việc bằng bằng chứng, con số và tiêu chuẩn rõ ràng thay vì lời hứa suông.', good:'Quyết đoán, giữ chữ tín, quản lý nguồn lực và mục tiêu sắc bén.', warn:'Đôi khi quá thẳng và nguyên tắc, khiến người thân cận thấy khó gần.', tip:'Giữ nguyên chuẩn mực trong công việc, nhưng dành thêm sự lắng nghe mềm mỏng ở nhà.' },
+  'Tử Vi': { title:'Đế Vương', img:'tu-vi', quote:'Vững tâm ở trung tâm, trăm việc tự khắc vào nếp.', desc:'Mang khí chất điều phối và nhìn toàn cục. Bạn hợp vai trò tổ chức, đặt khung làm việc và nâng đỡ đội ngũ xung quanh.', good:'Tầm nhìn rộng, tự trọng cao, có uy tín tự nhiên khi dẫn dắt.', warn:'Dễ gánh hết việc về mình hoặc khó hạ cái tôi khi gặp ý kiến trái chiều.', tip:'Phân quyền rõ cho người đáng tin và giữ một người phản biện thẳng thắn bên cạnh.' },
+  'Tham Lang': { title:'Lãng Tử Kỳ Tài', img:'tham-lang', quote:'Đời người như khúc đàn muôn điệu, học cách chọn đúng nhịp.', desc:'Nhanh nhạy, đa tài và kết nối tốt với nhiều kiểu người. Bạn có khả năng biến ý tưởng mới thành cơ hội giao thương hoặc sáng tạo.', good:'Thích nghi nhanh, giao tiếp duyên, nhiều ý tưởng mở lối.', warn:'Dễ phân tán năng lượng vì thích trải nghiệm nhiều thứ cùng lúc.', tip:'Mỗi quý chỉ chọn tối đa 2 mục tiêu lõi để theo tới kết quả thật.' },
+  'Thiên Cơ': { title:'Quân Sư', img:'thien-co', quote:'Trước khi đi một bước, đã nhìn thấy ba nước cờ sau.', desc:'Tư duy phân tích, giỏi tối ưu quy trình và tìm giải pháp thông minh. Hợp chiến lược, cố vấn, sản phẩm và công việc trí óc.', good:'Thông minh, linh hoạt, bắt lỗi logic nhanh.', warn:'Suy nghĩ quá nhiều dẫn đến chần chừ lúc cần quyết nhanh.', tip:'Đặt hạn chót rõ cho mỗi quyết định nhỏ và thử nghiệm sớm ở quy mô vừa.' },
+  'Thái Dương': { title:'Minh Chủ', img:'thai-duong', quote:'Ánh sáng trao đi chẳng bao giờ cạn, chỉ cần biết giữ sức.', desc:'Nhiệt thành, minh bạch và hay chủ động gánh trách nhiệm cho tập thể. Bạn tỏa sáng nhất khi làm công việc có giá trị cộng đồng rõ ràng.', good:'Hào sảng, thẳng thắn, truyền năng lượng tốt cho người khác.', warn:'Dễ kiệt sức vì lo chuyện thiên hạ trước khi lo cho bản thân.', tip:'Đặt ranh giới rõ cho thời gian nghỉ ngơi và tài chính cá nhân.' },
+  'Thái Âm': { title:'Nguyệt Chủ', img:'thai-am', quote:'Dịu dàng bền bỉ như nước, đi lâu mà tới sâu.', desc:'Tinh tế, sâu sắc và giỏi tích lũy âm thầm. Bạn mạnh nhất ở kế hoạch dài hạn, tài chính bền vững và sáng tạo cần chiều sâu.', good:'Chu đáo, kiên nhẫn, trực giác cảm xúc tinh nhạy.', warn:'Dễ giữ tâm sự trong lòng rồi tự lo xa.', tip:'Ghi chép cảm xúc & kế hoạch tài chính ra giấy mỗi tuần cho nhẹ đầu.' },
+  'Thiên Phủ': { title:'Thủ Khố Đại Thần', img:'thien-phu', quote:'Giữ được nền vững thì gió lớn cũng thành gió mát.', desc:'Điềm đạm, chắc chắn và biết tích lũy giá trị bền lâu. Bạn hợp quản trị, vận hành, tài sản và giữ nhịp ổn định cho gia đình/tổ chức.', good:'Đáng tin, bao dung, tính toán dài hơi.', warn:'Đôi khi ngại đổi mới dù cơ hội tốt đang mở ra.', tip:'Giữ 80% nền an toàn và dành 20% thử nghiệm các hướng tăng trưởng mới.' },
+  'Thất Sát': { title:'Đại Tướng Quân', img:'that-sat', quote:'Gặp việc khó mới biết bản lĩnh người cầm kiếm.', desc:'Bản lĩnh, chịu áp lực tốt và dám bước vào vùng khó. Bạn phát huy mạnh nhất khi có mục tiêu rõ ràng và quyền tự chủ thực thi.', good:'Can trường, tốc độ hành động cao, không sợ thử thách.', warn:'Dễ nóng vội hoặc căng thẳng với người làm chậm hơn mình.', tip:'Tập nhịp hãm trước khi phản hồi và chọn đồng đội bù trừ sự điềm tĩnh.' },
+  'Phá Quân': { title:'Tiên Phong Phá Trận', img:'pha-quan', quote:'Phá lối cũ để mở đường mới sáng hơn.', desc:'Luôn muốn cải tiến, làm mới và bứt khỏi giới hạn cũ. Hợp khởi nghiệp, tái cấu trúc hoặc công việc đòi hỏi sáng tạo đột phá.', good:'Dũng cảm, giàu năng lượng đổi mới, nhìn ra điểm nghẽn nhanh.', warn:'Dễ đổi hướng đột ngột khi chưa gom đủ thành quả ở chặng cũ.', tip:'Trước khi bỏ cái cũ, luôn chốt xong bàn đạp tối thiểu cho cái mới.' },
+  'Liêm Trinh': { title:'Quan Giữ Pháp', img:'liem-trinh', quote:'Giữ kỷ cương mà lòng vẫn mềm thì uy bền mãi.', desc:'Rạch ròi nguyên tắc, trọng danh dự và rất có khí chất riêng. Bạn làm tốt những việc đòi hỏi sự chuẩn mực, quản lý và giao tiếp có trọng lượng.', good:'Tự trọng, công bằng, có sức hút và cá tính rõ.', warn:'Dễ tự áp lực khi mọi thứ không đúng khuôn mình mong.', tip:'Cho phép mình và người khác một khoảng linh hoạt an toàn.' },
+  'Thiên Đồng': { title:'Phúc Vương', img:'thien-dong', quote:'An nhiên với hiện tại, cơ hội tự nhiên ghé cửa.', desc:'Ôn hòa, lạc quan và biết tận hưởng cuộc sống. Bạn kết nối dễ dàng, giỏi hóa giải bầu không khí căng thẳng.', good:'Thân thiện, giàu thiện cảm, ít gây thù chuốc oán.', warn:'Đôi lúc thiếu tính cấp bách, dễ trì hoãn việc khó.', tip:'Chia nhỏ việc lớn thành từng mốc 25 phút để tạo đà đều đặn.' },
+  'Cự Môn': { title:'Ngự Sử Đại Phu', img:'cu-mon', quote:'Lời nói sắc khi đặt đúng chỗ sẽ mở ra sự thật.', desc:'Óc phản biện sắc, giỏi đặt câu hỏi đi thẳng vào bản chất. Hợp nghiên cứu, truyền thông, đào tạo, tư vấn và đàm phán.', good:'Diễn đạt thuyết phục, phân tích sâu, không dễ bị dẫn dắt.', warn:'Dễ hiểu lầm hoặc vô tình làm đau lòng vì lời quá trực.', tip:'Nói sự thật kèm thiện ý và chọn đúng thời điểm trao đổi.' },
+  'Thiên Tướng': { title:'Tể Tướng', img:'thien-tuong', quote:'Đỡ lời người trên, nâng người dưới bằng chữ tín.', desc:'Chu đáo, cân bằng và trọng chữ tín. Bạn giỏi kết nối các bên và đưa những kế hoạch lớn đi vào guồng thực thi.', good:'Đáng tin, biết điều phối, giữ hòa khí tốt.', warn:'Hay do dự khi phải đứng hẳn về một phía.', tip:'Tự hỏi: nguyên tắc nào quan trọng nhất lúc này rồi chốt dứt khoát.' },
+  'Thiên Lương': { title:'Thái Phó', img:'thien-luong', quote:'Lấy sự tỉnh táo và nhân hậu làm chỗ tựa bền lâu.', desc:'Chín chắn, hay nghĩ cho lợi ích chung và thích che chở, hướng dẫn người đi sau. Hợp giáo dục, cố vấn, y tế, quản lý chất lượng.', good:'Điềm đạm, sâu sắc, được nhiều người tin cậy hỏi ý kiến.', warn:'Đôi khi hơi cầu toàn hoặc lo trước thay người khác.', tip:'Hướng dẫn đủ ý rồi để người đối diện tự trải nghiệm và lớn lên.' },
+  'Vô Chính Diệu': { title:'Ẩn Sĩ', img:'vo-chinh-dieu', quote:'Tâm tĩnh như nước lặng, gặp gió thuận tự biết vươn.', desc:'Linh hoạt cao, tiếp thu nhanh và mang màu sắc của môi trường mình gắn bó. Chọn đúng nơi, đúng thầy và đúng bạn là yếu tố quyết định.', good:'Khiêm tốn, học nhanh, thích nghi tốt với nhiều vai trò.', warn:'Dễ bị dao động nếu sống trong môi trường thiếu định hướng.', tip:'Chủ động xây 3 thói quen neo mỗi ngày và chọn cộng đồng chất lượng.' }
+};
+
+// Authentic 1990 sample palaces (arranged on 4x4 outer ring: index -> grid cell)
+const RING_POS = {
+  5:[1,1],6:[1,2],7:[1,3],8:[1,4],
+  4:[2,1],                9:[2,4],
+  3:[3,1],                10:[3,4],
+  2:[4,1],1:[4,2],0:[4,3],11:[4,4]
+};
+const SAMPLE_1990 = [
+  {ci:0,can:'M.Tý',h:'Thủy',name:'TÀI BẠCH',age:84,star:'LIÊM TRINH (V) · THIÊN TƯỚNG (V)',col:'hoa',good:['Tướng Quân','Tuế Phá'],bad:['Địa Không','Hỏa Tinh'],dv:'ĐV.NÔ',ln:'LN.HUYNH',note:'Tiền bạc đi liền với uy tín và khả năng đứng ra xử lý việc khó. Nên tách bạch rõ quỹ dự phòng và khoản đầu tư rủi ro.'},
+  {ci:1,can:'K.Sửu',h:'Thổ',name:'TỬ TỨC',age:94,star:'THIÊN LƯƠNG (Đ)',col:'moc',good:['Tấu Thư','Long Đức','Đường Phù'],bad:['Phong Cáo'],dv:'ĐV.DI',ln:'LN.MỆNH',note:'Không khí nuôi dưỡng nghiêng về nề nếp và sự hướng dẫn chín chắn. Càng kiên nhẫn càng dễ gắn kết.'},
+  {ci:2,can:'M.Dần',h:'Mộc',name:'PHU THÊ',age:104,star:'THẤT SÁT (M)',col:'kim',good:['Thiên Việt','Thiên Y','Thiên Trù'],bad:['Phi Liêm','Bạch Hổ','Thiên Diêu'],dv:'ĐV.TẬT',ln:'LN.PHU',than:true,note:'Cung an Thân nằm ở đây: nửa sau cuộc đời chuyện đồng hành, đối tác và gia đình nhỏ ảnh hưởng mạnh đến quyết định lớn. Hợp người độc lập, thẳng thắn.'},
+  {ci:3,can:'K.Mão',h:'Mộc',name:'HUYNH ĐỆ',age:114,star:'THIÊN ĐỒNG (B)',col:'thuy',good:['Hỷ Thần','Văn Khúc','Đào Hoa'],bad:['Hóa Kỵ'],dv:'ĐV.TÀI',ln:'LN.PHÚC',note:'Có duyên kết nối bạn bè, anh em cùng chí hướng. Giữ ranh giới rõ khi bàn chuyện tiền bạc chung.'},
+  {ci:4,can:'C.Thìn',h:'Thổ',name:'MỆNH',age:4,star:'VŨ KHÚC (M)',col:'kim',good:['Phượng Các','Quốc Ấn','Hóa Quyền'],bad:['Bệnh Phù','Điếu Khách','Linh Tinh'],dv:'ĐV.TỬ',ln:'LN.ĐIỀN',menh:true,note:'Vũ Khúc Miếu địa tại Thìn: tư duy thực tế, thẳng thắn, giỏi cầm trịch mục tiêu và tài chính. Hợp vai trò lãnh đạo, vận hành và tạo ra kết quả đo được.'},
+  {ci:5,can:'T.Tỵ',h:'Hỏa',name:'PHỤ MẪU',age:14,star:'THÁI DƯƠNG (V)',col:'hoa',good:['Tả Phù','Thai Phụ','Hóa Lộc'],bad:['Đại Hao','Phá Toái'],dv:'ĐV.PHỐI',ln:'LN.QUAN',note:'Từng được hưởng nhiều bài học thực tế từ gia đình hoặc cấp trên sáng rõ, nguyên tắc.'},
+  {ci:6,can:'N.Ngọ',h:'Hỏa',name:'PHÚC ĐỨC',age:24,star:'PHÁ QUÂN (M)',col:'thuy',good:['Thiên Khôi','Thiên Phúc'],bad:['Phục Binh','Thái Tuế'],dv:'ĐV.HUYNH',ln:'LN.NÔ',note:'Tâm trí hay trăn trở muốn đổi mới, bứt phá. Học cách nghỉ đúng lúc sẽ giữ tinh thần sáng và bền hơn.'},
+  {ci:7,can:'Q.Mùi',h:'Thổ',name:'ĐIỀN TRẠCH',age:34,star:'THIÊN CƠ (Đ)',col:'moc',good:['Thiếu Dương','L.Hóa Quyền'],bad:['Quan Phủ','Thiên Không','Đà La'],dv:'ĐV.MỆNH',ln:'LN.DI',note:'Chặng 34–43 tuổi xoay quanh nền tảng nhà cửa, cơ nghiệp và tối ưu hệ thống làm việc.'},
+  {ci:8,can:'G.Thân',h:'Kim',name:'QUAN LỘC',age:44,star:'TỬ VI (M) · THIÊN PHỦ (M)',col:'tho',good:['Lộc Tồn','Bác Sỹ','Thiên Mã'],bad:['Tang Môn','Cô Thần'],dv:'ĐV.PHỤ',ln:'LN.TẬT',note:'Cách cục Tử Phủ tại Quan Lộc rất mạnh: hợp xây sự nghiệp có vị thế rõ, quản lý nguồn lực lớn hoặc điều hành độc lập.'},
+  {ci:9,can:'Ấ.Dậu',h:'Kim',name:'NÔ BỘC',age:54,star:'THÁI ÂM (M)',col:'thuy',good:['Hữu Bật','Hồng Loan','Hóa Khoa'],bad:['Kình Dương','Thiên Thương'],dv:'ĐV.PHÚC',ln:'LN.TÀI',note:'Dễ gặp cộng sự/khách hàng tinh tế, hỗ trợ tốt về chuyên môn và uy tín.'},
+  {ci:10,can:'B.Tuất',h:'Thổ',name:'THIÊN DI',age:64,star:'THAM LANG (V)',col:'thuy',good:['Thanh Long','Long Trì','Hoa Cái'],bad:['Quan Phù','Địa Kiếp','Thiên Hình'],dv:'ĐV.ĐIỀN',ln:'LN.TỬ',note:'Ra ngoài giao tiếp linh hoạt, dễ có cơ hội mới từ đi lại hoặc mở rộng mạng lưới.'},
+  {ci:11,can:'Đ.Hợi',h:'Thủy',name:'TẬT ÁCH',age:74,star:'CỰ MÔN (Đ)',col:'thuy',good:['Nguyệt Đức','Văn Xương','Thiên Quan'],bad:['Tiểu Hao','Kiếp Sát'],dv:'ĐV.QUAN',ln:'LN.PHỐI',note:'Chú ý giấc ngủ, căng thẳng do suy nghĩ nhiều và giữ thói quen vận động đều đặn.'}
+];
+
+const PARTS = [
+  { id:'I', title:'Gốc rễ & Nội tâm' },
+  { id:'II', title:'Sự nghiệp & Tài lộc' },
+  { id:'III', title:'Gia đạo & Tình cảm' },
+  { id:'IV', title:'Sức khỏe & Quan hệ' },
+  { id:'V', title:'Vận hạn & Hành động' }
+];
+const TOPICS = [
+  ['I',1,'Hé lộ cục diện Mệnh bàn',true,'Cung Mệnh + Mệnh Cục','Cách bạn phản xạ đầu tiên trước áp lực và cơ hội.','Viết ra 3 nguyên tắc ra quyết định cốt lõi của riêng bạn.'],
+  ['I',2,'Tính cách cốt lõi (Ưu điểm)',false,'Chính tinh thủ Mệnh','Những nét mạnh tự nhiên dễ tạo niềm tin với người đối diện.','Phát huy trong vai trò đòi hỏi sự rõ ràng và đáng tin.'],
+  ['I',3,'Góc khuất tính cách (Dễ vấp)',true,'Sát tinh & tính sao gốc','Điểm mù thường lặp lại khi mệt mỏi hoặc căng thẳng.','Nhờ một người thân cận nhắc thẳng khi bạn sắp nóng vội.'],
+  ['I',4,'Độ nhất quán Thân – Mệnh',true,'Cung Mệnh & Cung Thân','Sự chuyển dịch ưu tiên từ tuổi trẻ sang nửa sau cuộc đời.','Cân đối thời gian giữa mục tiêu cá nhân và đời sống đồng hành.'],
+  ['I',5,'Nỗi day dứt & bẫy tâm lý',true,'Hóa Kỵ / Tuần Triệt','Điều hay khiến bạn trăn trở lâu dù bên ngoài đã ổn.','Đặt giới hạn 15 phút suy nghĩ rồi chuyển sang hành động nhỏ.'],
+  ['I',6,'Việc đáng dồn toàn lực',true,'Bộ sao sáng nhất','Lĩnh vực cho tỷ lệ kết quả cao nhất so với công sức bỏ ra.','Dành khung giờ tỉnh táo nhất trong ngày cho nhóm việc này.'],
+  ['II',7,'Ngành nghề đắc cách',true,'Cung Quan Lộc','Môi trường giúp bạn tỏa sáng thay vì bị bào mòn.','Ưu tiên vai trò có quyền chủ động và KPI rõ ràng.'],
+  ['II',8,'Làm thuê hay làm chủ?',true,'Mệnh – Quan – Tài','Cấu trúc năng lượng nghiêng về tự vận hành hay dẫn dắt trong tổ chức lớn.','Dù làm ở đâu, hãy xây thương hiệu chuyên môn độc lập của riêng mình.'],
+  ['II',9,'Tiền chảy về bằng đường nào?',true,'Cung Tài Bạch','Nguồn thu bền vững nhất: chuyên môn, quản lý hay kinh doanh.','Tập trung nâng giá trị của 1–2 kênh thu chính trước khi mở rộng.'],
+  ['II',10,'Tiền rời đi bằng đường nào?',true,'Hao / Sát tinh Tài Bạch','Điểm dễ rò rỉ tài chính do cảm tính hoặc cả nể.','Tách riêng tài khoản tiết kiệm cố định ngay khi có thu nhập.'],
+  ['II',11,'Thời điểm thuận để an cư, tài sản',false,'Cung Điền Trạch','Cách tích lũy tài sản dài hạn phù hợp nhịp vận.','Giữ tỷ lệ đòn bẩy an toàn và kiểm tra pháp lý thật kỹ.'],
+  ['II',12,'Quý nhân & tiểu nhân nơi làm việc',true,'Nô Bộc & Quan Lộc','Kiểu người giúp bạn đi nhanh và kiểu tình huống nên giữ khoảng cách.','Hợp tác luôn có thỏa thuận bằng văn bản rõ quyền lợi & trách nhiệm.'],
+  ['III',13,'Tình cảm với Song thân',false,'Cung Phụ Mẫu','Cách giao tiếp giúp giảm khoảng cách thế hệ.','Ưu tiên hỏi han ngắn, đều thay vì chờ dịp lớn mới tâm sự.'],
+  ['III',14,'Chân dung người đồng hành phù hợp',true,'Cung Phu Thê','Mẫu người bổ trợ tốt nhất cho nhịp sống và tính cách của bạn.','Tìm người tôn trọng sự độc lập và có thể trao đổi thẳng thắn.'],
+  ['III',15,'Mẫu xung đột lặp lại',true,'Phu Thê + Mệnh','Kịch bản cãi vã dễ lặp nếu cả hai đều im lặng hoặc giữ cái tôi.','Thống nhất quy tắc: hạ nhiệt 20 phút rồi quay lại nói rõ nhu cầu.'],
+  ['III',16,'Khi nào nên giữ, khi nào nên buông?',true,'Thân cư & Sát tinh','Tiêu chí lành mạnh để đánh giá một mối quan hệ dài lâu.','Nhìn vào sự tôn trọng và khả năng cùng sửa sai, không chỉ cảm xúc nhất thời.'],
+  ['III',17,'Tổ ấm & Nếp nhà',false,'Điền Trạch & Tử Tức','Môi trường sống giúp hồi phục năng lượng tốt nhất cho bạn.','Giữ không gian làm việc và nghỉ ngơi gọn gàng, đủ ánh sáng.'],
+  ['IV',18,'Sức khỏe & nhịp sinh học',false,'Cung Tật Ách','Vùng dễ bị ảnh hưởng khi stress hoặc thức khuya kéo dài.','Duy trì giờ ngủ cố định và vận động nhẹ ít nhất 3 buổi/tuần.'],
+  ['IV',19,'Chất lượng bạn bè & cộng sự',false,'Cung Nô Bộc','Vòng kết nối nâng bạn lên hay kéo năng lượng xuống.','Đầu tư thời gian sâu cho nhóm 3–5 người thật sự đáng tin.'],
+  ['IV',20,'Cơ hội đi xa & mở rộng',false,'Cung Thiên Di','Nhịp thuận để công tác, hợp tác liên vùng hoặc học môi trường mới.','Chuẩn bị kỹ ngôn ngữ, mạng lưới và quỹ dự phòng trước mỗi bước xa.'],
+  ['V',21,'Đại vận hiện tại (10 năm)',true,'Cung Đại Vận','Chủ đề lớn chi phối cả thập kỷ hiện tại.','Điều chỉnh mục tiêu 3 năm khớp đúng với trọng tâm đại vận.'],
+  ['V',22,'Trọng tâm năm xem (Lưu Niên)',true,'Thước năm xem ở trên','Thứ nên đẩy mạnh và thứ nên giữ nhịp chậm trong năm đang chọn.','Đổi thước năm từ 2024–2036 để so sánh trước khi ra quyết định lớn.'],
+  ['V',23,'3 việc nên làm trong 90 ngày tới',true,'Tổng hợp Mệnh – Quan – Tài','Lộ trình ngắn hạn để chuyển hiểu biết từ lá số thành kết quả thật.','Chốt 1 thói quen sức khỏe, 1 mục tiêu tài chính và 1 cuộc trò chuyện quan trọng.']
+];
+
+const state = { sys:'Tử Vi', sex:'Nam', name:'Nguyễn Đức Phước', day:14, month:3, year:1990, hour:21, min:'00', lookYear:2026, part:'ALL', chart:[], mainStar:'Vũ Khúc' };
+
+// Populate hours
+const hSel = document.getElementById('fHour');
+for(let h=0;h<24;h++){
+  const ci = Math.floor(((h+1)%24)/2);
+  const o = document.createElement('option');
+  o.value = h;
+  o.textContent = `${String(h).padStart(2,'0')} giờ (${CHI[ci]})`;
+  if(h===21) o.selected = true;
+  hSel.appendChild(o);
+}
+
+// Segment toggles
+document.querySelectorAll('#sysSeg button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('#sysSeg button').forEach(x=>x.classList.remove('on'));
+  b.classList.add('on'); state.sys = b.dataset.v; syncBook();
+});
+document.querySelectorAll('#sexSeg button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('#sexSeg button').forEach(x=>x.classList.remove('on'));
+  b.classList.add('on'); state.sex = b.dataset.v;
+});
+
+function syncBook(){
+  const nm = document.getElementById('fName').value.trim() || 'Tên của bạn';
+  const s = `Hệ ${state.sys} · ${state.sys==='Bát Tự'?'Tứ Trụ':'12 Cung'}`;
+  ['bookName','bookName2'].forEach(id=>document.getElementById(id).textContent = nm);
+  ['bookSys','bookSys2'].forEach(id=>document.getElementById(id).textContent = s);
+}
+
+function loadSample(){
+  document.getElementById('fName').value = 'Nguyễn Đức Phước';
+  document.getElementById('fDay').value = '14';
+  document.getElementById('fMonth').value = '3';
+  document.getElementById('fYear').value = '1990';
+  document.getElementById('fHour').value = '21';
+  document.getElementById('fMin').value = '00';
+  document.querySelectorAll('#sexSeg button').forEach(b=>b.classList.toggle('on', b.dataset.v==='Nam'));
+  state.sex='Nam'; syncBook();
+}
+
+function goStep(n){
+  document.querySelectorAll('.step-view').forEach((v,i)=>v.classList.toggle('active', i+1===n));
+  [1,2,3].forEach(i=>{
+    const el = document.getElementById('sd'+i);
+    el.classList.toggle('on', i===n);
+    el.classList.toggle('done', i<n);
+  });
+  document.getElementById('printTopBtn').style.display = n===3 ? 'inline-block' : 'none';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function toReview(){
+  const d = +document.getElementById('fDay').value || 14;
+  const m = +document.getElementById('fMonth').value || 3;
+  const y = +document.getElementById('fYear').value || 1990;
+  const h = +document.getElementById('fHour').value;
+  const mn = document.getElementById('fMin').value;
+  state.name = document.getElementById('fName').value.trim() || 'Bạn đọc';
+  state.day = Math.min(31,Math.max(1,d)); state.month = Math.min(12,Math.max(1,m)); state.year = Math.min(2026,Math.max(1920,y));
+  state.hour = h; state.min = mn;
+  syncBook();
+  const ci = CHI[Math.floor(((h+1)%24)/2)];
+  const canY = CAN[state.year%10], chiY = CHI[(state.year+8)%12];
+  document.getElementById('revList').innerHTML = `
+    <div class="rev-row"><span>Hệ xem</span><strong>${state.sys}</strong></div>
+    <div class="rev-row"><span>Tên gọi</span><strong>${state.name}</strong></div>
+    <div class="rev-row"><span>Giới tính</span><strong>${state.sex}</strong></div>
+    <div class="rev-row"><span>Ngày sinh (dương lịch)</span><strong>${String(state.day).padStart(2,'0')}/${String(state.month).padStart(2,'0')}/${state.year} (${canY} ${chiY})</strong></div>
+    <div class="rev-row"><span>Giờ sinh</span><strong>${String(h).padStart(2,'0')}:${mn} · giờ ${ci}</strong></div>`;
+  goStep(2);
+}
+
+function buildChart(){
+  const isSample = (state.day===14 && state.month===3 && state.year===1990 && state.hour===21);
+  if(isSample){ state.chart = JSON.parse(JSON.stringify(SAMPLE_1990)); state.mainStar = 'Vũ Khúc'; return; }
+  // Deterministic readable demo mapping for other dates
+  const starNames = Object.keys(ARCHETYPES);
+  const seed = (state.year*31 + state.month*13 + state.day*7 + state.hour) % 12;
+  const names = ['MỆNH','PHỤ MẪU','PHÚC ĐỨC','ĐIỀN TRẠCH','QUAN LỘC','NÔ BỘC','THIÊN DI','TẬT ÁCH','TÀI BẠCH','TỬ TỨC','PHU THÊ','HUYNH ĐỆ'];
+  state.chart = CHI.map((c,i)=>{
+    const idx = (i - seed + 12) % 12;
+    const star = starNames[(i + seed) % starNames.length];
+    return {
+      ci:i, can:CAN[(state.year+i)%10][0]+'.'+c, h:['Thủy','Thổ','Mộc','Mộc','Thổ','Hỏa','Hỏa','Thổ','Kim','Kim','Thổ','Thủy'][i],
+      name:names[idx], age:4 + idx*10, star:`${star.toUpperCase()} (${['M','V','Đ','B'][idx%4]})`,
+      col:['kim','moc','thuy','hoa','tho'][i%5], good:['Thiên Khôi','Văn Xương','Hóa Khoa'].slice(0,2+(idx%2)),
+      bad: idx%3===0?['Đà La']:['Tiểu Hao'], dv:'ĐV.'+names[(idx+2)%12].slice(0,4), ln:'LN.'+names[(idx+4)%12].slice(0,4),
+      menh: idx===0, than: idx===10 || idx===4,
+      note:`Cung ${names[idx]} đóng tại ${c} mang sao chính ${star}. Xem chi tiết vai trò ở phần hình mẫu và mục lục bên dưới.`
+    };
+  });
+  const mCell = state.chart.find(x=>x.menh);
+  state.mainStar = mCell.star.split(' (')[0].split(' ').map(w=>w[0]+w.slice(1).toLowerCase()).join(' ');
+  if(!ARCHETYPES[state.mainStar]) state.mainStar = 'Vũ Khúc';
+}
+
+function generateReport(){
+  buildChart();
+  const canY = CAN[state.year%10], chiY = CHI[(state.year+8)%12];
+  const yinYang = (state.year%2===0?'Dương ':'Âm ') + state.sex;
+  const hChi = CHI[Math.floor(((state.hour+1)%24)/2)];
+  const mCell = state.chart.find(x=>x.menh);
+  const tCell = state.chart.find(x=>x.than);
+  document.getElementById('repEyebrow').textContent = `Bản luận giải ${state.sys}`;
+  document.getElementById('repName').textContent = state.name;
+  document.getElementById('repMeta').textContent = `${yinYang} · sinh ${String(state.day).padStart(2,'0')}/${String(state.month).padStart(2,'0')}/${state.year} (${canY} ${chiY}) · giờ ${hChi} (${String(state.hour).padStart(2,'0')}:${state.min})`;
+  document.getElementById('repPill').textContent = `Cung Mệnh ${mCell.can} · ${mCell.star}`;
+
+  document.getElementById('metaChips').innerHTML = `
+    <span class="chip"><b>MỆNH:</b> ${state.year===1990?'Lộ Bàng Thổ':'Xem theo nạp âm'}</span>
+    <span class="chip"><b>CỤC:</b> ${state.year===1990?'Kim Tứ Cục':'Tứ Cục / Ngũ Cục'}</span>
+    <span class="chip"><b>CHỦ MỆNH:</b> ${state.mainStar}</span>
+    <span class="chip"><b>CUNG THÂN:</b> ${tCell.name}</span>`;
+
+  renderChart();
+  renderYears();
+
+  const arch = ARCHETYPES[state.mainStar] || ARCHETYPES['Vũ Khúc'];
+  document.getElementById('archImg').src = PORTRAITS[arch.img];
+  document.getElementById('archTitle').textContent = arch.title;
+  document.getElementById('archQuote').textContent = `"${arch.quote}"`;
+  document.getElementById('archDesc').textContent = arch.desc;
+  document.getElementById('archGood').textContent = arch.good;
+  document.getElementById('archWarn').textContent = arch.warn;
+  document.getElementById('archTip').textContent = arch.tip;
+
+  const ageNow = 2026 - state.year + 1;
+  document.getElementById('kpiStrip').innerHTML = `
+    <div class="kpi"><strong>${state.mainStar}</strong><span>Chính tinh thủ Mệnh</span></div>
+    <div class="kpi"><strong>${tCell.name}</strong><span>Cung Thân (hậu vận)</span></div>
+    <div class="kpi"><strong>${state.year===1990?'4 lượng':'Cân lượng'}</strong><span>Nền mệnh gốc</span></div>
+    <div class="kpi"><strong>${ageNow} tuổi</strong><span>Tuổi âm năm 2026</span></div>`;
+
+  document.getElementById('rareGrid').innerHTML = `
+    <div class="rcard"><div class="big">${state.mainStar}</div><h4>Trục tính cách gốc</h4><p>Sao thủ Mệnh quyết định cách bạn nhìn nhận vấn đề và phản xạ đầu tiên khi đứng trước lựa chọn lớn.</p><small>Mệnh an tại ${mCell.can}</small></div>
+    <div class="rcard"><div class="big">1 / 6</div><h4>Thân cư ${tCell.name}</h4><p>Cung Thân chỉ rơi vào 1 trong 6 cung (Mệnh, Phúc, Quan, Di, Tài, Phu Thê). Nửa sau cuộc đời bạn dồn lực mạnh nhất vào trục <b>${tCell.name}</b>.</p><small>Quy tắc an Thân cổ điển</small></div>`;
+
+  renderTabs();
+  renderToc();
+  goStep(3);
+}
+
+function renderChart(){
+  const g = document.getElementById('grid12');
+  const luuChi = (state.lookYear + 8) % 12;
+  const canY = CAN[state.year%10], chiY = CHI[(state.year+8)%12];
+  const lkCan = CAN[state.lookYear%10], lkChi = CHI[luuChi];
+  const cells = state.chart.map(p=>{
+    const [r,c] = RING_POS[p.ci];
+    const isLuu = p.ci === luuChi;
+    return `<div class="palace ${p.menh?'menh':''} ${isLuu?'luu':''}" style="grid-row:${r};grid-column:${c}" onclick="showPalace(${p.ci})">
+      <div class="p-top"><span>${p.can} · ${p.h}</span><span>${p.age}</span></div>
+      <div class="p-name">${p.name}</div>
+      <div class="p-star" style="color:var(--${p.col})">${p.star}</div>
+      <div class="p-sub"><div class="good">${p.good.join('<br>')}</div><div class="bad">${p.bad.join('<br>')}</div></div>
+      <div class="p-bot"><span>${p.dv}</span><span>${p.than?'<b class="than-tag">THÂN</b>':isLuu?'<b class="luu-tag">LƯU NIÊN</b>':p.ln}</span></div>
+    </div>`;
+  }).join('');
+  const center = `<div class="center-box">
+    <h3>Thổ Kim Đường</h3><div class="sub">Thiên Bàn · ${state.sex} · ${state.year}</div>
+    <div class="kv">
+      <span>Năm</span><strong>${state.year} ${canY} ${chiY}</strong>
+      <span>Ngày (DL)</span><strong>${String(state.day).padStart(2,'0')}/${String(state.month).padStart(2,'0')}/${state.year}</strong>
+      <span>Giờ</span><strong>${String(state.hour).padStart(2,'0')}:${state.min} · ${CHI[Math.floor(((state.hour+1)%24)/2)]}</strong>
+      <span>Cung Mệnh</span><strong>${state.chart.find(x=>x.menh).can} · ${state.mainStar}</strong>
+    </div>
+    <div class="yr-badge">NĂM XEM<strong>${lkCan} ${lkChi} ${state.lookYear}</strong>${state.lookYear-state.year+1} tuổi âm</div>
+  </div>`;
+  g.innerHTML = cells + center;
+}
+
+function showPalace(ci){
+  const p = state.chart.find(x=>x.ci===ci);
+  if(!p) return;
+  document.getElementById('palaceDetail').innerHTML = `<h4>${p.name} · ${p.can} (${p.star})</h4><p style="margin:0;color:#4a3f35">${p.note}</p>`;
+}
+
+function renderYears(){
+  const bar = document.getElementById('yearsBar');
+  bar.innerHTML = '';
+  for(let y=2024;y<=2036;y++){
+    const b = document.createElement('button');
+    b.className = 'ybtn' + (y===state.lookYear?' on':'');
+    b.textContent = y;
+    b.onclick = ()=>{
+      state.lookYear = y;
+      document.getElementById('yrNote').textContent = `Đang xem: ${y} · ${CAN[y%10]} ${CHI[(y+8)%12]}`;
+      renderChart(); renderYears();
+    };
+    bar.appendChild(b);
+  }
+}
+
+function renderTabs(){
+  const tabs = document.getElementById('partTabs');
+  const all = [{id:'ALL',title:'Tất cả'},{id:'STAR',title:'★ Trọng điểm'},...PARTS.map(p=>({id:p.id,title:`Phần ${p.id}`}))];
+  tabs.innerHTML = all.map(t=>`<button class="tab ${state.part===t.id?'on':''}" onclick="state.part='${t.id}';renderTabs();renderToc()">${t.title}</button>`).join('');
+}
+
+function renderToc(){
+  const q = (document.getElementById('tocSearch').value||'').trim().toLowerCase();
+  const list = TOPICS.filter(([part,num,title,star])=>{
+    if(state.part==='STAR' && !star) return false;
+    if(state.part!=='ALL' && state.part!=='STAR' && part!==state.part) return false;
+    if(q && !title.toLowerCase().includes(q)) return false;
+    return true;
+  });
+  document.getElementById('tocGrid').innerHTML = list.length ? list.map(([part,num,title,star,basis,meaning,action])=>
+    `<button class="titem" onclick="openTopic(${num})"><span class="tnum">${num}</span><span class="ttxt">${title}${star?'<span class="tstar">★</span>':''}</span></button>`
+  ).join('') : `<p style="color:var(--muted);padding:16px 0">Không tìm thấy mục nào khớp từ khoá.</p>`;
+}
+
+function openTopic(num){
+  const t = TOPICS.find(x=>x[1]===num);
+  if(!t) return;
+  const pName = (PARTS.find(p=>p.id===t[0])||{}).title || '';
+  document.getElementById('mPart').textContent = `Phần ${t[0]} · ${pName}`;
+  document.getElementById('mTitle').textContent = `${t[1]}. ${t[2]}`;
+  document.getElementById('mBasis').textContent = `${t[4]} (Lá số ${state.name} · ${state.mainStar})`;
+  document.getElementById('mMeaning').textContent = t[5];
+  document.getElementById('mAction').textContent = t[6];
+  document.getElementById('topicModal').classList.add('open');
+}
+document.getElementById('topicModal').addEventListener('click',e=>{if(e.target.id==='topicModal')e.currentTarget.classList.remove('open');});
+</script>
+</body></html>
