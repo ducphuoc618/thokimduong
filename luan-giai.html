@@ -17,10 +17,10 @@ body{margin:0;font-family:Inter,system-ui,sans-serif;background:radial-gradient(
 .serif{font-family:"Cormorant Garamond",Georgia,serif}
 header{position:sticky;top:0;z-index:40;background:rgba(242,237,224,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--hair)}
 .nav{max-width:1160px;margin:0 auto;padding:0 20px;height:62px;display:flex;align-items:center;justify-content:space-between;gap:12px}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-family:"Cormorant Garamond",Georgia,serif;font-weight:700;font-size:1.3rem;letter-spacing:.04em}
-.mark{width:32px;height:32px;border-radius:50%;border:1px solid var(--bronze);display:grid;place-items:center;color:var(--terra);background:var(--card);font-size:.95rem}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-family:"Cormorant Garamond",Georgia,serif;font-weight:700;font-size:1.3rem;letter-spacing:.04em;white-space:nowrap;flex-shrink:0}
+.mark{width:32px;height:32px;border-radius:50%;border:1px solid var(--bronze);display:grid;place-items:center;color:var(--terra);background:var(--card);font-size:.95rem;flex-shrink:0}
 .nav-links{display:flex;gap:10px;align-items:center}
-.nbtn{cursor:pointer;background:transparent;border:1px solid var(--hair);color:var(--ink);padding:7px 13px;font-size:.8rem;font-weight:500;border-radius:2px}
+.nbtn{cursor:pointer;background:transparent;border:1px solid var(--hair);color:var(--ink);padding:7px 13px;font-size:.8rem;font-weight:500;border-radius:2px;white-space:nowrap;flex-shrink:0}
 .nbtn:hover{border-color:var(--bronze);color:var(--terra)}
 .nbtn.solid{background:var(--terra);border-color:var(--terra);color:#fff}
 
@@ -173,19 +173,46 @@ header{position:sticky;top:0;z-index:40;background:rgba(242,237,224,.94);backdro
 /* Topic Drawer Modal */
 .modal{position:fixed;inset:0;z-index:60;background:rgba(28,20,14,.62);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;padding:18px}
 .modal.open{display:flex}
-.mbox{max-width:680px;width:100%;max-height:86vh;overflow-y:auto;background:var(--card);border:1px solid var(--bronze);border-top:4px solid var(--terra);padding:26px;box-shadow:0 24px 60px rgba(0,0,0,.35)}
+.mbox{max-width:680px;width:100%;max-height:88vh;overflow-y:auto;background:var(--card);border:1px solid var(--bronze);border-top:4px solid var(--terra);padding:0;box-shadow:0 24px 60px rgba(0,0,0,.35)}
 .mbox .k{font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--bronze);font-weight:700}
 .mbox h3{margin:6px 0 12px;font-family:"Cormorant Garamond",Georgia,serif;font-size:1.75rem;color:var(--ink)}
 .mblock{padding:10px 14px;background:#f5efe2;border-left:3px solid var(--bronze);margin-bottom:10px;font-size:.88rem}
 .mblock > b{display:block;font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--terra);margin-bottom:3px}
 .mclose{margin-top:10px;padding:9px 18px;background:var(--espresso);color:var(--gold);border:0;cursor:pointer;font-size:.8rem;font-weight:600}
 
+.grid12-scroll{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.grid12-hint{display:none;font-size:.74rem;color:var(--muted);margin:0 0 8px;text-align:center;font-style:italic}
+.mbox-head{position:sticky;top:0;z-index:5;background:var(--card);display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:18px 24px 12px;border-bottom:1px solid var(--hair)}
+.mbox-head-txt{min-width:0;flex:1}
+.mbox-head h3{margin:4px 0 0;font-family:"Cormorant Garamond",Georgia,serif;font-size:1.65rem;line-height:1.18;color:var(--ink)}
+.mclose-x{flex-shrink:0;cursor:pointer;background:var(--espresso);color:var(--gold);border:0;padding:7px 12px;border-radius:3px;font-size:.78rem;font-weight:700;letter-spacing:.04em;white-space:nowrap}
+.mclose-x:hover{background:#433225}
+.mbox-body{padding:16px 24px 24px}
+.tkd-an-note{margin-top:8px;padding-top:7px;border-top:1px dashed rgba(138,115,71,.28);font-size:11px;line-height:1.45;color:#7a6a58;font-style:italic}
+.tkd-an-note b{color:#5c4b39;font-weight:600}
+
 @media(max-width:860px){
   .split,.arch-grid,.rare,.toc-grid,.trio{grid-template-columns:1fr}
   .kpis{grid-template-columns:repeat(2,1fr)}
-  .grid12{grid-template-columns:repeat(2,1fr)}
-  .center-box{grid-column:1/-1;grid-row:auto;order:-1}
+  .grid12-hint{display:block}
+  .grid12{grid-template-columns:repeat(4,minmax(156px,1fr));min-width:640px}
+  .center-box{grid-column:2/4;grid-row:2/4;order:0}
   .years{grid-template-columns:repeat(7,1fr)}
+}
+@media(max-width:680px){
+  .nav{height:54px;padding:0 12px;gap:8px}
+  .brand{font-size:1.05rem;gap:7px}
+  .mark{width:28px;height:28px;font-size:.82rem}
+  .nav-links{gap:5px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;flex-wrap:nowrap;justify-content:flex-end}
+  .nav-links::-webkit-scrollbar{display:none}
+  .nbtn{padding:5px 8px;font-size:.72rem}
+  .wrap{padding:20px 12px 56px}
+  .chart-shell{padding:12px}
+  .modal{padding:0;align-items:stretch}
+  .mbox{max-width:100%;width:100%;height:100dvh;max-height:100dvh;border:0;border-top:3px solid var(--terra);border-radius:0;display:flex;flex-direction:column;overflow:hidden;padding:0}
+  .mbox-head{padding:12px 14px 10px;border-bottom:1px solid var(--hair)}
+  .mbox-head h3{font-size:1.35rem}
+  .mbox-body{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:14px 14px 32px}
 }
 @media print{header,.stepper,.slider-bar,.toc-bar{display:none!important}body{background:#fff}}
 
@@ -420,7 +447,8 @@ header{position:sticky;top:0;z-index:40;background:rgba(242,237,224,.94);backdro
       </div>
       <div class="chart-shell">
         <div class="chips" id="metaChips"></div>
-        <div class="grid12" id="grid12"></div>
+        <div class="grid12-hint">Vuốt ngang để xem đủ bàn lá số 4×4 · chạm từng cung để đọc chi tiết</div>
+      <div class="grid12-scroll"><div class="grid12" id="grid12"></div></div>
         <div class="palace-detail" id="palaceDetail">
           <h4>Bấm vào bất kỳ cung nào để xem diễn giải nhanh</h4>
           <p style="margin:0;color:var(--muted)">Ô có viền đỏ bên trái là <b>cung Mệnh</b> (tính cách &amp; cách phản xạ đầu tiên). Nhãn đen <b>THÂN</b> là nơi nửa sau cuộc đời bạn dồn nhiều sức nhất.</p>
@@ -480,17 +508,24 @@ header{position:sticky;top:0;z-index:40;background:rgba(242,237,224,.94);backdro
 
 <div class="modal" id="topicModal">
   <div class="mbox">
-    <div class="k" id="mPart"></div>
-    <h3 id="mTitle"></h3>
-    <div id="mVisual"></div>
-    <div class="mblock"><b>Căn cứ trên lá số</b><span id="mBasis"></span></div>
-    <div class="mblock"><b>Diễn giải đời thường</b><span id="mMeaning"></span></div>
-    <div class="mblock"><b>Gợi ý hành động</b><span id="mAction"></span></div>
-    <button class="mclose" onclick="document.getElementById('topicModal').classList.remove('open')">Đóng</button>
+    <div class="mbox-head">
+      <div class="mbox-head-txt">
+        <div class="k" id="mPart"></div>
+        <h3 id="mTitle"></h3>
+      </div>
+      <button type="button" class="mclose-x" aria-label="Đóng" onclick="document.getElementById('topicModal').classList.remove('open')">✕ Đóng</button>
+    </div>
+    <div class="mbox-body">
+      <div id="mVisual"></div>
+      <div class="mblock"><b>Căn cứ trên lá số</b><span id="mBasis"></span></div>
+      <div class="mblock"><b>Diễn giải đời thường</b><span id="mMeaning"></span></div>
+      <div class="mblock"><b>Gợi ý hành động</b><span id="mAction"></span></div>
+      <button type="button" class="mclose" onclick="document.getElementById('topicModal').classList.remove('open')">Đóng</button>
+    </div>
   </div>
 </div>
 
-<script src="tkd-engine-23.js?v=4"></script>
+<script src="tkd-engine-23.js?v=5"></script>
 <script>
 const PORTRAITS = {"tu-vi": "portraits/tu-vi.jpg", "thien-phu": "portraits/thien-phu.jpg", "thien-co": "portraits/thien-co.jpg", "thai-duong": "portraits/thai-duong.jpg", "vu-khuc": "portraits/vu-khuc.jpg", "liem-trinh": "portraits/liem-trinh.jpg", "thien-dong": "portraits/thien-dong.jpg", "thai-am": "portraits/thai-am.jpg", "tham-lang": "portraits/tham-lang.jpg", "cu-mon": "portraits/cu-mon.jpg", "thien-tuong": "portraits/thien-tuong.jpg", "thien-luong": "portraits/thien-luong.jpg", "that-sat": "portraits/that-sat.jpg", "pha-quan": "portraits/pha-quan.jpg", "vo-chinh-dieu": "portraits/vo-chinh-dieu.jpg", "giap": "portraits/giap.jpg", "dinh": "portraits/dinh.jpg", "tan": "portraits/tan.jpg"};
 const CHI = ['Tý','Sửu','Dần','Mão','Thìn','Tỵ','Ngọ','Mùi','Thân','Dậu','Tuất','Hợi'];

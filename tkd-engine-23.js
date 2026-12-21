@@ -902,6 +902,7 @@
       <div class="tkd-an-bar"><div class="tkd-an-fill ${sl.cls}" style="width:${p.score}%"></div></div>
       <div class="tkd-an-chips">${ttHtml}${thHtml}${auxHtml}</div>
       <div class="tkd-an-meta">Vòng Thái Tuế: <b>${esc(p.thaiTue || '—')}</b> · Cát tinh: <b>${p.catCount}</b> · Sát/Ám tinh: <b>${p.satCount}</b>${p.borrowedFrom ? ' · Tá tinh mượn từ đối cung <b>' + esc(p.borrowedFrom) + '</b>' : ''}${p.ttBadges.length ? ' · Có <b>' + esc(p.ttBadges.join('/')) + '</b> chặn/đảo lực cung' : ''}</div>
+      <div class="tkd-an-note">* Điểm ${p.score}/100 là <b>chỉ số quy ước nội bộ</b> (tổng hợp độ sáng sao &amp; cát/sát tinh để so sánh tương đối giữa các cung), <b>chưa được kiểm chứng khoa học</b>.</div>
     </div>`;
   }
 
