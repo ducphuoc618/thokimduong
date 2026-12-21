@@ -1,28 +1,53 @@
 'use strict';
-const CACHE = 'thokimduong-v60';
+const CACHE = 'thokimduong-v61';
 const CORE = [
   './',
   'index.html',
-  'tra-cuu.html',
-  'so-sanh.html',
-  'xin-xam.html',
-  'bo-25-chan-dung.html',
+  'luan-giai.html',
   'chan-dung.html',
-  'tkd-mobile-v59.css',
+  'xin-xam.html',
   'tkd-footer.css',
-  'tkd-footer.js'
+  'tkd-footer.js',
+  'tkd-mobile-v59.css'
 ];
+
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE).catch(() => {})));
   self.skipWaiting();
 });
+
 self.addEventListener('activate', e => {
-  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('thokimduong-') && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim()));
+  e.waitUntil(
+    caches.keys()
+      .then(ks => Promise.all(ks.filter(k => k.startsWith('thokimduong-') && k !== CACHE).map(k => caches.delete(k))))
+      .then(() => self.clients.claim())
+  );
 });
+
 self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET') return;
   const u = new URL(e.request.url);
   if (u.origin !== location.origin) return;
+
+  const isHtml = e.request.mode === 'navigate' || u.pathname.endsWith('/') || u.pathname.endsWith('.html');
+
+  // HTML: ưu tiên lấy bản mới từ mạng (Network-First) để không bị kẹt giao diện cũ
+  if (isHtml) {
+    e.respondWith(
+      fetch(e.request, { cache: 'no-store' })
+        .then(res => {
+          if (res.ok && res.type === 'basic') {
+            const clone = res.clone();
+            caches.open(CACHE).then(c => c.put(e.request, clone));
+          }
+          return res;
+        })
+        .catch(() => caches.match(e.request))
+    );
+    return;
+  }
+
+  // CSS/JS/ảnh: trả nhanh từ cache nhưng vẫn cập nhật nền
   e.respondWith(
     caches.match(e.request).then(cached => {
       const fresh = fetch(e.request).then(res => {
