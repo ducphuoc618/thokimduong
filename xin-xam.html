@@ -55,6 +55,13 @@ button.ghost:hover{background:rgba(145,53,36,.07)}
 .sec{border-top:1px solid #e6decb;padding:14px 0 6px;margin-top:12px}
 .sec h3{margin:0 0 6px;font-size:1.35rem;color:var(--espresso)}
 .sec p{margin:0;color:#4a3f35}
+.orig-wrap{margin-top:16px;border-top:1px solid #e6decb;padding-top:14px}
+.orig-wrap summary{cursor:pointer;font-family:"Cormorant Garamond",Georgia,serif;font-size:1.35rem;font-weight:600;color:var(--espresso);list-style:none;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:4px 0}
+.orig-wrap summary::-webkit-details-marker{display:none}
+.orig-wrap summary::after{content:"Ẩn / Hiện";font-family:Inter,sans-serif;font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--bronze)}
+.orig-sheet{margin-top:10px;background:#f7f2e6;border:1px solid #dfd6c2;border-radius:3px;padding:12px 10px;text-align:center}
+.orig-sheet img{display:block;width:100%;max-width:680px;height:auto;margin:0 auto;mix-blend-mode:multiply;filter:contrast(1.06)}
+.orig-cap{margin:8px 0 0;font-size:.78rem;color:#685b4d}
 .lookup-bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
 .lookup-bar input{flex:1;min-width:200px;height:42px;padding:0 12px;border:1px solid #cfc4ab;border-radius:2px;background:#fff;color:var(--espresso);font-family:Inter,sans-serif}
 .grid-50{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:8px}
@@ -127,6 +134,13 @@ footer{background:var(--espresso-band);color:#e6dac2;padding:38px 20px 30px;marg
     <p id="resMain" style="font-size:1.02rem;color:#332a22;margin:0 0 8px"></p>
     <div class="sec"><h3>Công việc &amp; Tiền bạc</h3><p id="resWork"></p></div>
     <div class="sec"><h3>Tình cảm</h3><p id="resLove"></p></div>
+    <details class="orig-wrap" open id="origWrap">
+      <summary>Tổng thi · Thơ dịch &amp; Chú giải gốc</summary>
+      <div class="orig-sheet">
+        <img id="resOrigImg" src="" alt="" loading="lazy">
+        <p class="orig-cap" id="resOrigCap">Bao gồm nguyên văn Tổng thi, Thơ dịch, Chú giải (Tự thân gia trạch, Cầu quan cầu tài, Hôn nhân, Lục giáp, Phong thủy) và Tổng đoán thời vận.</p>
+      </div>
+    </details>
   </section>
 
   <section class="panel">
@@ -204,6 +218,11 @@ function showFortune(idx, fromRitual) {
   document.getElementById('resMain').textContent = d[2];
   document.getElementById('resWork').textContent = d[3] || '';
   document.getElementById('resLove').textContent = d[4] || '';
+  const pad = String(idx + 1).padStart(2, '0');
+  const oimg = document.getElementById('resOrigImg');
+  oimg.src = 'xam-goc/que-' + pad + '.webp';
+  oimg.alt = 'Bản gốc Quẻ số ' + (idx + 1) + ' — ' + d[0];
+  document.getElementById('resOrigCap').textContent = 'Quẻ số ' + (idx + 1) + ' · ' + d[0] + ' (' + d[1] + ') — Tổng thi, Thơ dịch, Chú giải gốc & Tổng đoán thời vận.';
   const box = document.getElementById('resultBox');
   box.hidden = false;
   if (fromRitual) box.scrollIntoView({behavior:'smooth', block:'start'});

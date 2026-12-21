@@ -110,6 +110,8 @@ nav a:hover{color:var(--terra)}
 .msec p{margin:0;font-size:.88rem;line-height:1.58;color:#44392f}
 .mactions{display:flex;flex-wrap:wrap;gap:10px;padding-top:12px;border-top:1px solid #e2d8c3}
 
+
+
 /* Gender toggle (Nam / Nữ) */
 .g-toggle{display:inline-flex;align-items:center;gap:4px;margin-top:18px;padding:4px;border-radius:999px;background:rgba(255,248,232,.08);border:1px solid rgba(201,169,102,.45)}
 .g-btn{appearance:none;border:0;background:transparent;color:#d6c8b0;font:600 .8rem/1 Inter,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:9px 20px;border-radius:999px;cursor:pointer;transition:all .18s}
@@ -202,8 +204,9 @@ nav a:hover{color:var(--terra)}
     <div class="kicker">Bộ sưu tập cổ phục triều Nguyễn</div>
     <h2>Bạn là <em>bức nào?</em></h2>
     <p>Bấm trực tiếp vào một bức tranh để mở trọn phần luận giải khí chất, sự nghiệp và tình cảm.</p>
-    <div class="g-toggle" role="group" aria-label="Chọn bộ chân dung Nam hoặc Nữ">
-      <button type="button" class="g-btn active" id="gNam" onclick="setGender('nam')">Nam (25 bức)</button>
+    <div class="g-toggle" role="group" aria-label="Chọn bộ chân dung Nam và Nữ">
+      <button type="button" class="g-btn active" id="gAll" onclick="setGender('all')">Tất cả (50 bức)</button>
+      <button type="button" class="g-btn" id="gNam" onclick="setGender('nam')">Nam (25 bức)</button>
       <button type="button" class="g-btn" id="gNu" onclick="setGender('nu')">Nữ (25 bức)</button>
     </div>
   </div>
@@ -274,28 +277,50 @@ const ITEMS = [
   {s:"quy",n:"Quý",r:"Thái Y",c:"Bát Tự · Thủy Âm",q:"Cơn mưa nhỏ thấm sâu vào đất hơn một trận giông ồn ào rồi tạnh ngay.",str:"Mềm mỏng, thấu cảm, giàu trực giác và có năng lực xoa dịu căng thẳng rất tự nhiên.",weak:"Dễ giữ tâm tư riêng mà ít chia sẻ ra ngoài.",work:"Hợp tư vấn, chăm sóc khách hàng, đào tạo, nghiên cứu hành vi, chữa lành.",love:"Nhẹ nhàng, sâu sắc, cần sự lắng nghe chân thành và tin tưởng lẫn nhau.",link:"luan-giai.html"}
 ];
 
-const rows = [ITEMS.slice(0,9), ITEMS.slice(9,17), ITEMS.slice(17)];
 const mw = document.getElementById("marqueeWrap");
 const modal = document.getElementById("modal");
-let currentGender = (localStorage.getItem("tkd_gender") === "nu") ? "nu" : "nam";
+const savedG = localStorage.getItem("tkd_gender");
+let currentGender = (savedG === "nam" || savedG === "nu" || savedG === "all") ? savedG : "all";
 
 function imgSrcOf(slug, g){
-  return (g || currentGender) === "nu" ? `${slug}.jpg` : `portraits/${slug}.jpg`;
+  return g === "nu" ? `${slug}.jpg` : `portraits/${slug}.jpg`;
+}
+
+function buildTiles(mode){
+  if (mode === "nam") return ITEMS.map(it => ({it, g:"nam"}));
+  if (mode === "nu") return ITEMS.map(it => ({it, g:"nu"}));
+  // Trộn đều đủ 50 bức (25 Nam + 25 Nữ) xen kẽ nhau
+  const mixed = [];
+  ITEMS.forEach((it, i) => {
+    if (i % 2 === 0) {
+      mixed.push({it, g:"nam"});
+      mixed.push({it, g:"nu"});
+    } else {
+      mixed.push({it, g:"nu"});
+      mixed.push({it, g:"nam"});
+    }
+  });
+  return mixed;
 }
 
 function renderGallery(){
   mw.innerHTML = "";
+  const all = buildTiles(currentGender);
+  const perRow = Math.ceil(all.length / 3);
+  const rows = [all.slice(0, perRow), all.slice(perRow, perRow * 2), all.slice(perRow * 2)];
   rows.forEach((arr, idx) => {
     const row = document.createElement("div");
     row.className = "mrow" + (idx === 1 ? " rev" : "");
     const track = document.createElement("div");
     track.className = "mtrack";
-    [...arr, ...arr].forEach(it => {
+    [...arr, ...arr].forEach(entry => {
+      const {it, g} = entry;
+      const gLabel = g === "nu" ? "Nữ" : "Nam";
       const b = document.createElement("button");
       b.className = "tile";
-      b.title = it.n + " — " + it.r + " (" + (currentGender === "nu" ? "Nữ" : "Nam") + ", bấm để đọc luận giải)";
-      b.innerHTML = `<img src="${imgSrcOf(it.s)}" alt="${it.n}" loading="lazy">`;
-      b.onclick = () => openModal(it);
+      b.title = `${it.n} — ${it.r} (${gLabel}, bấm để đọc luận giải)`;
+      b.innerHTML = `<img src="${imgSrcOf(it.s, g)}" alt="${it.n} (${gLabel})" loading="lazy">`;
+      b.onclick = () => openModal(it, g);
       track.appendChild(b);
     });
     row.appendChild(track);
@@ -304,21 +329,24 @@ function renderGallery(){
 }
 
 function setGender(g){
-  currentGender = (g === "nu") ? "nu" : "nam";
+  currentGender = (g === "nam" || g === "nu") ? g : "all";
   try { localStorage.setItem("tkd_gender", currentGender); } catch(e){}
+  const bAll = document.getElementById("gAll");
   const bNam = document.getElementById("gNam");
   const bNu = document.getElementById("gNu");
+  if (bAll) bAll.classList.toggle("active", currentGender === "all");
   if (bNam) bNam.classList.toggle("active", currentGender === "nam");
   if (bNu) bNu.classList.toggle("active", currentGender === "nu");
   const bookImg = document.querySelector(".page-l img");
-  if (bookImg) bookImg.src = imgSrcOf("tan");
+  if (bookImg) bookImg.src = imgSrcOf("tan", currentGender === "nu" ? "nu" : "nam");
   renderGallery();
 }
 
-function openModal(it){
-  document.getElementById("mimg").src = imgSrcOf(it.s);
+function openModal(it, g){
+  const useG = g || (currentGender === "nu" ? "nu" : "nam");
+  document.getElementById("mimg").src = imgSrcOf(it.s, useG);
   document.getElementById("mimg").alt = it.n;
-  document.getElementById("mtag").textContent = it.c + (currentGender === "nu" ? " · Nữ" : " · Nam");
+  document.getElementById("mtag").textContent = it.c + (useG === "nu" ? " · Nữ" : " · Nam");
   document.getElementById("mname").textContent = it.n;
   document.getElementById("mrole").textContent = it.r;
   document.getElementById("mquote").textContent = "“" + it.q + "”";
