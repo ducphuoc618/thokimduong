@@ -194,6 +194,91 @@ header{position:sticky;top:0;z-index:40;background:rgba(242,237,224,.94);backdro
 #mMeaning em{color:#7c5d2f}
 #mMeaning p{margin:0 0 10px}
 #mMeaning p:last-child{margin-bottom:0}
+
+/* TKD v2 Deep Reading Blocks */
+#mMeaning .tkd-verdict,#mMeaning .tkd-deep,#mMeaning .tkd-warn{padding:12px 14px;border-radius:3px;margin:0 0 12px;line-height:1.68;font-size:.94rem}
+#mMeaning .tkd-verdict{background:#fbf1ec;border-left:3px solid #913524;color:#2c241d}
+#mMeaning .tkd-verdict p{margin:4px 0 0;font-weight:500}
+#mMeaning .tkd-deep{background:#faf7f0;border:1px solid #dfd6c2;color:#3a3027}
+#mMeaning .tkd-deep p{margin:6px 0 0}
+#mMeaning .tkd-deep p:first-of-type{margin-top:4px}
+#mMeaning .tkd-warn{background:#f6efe0;border-left:3px solid #8a7347;color:#3c2f23;margin-bottom:0}
+#mMeaning .tkd-warn p{margin:4px 0 0}
+#mMeaning .tkd-lbl{display:block;font-size:.69rem;letter-spacing:.13em;font-weight:700;text-transform:uppercase;color:#913524;margin-bottom:2px}
+#mMeaning .tkd-warn .tkd-lbl{color:#7a602e}
+#mMeaning .tkd-deep .tkd-lbl{color:#6f5b3e}
+
+/* === V3 HERITAGE ANATOMY, TU HOA, 8-YEAR MATRIX & 12-MONTH CHART === */
+.tkd-hook{font-style:italic;font-size:15px;color:#5a4636;line-height:1.55;margin-bottom:12px;padding:2px 0 6px;border-bottom:1px dashed rgba(138,115,71,.35)}
+.tkd-verdict,.tkd-deep,.tkd-twist,.tkd-warn,.tkd-one{margin-bottom:10px;padding:10px 13px;border-radius:6px;line-height:1.62;font-size:14px}
+.tkd-verdict{background:#f7efe8;border-left:3px solid #913524;color:#2c241d}
+.tkd-deep{background:#faf7f0;border-left:3px solid #8a7347;color:#2c241d}
+.tkd-twist{background:#f2eee1;border-left:3px solid #6b5b45;color:#2c241d}
+.tkd-warn{background:#fbf1ef;border-left:3px solid #b04a38;color:#3a2420}
+.tkd-one{background:#30261e;color:#f3efe2;border-left:3px solid #c5a365}
+.tkd-one .tkd-lbl{color:#e0c389}
+.tkd-lbl{display:block;font-size:10px;letter-spacing:.12em;font-weight:700;color:#913524;margin-bottom:4px;text-transform:uppercase}
+
+.tkd-anatomy{background:#faf7f0;border:1px solid rgba(138,115,71,.32);border-radius:8px;padding:12px 14px;margin-bottom:12px}
+.tkd-an-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.tkd-an-k{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#8a7347;margin-bottom:3px}
+.tkd-an-main{font-family:Georgia,'Times New Roman',serif;font-size:16px;font-weight:700;color:#2c241d}
+.tkd-an-dv{font-family:inherit;font-size:12px;font-weight:400;color:#6e5e4e}
+.tkd-an-score{text-align:right;min-width:74px}
+.tkd-an-num{font-size:20px;font-weight:700;line-height:1}
+.tkd-an-num span{font-size:11px;font-weight:400;opacity:.7;margin-left:1px}
+.tkd-an-lbl{font-size:10px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;margin-top:2px}
+.tkd-an-bar{height:6px;background:#e6dfd0;border-radius:4px;overflow:hidden;margin:9px 0 8px}
+.tkd-an-fill{height:100%;border-radius:4px}
+.tkd-sc-hi{color:#2f6a4f}.tkd-an-fill.tkd-sc-hi{background:#2f6a4f}
+.tkd-sc-good{color:#5e7a34}.tkd-an-fill.tkd-sc-good{background:#5e7a34}
+.tkd-sc-mid{color:#8a7347}.tkd-an-fill.tkd-sc-mid{background:#8a7347}
+.tkd-sc-warn{color:#b06824}.tkd-an-fill.tkd-sc-warn{background:#b06824}
+.tkd-sc-low{color:#913524}.tkd-an-fill.tkd-sc-low{background:#913524}
+.tkd-an-chips{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:6px}
+.tkd-chip{font-size:11px;padding:2px 8px;border-radius:999px;font-weight:600;border:1px solid transparent}
+.tkd-chip-cat{background:#eaf2ec;color:#2f6a4f;border-color:rgba(47,106,79,.2)}
+.tkd-chip-sat{background:#f7e9e6;color:#913524;border-color:rgba(145,53,36,.22)}
+.tkd-chip-mid{background:#eee9db;color:#5a4d3f;border-color:rgba(138,115,71,.22)}
+.tkd-chip-tt{background:#30261e;color:#f3efe2}
+.tkd-chip-th{background:#f5ebd6;color:#7a4f13;border-color:rgba(138,90,24,.3)}
+.tkd-an-meta{font-size:11.5px;color:#6e5e4e}
+
+.tkd-tuhoa-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:12px}
+@media(max-width:560px){.tkd-tuhoa-grid{grid-template-columns:1fr}}
+.tkd-th-card{background:#faf7f0;border:1px solid rgba(138,115,71,.28);border-top:3px solid #8a7347;border-radius:6px;padding:9px 11px}
+.tkd-th-tag{font-size:12px;font-weight:700;margin-bottom:2px}
+.tkd-th-loc{font-size:12px;color:#2c241d;margin-bottom:2px}
+.tkd-th-role{font-size:11px;color:#6e5e4e}
+
+.tkd-sub-head{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#8a7347;margin-bottom:6px}
+.tkd-matrix-wrap{background:#faf7f0;border:1px solid rgba(138,115,71,.28);border-radius:8px;padding:10px 12px;margin-bottom:12px;overflow-x:auto}
+.tkd-matrix{width:100%;border-collapse:collapse;font-size:12px}
+.tkd-matrix th,.tkd-matrix td{padding:6px 8px;border-bottom:1px solid rgba(138,115,71,.18);text-align:center}
+.tkd-matrix th:first-child,.tkd-matrix td:first-child{text-align:left}
+.tkd-matrix th{font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:#6e5e4e;background:#f3efe2}
+.tkd-matrix td span:not(.tkd-sig){font-size:10.5px;color:#7a6a58}
+.tkd-matrix tr.is-now{background:#f7efe8;font-weight:700}
+.tkd-sig{display:inline-block;padding:2px 8px;border-radius:999px;font-size:10.5px;font-weight:700}
+.sig-hi{background:#2f6a4f;color:#fff}
+.sig-good{background:#e4efe5;color:#2f6a4f}
+.sig-mid{background:#eee9db;color:#5a4d3f}
+.sig-warn{background:#f7e9d7;color:#995516}
+.sig-low{background:#f7e2de;color:#913524}
+
+.tkd-months-wrap{background:#faf7f0;border:1px solid rgba(138,115,71,.28);border-radius:8px;padding:10px 12px;margin-bottom:12px}
+.tkd-months{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;align-items:end;padding-top:4px}
+@media(max-width:560px){.tkd-months{grid-template-columns:repeat(6,minmax(0,1fr));gap:8px 4px}}
+.tkd-m-col{display:flex;flex-direction:column;align-items:center}
+.tkd-m-val{font-size:10px;font-weight:700;margin-bottom:3px}
+.tkd-m-val.pos{color:#2f6a4f}.tkd-m-val.neg{color:#913524}
+.tkd-m-track{width:100%;height:48px;display:flex;align-items:flex-end;justify-content:center;background:#f0ebe0;border-radius:4px;padding:2px}
+.tkd-m-bar{width:70%;border-radius:3px}
+.tkd-m-bar.pos{background:#2f6a4f}.tkd-m-bar.neg{background:#913524}
+.tkd-m-lbl{font-size:10px;font-weight:700;color:#2c241d;margin-top:3px}
+.tkd-m-chi{font-size:9px;color:#7a6a58}
+.tkd-m-legend{font-size:11.5px;color:#5a4d3f;margin-top:8px;padding-top:6px;border-top:1px dashed rgba(138,115,71,.25)}
+
 </style>
 <link rel="stylesheet" href="tkd-footer.css">
 </head>
@@ -379,6 +464,7 @@ header{position:sticky;top:0;z-index:40;background:rgba(242,237,224,.94);backdro
   <div class="mbox">
     <div class="k" id="mPart"></div>
     <h3 id="mTitle"></h3>
+    <div id="mVisual"></div>
     <div class="mblock"><b>Căn cứ trên lá số</b><span id="mBasis"></span></div>
     <div class="mblock"><b>Diễn giải đời thường</b><span id="mMeaning"></span></div>
     <div class="mblock"><b>Gợi ý hành động</b><span id="mAction"></span></div>
@@ -386,7 +472,7 @@ header{position:sticky;top:0;z-index:40;background:rgba(242,237,224,.94);backdro
   </div>
 </div>
 
-<script src="tkd-engine-23.js"></script>
+<script src="tkd-engine-23.js?v=3"></script>
 <script>
 const PORTRAITS = {"tu-vi": "portraits/tu-vi.jpg", "thien-phu": "portraits/thien-phu.jpg", "thien-co": "portraits/thien-co.jpg", "thai-duong": "portraits/thai-duong.jpg", "vu-khuc": "portraits/vu-khuc.jpg", "liem-trinh": "portraits/liem-trinh.jpg", "thien-dong": "portraits/thien-dong.jpg", "thai-am": "portraits/thai-am.jpg", "tham-lang": "portraits/tham-lang.jpg", "cu-mon": "portraits/cu-mon.jpg", "thien-tuong": "portraits/thien-tuong.jpg", "thien-luong": "portraits/thien-luong.jpg", "that-sat": "portraits/that-sat.jpg", "pha-quan": "portraits/pha-quan.jpg", "vo-chinh-dieu": "portraits/vo-chinh-dieu.jpg", "giap": "portraits/giap.jpg", "dinh": "portraits/dinh.jpg", "tan": "portraits/tan.jpg"};
 const CHI = ['Tý','Sửu','Dần','Mão','Thìn','Tỵ','Ngọ','Mùi','Thân','Dậu','Tuất','Hợi'];
@@ -706,13 +792,15 @@ function openTopic(num){
   document.getElementById('mBasis').textContent = r
     ? `${t[4]} · Lá số ${r.name} (${r.canChiYear}, ${r.napAm}, ${r.cucName} · Chính tinh Mệnh: ${r.mainStarName} ${r.mainStarBright})`
     : `${t[4]} (Lá số ${state.name} · ${state.mainStar})`;
+  const mVisual = document.getElementById('mVisual');
+  if(mVisual) mVisual.innerHTML = (sec && sec.visual) ? sec.visual : '';
   const mMeaning = document.getElementById('mMeaning');
   if(sec && sec.body){
     mMeaning.innerHTML = sec.body;
   } else {
     mMeaning.textContent = t[5];
   }
-  document.getElementById('mAction').textContent = t[6];
+  document.getElementById('mAction').textContent = (sec && sec.action) ? sec.action : t[6];
   document.getElementById('topicModal').classList.add('open');
 }
 document.getElementById('topicModal').addEventListener('click',e=>{if(e.target.id==='topicModal')e.currentTarget.classList.remove('open');});

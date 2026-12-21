@@ -407,6 +407,316 @@
     };
   }
 
+  /* ==================== V3 ENGINE: PHỤ TINH, TUẦN/TRIỆT, TRƯỜNG SINH, ĐIỂM CUNG, MA TRẬN 8 NĂM, 12 THÁNG ==================== */
+  const CAT_TINH = ['Tả Phù','Hữu Bật','Văn Xương','Văn Khúc','Thiên Khôi','Thiên Việt','Lộc Tồn','Thiên Mã','Hồng Loan','Thiên Hỷ','Đào Hoa'];
+  const SAT_TINH = ['Kình Dương','Đà La','Hỏa Tinh','Linh Tinh','Địa Không','Địa Kiếp','Thiên Hình','Thiên Riêu','Cô Thần','Quả Tú'];
+
+  const STAR_BLADE = {
+    'Tử Vi': {
+      edge: 'làm chủ cuộc chơi và giữ trục định hướng cho cả tập thể',
+      trap: 'tự gánh hết việc rồi bực vì người khác không đạt chuẩn của mình',
+      money: 'uy tín điều phối, quản trị nguồn lực và vị thế trung tâm',
+      work: 'quản lý tổng hợp, điều hành, xây dựng thương hiệu, cố vấn chiến lược',
+      love: 'bạn cần người tôn trọng tự trọng và hiểu gánh nặng bạn mang, không cần người chỉ biết khen'
+    },
+    'Thiên Cơ': {
+      edge: 'nhìn trước 2–3 bước, xoay bài nhanh và giải mã vấn đề bằng đầu óc',
+      trap: 'nghĩ quá nhiều đến mức tự làm lỡ thời cơ ngay trước mắt',
+      money: 'chất xám, tư duy hệ thống, tối ưu quy trình và phân tích',
+      work: 'chiến lược, marketing, sản phẩm, công nghệ, tư vấn, vận hành',
+      love: 'bạn dễ yêu bằng sự đồng điệu trí tuệ và dễ chán khi nói chuyện không tới tầng sâu'
+    },
+    'Thái Dương': {
+      edge: 'lan tỏa, mở cửa quan hệ và tạo động lực cho người xung quanh',
+      trap: 'lo cho thiên hạ quá sớm trong khi nguồn lực riêng của mình chưa kịp tích',
+      money: 'tầm ảnh hưởng, truyền thông, bán hàng bằng uy tín và đối ngoại',
+      work: 'truyền thông, lãnh đạo nhóm, giáo dục, thương mại, đối ngoại',
+      love: 'bạn rộng rãi khi thương nhưng rất dễ tự ái khi công sức không được ghi nhận'
+    },
+    'Vũ Khúc': {
+      edge: 'quyết đoán, nói ít làm thật, trọng số liệu và kết quả cầm tay',
+      trap: 'cứng quá ở chuyện tình cảm, dễ biến sự chăm lo thành áp lực chuẩn mực',
+      money: 'năng lực tạo dòng tiền trực tiếp, quản trị tài chính và kỷ luật vốn',
+      work: 'tài chính, kinh doanh, thương mại, kỹ thuật chuẩn xác, điều hành doanh thu',
+      love: 'bạn thương bằng hành động và trách nhiệm cụ thể chứ không giỏi nói lời hoa mỹ'
+    },
+    'Thiên Đồng': {
+      edge: 'dễ thích nghi, giàu cảm nhận và khéo làm dịu bầu không khí căng thẳng',
+      trap: 'trì hoãn quyết định khó, dễ chiều theo cảm xúc nhất thời',
+      money: 'dịch vụ trải nghiệm, cộng đồng, sáng tạo và khả năng xoay chuyển linh hoạt',
+      work: 'dịch vụ, nội dung, trải nghiệm khách hàng, nghệ thuật, nhân sự',
+      love: 'bạn cần cảm giác an toàn và dịu dàng; càng bị thúc ép bạn càng thu mình'
+    },
+    'Liêm Trinh': {
+      edge: 'tự trọng cao, nguyên tắc sắc và chịu áp lực tốt khi đã chọn đúng mục tiêu',
+      trap: 'dồn nén cảm xúc đến mức bùng nổ một lần làm gãy luôn quan hệ',
+      money: 'kỷ luật nghề nghiệp, kiểm soát rủi ro, quản lý đội ngũ và chuẩn mực chất lượng',
+      work: 'pháp chế, quản trị, kiểm soát chất lượng, kinh doanh có kỷ luật, nghệ thuật cá tính',
+      love: 'bạn yêu sâu và nhớ lâu; ranh giới bị bước qua là bạn rút lại lòng tin rất dứt khoát'
+    },
+    'Thiên Phủ': {
+      edge: 'giữ nền chắc, biết tích lũy, nhìn rủi ro tốt và ít khi đánh bạc liều',
+      trap: 'giữ an toàn quá kỹ khiến mình bỏ qua những khúc bứt tốc đáng giá',
+      money: 'quản lý tài sản, giữ tiền, tích sản và nguồn thu ổn định dài hạn',
+      work: 'quản trị tài sản, vận hành, tài chính, bất động sản, hậu cần, thương hiệu bền',
+      love: 'bạn là chỗ dựa vững chãi nhưng thường ít nói ra phần bất an của chính mình'
+    },
+    'Thái Âm': {
+      edge: 'tinh tế, nhớ chi tiết, giỏi nuôi dưỡng và nhạy bén với giá trị ngầm',
+      trap: 'giữ chuyện trong lòng quá lâu rồi tự suy diễn thành vết thương lớn',
+      money: 'tích lũy âm thầm, tài sản nền, dịch vụ tinh tế và trực giác thị trường',
+      work: 'thiết kế, tài chính cá nhân, bất động sản, nội dung tinh tế, chăm sóc khách hàng',
+      love: 'bạn cần người tinh ý đọc được khoảng lặng; càng thô ráp bạn càng khép cửa'
+    },
+    'Tham Lang': {
+      edge: 'đa tài, nhạy xu hướng, khéo giao tiếp và giỏi biến đam mê thành sức hút',
+      trap: 'ôm quá nhiều hướng cùng lúc nên dễ tản lực, có khởi đầu rực mà khó chốt sâu',
+      money: 'quan hệ, xu hướng mới, kinh doanh linh hoạt và năng lực bán hàng tự nhiên',
+      work: 'sáng tạo, marketing, bán hàng, giải trí, thương mại, mở thị trường mới',
+      love: 'bạn dễ thu hút nhưng chỉ thực sự ở lại với người vừa có chiều sâu vừa cho bạn khoảng thở'
+    },
+    'Cự Môn': {
+      edge: 'soi bản chất sắc bén, phản biện trúng điểm mù và thuyết phục bằng lập luận',
+      trap: 'nói đúng nhưng nói sắc quá khiến người nghe phòng thủ thay vì tiếp thu',
+      money: 'ngôn từ, đàm phán, phân tích, nghiên cứu và xử lý ca khó',
+      work: 'truyền thông, tư vấn, luật, bán hàng tư vấn, đào tạo, phân tích dữ liệu',
+      love: 'bạn sợ bị hiểu lầm nhưng đôi khi chính lời nói lạnh khi giận lại đẩy người thương ra xa'
+    },
+    'Thiên Tướng': {
+      edge: 'đáng tin, công tâm, giữ chữ tín và giỏi kết nối giữa các bên đối lập',
+      trap: 'dễ mềm lòng gánh hộ việc không thuộc trách nhiệm của mình',
+      money: 'quan hệ đối tác, uy tín lâu năm và vai trò điều phối tin cậy',
+      work: 'đối tác, nhân sự, quản lý dự án, dịch vụ cao cấp, trợ lý chiến lược',
+      love: 'bạn chu toàn và thích chăm sóc, nhưng cần ranh giới rõ để không thấy mình cho đi một chiều'
+    },
+    'Thiên Lương': {
+      edge: 'giữ nguyên tắc, sống có nghĩa, giỏi dạy dỗ và bình tĩnh giữa khủng hoảng',
+      trap: 'hay đứng vai người bảo bọc nên dễ thấy cô đơn khi không ai hiểu phần mệt của mình',
+      money: 'uy tín chuyên môn, kinh nghiệm tích lũy và nguồn thu bền theo tuổi nghề',
+      work: 'đào tạo, cố vấn, y tế, quản lý chất lượng, dịch vụ tin cậy, cộng đồng',
+      love: 'bạn thương theo kiểu lo xa và che chở; cần học cách chia sẻ phần yếu mềm của chính mình'
+    },
+    'Thất Sát': {
+      edge: 'bản lĩnh, dám dấn thân, cắt bỏ dứt khoát và cực mạnh trong tình huống khó',
+      trap: 'độc lập quá mức thành tự cô lập, dễ đốt sức nhanh khi thiếu nhịp nghỉ',
+      money: 'bứt phá ở thị trường khó, tự gây dựng và thắng bằng tốc độ hành động',
+      work: 'mở mới, kinh doanh thực chiến, lãnh đạo tuyến đầu, vận hành áp lực cao',
+      love: 'bạn không hợp kiểu yêu dây dưa; rõ ràng, thẳng thắn và tôn trọng không gian mới đi xa được'
+    },
+    'Phá Quân': {
+      edge: 'tư duy phá cũ dựng mới, gan lì và không ngại xông vào vùng chưa ai làm',
+      trap: 'dễ phá nhịp khi mọi thứ đang ổn định chỉ vì thấy chán hoặc muốn làm lại từ đầu',
+      money: 'cải tổ, dự án đột phá, đi trước xu hướng và chu kỳ biến động',
+      work: 'khởi nghiệp, đổi mới sản phẩm, sáng tạo, tái cấu trúc, kinh doanh mới',
+      love: 'bạn yêu mãnh liệt nhưng ghét gò bó; cần người hiểu nhịp tiến – lùi khác thường của bạn'
+    },
+    'Vô Chính Diệu': {
+      edge: 'linh hoạt, hấp thu tinh hoa từ đối cung và biến hình rất giỏi theo môi trường',
+      trap: 'chưa đứng vững bản sắc riêng thì dễ bị môi trường và người xung quanh kéo lệch hướng',
+      money: 'mượn lực đúng người, đúng nền tảng và làm tốt trong hệ sinh thái có sẵn',
+      work: 'phối hợp chiến lược, đa ngành, điều phối, làm trong môi trường chất lượng cao',
+      love: 'bạn phản chiếu rất rõ người đi cạnh; chọn đúng bạn đời là đổi cả nhịp sống'
+    }
+  };
+
+  const TU_HOA_MEANING = {
+    'Hóa Lộc': { label: 'Lộc', role: 'Cửa mở cơ hội & duyên thuận', color: '#2f6a4f' },
+    'Hóa Quyền': { label: 'Quyền', role: 'Nơi muốn nắm lái & khẳng định vị thế', color: '#8a5a18' },
+    'Hóa Khoa': { label: 'Khoa', role: 'Uy tín, quý nhân & nút giải cứu', color: '#3b5c82' },
+    'Hóa Kỵ': { label: 'Kỵ', role: 'Nút thắt day dứt & điểm dễ vấp', color: '#913524' }
+  };
+
+  const TRUONG_SINH_NAMES = ['Trường Sinh','Mộc Dục','Quan Đới','Lâm Quan','Đế Vượng','Suy','Bệnh','Tử','Mộ','Tuyệt','Thai','Dưỡng'];
+
+  function addAux(aux, idx, star) {
+    const i = ((idx % 12) + 12) % 12;
+    if (!aux[i].includes(star)) aux[i].push(star);
+  }
+
+  function placeSecondaryStars(canYear, chiYear, lunarMonth, hourChi, isThuan, cucVal) {
+    const aux = Array.from({ length: 12 }, () => []);
+
+    // Tả Phù (từ Thìn = 4 thuận theo tháng), Hữu Bật (từ Tuất = 10 nghịch theo tháng)
+    addAux(aux, 4 + (lunarMonth - 1), 'Tả Phù');
+    addAux(aux, 10 - (lunarMonth - 1), 'Hữu Bật');
+
+    // Văn Xương (từ Tuất = 10 nghịch theo giờ), Văn Khúc (từ Thìn = 4 thuận theo giờ)
+    addAux(aux, 10 - hourChi, 'Văn Xương');
+    addAux(aux, 4 + hourChi, 'Văn Khúc');
+
+    // Thiên Khôi & Thiên Việt theo Can năm (0:Giáp..9:Quý)
+    // Lưu ý: CAN trong file gốc bắt đầu từ Canh=0 -> chuyển về Giáp=0
+    const canGiap = canYear;
+    const KHOI_MAP = [1, 0, 11, 11, 1, 0, 1, 6, 3, 3]; // Sửu, Tý, Hợi, Hợi, Sửu, Tý, Sửu, Ngọ, Mão, Mão
+    const VIET_MAP = [7, 8, 9, 9, 7, 8, 7, 2, 5, 5];   // Mùi, Thân, Dậu, Dậu, Mùi, Thân, Mùi, Dần, Tỵ, Tỵ
+    addAux(aux, KHOI_MAP[canGiap], 'Thiên Khôi');
+    addAux(aux, VIET_MAP[canGiap], 'Thiên Việt');
+
+    // Lộc Tồn, Kình Dương, Đà La theo Can năm (Giáp=0..Quý=9)
+    const LOC_MAP = [2, 3, 5, 6, 5, 6, 8, 9, 11, 0]; // Dần, Mão, Tỵ, Ngọ, Tỵ, Ngọ, Thân, Dậu, Hợi, Tý
+    const locIdx = LOC_MAP[canGiap];
+    addAux(aux, locIdx, 'Lộc Tồn');
+    addAux(aux, locIdx + 1, 'Kình Dương');
+    addAux(aux, locIdx - 1, 'Đà La');
+
+    // Địa Không (từ Hợi = 11 nghịch theo giờ), Địa Kiếp (từ Hợi = 11 thuận theo giờ)
+    addAux(aux, 11 - hourChi, 'Địa Không');
+    addAux(aux, 11 + hourChi, 'Địa Kiếp');
+
+    // Hỏa Tinh & Linh Tinh theo Chi năm tam hợp + giờ sinh (Nam Phái)
+    // CHI gốc: Tý=0, Sửu=1, Dần=2, Mão=3, Thìn=4, Tỵ=5, Ngọ=6, Mùi=7, Thân=8, Dậu=9, Tuất=10, Hợi=11
+    let hoaBase = 2, linhBase = 3;
+    if ([2, 6, 10].includes(chiYear)) { hoaBase = 1; linhBase = 3; }       // Dần Ngọ Tuất: Sửu, Mão
+    else if ([8, 0, 4].includes(chiYear)) { hoaBase = 2; linhBase = 10; }  // Thân Tý Thìn: Dần, Tuất
+    else if ([5, 9, 1].includes(chiYear)) { hoaBase = 3; linhBase = 10; }  // Tỵ Dậu Sửu: Mão, Tuất
+    else { hoaBase = 9; linhBase = 10; }                                   // Hợi Mão Mùi: Dậu, Tuất
+    addAux(aux, hoaBase + (isThuan ? hourChi : -hourChi), 'Hỏa Tinh');
+    addAux(aux, linhBase + (isThuan ? -hourChi : hourChi), 'Linh Tinh');
+
+    // Thiên Mã, Đào Hoa theo Chi năm tam hợp
+    let maIdx = 2, daoHoaIdx = 9;
+    if ([2, 6, 10].includes(chiYear)) { maIdx = 8; daoHoaIdx = 3; }        // Dần Ngọ Tuất -> Mã Thân, Đào Mão
+    else if ([8, 0, 4].includes(chiYear)) { maIdx = 2; daoHoaIdx = 9; }    // Thân Tý Thìn -> Mã Dần, Đào Dậu
+    else if ([5, 9, 1].includes(chiYear)) { maIdx = 11; daoHoaIdx = 6; }   // Tỵ Dậu Sửu -> Mã Hợi, Đào Ngọ
+    else { maIdx = 5; daoHoaIdx = 0; }                                     // Hợi Mão Mùi -> Mã Tỵ, Đào Tý
+    addAux(aux, maIdx, 'Thiên Mã');
+    addAux(aux, daoHoaIdx, 'Đào Hoa');
+
+    // Hồng Loan (từ Mão = 3 nghịch theo Chi năm), Thiên Hỷ đối cung Hồng Loan
+    const hongIdx = (3 - chiYear + 12) % 12;
+    addAux(aux, hongIdx, 'Hồng Loan');
+    addAux(aux, hongIdx + 6, 'Thiên Hỷ');
+
+    // Cô Thần, Quả Tú theo mùa Chi năm
+    if ([11, 0, 1].includes(chiYear)) { addAux(aux, 2, 'Cô Thần'); addAux(aux, 10, 'Quả Tú'); }
+    else if ([2, 3, 4].includes(chiYear)) { addAux(aux, 5, 'Cô Thần'); addAux(aux, 1, 'Quả Tú'); }
+    else if ([5, 6, 7].includes(chiYear)) { addAux(aux, 8, 'Cô Thần'); addAux(aux, 4, 'Quả Tú'); }
+    else { addAux(aux, 11, 'Cô Thần'); addAux(aux, 7, 'Quả Tú'); }
+
+    // Thiên Hình (từ Dậu = 9 thuận theo tháng), Thiên Riêu (từ Sửu = 1 thuận theo tháng)
+    addAux(aux, 9 + (lunarMonth - 1), 'Thiên Hình');
+    addAux(aux, 1 + (lunarMonth - 1), 'Thiên Riêu');
+
+    // Tuần Trung Không Vong: dựa vào đầu tuần Giáp của Can/Chi năm
+    const startChiOfTuan = (chiYear - canGiap + 12) % 12;
+    const tuanPair = [(startChiOfTuan + 10) % 12, (startChiOfTuan + 11) % 12];
+
+    // Triệt Lộ Không Vong theo Can năm (Giáp=0..Quý=9)
+    const TRIET_MAP = [[8,9],[6,7],[4,5],[2,3],[0,1],[8,9],[6,7],[4,5],[2,3],[0,1]];
+    const trietPair = TRIET_MAP[canGiap];
+
+    // Vòng Trường Sinh theo Cục (Thủy 2/Thổ 5 -> Thân=8; Mộc 3 -> Hợi=11; Kim 4 -> Tỵ=5; Hỏa 6 -> Dần=2)
+    let tsStart = 8;
+    if (cucVal === 3) tsStart = 11;
+    else if (cucVal === 4) tsStart = 5;
+    else if (cucVal === 6) tsStart = 2;
+    const truongSinh = {};
+    for (let i = 0; i < 12; i++) {
+      const idx = (tsStart + (isThuan ? i : -i) + 24) % 12;
+      truongSinh[idx] = TRUONG_SINH_NAMES[i];
+    }
+
+    return { aux, tuanPair, trietPair, truongSinh, locIdx, maIdx };
+  }
+
+  function scoreLabel(s) {
+    if (s >= 78) return { text: 'Đắc lực', cls: 'tkd-sc-hi' };
+    if (s >= 64) return { text: 'Thuận thế', cls: 'tkd-sc-good' };
+    if (s >= 48) return { text: 'Cân bằng', cls: 'tkd-sc-mid' };
+    if (s >= 35) return { text: 'Cần giữ', cls: 'tkd-sc-warn' };
+    return { text: 'Sóng gió', cls: 'tkd-sc-low' };
+  }
+
+  function esc(str) {
+    return String(str || '').replace(/[&<>"]/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;' }[c]));
+  }
+
+  function buildAnatomyCard(p, tagLabel) {
+    const sl = scoreLabel(p.score);
+    const auxHtml = p.aux.length
+      ? p.aux.slice(0, 6).map(s => {
+          const isSat = SAT_TINH.includes(s);
+          const isCat = CAT_TINH.includes(s);
+          const cls = isSat ? 'tkd-chip-sat' : (isCat ? 'tkd-chip-cat' : 'tkd-chip-mid');
+          return `<span class="tkd-chip ${cls}">${esc(s)}</span>`;
+        }).join('')
+      : '<span class="tkd-chip tkd-chip-mid">Ít phụ tinh trọng yếu</span>';
+    const ttHtml = p.ttBadges.map(b => `<span class="tkd-chip tkd-chip-tt">${esc(b)}</span>`).join('');
+    const thHtml = p.thBadges.map(b => `<span class="tkd-chip tkd-chip-th">${esc(b)}</span>`).join('');
+
+    return `<div class="tkd-anatomy">
+      <div class="tkd-an-top">
+        <div>
+          <div class="tkd-an-k">${esc(tagLabel || ('Cung ' + p.name))} · ${esc(p.chi)} (${esc(p.hanh)}) · Vòng Trường Sinh: <b>${esc(p.truongSinh)}</b></div>
+          <div class="tkd-an-main">${esc(p.desc.names)} <span class="tkd-an-dv">· Đại vận ${p.dvStart}–${p.dvEnd} tuổi</span></div>
+        </div>
+        <div class="tkd-an-score ${sl.cls}">
+          <div class="tkd-an-num">${p.score}<span>/100</span></div>
+          <div class="tkd-an-lbl">${sl.text}</div>
+        </div>
+      </div>
+      <div class="tkd-an-bar"><div class="tkd-an-fill ${sl.cls}" style="width:${p.score}%"></div></div>
+      <div class="tkd-an-chips">${ttHtml}${thHtml}${auxHtml}</div>
+      <div class="tkd-an-meta">Cát tinh: <b>${p.catCount}</b> · Sát/Ám tinh: <b>${p.satCount}</b>${p.ttBadges.length ? ' · Có <b>' + esc(p.ttBadges.join('/')) + '</b> chặn/đảo lực cung' : ''}</div>
+    </div>`;
+  }
+
+  function buildFiveBeats({ hook, deep, twist, verdict, warn, one }) {
+    return `<div class="tkd-hook">“${hook}”</div>
+<div class="tkd-verdict"><span class="tkd-lbl">PHÁN ĐỊNH THẲNG</span>${verdict}</div>
+<div class="tkd-deep"><span class="tkd-lbl">GIẢI PHẪU TRÊN LÁ SỐ</span>${deep}</div>
+<div class="tkd-twist"><span class="tkd-lbl">CÚ XOAY ÍT AI THẤY</span>${twist}</div>
+<div class="tkd-warn"><span class="tkd-lbl">ĐIỂM CẦN CẢNH GIÁC</span>${warn}</div>
+<div class="tkd-one"><span class="tkd-lbl">GÓI TRONG MỘT CÂU</span>${one}</div>`;
+  }
+
+  function buildTuHoaStrip(thItems) {
+    return `<div class="tkd-tuhoa-grid">${thItems.map(it => `
+      <div class="tkd-th-card" style="border-top-color:${it.color}">
+        <div class="tkd-th-tag" style="color:${it.color}">${esc(it.hua)} · ${esc(it.star)}</div>
+        <div class="tkd-th-loc">Tại <b>${esc(it.cung)}</b> (${esc(it.chi)})${it.bright ? ' · ' + esc(it.bright) : ''}</div>
+        <div class="tkd-th-role">${esc(it.role)}</div>
+      </div>`).join('')}</div>`;
+  }
+
+  function buildYearMatrix(rows, activeYear) {
+    return `<div class="tkd-matrix-wrap">
+      <div class="tkd-sub-head">Ma trận tín hiệu 8 năm (Hôn sự · Nhà đất · Sự nghiệp)</div>
+      <table class="tkd-matrix">
+        <thead><tr><th>Năm</th><th>Hôn sự</th><th>Nhà đất</th><th>Sự nghiệp</th></tr></thead>
+        <tbody>${rows.map(r => `<tr class="${r.year === activeYear ? 'is-now' : ''}">
+          <td><b>${r.year}</b><br><span>${esc(r.canChi)}</span></td>
+          <td><span class="tkd-sig ${r.love.cls}">${r.love.label}</span></td>
+          <td><span class="tkd-sig ${r.home.cls}">${r.home.label}</span></td>
+          <td><span class="tkd-sig ${r.work.cls}">${r.work.label}</span></td>
+        </tr>`).join('')}</tbody>
+      </table>
+    </div>`;
+  }
+
+  function buildMonthChart(months, targetYear) {
+    const pos = months.filter(m => m.net > 0).sort((a,b) => b.net - a.net).slice(0, 3).map(m => 'T' + m.m);
+    const neg = months.filter(m => m.net < 0).sort((a,b) => a.net - b.net).slice(0, 2).map(m => 'T' + m.m);
+    return `<div class="tkd-months-wrap">
+      <div class="tkd-sub-head">Nhịp ròng 12 tháng Âm lịch năm ${targetYear} (theo Nguyệt Hạn &amp; Lưu Tứ Hóa)</div>
+      <div class="tkd-months">
+        ${months.map(m => {
+          const h = Math.max(8, Math.round((Math.abs(m.net) / 6) * 44));
+          const isPos = m.net >= 0;
+          return `<div class="tkd-m-col" title="Tháng ${m.m} Âm · Cung ${m.cungName} (${m.chi}) · Điểm ròng ${m.net > 0 ? '+' + m.net : m.net}">
+            <div class="tkd-m-val ${isPos ? 'pos' : 'neg'}">${m.net > 0 ? '+' + m.net : m.net}</div>
+            <div class="tkd-m-track">
+              <div class="tkd-m-bar ${isPos ? 'pos' : 'neg'}" style="height:${h}px"></div>
+            </div>
+            <div class="tkd-m-lbl">T${m.m}</div>
+            <div class="tkd-m-chi">${m.chi}</div>
+          </div>`;
+        }).join('')}
+      </div>
+      <div class="tkd-m-legend">Cửa sáng nhất: <b>${pos.length ? pos.join(', ') : 'Ổn định đều'}</b> · Cần chậm lại: <b>${neg.length ? neg.join(', ') : 'Không có tháng gãy sâu'}</b></div>
+    </div>`;
+  }
+
   function buildReading(input) {
     const name = (input.name || 'Bạn').trim();
     const isLunar = input.calendar === 'lunar';
@@ -427,11 +737,9 @@
     const isDuong = (canYear % 2 === 0);
     const isThuan = (isDuong && gender === 'nam') || (!isDuong && gender === 'nu');
 
-    // Cung Mệnh & Cung Thân (Dần = 2)
     const menhIdx = (2 + (lunar.month - 1) - hourChi + 24) % 12;
     const thanIdx = (2 + (lunar.month - 1) + hourChi) % 12;
 
-    // Cung đóng Ngũ Hành Cục (theo Ngũ Hổ Độn tại cung Dần -> cung Mệnh)
     const canDan = ((canYear % 5) * 2 + 2) % 10;
     const offsetFromDan = (menhIdx - 2 + 12) % 12;
     const canMenh = (canDan + offsetFromDan) % 10;
@@ -439,232 +747,543 @@
     const cuc = CUC_INFO[cucHanh] || CUC_INFO['Thổ'];
 
     const houses = placeStars(menhIdx, cuc.val, lunar.day);
-    const getCung = (step) => (menhIdx + step) % 12; // 0: Mệnh, 1: Phụ, 2: Phúc, ... (thuận)
+    const { aux, tuanPair, trietPair, truongSinh } = placeSecondaryStars(canYear, chiYear, lunar.month, hourChi, isThuan, cuc.val);
+
+    // Tứ Hóa năm sinh & năm xem (TU_HOA keyed by 0..9 -> {loc, quyen, khoa, ky})
+    const thOf = (canIdx) => {
+      const o = TU_HOA[((canIdx % 10) + 10) % 10] || TU_HOA[0];
+      return [o.loc, o.quyen, o.khoa, o.ky];
+    };
+    const thYear = thOf(canYear);
+    const thTarget = thOf(canTarget);
+    const thKeys = ['Hóa Lộc', 'Hóa Quyền', 'Hóa Khoa', 'Hóa Kỵ'];
+    const huaByStar = {};
+    thKeys.forEach((hk, i) => {
+      if (!huaByStar[thYear[i]]) huaByStar[thYear[i]] = [];
+      huaByStar[thYear[i]].push(hk);
+    });
+    const luuHuaByStar = {};
+    thKeys.forEach((hk, i) => {
+      if (!luuHuaByStar[thTarget[i]]) luuHuaByStar[thTarget[i]] = [];
+      luuHuaByStar[thTarget[i]].push('Lưu ' + hk.replace('Hóa ', ''));
+    });
+
+    const getCung = (step) => (menhIdx + step) % 12;
     const cungInfo = {};
+    const BRIGHT_BONUS = { 'Miếu': 18, 'Vượng': 14, 'Đắc': 8, 'Bình': 0, 'Hãm': -10, '—': 0 };
+
     CUNG_NAMES.forEach((cn, i) => {
       const idx = getCung(i);
       const stars = houses[idx];
+      const oppIdx = (idx + 6) % 12;
+      const oppStars = houses[oppIdx];
+      const desc = describeStars(stars, idx, `cung ${cn}`);
+      const auxList = aux[idx];
+      const catCount = auxList.filter(s => CAT_TINH.includes(s)).length;
+      const satCount = auxList.filter(s => SAT_TINH.includes(s)).length;
+      const ttBadges = [];
+      if (tuanPair.includes(idx)) ttBadges.push('Tuần');
+      if (trietPair.includes(idx)) ttBadges.push('Triệt');
+
+      const thBadges = [];
+      stars.concat(auxList).forEach(s => {
+        if (huaByStar[s]) thBadges.push(...huaByStar[s]);
+        if (luuHuaByStar[s]) thBadges.push(...luuHuaByStar[s]);
+      });
+
+      // Tính điểm /100 (neo 50)
+      let score = 50;
+      if (stars.length > 0) {
+        score += (BRIGHT_BONUS[desc.bright] || 0);
+      } else if (oppStars.length > 0) {
+        const oppBr = brightLabel(oppStars[0], oppIdx);
+        score += Math.round((BRIGHT_BONUS[oppBr] || 0) * 0.65);
+      }
+      score += catCount * 5;
+      score -= satCount * 5;
+      thBadges.forEach(b => {
+        if (b === 'Hóa Lộc') score += 8;
+        else if (b === 'Hóa Quyền') score += 6;
+        else if (b === 'Hóa Khoa') score += 7;
+        else if (b === 'Hóa Kỵ') score -= 9;
+        else if (b === 'Lưu Lộc') score += 4;
+        else if (b === 'Lưu Kỵ') score -= 4;
+      });
+      if (ttBadges.length > 0) {
+        if (['Hãm'].includes(desc.bright)) score += 4;
+        else if (['Miếu', 'Vượng'].includes(desc.bright)) score -= 5;
+      }
+      score = Math.max(18, Math.min(96, score));
+
+      // Đại vận ứng với cung
+      const dvStep = isThuan ? i : ((12 - i) % 12);
+      const dvStart = cuc.val + dvStep * 10;
+      const dvEnd = dvStart + 9;
+
       cungInfo[cn] = {
-        idx, chi: CHI[idx], stars,
-        desc: describeStars(stars, idx, `cung ${cn}`)
+        name: cn, idx, chi: CHI[idx], hanh: CHI_HANH[idx],
+        stars, oppStars, desc, aux: auxList, catCount, satCount,
+        ttBadges, thBadges, truongSinh: truongSinh[idx],
+        score, dvStart, dvEnd
       };
     });
 
-    // Tìm tên cung Thân
+    const findStarCung = (starName) => {
+      for (const cn of CUNG_NAMES) {
+        if (cungInfo[cn].stars.includes(starName)) {
+          return { name: cn, chi: cungInfo[cn].chi, bright: brightLabel(starName, cungInfo[cn].idx) };
+        }
+      }
+      for (const cn of CUNG_NAMES) {
+        if (cungInfo[cn].aux.includes(starName)) {
+          return { name: cn, chi: cungInfo[cn].chi, bright: 'Phụ tinh' };
+        }
+      }
+      return { name: 'trung cung', chi: '—', bright: '' };
+    };
+
+    const menh = cungInfo['Mệnh'];
+    const phuc = cungInfo['Phúc Đức'];
+    const quan = cungInfo['Quan Lộc'];
+    const tai = cungInfo['Tài Bạch'];
+    const dien = cungInfo['Điền Trạch'];
+    const phu = cungInfo['Phu Thê'];
+    const phumau = cungInfo['Phụ Mẫu'];
+    const tat = cungInfo['Tật Ách'];
+    const no = cungInfo['Nô Bộc'];
+    const di = cungInfo['Thiên Di'];
+    const tu = cungInfo['Tử Tức'];
+
     let thanCungName = 'Mệnh';
-    CUNG_NAMES.forEach((cn, i) => {
-      if (getCung(i) === thanIdx) thanCungName = cn;
+    CUNG_NAMES.forEach(cn => { if (cungInfo[cn].idx === thanIdx) thanCungName = cn; });
+    const thanCung = cungInfo[thanCungName];
+
+    const mainStarName = menh.desc.main;
+    const mainStarBright = menh.desc.bright;
+    const isMenhBright = ['Miếu', 'Vượng', 'Đắc'].includes(mainStarBright);
+    const blade = (s) => STAR_BLADE[s] || STAR_BLADE['Vô Chính Diệu'];
+    const mB = blade(mainStarName);
+    const qB = blade(quan.desc.main);
+    const tB = blade(tai.desc.main);
+    const pB = blade(phu.desc.main);
+
+    const cucRel = relHanh(cucHanh, banMenhHanh);
+    const cucRelText = cucRel === 'sinh_to_dest' ? 'Cục sinh Mệnh (thuận đà phát triển)'
+      : cucRel === 'same' ? 'Cục hòa Mệnh (tự chủ nhịp sống)'
+      : cucRel === 'dest_to_src' ? 'Mệnh sinh Cục (bỏ sức trước, thu quả sau)'
+      : cucRel === 'khac_to_dest' ? 'Cục khắc Mệnh (nhiều lực ép buộc phải rèn bản lĩnh)'
+      : 'Mệnh khắc Cục (tự tạo luật chơi, hay ngược dòng)';
+
+    // Tuổi âm & Đại vận hiện tại
+    const ageAm = Math.max(1, targetYear - lunar.year + 1);
+    const dvIndex = Math.max(0, Math.min(11, Math.floor((ageAm - cuc.val) / 10)));
+    const dvStepFromMenh = isThuan ? dvIndex : ((12 - (dvIndex % 12)) % 12);
+    const dvCungName = CUNG_NAMES[dvStepFromMenh];
+    const dvCung = cungInfo[dvCungName];
+
+    // Lưu niên thái tuế
+    let luuNienName = 'Mệnh';
+    CUNG_NAMES.forEach(cn => { if (cungInfo[cn].idx === chiTarget) luuNienName = cn; });
+    const luuCung = cungInfo[luuNienName];
+
+    // 4 thẻ Tứ Hóa năm sinh
+    const tuHoaCards = thKeys.map((hk, i) => {
+      const s = thYear[i];
+      const loc = findStarCung(s);
+      const meta = TU_HOA_MEANING[hk];
+      return { hua: hk, star: s, cung: loc.name, chi: loc.chi, bright: loc.bright, role: meta.role, color: meta.color };
     });
+    const hoaLocLoc = tuHoaCards[0];
+    const hoaQuyenLoc = tuHoaCards[1];
+    const hoaKhoaLoc = tuHoaCards[2];
+    const hoaKyLoc = tuHoaCards[3];
 
-    const mainStarName = cungInfo['Mệnh'].stars[0] || 'Vô Chính Diệu';
-    const mainStar = STARS[mainStarName];
-    const oppIdx = (menhIdx + 6) % 12;
-    const oppStars = houses[oppIdx];
-    const tuHoa = TU_HOA[canYear];
+    // Lưu Tứ Hóa năm xem
+    const luuLoc = findStarCung(thTarget[0]);
+    const luuKy = findStarCung(thTarget[3]);
 
-    // Tuổi mụ & Đại vận hiện tại
-    const age = Math.max(1, targetYear - lunar.year + 1);
-    const dvStep = Math.floor(Math.max(0, age - cuc.val) / 10);
-    const dvIdx = isThuan ? (menhIdx + dvStep) % 12 : (menhIdx - dvStep + 24) % 12;
-    const dvStart = cuc.val + dvStep * 10;
-    const dvEnd = dvStart + 9;
-    let dvCungName = 'Mệnh';
-    CUNG_NAMES.forEach((cn, i) => { if (getCung(i) === dvIdx) dvCungName = cn; });
-    const dvDesc = describeStars(houses[dvIdx], dvIdx, `Đại vận ${dvStart}–${dvEnd} tuổi`);
+    // Ma trận 8 năm (targetYear - 2 .. targetYear + 5)
+    const sigOf = (score) => {
+      if (score >= 4) return { label: 'Bứt phá', cls: 'sig-hi' };
+      if (score >= 1) return { label: 'Thuận', cls: 'sig-good' };
+      if (score === 0) return { label: 'Ổn định', cls: 'sig-mid' };
+      if (score >= -2) return { label: 'Thận trọng', cls: 'sig-warn' };
+      return { label: 'Tránh vội', cls: 'sig-low' };
+    };
+    const matrixRows = [];
+    for (let y = targetYear - 2; y <= targetYear + 5; y++) {
+      const cY = ((y - 4) % 10 + 10) % 10;
+      const chY = ((y - 4) % 12 + 12) % 12;
+      const thY = thOf(cY);
+      const hit = (cungObj, baseBias) => {
+        let sc = baseBias;
+        if (cungObj.idx === chY) sc += 2;
+        if ((cungObj.idx + 6) % 12 === chY) sc -= 1;
+        const allS = cungObj.stars.concat(cungObj.aux);
+        if (allS.includes(thY[0])) sc += 3;
+        if (allS.includes(thY[1])) sc += 2;
+        if (allS.includes(thY[2])) sc += 2;
+        if (allS.includes(thY[3])) sc -= 3;
+        if (cungObj.ttBadges.length) sc = Math.round(sc * 0.6);
+        return sigOf(sc);
+      };
+      matrixRows.push({
+        year: y,
+        canChi: `${CAN[cY]} ${CHI[chY]}`,
+        love: hit(phu, phu.score >= 60 ? 1 : 0),
+        home: hit(dien, dien.score >= 60 ? 1 : 0),
+        work: hit(quan, quan.score >= 60 ? 1 : 0)
+      });
+    }
 
-    // Lưu niên tại cung chiTarget
-    const lnStars = houses[chiTarget];
-    let lnCungName = 'Mệnh';
-    CUNG_NAMES.forEach((cn, i) => { if (getCung(i) === chiTarget) lnCungName = cn; });
-    const lnDesc = describeStars(lnStars, chiTarget, `Lưu niên ${CAN[canTarget]} ${CHI[chiTarget]}`);
+    // 12 tháng Âm lịch năm xem (Nguyệt Hạn khởi từ cung Lưu Niên Thái Tuế: nghịch tháng, thuận giờ, đơn giản hóa theo quy tắc chuẩn Lưu Nguyệt = (chiTarget - (lunar.month-1) + hourChi + (m-1)))
+    const months = [];
+    for (let m = 1; m <= 12; m++) {
+      const mIdx = (chiTarget - (lunar.month - 1) + hourChi + (m - 1) + 24) % 12;
+      let mCung = menh;
+      CUNG_NAMES.forEach(cn => { if (cungInfo[cn].idx === mIdx) mCung = cungInfo[cn]; });
+      const canMonth = ((canTarget % 5) * 2 + 2 + (m - 1)) % 10;
+      const thM = thOf(canMonth);
+      const allMS = mCung.stars.concat(mCung.aux);
+      let net = Math.round((mCung.score - 50) / 14);
+      if (allMS.includes(thM[0])) net += 3;
+      if (allMS.includes(thM[2])) net += 2;
+      if (allMS.includes(thM[3])) net -= 3;
+      if (allMS.includes(thTarget[0])) net += 2;
+      if (allMS.includes(thTarget[3])) net -= 2;
+      net = Math.max(-6, Math.min(6, net));
+      months.push({ m, chi: CHI[mIdx], cungName: mCung.name, net, score: mCung.score });
+    }
 
-    const relMenhCuc = relHanh(banMenhHanh, cucHanh);
+    const bestMonths = [...months].sort((a,b) => b.net - a.net).slice(0, 3);
+    const hardMonths = [...months].sort((a,b) => a.net - b.net).slice(0, 2);
 
-    // 3 tháng trọng điểm dựa theo lưu niên
-    const m1 = ((chiTarget + 1) % 12) + 1;
-    const m2 = ((chiTarget + 5) % 12) + 1;
-    const m3 = ((chiTarget + 9) % 12) + 1;
+    const canChiYear = `${CAN[canYear]} ${CHI[chiYear]}`;
+    const canChiTarget = `${CAN[canTarget]} ${CHI[chiTarget]}`;
 
-    // Xây đủ 23 mục luận giải cá nhân hóa
+    // Helper nối danh sách phụ tinh ngắn gọn
+    const auxText = (p) => p.aux.length ? p.aux.slice(0, 4).join(', ') : 'ít phụ tinh trọng yếu';
+    const ttText = (p) => p.ttBadges.length ? ` gặp ${p.ttBadges.join('/')}` : '';
+
+    // 23 MỤC KHỚP 1-1 VỚI TOPICS CỦA luan-giai.html
     const sections = [
-      // Phần I — Cục Diện & Cốt Cách
       {
-        part: 'Phần I · Cục Diện & Cốt Cách', num: 1,
-        title: 'Cục diện Mệnh bàn',
-        tag: `${CAN[canYear]} ${CHI[chiYear]} · ${cuc.name}`,
-        body: `Lá số của <strong>${name}</strong> (${gender === 'nam' ? 'Nam' : 'Nữ'}) thuộc tuổi <strong>${CAN[canYear]} ${CHI[chiYear]}</strong>, bản mệnh nạp âm <strong>${napAmName}</strong> (hành ${banMenhHanh}), đóng tại cung Mệnh <strong>${CHI[menhIdx]}</strong>, theo <strong>${cuc.name}</strong>. Tương quan giữa Bản mệnh và Cục là <em>${relMenhCuc}</em>. ${isThuan ? 'Âm dương thuận lý' : 'Âm dương nghịch lý'}, cho thấy cách bạn trưởng thành ${isThuan ? 'đi đúng nhịp tự nhiên, càng có môi trường rõ càng bật nhanh' : 'thường qua cọ xát và tự điều chỉnh sớm, nhờ vậy bản lĩnh dày hơn người cùng trang lứa'}.`
+        num: 1, tag: 'TỔNG CỤC',
+        visual: buildAnatomyCard(menh, 'Giải phẫu cung Mệnh'),
+        body: buildFiveBeats({
+          hook: `Mệnh ${mainStarName} ${mainStarBright} đặt vào ${cuc.name} — đây là lá số ${cucRel === 'sinh_to_dest' || cucRel === 'same' ? 'dễ tạo đà nhưng hay chủ quan ở chặng đầu' : 'ép rèn sớm nhưng càng có tuổi càng đầm lực'}.`,
+          verdict: `Lá số của ${name} (${canChiYear}, ${napAmName}, ${cuc.name}) thuộc trục <b>${isMenhBright ? 'tự cầm lái' : 'xoay chuyển qua va chạm'}</b>. Điểm nền cung Mệnh đạt <b>${menh.score}/100</b> (${scoreLabel(menh.score).text}). ${cucRelText}.`,
+          deep: `Cung Mệnh đóng tại <b>${menh.chi} (${menh.hanh})</b>, chính tinh <b>${menh.desc.names}</b>${ttText(menh)}, Vòng Trường Sinh <b>${menh.truongSinh}</b>, hội các phụ tinh <b>${auxText(menh)}</b>. Trong khi đó, cung Thân cư <b>${thanCungName} (${thanCung.score}/100)</b> quyết định nửa sau đời bạn nghiêng về ${thanCung.desc.main}.`,
+          twist: `Cái ít ai thấy là lá số này không thắng bằng may rủi ngắn hạn — nó thắng bằng <b>nhịp bền</b> của tam hợp Mệnh – Tài (${tai.score}/100) – Quan (${quan.score}/100). Chừng nào 3 cung này đồng bộ mục tiêu, sức bật vượt xa người chỉ có một cung sáng lẻ loi.`,
+          warn: `Khi cung ${hoaKyLoc.cung} (<b>${hoaKyLoc.star} Hóa Kỵ</b>) căng lên, toàn bộ cục diện dễ bị kéo tụt bởi chính một thói quen kiểm soát lặp đi lặp lại.`,
+          one: `Đánh đúng trục ${mainStarName} và giữ chặt nền ${thanCungName}, đường dài sẽ tự mở.`
+        }),
+        action: `Khoanh 1 mục tiêu duy nhất cho 90 ngày tới gắn trực tiếp với điểm mạnh của ${mainStarName}: ${mB.edge}.`
       },
       {
-        part: 'Phần I · Cục Diện & Cốt Cách', num: 2,
-        title: `Chân dung chính tinh thủ Mệnh: ${mainStarName}`,
-        tag: `${mainStar.role} · ${cungInfo['Mệnh'].desc.bright}`,
-        body: `${cungInfo['Mệnh'].desc.text} Khi đối chiếu với cung <strong>Thiên Di (${CHI[oppIdx]})</strong> đang có <em>${oppStars.length ? oppStars.join(', ') : 'Vô Chính Diệu'}</em>, bạn bộc lộ rõ phong thái của vai <strong>${mainStar.role}</strong>: bên trong có nguyên tắc riêng, bên ngoài biết ứng biến theo hoàn cảnh.`
+        num: 2, tag: 'ƯU ĐIỂM',
+        visual: buildAnatomyCard(menh, 'Cung Mệnh · Nền tính cách'),
+        body: buildFiveBeats({
+          hook: `Có những lúc cả phòng còn đang do dự, chính phần khí của ${mainStarName} lại giúp bạn chốt được trục.`,
+          verdict: `Thế mạnh ăn tiền nhất của bạn là <b>${mB.edge}</b>. Đây không phải năng khiếu xã giao — đó là lợi thế cạnh tranh thật để người khác phải nể.`,
+          deep: `Nằm ở vị trí <b>${menh.chi}</b> với độ sáng <b>${mainStarBright}</b> cùng ${menh.catCount} cát tinh (${menh.aux.filter(s => CAT_TINH.includes(s)).join(', ') || 'lực tự thân là chính'}), năng lượng ${mainStarName} cho phép bạn xử lý áp lực ở tầng ${isMenhBright ? 'chủ động tạo kết quả' : 'thích nghi sâu rồi bật lại'}.`,
+          twist: `Cái ít ai thấy là khi bạn ngừng cố gắng giống kiểu người khác, sức hút của <b>${menh.desc.main}</b> mới bật hết công suất — vì lá số này hợp bản sắc sắc nét, không hợp tròn trịa vô hại.`,
+          warn: `Đừng lấy ưu điểm làm thước đo áp lên mọi người xung quanh; không ai có cùng cấu trúc ${mainStarName} – ${thanCung.desc.main} như bạn.`,
+          one: `Dùng đúng sở trường "${mB.edge}" cho việc sinh giá trị lớn nhất của bạn.`
+        }),
+        action: `Liệt kê 3 việc gần đây bạn làm nhanh và tốt hơn người khác — giao bớt việc ngoài 3 nhóm đó.`
       },
       {
-        part: 'Phần I · Cục Diện & Cốt Cách', num: 3,
-        title: `Thế đứng cung Thân (Thân cư ${thanCungName})`,
-        tag: `Cung ${CHI[thanIdx]}`,
-        body: `Cung Thân của bạn đặt tại <strong>${thanCungName} (${CHI[thanIdx]})</strong>, có <em>${houses[thanIdx].length ? houses[thanIdx].join(', ') : 'Vô Chính Diệu'}</em>. Sau tuổi 30, trọng tâm đời sống và nơi bạn đặt năng lượng lớn nhất sẽ dịch dần về chủ đề <strong>${thanCungName}</strong>. Hiểu sớm điều này giúp bạn đầu tư đúng hướng từ hôm nay thay vì đổi hướng muộn.`
+        num: 3, tag: 'GÓC KHUẤT',
+        visual: buildAnatomyCard(menh, 'Điểm mù tại cung Mệnh'),
+        body: buildFiveBeats({
+          hook: `Người khác không làm bạn thua — chính lúc mệt, góc khuất của ${mainStarName} mới kéo bạn xuống.`,
+          verdict: `Bẫy lớn nhất của bạn nằm ngay ở câu: <b>${mB.trap}</b>. Càng vào thế gấp, phản xạ này càng dễ lặp lại.`,
+          deep: `Cung Mệnh có <b>${menh.satCount} sát/ám tinh</b> (${menh.aux.filter(s => SAT_TINH.includes(s)).join(', ') || 'không quá nặng sát tinh'})${ttText(menh)}. Cộng thêm tác động của <b>${hoaKyLoc.star} Hóa Kỵ</b> tại cung <b>${hoaKyLoc.cung}</b>, áp lực thường tích tụ âm thầm rồi bung ra đúng lúc bạn thiếu kiên nhẫn nhất.`,
+          twist: `Cái ít ai thấy là góc khuất này thực ra chỉ là <b>ưu điểm bị đẩy quá đà</b>. Khi bạn hạ cường độ xuống 20%, đúng cái nét khiến người ta dè chừng lại trở thành độ chín cực hiếm.`,
+          warn: `Cấm quyết định lớn, ký kết hoặc cắt quan hệ trong lúc tức giận hay thiếu ngủ — đó là giờ xấu nhất của ${mainStarName}.`,
+          one: `Thắng được phản xạ "${mB.trap}" là thắng nửa lá số.`
+        }),
+        action: `Đặt quy tắc 24 giờ cho mọi phản ứng mạnh: soạn xong để đó, hôm sau tỉnh táo mới gửi.`
       },
       {
-        part: 'Phần I · Cục Diện & Cốt Cách', num: 4,
-        title: 'Cốt cách Tam phương Tứ chính (Mệnh – Tài – Quan – Di)',
-        tag: `${cungInfo['Tài Bạch'].chi} · ${cungInfo['Quan Lộc'].chi} · ${cungInfo['Thiên Di'].chi}`,
-        body: `Trục hành động chính của bạn nối giữa Mệnh (<strong>${mainStarName}</strong>), Tài Bạch (<strong>${cungInfo['Tài Bạch'].desc.main}</strong> tại ${cungInfo['Tài Bạch'].chi}), Quan Lộc (<strong>${cungInfo['Quan Lộc'].desc.main}</strong> tại ${cungInfo['Quan Lộc'].chi}) và Thiên Di (<strong>${cungInfo['Thiên Di'].desc.main}</strong> tại ${cungInfo['Thiên Di'].chi}). Tổ hợp này cho thấy bạn hợp kiểu kiếm tiền và gây dựng uy tín dựa trên <em>năng lực lõi thật sự</em> hơn là đi đường tắt thiếu nền móng.`
+        num: 4, tag: 'THÂN – MỆNH',
+        visual: buildAnatomyCard(thanCung, `Cung Thân cư ${thanCungName}`),
+        body: buildFiveBeats({
+          hook: `Trước 30 tuổi bạn sống bằng bản năng của Mệnh; sau 30, cung Thân mới là nơi kéo tay lái thật.`,
+          verdict: `Mệnh đóng ${menh.chi} (${menh.score}/100), Thân cư <b>${thanCungName} (${thanCung.score}/100)</b> — hai trục này ${thanCungName === 'Mệnh' ? '<b>đồng cung, nhất quán cực cao</b> (trước sau như một)' : '<b>khác cung nhưng bổ trợ rõ</b> (tuổi trẻ đổi hướng để trưởng thành)'}.`,
+          deep: `Cung Thân có <b>${thanCung.desc.names}</b>${ttText(thanCung)}, Trường Sinh <b>${thanCung.truongSinh}</b>, hội <b>${auxText(thanCung)}</b>. ${thanCung.score >= menh.score ? 'Điểm Thân cao hơn Mệnh chứng tỏ hậu vận sáng dần, càng va càng vững.' : 'Điểm Mệnh cao hơn Thân nhắc bạn không được ngủ quên trên đà tuổi trẻ; hậu vận cần kỷ luật giữ nền.'}`,
+          twist: `Cái ít ai thấy là sự đổi tính sau 30 không phải bạn "mất chất" — đó là lúc ${thanCung.desc.main} chính thức tiếp quản để cứu bạn khỏi những vết xe của tuổi trẻ.`,
+          warn: `Nếu cứ ép mình sống y hệt thời đôi mươi, bạn sẽ thấy càng cố càng lệch nhịp với chính cung ${thanCungName}.`,
+          one: `Đầu tư nghiêm túc cho cung ${thanCungName}, vì đó là nơi giữ cả nửa đời sau.`
+        }),
+        action: `Xác định 1 thói quen nền thuộc lĩnh vực "${thanCungName}" và duy trì liên tục 6 tháng.`
       },
       {
-        part: 'Phần I · Cục Diện & Cốt Cách', num: 5,
-        title: 'Đòn bẩy & điểm nghẽn Tứ Hóa năm sinh',
-        tag: `Can ${CAN[canYear]}`,
-        body: `Năm sinh <strong>${CAN[canYear]}</strong> kích hoạt 4 dòng năng lượng chính: <strong>Hóa Lộc</strong> vào <em>${tuHoa.loc}</em> (cửa mở cơ hội & duyên thuận), <strong>Hóa Quyền</strong> vào <em>${tuHoa.quyen}</em> (nơi bạn muốn chủ động nắm lái), <strong>Hóa Khoa</strong> vào <em>${tuHoa.khoa}</em> (vùng dễ có uy tín/giải cứu), và <strong>Hóa Kỵ</strong> vào <em>${tuHoa.ky}</em> (nút thắt dễ tự tạo áp lực nếu cố kiểm soát quá tay).`
-      },
-
-      // Phần II — Sự Nghiệp & Tiền Bạc
-      {
-        part: 'Phần II · Sự Nghiệp & Tiền Bạc', num: 6,
-        title: 'Đường hướng Công danh (Cung Quan Lộc)',
-        tag: `${cungInfo['Quan Lộc'].desc.names} · ${cungInfo['Quan Lộc'].chi}`,
-        body: `${STARS[cungInfo['Quan Lộc'].desc.main].career} Trên lá số, cung Quan Lộc tọa tại <strong>${cungInfo['Quan Lộc'].chi}</strong>: ${cungInfo['Quan Lộc'].desc.text}`
-      },
-      {
-        part: 'Phần II · Sự Nghiệp & Tiền Bạc', num: 7,
-        title: 'Mô hình kiếm tiền & giữ tiền (Cung Tài Bạch)',
-        tag: `${cungInfo['Tài Bạch'].desc.names} · ${cungInfo['Tài Bạch'].chi}`,
-        body: `${STARS[cungInfo['Tài Bạch'].desc.main].money} Tại cung Tài Bạch (<strong>${cungInfo['Tài Bạch'].chi}</strong>): ${cungInfo['Tài Bạch'].desc.text} Nên duy trì nguyên tắc tách bạch rõ dòng tiền chi tiêu, vốn xoay vòng và quỹ dự phòng dài hạn.`
+        num: 5, tag: 'TỨ HÓA · HÓA KỴ',
+        visual: buildTuHoaStrip(tuHoaCards),
+        body: buildFiveBeats({
+          hook: `Có bao giờ bạn biết thừa mình nên buông nhưng đầu óc vẫn tua lại đúng một nút thắt cũ?`,
+          verdict: `Trên năm sinh <b>${CAN[canYear]}</b>, tâm điểm day dứt nằm chính xác tại <b>${hoaKyLoc.star} Hóa Kỵ đóng cung ${hoaKyLoc.cung} (${hoaKyLoc.chi})</b>. Đó là nơi bạn tự ép mình giỏi nhất nhưng cũng hay tự trách nhất.`,
+          deep: `Bốn dòng Tứ Hóa năm sinh chạy như sau: <b>Hóa Lộc</b> mở cửa tại <b>${hoaLocLoc.cung}</b> (${hoaLocLoc.star}), <b>Hóa Quyền</b> dồn ý chí vào <b>${hoaQuyenLoc.cung}</b> (${hoaQuyenLoc.star}), <b>Hóa Khoa</b> giữ đường giải cứu ở <b>${hoaKhoaLoc.cung}</b> (${hoaKhoaLoc.star}), còn <b>Hóa Kỵ</b> tạo áp lực ở <b>${hoaKyLoc.cung}</b>.`,
+          twist: `Cái ít ai thấy là Hóa Kỵ không phải dấu chấm hết — nó là <b>máy mài tay nghề</b>. Người chịu đi qua nút thắt ở ${hoaKyLoc.cung} thường trở nên sâu và chắc vượt trội chính ở lĩnh vực đó.`,
+          warn: `Đừng cố dùng sức gồng để thắng ${hoaKyLoc.star} Hóa Kỵ một mình; phải mượn đúng cửa sáng của <b>Hóa Khoa (${hoaKhoaLoc.cung})</b> để gỡ.`,
+          one: `Chỗ bạn thấy day dứt nhất ở ${hoaKyLoc.cung} chính là nơi cần giảm kỳ vọng ảo và tăng quy trình thật.`
+        }),
+        action: `Chọn 1 việc đang khiến bạn canh cánh ở mảng "${hoaKyLoc.cung}": chốt rõ "làm tới đâu là đủ" rồi đóng sổ.`
       },
       {
-        part: 'Phần II · Sự Nghiệp & Tiền Bạc', num: 8,
-        title: 'Tích lũy tài sản & điền sản (Cung Điền Trạch)',
-        tag: `${cungInfo['Điền Trạch'].desc.names} · ${cungInfo['Điền Trạch'].chi}`,
-        body: `Cung Điền Trạch đóng tại <strong>${cungInfo['Điền Trạch'].chi}</strong>: ${cungInfo['Điền Trạch'].desc.text} Tài sản của bạn hợp chiến lược mua tích lũy chắc tay, ưu tiên tính thanh khoản và pháp lý sạch hơn là đòn bẩy quá căng.`
+        num: 6, tag: 'ĐÒN BẨY',
+        visual: buildAnatomyCard(phuc, 'Cung Phúc Đức · Động cơ ngầm'),
+        body: buildFiveBeats({
+          hook: `Không phải việc gì cũng đáng đổ mồ hôi — lá số chỉ trả thưởng đậm cho đúng 1 mũi nhọn.`,
+          verdict: `Nơi đáng dồn toàn lực nhất của ${name} là trục kết hợp giữa <b>${hoaLocLoc.cung} (Hóa Lộc)</b> và <b>Quan Lộc (${quan.score}/100)</b> — đánh thẳng vào lợi thế "${qB.edge}".`,
+          deep: `Cung Phúc Đức tại <b>${phuc.chi} (${phuc.score}/100)</b> có <b>${phuc.desc.names}</b>${ttText(phuc)} cho thấy sức bền tinh thần của bạn chỉ đầy khi việc đang làm có <b>ý nghĩa thật</b> và tạo giá trị dài hạn, không phải chạy theo trào lưu ngắn ngày.`,
+          twist: `Cái ít ai thấy là càng cắt bớt việc phụ, năng lực sinh lợi của <b>${tai.desc.main}</b> càng tăng vọt. Lá số này thua vì loãng, hiếm khi thua vì thiếu sức.`,
+          warn: `Tránh ôm cùng lúc 3 dự án "cũng hay" — chia lực đều là tự giết cửa thắng lớn ở ${hoaLocLoc.cung}.`,
+          one: `Dồn 80% năng lượng cho 1 mũi nhọn có Hóa Lộc soi đường.`
+        }),
+        action: `Viết ra 1 mục tiêu duy nhất đáng đánh đổi trong 12 tháng tới và cắt ít nhất 2 việc không phục vụ nó.`
       },
       {
-        part: 'Phần II · Sự Nghiệp & Tiền Bạc', num: 9,
-        title: 'Môi trường cộng tác & đối tác (Cung Nô Bộc)',
-        tag: `${cungInfo['Nô Bộc'].desc.names} · ${cungInfo['Nô Bộc'].chi}`,
-        body: `Cung Nô Bộc tại <strong>${cungInfo['Nô Bộc'].chi}</strong> phản ánh chất lượng đồng đội và khách hàng: ${cungInfo['Nô Bộc'].desc.text} Khi hợp tác, hãy chốt rõ phạm vi việc và quyền lợi bằng văn bản ngay từ đầu để giữ trọn tình nghĩa.`
+        num: 7, tag: 'NGHỀ NGHIỆP',
+        visual: buildAnatomyCard(quan, 'Giải phẫu cung Quan Lộc'),
+        body: buildFiveBeats({
+          hook: `Chọn sai sân, người giỏi đến mấy cũng thấy mình chạy ngược gió.`,
+          verdict: `Nhóm ngành đắc cách nhất cho cung Quan Lộc <b>${quan.desc.names} (${quan.score}/100)</b> là: <b>${qB.work}</b>.`,
+          deep: `Quan Lộc đóng tại <b>${quan.chi} (${quan.hanh})</b>, Trường Sinh <b>${quan.truongSinh}</b>${ttText(quan)}, hội phụ tinh <b>${auxText(quan)}</b>. Khi kết hợp với bản tính ${mainStarName} ở Mệnh, bạn bật lực rõ nhất trong vai trò đòi hỏi <b>${qB.edge}</b> và được quyền tự chủ một phần quy trình.`,
+          twist: `Cái ít ai thấy là công việc giúp bạn kiếm tiền bền không nhất thiết là việc nghe oai nhất — mà là việc khớp đúng độ sáng của cả Quan (${quan.score}) lẫn Tài (${tai.score}).`,
+          warn: `Tránh môi trường thủ tục cứng nhắc, không rõ KPI hoặc nơi công sức không được đo bằng kết quả thật — rất nhanh làm mòn khí ${quan.desc.main}.`,
+          one: `Làm nghề phát huy được "${qB.edge}" thì tuổi càng lớn càng có giá.`
+        }),
+        action: `Đánh giá công việc hiện tại trên thang 10 theo 2 tiêu chí: đúng sở trường ${quan.desc.main} & có lộ trình tích lũy uy tín.`
       },
       {
-        part: 'Phần II · Sự Nghiệp & Tiền Bạc', num: 10,
-        title: 'Mục tiêu nghề nghiệp 3–5 năm phù hợp',
-        tag: 'Định hướng thực chiến',
-        body: `Kết hợp Mệnh <strong>${mainStarName}</strong> với Quan Lộc <strong>${cungInfo['Quan Lộc'].desc.main}</strong> và Thân cư <strong>${thanCungName}</strong>, chiến lược tối ưu trong 3–5 năm tới là: (1) xây 1 năng lực mũi nhọn đủ sâu để không bị thay thế, (2) đóng gói thành quy trình hoặc uy tín cá nhân có thể nhân rộng, và (3) giữ nhịp tài chính an toàn để dám nắm cơ hội khi Đại vận chuyển pha.`
-      },
-
-      // Phần III — Con Người & Gia Đạo
-      {
-        part: 'Phần III · Con Người & Gia Đạo', num: 11,
-        title: 'Nền tảng gốc rễ & phúc ấm (Cung Phúc Đức)',
-        tag: `${cungInfo['Phúc Đức'].desc.names} · ${cungInfo['Phúc Đức'].chi}`,
-        body: `Cung Phúc Đức đóng tại <strong>${cungInfo['Phúc Đức'].chi}</strong>: ${cungInfo['Phúc Đức'].desc.text} Khi tinh thần vững và giữ được lòng biết ơn, các bước ngoặt lớn thường gặp lối mở bất ngờ.`
-      },
-      {
-        part: 'Phần III · Con Người & Gia Đạo', num: 12,
-        title: 'Nhân duyên với cha mẹ & gia đình gốc (Cung Phụ Mẫu)',
-        tag: `${cungInfo['Phụ Mẫu'].desc.names} · ${cungInfo['Phụ Mẫu'].chi}`,
-        body: `Cung Phụ Mẫu tại <strong>${cungInfo['Phụ Mẫu'].chi}</strong>: ${cungInfo['Phụ Mẫu'].desc.text} Giữ đối thoại chừng mực, tôn trọng sự khác biệt thế hệ sẽ giúp bạn nhẹ lòng hơn rất nhiều.`
+        num: 8, tag: 'VAI TRÒ',
+        visual: buildAnatomyCard(quan, 'Quan Lộc · Độc lập hay hệ thống'),
+        body: buildFiveBeats({
+          hook: `Làm chủ sớm quá thì đứt dòng tiền; làm thuê lâu quá thì bí tay nghề — lá số có câu trả lời riêng.`,
+          verdict: `Với Mệnh <b>${mainStarName} (${menh.score})</b> và Quan <b>${quan.desc.main} (${quan.score})</b>, hướng tối ưu là: <b>${(quan.score >= 62 && menh.score >= 58) || ['Thất Sát','Phá Quân','Tử Vi','Vũ Khúc'].includes(mainStarName) ? 'làm chuyên môn thật sâu rồi tách làm chủ/điều phối nhóm riêng' : 'đứng vai trụ cột trong tổ chức vững hoặc làm chuyên gia/hợp tác có nền tảng sẵn'}</b>.`,
+          deep: `Cung Quan có <b>${quan.catCount} cát tinh / ${quan.satCount} sát tinh</b>${ttText(quan)}, trong khi cung Nô Bộc đạt <b>${no.score}/100</b> (${no.desc.names}). Nô Bộc quyết định bạn có dễ tuyển và giữ được người đồng hành đáng tin hay không khi đứng ra cầm cờ.`,
+          twist: `Cái ít ai thấy là lộ trình khôn ngoan nhất với lá số này thường là <b>mô hình lai</b>: giữ một nguồn thu ổn định làm đệm vốn, song song xây sản phẩm hoặc thương hiệu cá nhân riêng trước khi nhảy hẳn.`,
+          warn: `Cấm nghỉ việc nóng vội khi chưa có quỹ dự phòng tối thiểu 6 tháng chi phí sống và 1 tệp khách hàng/nguồn lực thật.`,
+          one: `Đứng trên nền chắc trước, cầm lái riêng sau — không đánh cược cả gia tài vào một cú nhảy.`
+        }),
+        action: `Kiểm tra quỹ dự phòng hiện tại: nếu chưa đủ 6 tháng, ưu tiên tích đệm trước khi mở rộng làm riêng.`
       },
       {
-        part: 'Phần III · Con Người & Gia Đạo', num: 13,
-        title: 'Tình cảm, hôn nhân & mẫu bạn đời (Cung Phu Thê)',
-        tag: `${cungInfo['Phu Thê'].desc.names} · ${cungInfo['Phu Thê'].chi}`,
-        body: `${STARS[cungInfo['Phu Thê'].desc.main].love} Cung Phu Thê đóng tại <strong>${cungInfo['Phu Thê'].chi}</strong>: ${cungInfo['Phu Thê'].desc.text}`
+        num: 9, tag: 'DÒNG TIỀN VÀO',
+        visual: buildAnatomyCard(tai, 'Giải phẫu cung Tài Bạch'),
+        body: buildFiveBeats({
+          hook: `Tiền không đến từ chỗ bạn chăm nhất — tiền đến từ đúng đường mở của cung Tài Bạch.`,
+          verdict: `Mạch tiền chính của bạn chảy qua: <b>${tB.money}</b>. Điểm nền cung Tài Bạch đạt <b>${tai.score}/100</b> (${scoreLabel(tai.score).text}).`,
+          deep: `Tài Bạch đóng tại <b>${tai.chi} (${tai.hanh})</b>, chính tinh <b>${tai.desc.names}</b>${ttText(tai)}, Trường Sinh <b>${tai.truongSinh}</b>, hội <b>${auxText(tai)}</b>. Cộng hưởng cùng <b>Hóa Lộc tại ${hoaLocLoc.cung}</b>, tiền đến dày nhất khi bạn giải quyết được bài toán rõ ràng cho người khác thay vì bán sức thuần túy.`,
+          twist: `Cái ít ai thấy là lá số này không giàu lên bằng mánh lẻ — nó giàu lên nhờ <b>hệ thống lặp lại</b> (tệp khách quen, quy trình chuẩn, tài sản tích lũy dần).`,
+          warn: `Thấy tiền về thuận dễ nảy tâm lý chủ quan bỏ qua khâu sổ sách và hợp đồng; lúc đó lỗ nằm ở chi tiết chứ không nằm ở doanh thu.`,
+          one: `Khóa chặt 1 dòng thu chính từ "${tB.money}" rồi mới nhân bản sang kênh thứ hai.`
+        }),
+        action: `Thống kê 80% thu nhập 6 tháng qua đến từ đâu và dành thêm 30% thời gian để làm sâu đúng kênh đó.`
       },
       {
-        part: 'Phần III · Con Người & Gia Đạo', num: 14,
-        title: 'Anh em & bạn đồng hành (Cung Huynh Đệ)',
-        tag: `${cungInfo['Huynh Đệ'].desc.names} · ${cungInfo['Huynh Đệ'].chi}`,
-        body: `Cung Huynh Đệ tại <strong>${cungInfo['Huynh Đệ'].chi}</strong>: ${cungInfo['Huynh Đệ'].desc.text} Mối quan hệ bền nhất là mối quan hệ rõ ràng cả phần tình cảm lẫn ranh giới trách nhiệm.`
+        num: 10, tag: 'LỖ RÒ TÀI CHÍNH',
+        visual: buildAnatomyCard(tai, 'Tài Bạch · Rủi ro thất thoát'),
+        body: buildFiveBeats({
+          hook: `Kiếm được tiền là năng lực; giữ được tiền qua lúc cảm xúc lên mới là bản lĩnh.`,
+          verdict: `Lỗ rò tiền lớn nhất của lá số nằm ở: <b>${tai.satCount >= 2 ? 'chi tiêu bốc đồng, cả nể hoặc xuống tiền quá nhanh khi sát tinh kích hoạt' : 'ôm kỳ vọng quá cao ở mảng ' + hoaKyLoc.cung + ' hoặc gồng giúp người không đúng chỗ'}</b>.`,
+          deep: `Tại cung Tài Bạch có <b>${tai.satCount} sát/ám tinh</b> (${tai.aux.filter(s => SAT_TINH.includes(s)).join(', ') || 'sát tinh nhẹ'})${ttText(tai)}. Đối chiếu sang <b>${hoaKyLoc.star} Hóa Kỵ (${hoaKyLoc.cung})</b>, bạn rất dễ mất tiền trong hai trạng thái: quá hào phóng vì sĩ diện/tình cảm, hoặc quyết định vội để gỡ lại một khoản vừa hụt.`,
+          twist: `Cái ít ai thấy là tiền thất thoát không chỉ là khoản lỗ lớn — mà là hàng chục khoản nhỏ "tiện tay chi" lặp đi lặp lại mỗi tháng.`,
+          warn: `Tuyệt đối không cho vay theo cảm tình không giấy tờ và không dồn toàn bộ vốn vào một kèo hứa lãi cao bất thường.`,
+          one: `Chặn được chi cảm xúc và kèo mập mờ là tài sản tự tăng mà không cần kiếm thêm.`
+        }),
+        action: `Tách riêng 2 tài khoản: chi tiêu vận hành và tích lũy cứng — trích tự động ngay ngày nhận thu nhập.`
       },
       {
-        part: 'Phần III · Con Người & Gia Đạo', num: 15,
-        title: 'Con cái & duyên truyền thừa (Cung Tử Tức)',
-        tag: `${cungInfo['Tử Tức'].desc.names} · ${cungInfo['Tử Tức'].chi}`,
-        body: `Cung Tử Tức tại <strong>${cungInfo['Tử Tức'].chi}</strong>: ${cungInfo['Tử Tức'].desc.text} Với thế hệ sau hoặc học trò/đội ngũ kế cận, cách đồng hành khơi gợi tinh thần tự lập sẽ cho kết quả đẹp hơn áp đặt.`
+        num: 11, tag: 'ĐIỀN TRẠCH · TÀI SẢN',
+        visual: buildAnatomyCard(dien, 'Giải phẫu cung Điền Trạch') + buildYearMatrix(matrixRows, targetYear),
+        body: buildFiveBeats({
+          hook: `Mua đúng nhịp thì tài sản nuôi lại mình; mua sai nhịp thì mình phải gồng nuôi tài sản.`,
+          verdict: `Cung Điền Trạch đạt <b>${dien.score}/100</b> (${dien.desc.names} tại ${dien.chi}). ${dien.score >= 62 ? 'Nền tích sản đẹp — giữ dài hạn cực có lợi.' : 'Nên ưu tiên pháp lý sạch và an cư từng bước, tránh lướt sóng vay đòn bẩy quá căng.'}`,
+          deep: `Điền Trạch mang khí Trường Sinh <b>${dien.truongSinh}</b>${ttText(dien)}, hội <b>${auxText(dien)}</b>. Nhìn vào <b>ma trận 8 năm phía trên</b>, những năm cột <i>Nhà đất</i> sáng (<i>Bứt phá / Thuận</i>) là cửa xuống tiền giữ nền đẹp nhất; những năm <i>Thận trọng / Tránh vội</i> chỉ nên gom tiền mặt và rà pháp lý.`,
+          twist: `Cái ít ai thấy là lá số này giữ tài sản càng lâu càng nở giá — bán non vì nóng ruột thường là tiếc nuối lớn nhất.`,
+          warn: `Cấm ký giấy tờ nhà đất khi còn mập mờ ranh giới, đồng sở hữu miệng hoặc gánh lãi vay vượt 35% thu nhập ổn định hàng tháng.`,
+          one: `An cư và tích sản theo nhịp ma trận 8 năm, lấy pháp lý sạch làm điều kiện tiên quyết.`
+        }),
+        action: `Đối chiếu các năm cột "Nhà đất" xanh trong ma trận để lên lịch tích vốn trả trước thay vì mua gấp.`
       },
       {
-        part: 'Phần III · Con Người & Gia Đạo', num: 16,
-        title: 'Khả năng thích nghi & đi xa (Cung Thiên Di)',
-        tag: `${cungInfo['Thiên Di'].desc.names} · ${cungInfo['Thiên Di'].chi}`,
-        body: `Cung Thiên Di tại <strong>${cungInfo['Thiên Di'].chi}</strong>: ${cungInfo['Thiên Di'].desc.text} Mở rộng môi trường, đổi góc nhìn hoặc dịch chuyển ra ngoài vùng quen thuộc thường giúp bạn phát huy rõ năng lực tiềm ẩn.`
-      },
-
-      // Phần IV — Sức Khỏe & Tâm Lý
-      {
-        part: 'Phần IV · Sức Khỏe & Tâm Lý', num: 17,
-        title: 'Sức khỏe & nhịp sinh hoạt (Cung Tật Ách)',
-        tag: `${cungInfo['Tật Ách'].desc.names} · ${cungInfo['Tật Ách'].chi}`,
-        body: `${mainStar.health} Tại cung Tật Ách (<strong>${cungInfo['Tật Ách'].chi}</strong>): ${cungInfo['Tật Ách'].desc.text} Ưu tiên ngủ đúng giờ và vận động đều 3–4 buổi/tuần để giữ sức bền dài hạn.`
-      },
-      {
-        part: 'Phần IV · Sức Khỏe & Tâm Lý', num: 18,
-        title: 'Nội tâm, điểm mù & cách cân bằng tinh thần',
-        tag: `Hóa Kỵ tại ${tuHoa.ky}`,
-        body: `Điểm mù lớn nhất của lá số nằm ở nơi <strong>Hóa Kỵ (${tuHoa.ky})</strong> đóng — khi mệt mỏi, bạn dễ bị cuốn vào tâm lý cầu toàn hoặc tự dằn vặt. Hãy coi cảm xúc căng thẳng là tín hiệu nhắc nghỉ và sắp xếp lại ưu tiên, không phải lỗi năng lực.`
-      },
-
-      // Phần V — Vận Hạn & Hành Động
-      {
-        part: 'Phần V · Vận Hạn & Hành Động', num: 19,
-        title: `Đại vận 10 năm hiện tại (${dvStart}–${dvEnd} tuổi)`,
-        tag: `Cung ${dvCungName} · ${CHI[dvIdx]}`,
-        body: `Ở tuổi mụ <strong>${age}</strong> (năm ${targetYear}), bạn đang đi trong <strong>Đại vận ${dvStart}–${dvEnd} tuổi</strong> tại cung <strong>${dvCungName} (${CHI[dvIdx]})</strong>. Chủ đề lớn của 10 năm này: ${dvDesc.text} Giữ vững trục <strong>${dvCungName}</strong> là cách dùng vận khôn ngoan nhất.`
+        num: 12, tag: 'QUÝ NHÂN · TIỂU NHÂN',
+        visual: buildAnatomyCard(no, 'Giải phẫu cung Nô Bộc'),
+        body: buildFiveBeats({
+          hook: `Đi xa nhờ người nâng đỡ, vấp ngã thường cũng từ người mình tin quá sớm.`,
+          verdict: `Cung Nô Bộc đạt <b>${no.score}/100</b> (${no.desc.names} tại ${no.chi}) — ${no.score >= 60 ? 'bạn có duyên gặp cộng sự giỏi nếu biết lọc người cùng chuẩn.' : 'quan hệ làm việc cần ranh giới, giấy tờ rõ ràng trước khi giao việc lớn.'}`,
+          deep: `Quý nhân thật của bạn thường mang nét <b>Hóa Khoa (${hoaKhoaLoc.cung})</b>: nói thẳng, làm chắc, giúp bạn sửa lỗi thay vì tâng bốc. Ngược lại, nhóm dễ gây mệt thường đi kèm <b>${no.satCount} sát tinh</b> ở Nô Bộc (${no.aux.filter(s => SAT_TINH.includes(s)).join(', ') || 'sát tinh nhẹ'})${ttText(no)} — hay hứa hay, đổ lỗi khi có sự cố.`,
+          twist: `Cái ít ai thấy là người từng góp ý khó nghe nhất đôi khi lại chính là người kéo bạn ra khỏi hố sâu khi khó khăn.`,
+          warn: `Không hùn vốn, chia cổ phần hoặc giao quyền tài chính chỉ dựa trên "chơi thân lâu năm" mà thiếu văn bản chốt trách nhiệm.`,
+          one: `Chọn đồng đội theo hành động dưới áp lực, không chọn theo lời nói lúc mọi thứ đang êm.`
+        }),
+        action: `Ghi rõ trách nhiệm, mốc bàn giao và điều kiện rút lui cho mọi hợp tác đang chạy.`
       },
       {
-        part: 'Phần V · Vận Hạn & Hành Động', num: 20,
-        title: `Lưu niên ${targetYear} (${CAN[canTarget]} ${CHI[chiTarget]})`,
-        tag: `Rơi vào cung ${lnCungName}`,
-        body: `Lưu niên năm <strong>${targetYear} (${CAN[canTarget]} ${CHI[chiTarget]})</strong> kích hoạt trực tiếp cung <strong>${lnCungName}</strong> trên lá số: ${lnDesc.text} Điểm sáng của năm là tập trung xử lý dứt điểm việc đang dang dở thay vì mở thêm quá nhiều mặt trận mới.`
+        num: 13, tag: 'PHỤ MẪU',
+        visual: buildAnatomyCard(phumau, 'Giải phẫu cung Phụ Mẫu'),
+        body: buildFiveBeats({
+          hook: `Rất nhiều quyết định trưởng thành của bạn vẫn đang chịu bóng của mối quan hệ với song thân.`,
+          verdict: `Cung Phụ Mẫu đạt <b>${phumau.score}/100</b> (${phumau.desc.names} tại ${phumau.chi}). Cách giữ bình an bền nhất là: <b>hiếu thuận bằng hành động thiết thực và giữ khoảng thở tôn trọng lẫn nhau</b>.`,
+          deep: `Phụ Mẫu mang Trường Sinh <b>${phumau.truongSinh}</b>${ttText(phumau)}, hội <b>${auxText(phumau)}</b>. ${phumau.score >= 60 ? 'Gia đạo có nền nâng đỡ tốt, dễ được lời khuyên hoặc điểm tựa tinh thần lúc cần.' : 'Dễ có khoảng cách thế hệ hoặc khác cách nghĩ; càng sống quá sát hoặc tranh luận đúng sai càng dễ căng thẳng.'}`,
+          twist: `Cái ít ai thấy là bạn không cần chứng minh mình đúng với cha mẹ — sự ổn định của cuộc sống bạn chính là câu trả lời mạnh nhất.`,
+          warn: `Tránh trút áp lực công việc lên người nhà hoặc lôi chuyện cũ ra nhắc lại mỗi khi bất đồng quan điểm.`,
+          one: `Giữ khoảng cách vừa đủ để thương được lâu.`
+        }),
+        action: `Chủ động gọi hoặc thăm song thân vào khung giờ cố định mỗi tuần với tâm thế lắng nghe, không tranh cãi.`
       },
       {
-        part: 'Phần V · Vận Hạn & Hành Động', num: 21,
-        title: `Ba tháng âm lịch trọng điểm năm ${targetYear}`,
-        tag: `Tháng ${m1}, ${m2}, ${m3} (ÂL)`,
-        body: `Theo nhịp địa chi Lưu niên <strong>${CHI[chiTarget]}</strong>, 3 mốc đáng lưu tâm nhất là <strong>Tháng ${m1}</strong> (khởi động và sắp xếp lại kế hoạch), <strong>Tháng ${m2}</strong> (giai đoạn cao điểm kết quả hoặc va chạm cần giữ bình tĩnh), và <strong>Tháng ${m3}</strong> (chốt lại thành quả, rà soát tài chính và chuẩn bị cho chu kỳ mới).`
+        num: 14, tag: 'PHU THÊ',
+        visual: buildAnatomyCard(phu, 'Giải phẫu cung Phu Thê'),
+        body: buildFiveBeats({
+          hook: `Bạn đời hợp với lá số không phải người giống hệt bạn — mà là người cân được đúng chỗ bạn thiếu.`,
+          verdict: `Cung Phu Thê <b>${phu.desc.names} (${phu.score}/100)</b> hợp với mẫu người: <b>${pB.edge}</b>.`,
+          deep: `Đóng tại <b>${phu.chi} (${phu.hanh})</b>, Trường Sinh <b>${phu.truongSinh}</b>${ttText(phu)}, hội <b>${auxText(phu)}</b>. Do Mệnh là ${mainStarName}, bạn cần một mối quan hệ tôn trọng nhịp riêng nhưng vẫn có trục trách nhiệm rõ ràng — ${pB.love}.`,
+          twist: `Cái ít ai thấy là người bạn đời tốt nhất của lá số này thường không làm bạn hồi hộp kiểu kịch tính — mà làm bạn <b>nhẹ đầu và muốn tiến lên</b>.`,
+          warn: `${phu.satCount >= 2 ? 'Có nhiều sát/ám tinh ở Phu Thê nên càng phải chậm lại ở giai đoạn tìm hiểu; cưới vội dễ vấp chuyện kiểm soát.' : 'Đừng vì quá bận việc ngoài mà bỏ rơi sự kết nối nhỏ mỗi ngày trong nhà.'}`,
+          one: `Chọn người khiến bạn bình tĩnh hơn khi ở cạnh, không chỉ nồng nhiệt lúc đầu.`
+        }),
+        action: `Nói rõ 3 điều không thể thương lượng trong đời sống chung và lắng nghe 3 điều tương tự từ đối phương.`
       },
       {
-        part: 'Phần V · Vận Hạn & Hành Động', num: 22,
-        title: 'Điều nên làm & điều nên tránh lúc này',
-        tag: 'Nguyên tắc giữ vận',
-        body: `<strong>Nên làm:</strong> tập trung làm sâu ở trục <em>${lnCungName}</em> và <em>${dvCungName}</em>, minh bạch giấy tờ/thỏa thuận và chăm sóc giấc ngủ.<br><strong>Nên tránh:</strong> quyết định tài chính lớn theo cảm xúc nhất thời, ôm đồm vượt sức tại điểm nghẽn <em>${tuHoa.ky}</em> hoặc tranh luận thắng thua vô ích với người thân.`
+        num: 15, tag: 'XUNG ĐỘT LẶP LẠI',
+        visual: buildAnatomyCard(phu, 'Phu Thê · Vòng lặp cãi vã'),
+        body: buildFiveBeats({
+          hook: `Cãi nhau 10 lần thường chỉ xoay quanh đúng 1 kịch bản chưa ai chịu nói thẳng.`,
+          verdict: `Kịch bản xung đột dễ lặp lại nhất của bạn là: <b>${mB.trap}</b> va vào nhu cầu cảm xúc chưa được nói thành lời ở cung Phu Thê (${phu.desc.main}).`,
+          deep: `Khi áp lực tại <b>${hoaKyLoc.cung} (Hóa Kỵ)</b> dâng cao, bạn thường thu mình hoặc nói ngắn gọn quá lạnh. Đối phương không hiểu bạn đang mệt, lại tưởng bạn hết thương — thế là vòng lặp trách móc – phòng thủ tự động chạy.`,
+          twist: `Cái ít ai thấy là hầu hết những trận cãi lớn đều có thể cắt ngay từ phút thứ 2 nếu có một người dám nói: "Hôm nay mình đang kiệt sức, chưa nói chuyện này được."`,
+          warn: `Cấm im lặng kéo dài để trừng phạt hoặc dùng từ ngữ tuyệt đối ("lúc nào cũng", "chẳng bao giờ") khi đang nóng.`,
+          one: `Sửa cách mở lời lúc mệt là phá được 80% vòng lặp cãi vã.`
+        }),
+        action: `Thống nhất tín hiệu tạm nghỉ 20 phút khi cuộc nói chuyện bắt đầu lên giọng — quay lại khi cả hai đã hạ nhiệt.`
       },
       {
-        part: 'Phần V · Vận Hạn & Hành Động', num: 23,
-        title: '3 việc cụ thể nên làm trong 90 ngày tới',
-        tag: 'Kế hoạch hành động',
-        body: `<ol style="margin:.4rem 0 0 1.2rem;padding:0;line-height:1.7"><li><strong>Ngày 1–30 (Gọn nền):</strong> Rà soát toàn bộ việc đang mở ở mảng <em>${lnCungName}</em>, cắt bớt 1–2 đầu việc không sinh giá trị để lấy lại nhịp tập trung.</li><li><strong>Ngày 31–60 (Đẩy mũi nhọn):</strong> Đầu tư nguồn lực vào thế mạnh của <em>${mainStarName}</em> và cửa sáng <em>Hóa Lộc (${tuHoa.loc})</em> — đặt 1 mục tiêu đo được rõ ràng.</li><li><strong>Ngày 61–90 (Khóa thành quả):</strong> Củng cố quỹ dự phòng, kiểm tra lại sức khỏe/giấc ngủ và đánh giá người đồng hành đáng giữ dài hạn.</li></ol>`
+        num: 16, tag: 'GIỮ HAY BUÔNG',
+        visual: buildAnatomyCard(phu, 'Ngưỡng quyết định giữ hay buông'),
+        body: buildFiveBeats({
+          hook: `Câu khó nhất không phải là chịu đựng được bao lâu — mà là chịu đựng để đi tới đâu.`,
+          verdict: `<b>Giữ</b> khi cả hai còn tôn trọng nhau và cùng sửa được hành vi cụ thể. <b>Buông</b> khi đã mất tôn trọng nền tảng, lặp lại tổn thương cốt lõi mà không có bất kỳ bước thay đổi thật nào.`,
+          deep: `Với nền Phu Thê <b>${phu.score}/100</b> và Mệnh <b>${mainStarName}</b>, bạn thường gồng lâu hơn người ngoài nghĩ vì sợ thất bại hoặc thương trách nhiệm chung. Nhưng lá số này không thưởng cho việc tự bào mòn mình trong một quan hệ một chiều.`,
+          twist: `Cái ít ai thấy là ranh giới rõ ràng không giết chết mối quan hệ — nó là phép thử trung thực nhất để biết ai thật sự muốn đi tiếp cùng bạn.`,
+          warn: `Đừng ra quyết định chia tay hay quay lại chỉ vì cô đơn, áp lực gia đình hoặc một phút hụt hẫng.`,
+          one: `Đo bằng hành vi thay đổi trong 90 ngày, không đo bằng lời hứa.`
+        }),
+        action: `Nếu đang lưỡng lự: đặt 1 mốc đánh giá rõ ràng sau 60–90 ngày với 2 thay đổi cụ thể cần thấy từ cả hai phía.`
+      },
+      {
+        num: 17, tag: 'TỔ ẤM · HẬU PHƯƠNG',
+        visual: buildAnatomyCard(tu, 'Cung Tử Tức & nếp gia đình'),
+        body: buildFiveBeats({
+          hook: `Nhà là nơi hồi pin — nếu về nhà mà vẫn phải gồng thì ra đường rất dễ sập.`,
+          verdict: `Tổ ấm hợp với lá số có nền <b>Tử Tức (${tu.score}/100) + Điền Trạch (${dien.score}/100)</b> là nếp nhà <b>ấm, rõ quy tắc sinh hoạt, ít so bì với bên ngoài</b>.`,
+          deep: `Cung Tử Tức đóng tại <b>${tu.chi}</b> có <b>${tu.desc.names}</b>${ttText(tu)}, Trường Sinh <b>${tu.truongSinh}</b>. Đây là trục cho thấy cách bạn nuôi dưỡng thế hệ sau hoặc chăm chút không gian chung: càng gọn gàng, đều nhịp và minh bạch, tinh thần càng vững.`,
+          twist: `Cái ít ai thấy là chất lượng giấc ngủ và sự yên tĩnh ở nhà ảnh hưởng trực tiếp tới khả năng ra quyết định tiền bạc của cung Tài Bạch.`,
+          warn: `Đừng đem năng lượng tranh thắng nơi làm việc về nhà làm luật cho người thân.`,
+          one: `Giữ nếp nhà gọn và ấm là giữ bình ắc-quy cho cả lá số.`
+        }),
+        action: `Thiết lập 1 nghi thức chung đơn giản mỗi tuần (bữa tối không điện thoại hoặc buổi dọn gọn không gian sống).`
+      },
+      {
+        num: 18, tag: 'SỨC KHỎE',
+        visual: buildAnatomyCard(tat, 'Giải phẫu cung Tật Ách'),
+        body: buildFiveBeats({
+          hook: `Cơ thể không báo lỗi bằng thông báo đỏ — nó tích dần cho tới lúc bắt bạn dừng hẳn.`,
+          verdict: `Cung Tật Ách đạt <b>${tat.score}/100</b> (${tat.desc.names} tại ${tat.chi}). Điểm yếu sinh học cần canh nhất là <b>giấc ngủ, thần kinh căng thẳng và nhịp ăn uống thất thường khi chạy áp lực</b>.`,
+          deep: `Tật Ách có <b>${tat.satCount} sát/ám tinh</b> (${tat.aux.filter(s => SAT_TINH.includes(s)).join(', ') || 'sát tinh nhẹ'})${ttText(tat)}, Trường Sinh <b>${tat.truongSinh}</b>. Hành cung <b>${tat.hanh}</b> tương tác trực tiếp với bản mệnh <b>${banMenhHanh}</b> nhắc bạn đừng xem nhẹ các dấu hiệu nhỏ như mỏi cổ vai, trào ngược hoặc tỉnh giấc giữa đêm.`,
+          twist: `Cái ít ai thấy là với lá số này, tập vừa sức đều đặn 30 phút mỗi ngày hiệu quả hơn gấp nhiều lần việc dồn tập nặng theo hứng rồi bỏ.`,
+          warn: `Tuyệt đối không dùng cà phê/nước tăng lực để ép cơ thể chạy bù cho giấc ngủ thiếu kéo dài.`,
+          one: `Giữ được giấc ngủ và nhịp vận động là giữ được độ sắc của đầu óc.`
+        }),
+        action: `Khám tổng quát định kỳ 1 lần/năm và chốt giờ đi ngủ cố định trước nửa đêm ít nhất 5 ngày/tuần.`
+      },
+      {
+        num: 19, tag: 'MẠNG LƯỚI BẠN BÈ',
+        visual: buildAnatomyCard(no, 'Nô Bộc · Lọc vòng quan hệ'),
+        body: buildFiveBeats({
+          hook: `Bạn không cần 50 mối quan hệ xã giao — bạn chỉ cần 5 người không rời đi khi trời mưa.`,
+          verdict: `Vòng quan hệ hợp với ${name} là <b>ít mà chất</b>: người làm thật, giữ lời và cùng tầng giá trị dài hạn.`,
+          deep: `Cung Nô Bộc (${no.score}/100, ${no.desc.names}) kết nối chặt với cung Thiên Di (${di.score}/100). Khi bạn giữ vòng thân thiết gọn và rõ tiêu chuẩn, cơ hội chất lượng tự chảy vào qua lời giới thiệu đáng tin thay vì ồn ào bề mặt.`,
+          twist: `Cái ít ai thấy là năng lượng bạn tiết kiệm được nhờ bước ra khỏi 2 nhóm bạn hay than vãn đủ để dựng xong 1 dự án tử tế.`,
+          warn: `Tránh nhóm quan hệ chỉ gặp nhau để so bì, kích chi tiêu hoặc kéo vào các cuộc tranh cãi vô bổ.`,
+          one: `Nâng chuẩn người đi cạnh là nâng chuẩn chính vận may của bạn.`
+        }),
+        action: `Chủ động kết nối lại với 2–3 người từng giúp bạn nghĩ rõ hơn trong 30 ngày tới.`
+      },
+      {
+        num: 20, tag: 'ĐI XA & MỞ RỘNG',
+        visual: buildAnatomyCard(di, 'Giải phẫu cung Thiên Di'),
+        body: buildFiveBeats({
+          hook: `Ở mãi trong ao quen, đôi khi bạn không thấy hết được tầm vóc của chính mình.`,
+          verdict: `Cung Thiên Di đạt <b>${di.score}/100</b> (${di.desc.names} tại ${di.chi}) — ${di.score >= 60 ? '<b>rất hợp đi xa, đổi môi trường hoặc mở rộng thị trường mới</b>.' : '<b>đi xa phải có kế hoạch và điểm tựa rõ</b>, không nên đi kiểu ngẫu hứng.'}`,
+          deep: `Thiên Di mang Trường Sinh <b>${di.truongSinh}</b>${ttText(di)}, hội <b>${auxText(di)}</b>. Đối chiếu sang cung Mệnh (${menh.score}/100), bạn bước ra ngoài sẽ tạo được ${di.score >= menh.score ? 'ấn tượng sáng hơn cả khi ở nhà — môi trường rộng là đòn bẩy lớn' : 'sự dè dặt nhất định lúc đầu, nhưng càng đứng vững càng tạo uy tín thật'}.`,
+          twist: `Cái ít ai thấy là "đi xa" không nhất thiết là di cư — chỉ cần bước sang một nhóm khách hàng mới, nền tảng mới hoặc tỉnh/thành mới đã đủ kích hoạt cung Thiên Di.`,
+          warn: `Đừng rời bỏ nền cũ khi chưa nắm rõ luật chơi, chi phí sinh hoạt và người kết nối đầu tiên ở nơi mới.`,
+          one: `Mở rộng theo vòng tròn có chuẩn bị, không đi mù.`
+        }),
+        action: `Thử nghiệm 1 cơ hội ngoài vùng quen (đối tác, kênh mới hoặc chuyến đi công tác học hỏi) trong quý tới.`
+      },
+      {
+        num: 21, tag: 'ĐẠI VẬN 10 NĂM',
+        visual: buildAnatomyCard(dvCung, `Đại vận hiện tại (${dvCung.dvStart}–${dvCung.dvEnd} tuổi) · Cung ${dvCungName}`) + buildYearMatrix(matrixRows, targetYear),
+        body: buildFiveBeats({
+          hook: `Mười năm đại vận là thời tiết cả một mùa — đi thuận mùa thì tốn ít sức mà được nhiều quả.`,
+          verdict: `Ở tuổi <b>${ageAm} (năm ${targetYear})</b>, bạn đang đi trong đại vận cung <b>${dvCungName} (${dvCung.dvStart}–${dvCung.dvEnd} tuổi)</b> · điểm nền <b>${dvCung.score}/100</b> (${scoreLabel(dvCung.score).text}).`,
+          deep: `Chính tinh đại vận là <b>${dvCung.desc.names}</b> tại <b>${dvCung.chi} (${dvCung.hanh})</b>${ttText(dvCung)}, Trường Sinh <b>${dvCung.truongSinh}</b>, hội <b>${auxText(dvCung)}</b>. Đây là chặng ép bạn tập trung sâu nhất vào bài toán của mảng <b>${dvCungName}</b> — mọi kết quả lớn của 10 năm này đều nảy mầm từ đây.`,
+          twist: `Cái ít ai thấy là nếu năm lẻ có trồi sụt, đừng hoảng — hãy nhìn đường nền 10 năm của đại vận (${dvCung.score}/100) để quyết định lúc nào nên gom lực, lúc nào nên bung.`,
+          warn: `Tránh chạy ngược chủ đề đại vận: đang ở vận tích nền thì đừng đánh bạc liều; đang ở vận bứt phá thì đừng ngồi chờ an toàn tuyệt đối.`,
+          one: `Chơi đúng bài của đại vận ${dvCungName} để 10 năm không trôi phí.`
+        }),
+        action: `Đặt 1 mục tiêu 3 năm khớp thẳng với chủ đề cung "${dvCungName}" và kiểm tra lại mỗi đầu quý.`
+      },
+      {
+        num: 22, tag: `LƯU NIÊN ${targetYear}`,
+        visual: buildAnatomyCard(luuCung, `Lưu Niên ${targetYear} (${canChiTarget}) · Cung ${luuNienName}`) + buildMonthChart(months, targetYear),
+        body: buildFiveBeats({
+          hook: `Năm ${targetYear} (${canChiTarget}) không đều một màu — biết tháng nào đẩy, tháng nào ghìm mới giữ được thắng lợi.`,
+          verdict: `Lưu Niên Thái Tuế nhập cung <b>${luuNienName} (${luuCung.chi}, ${luuCung.score}/100)</b>. Cửa mở lớn nhất của năm nằm ở <b>${luuLoc.name} (Lưu Hóa Lộc)</b>; điểm nghẽn phải canh kỹ là <b>${luuKy.name} (Lưu Hóa Kỵ)</b>.`,
+          deep: `Trên biểu đồ <b>12 tháng Âm lịch năm ${targetYear}</b> phía trên, 3 tháng có nhịp ròng sáng nhất là <b>${bestMonths.map(m => 'T' + m.m + ' (' + m.chi + ')').join(', ')}</b>. Ngược lại, 2 tháng cần chậm nhịp, tránh ký vội hoặc tranh cãi căng là <b>${hardMonths.map(m => 'T' + m.m + ' (' + m.chi + ')').join(', ')}</b>.`,
+          twist: `Cái ít ai thấy là năm có Lưu Hóa Kỵ ở ${luuKy.name} thường không xấu nếu bạn chủ động dọn sạch nợ tồn, rà giấy tờ và chốt quy trình ngay từ đầu năm.`,
+          warn: `Cấm bung vốn lớn hoặc đổi hướng đột ngột vào đúng 2 tháng đáy (${hardMonths.map(m => 'Tháng ' + m.m).join(', ')}) của năm ${targetYear}.`,
+          one: `Đánh mạnh ở ${bestMonths.map(m => 'T' + m.m).join('/')}, phòng thủ chắc ở ${hardMonths.map(m => 'T' + m.m).join('/')}.`
+        }),
+        action: `Đánh dấu ngay lịch 3 tháng thuận (${bestMonths.map(m => 'T' + m.m).join(', ')}) để chốt việc quan trọng và 2 tháng chậm (${hardMonths.map(m => 'T' + m.m).join(', ')}) để rà soát, nghỉ ngơi.`
+      },
+      {
+        num: 23, tag: 'KẾ HOẠCH 90 NGÀY',
+        visual: buildAnatomyCard(menh, 'Trục xuất phát 90 ngày tới'),
+        body: buildFiveBeats({
+          hook: `Xem lá số xong mà không đổi 3 việc trong 90 ngày thì lá số chỉ là câu chuyện đọc cho vui.`,
+          verdict: `Ba việc tạo đòn bẩy mạnh nhất cho ${name} trong 90 ngày tới được rút thẳng từ bộ trục <b>${hoaLocLoc.cung} (Lộc) · ${hoaKyLoc.cung} (Kỵ) · ${dvCungName} (Đại vận)</b>.`,
+          deep: `<b>1) Công việc & Tiền (Ngày 1–30):</b> Chốt 1 mũi nhọn duy nhất tại mảng <b>${hoaLocLoc.cung}</b> theo thế mạnh "${qB.edge}", cắt bớt 2 việc phụ gây loãng.<br><b>2) Chặn lỗ rò (Ngày 31–60):</b> Dọn sạch 1 điểm nghẽn đang treo ở mảng <b>${hoaKyLoc.cung}</b> (giấy tờ, ranh giới, chi tiêu cảm xúc hoặc thói quen trì hoãn).<br><b>3) Giữ nền bền (Ngày 61–90):</b> Cố định giờ ngủ và nhịp vận động của cung <b>Tật Ách (${tat.chi})</b> cùng 1 cam kết nền cho đại vận <b>${dvCungName}</b>.`,
+          twist: `Cái ít ai thấy là bạn không cần làm cả 10 việc lớn — hoàn thành dứt điểm đúng 3 việc này sẽ tự kéo điểm vận lên một nấc mới.`,
+          warn: `Đừng biến kế hoạch 90 ngày thành danh sách 15 mục tiêu để rồi tuần thứ 3 bỏ hết.`,
+          one: `1 mũi nhọn để tiến, 1 lỗ rò để vá, 1 thói quen nền để giữ.`
+        }),
+        action: `Chọn ngày mai bắt đầu Việc 1, ghi hạn chót 30 ngày lên lịch và không thêm việc mới cho đến khi xong.`
       }
     ];
 
     return {
-      name,
-      gender,
-      solar: { day: dd, month: mm, year: yy },
-      lunar,
-      canChiYear: `${CAN[canYear]} ${CHI[chiYear]}`,
-      napAm: napAmName,
-      banMenhHanh,
-      cucName: cuc.name,
-      menhChi: CHI[menhIdx],
-      thanChi: CHI[thanIdx],
-      thanCungName,
-      mainStarName,
-      mainStarRole: mainStar.role,
-      mainStarSlug: mainStar.slug,
-      mainStarBright: cungInfo['Mệnh'].desc.bright,
-      targetYear,
-      targetCanChi: `${CAN[canTarget]} ${CHI[chiTarget]}`,
-      age,
-      dvLabel: `${dvStart}–${dvEnd} tuổi (${dvCungName})`,
-      tuHoa,
-      houses: CUNG_NAMES.map((cn, i) => ({
-        name: cn,
-        chi: CHI[getCung(i)],
-        stars: houses[getCung(i)].map(s => `${s} (${brightLabel(s, getCung(i))})`)
-      })),
-      sections
+      name, gender, calendar: isLunar ? 'lunar' : 'solar',
+      lunar, canChiYear, canChiTarget, targetYear,
+      napAm: napAmName, banMenhHanh, cucName: cuc.name, cucVal: cuc.val,
+      isThuan, menhIdx, thanIdx, thanCungName,
+      mainStarName, mainStarBright, ageAm,
+      dvCungName, dvStart: dvCung.dvStart, dvEnd: dvCung.dvEnd,
+      luuNienName, tuanPair, trietPair,
+      tuHoaCards, matrixRows, months,
+      cungInfo, sections
     };
   }
 
-  global.TKD23 = { buildReading, STARS, CAN, CHI, CUNG_NAMES };
-})(window);
+  global.TKD23 = {
+    CAN, CHI, CUNG_NAMES, TU_HOA, STARS,
+    solarToLunar, buildReading,
+    version: '3.0'
+  };
+})(typeof window !== 'undefined' ? window : globalThis);
