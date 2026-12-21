@@ -24,8 +24,8 @@ main{padding:28px 20px 64px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px}
 .card{cursor:pointer;background:var(--card);border:1px solid rgba(201,169,102,.32);border-radius:6px;overflow:hidden;transition:transform .2s,border-color .2s;box-shadow:0 12px 28px rgba(0,0,0,.32)}
 .card:hover{transform:translateY(-3px);border-color:#efe4c8}
-.pair{display:grid;grid-template-columns:1fr 1fr;gap:2px;background:#241c16;border-bottom:1px solid rgba(201,169,102,.24)}
-.pair img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;object-position:top center;background:#e8dfd0}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:2px;background:#241c16;border-bottom:1px solid rgba(201,169,102,.24);overflow:hidden}
+.pair img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;object-position:top center;background:#241c16;transform:scale(1.06)}
 .meta{padding:12px 14px}
 .badge{display:inline-block;font-size:.64rem;letter-spacing:.08em;text-transform:uppercase;color:#2c241d;background:#e6cf9c;border-radius:2px;padding:2px 7px;font-weight:700;margin-bottom:6px}
 .badge.battu{background:#d9c49e}
@@ -84,7 +84,7 @@ function render(f){
     let visual="";
     if(f==="male") visual=`<img class="single-img" src="${x.male}" alt="${x.name} (Nam)"><div class="glabel"><span>Bản Nam</span><span>${x.elem}</span></div>`;
     else if(f==="female") visual=`<img class="single-img" src="${x.female}" alt="${x.name} (Nữ)"><div class="glabel"><span>Bản Nữ</span><span>${x.elem}</span></div>`;
-    else visual=`<div class="pair"><img src="${x.male}" alt="${x.name} (Nam)" loading="lazy"><img src="${x.female}" alt="${x.name} (Nữ)" loading="lazy"></div><div class="glabel"><span>Nam</span><span>Nữ</span></div>`;
+    else visual=`<div class="pair"><img src="${x.male}" alt="${x.name} (Nam)"><img src="${x.female}" alt="${x.name} (Nữ)"></div><div class="glabel"><span>Nam</span><span>Nữ</span></div>`;
     el.innerHTML=`${visual}<div class="meta"><span class="badge ${x.cat==="battu"?"battu":""}">${x.cat==="tuvi"?"Tử Vi":"Bát Tự"} · ${x.elem}</span><div class="name">${x.name}</div><div class="role">${x.role}</div></div>`;
     el.onclick=()=>{document.getElementById("mmale").src=x.male;document.getElementById("mfemale").src=x.female;document.getElementById("mname").textContent=x.name;document.getElementById("mrole").textContent=`${x.role} · Ngũ hành: ${x.elem}`;modal.classList.add("open");};
     grid.appendChild(el);
