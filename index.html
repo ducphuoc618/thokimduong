@@ -110,8 +110,6 @@ nav a:hover{color:var(--terra)}
 .msec p{margin:0;font-size:.88rem;line-height:1.58;color:#44392f}
 .mactions{display:flex;flex-wrap:wrap;gap:10px;padding-top:12px;border-top:1px solid #e2d8c3}
 
-footer{background:#231b15;color:#c9bba4;text-align:center;padding:24px;font-size:.82rem;border-top:1px solid rgba(201,169,102,.22)}
-footer a{color:#e6cf9c;text-decoration:none}
 
 @media(max-width:860px){
   .hero-grid,.cards,.mbox,.mgrid{grid-template-columns:1fr}
@@ -120,6 +118,7 @@ footer a{color:#e6cf9c;text-decoration:none}
   nav{gap:14px;font-size:.84rem}
 }
 </style>
+<link rel="stylesheet" href="tkd-footer.css">
 </head>
 <body>
 <header><div class="navwrap">
@@ -207,9 +206,6 @@ footer a{color:#e6cf9c;text-decoration:none}
   </div>
 </section>
 
-<footer>
-  Thổ Kim Đường · <a href="luan-giai.html">Luận giải</a> · <a href="chan-dung.html">Chân Dung Các</a>
-</footer>
 
 <div class="modal" id="modal">
   <div class="mbox">
@@ -307,4 +303,5 @@ function closeModal(){ modal.classList.remove("open"); }
 modal.addEventListener("click", e => { if(e.target === modal) closeModal(); });
 document.addEventListener("keydown", e => { if(e.key === "Escape") closeModal(); });
 </script>
+<script src="tkd-footer.js" defer></script>
 </body></html>
