@@ -1,5 +1,5 @@
 'use strict';
-const CACHE = 'thokimduong-v59';
+const CACHE = 'thokimduong-v60';
 const CORE = [
   './',
   'index.html',
@@ -7,7 +7,10 @@ const CORE = [
   'so-sanh.html',
   'xin-xam.html',
   'bo-25-chan-dung.html',
-  'tkd-mobile-v59.css'
+  'chan-dung.html',
+  'tkd-mobile-v59.css',
+  'tkd-footer.css',
+  'tkd-footer.js'
 ];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE).catch(() => {})));
