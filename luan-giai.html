@@ -173,7 +173,7 @@ header{position:sticky;top:0;z-index:40;background:rgba(242,237,224,.94);backdro
 /* Topic Drawer Modal */
 .modal{position:fixed;inset:0;z-index:60;background:rgba(28,20,14,.62);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;padding:18px}
 .modal.open{display:flex}
-.mbox{max-width:540px;width:100%;background:var(--card);border:1px solid var(--bronze);border-top:4px solid var(--terra);padding:26px;box-shadow:0 24px 60px rgba(0,0,0,.35)}
+.mbox{max-width:680px;width:100%;max-height:86vh;overflow-y:auto;background:var(--card);border:1px solid var(--bronze);border-top:4px solid var(--terra);padding:26px;box-shadow:0 24px 60px rgba(0,0,0,.35)}
 .mbox .k{font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--bronze);font-weight:700}
 .mbox h3{margin:6px 0 12px;font-family:"Cormorant Garamond",Georgia,serif;font-size:1.75rem;color:var(--ink)}
 .mblock{padding:10px 14px;background:#f5efe2;border-left:3px solid var(--bronze);margin-bottom:10px;font-size:.88rem}
@@ -188,6 +188,12 @@ header{position:sticky;top:0;z-index:40;background:rgba(242,237,224,.94);backdro
   .years{grid-template-columns:repeat(7,1fr)}
 }
 @media print{header,.stepper,.slider-bar,.toc-bar{display:none!important}body{background:#fff}}
+
+#mMeaning{line-height:1.72;color:#3d332a}
+#mMeaning strong{color:#2c241d}
+#mMeaning em{color:#7c5d2f}
+#mMeaning p{margin:0 0 10px}
+#mMeaning p:last-child{margin-bottom:0}
 </style>
 <link rel="stylesheet" href="tkd-footer.css">
 </head>
@@ -380,6 +386,7 @@ header{position:sticky;top:0;z-index:40;background:rgba(242,237,224,.94);backdro
   </div>
 </div>
 
+<script src="tkd-engine-23.js"></script>
 <script>
 const PORTRAITS = {"tu-vi": "portraits/tu-vi.jpg", "thien-phu": "portraits/thien-phu.jpg", "thien-co": "portraits/thien-co.jpg", "thai-duong": "portraits/thai-duong.jpg", "vu-khuc": "portraits/vu-khuc.jpg", "liem-trinh": "portraits/liem-trinh.jpg", "thien-dong": "portraits/thien-dong.jpg", "thai-am": "portraits/thai-am.jpg", "tham-lang": "portraits/tham-lang.jpg", "cu-mon": "portraits/cu-mon.jpg", "thien-tuong": "portraits/thien-tuong.jpg", "thien-luong": "portraits/thien-luong.jpg", "that-sat": "portraits/that-sat.jpg", "pha-quan": "portraits/pha-quan.jpg", "vo-chinh-dieu": "portraits/vo-chinh-dieu.jpg", "giap": "portraits/giap.jpg", "dinh": "portraits/dinh.jpg", "tan": "portraits/tan.jpg"};
 const CHI = ['Tý','Sửu','Dần','Mão','Thìn','Tỵ','Ngọ','Mùi','Thân','Dậu','Tuất','Hợi'];
@@ -671,14 +678,40 @@ function renderToc(){
   ).join('') : `<p style="color:var(--muted);padding:16px 0">Không tìm thấy mục nào khớp từ khoá.</p>`;
 }
 
+function getReading23(){
+  if(!window.TKD23 || typeof window.TKD23.buildReading !== 'function') return null;
+  try {
+    const hourChi = Math.floor(((Number(state.hour) + 1) % 24) / 2);
+    return window.TKD23.buildReading({
+      name: state.name || 'Bạn',
+      calendar: 'solar',
+      day: Number(state.day),
+      month: Number(state.month),
+      year: Number(state.year),
+      hour: hourChi,
+      gender: state.sex === 'Nữ' ? 'nu' : 'nam',
+      targetYear: Number(state.lookYear) || 2026
+    });
+  } catch(e) { return null; }
+}
+
 function openTopic(num){
   const t = TOPICS.find(x=>x[1]===num);
   if(!t) return;
   const pName = (PARTS.find(p=>p.id===t[0])||{}).title || '';
-  document.getElementById('mPart').textContent = `Phần ${t[0]} · ${pName}`;
+  const r = getReading23();
+  const sec = r && r.sections ? r.sections.find(s=>s.num===num) : null;
+  document.getElementById('mPart').textContent = `Phần ${t[0]} · ${pName}` + (sec && sec.tag ? ` · ${sec.tag}` : '');
   document.getElementById('mTitle').textContent = `${t[1]}. ${t[2]}`;
-  document.getElementById('mBasis').textContent = `${t[4]} (Lá số ${state.name} · ${state.mainStar})`;
-  document.getElementById('mMeaning').textContent = t[5];
+  document.getElementById('mBasis').textContent = r
+    ? `${t[4]} · Lá số ${r.name} (${r.canChiYear}, ${r.napAm}, ${r.cucName} · Chính tinh Mệnh: ${r.mainStarName} ${r.mainStarBright})`
+    : `${t[4]} (Lá số ${state.name} · ${state.mainStar})`;
+  const mMeaning = document.getElementById('mMeaning');
+  if(sec && sec.body){
+    mMeaning.innerHTML = sec.body;
+  } else {
+    mMeaning.textContent = t[5];
+  }
   document.getElementById('mAction').textContent = t[6];
   document.getElementById('topicModal').classList.add('open');
 }
