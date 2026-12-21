@@ -189,6 +189,7 @@ header{position:sticky;top:0;z-index:40;background:rgba(242,237,224,.94);backdro
 }
 @media print{header,.stepper,.slider-bar,.toc-bar{display:none!important}body{background:#fff}}
 </style>
+<link rel="stylesheet" href="tkd-footer.css">
 </head>
 <body>
 <header><div class="nav">
@@ -683,4 +684,5 @@ function openTopic(num){
 }
 document.getElementById('topicModal').addEventListener('click',e=>{if(e.target.id==='topicModal')e.currentTarget.classList.remove('open');});
 </script>
+<script src="tkd-footer.js" defer></script>
 </body></html>
