@@ -3,58 +3,89 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Trọn Bộ 25 Chân Dung Cổ Phục — Thổ Kim Đường</title>
+<title>Năm Mươi Chân Dung Cổ Phục (25 Cặp Nam – Nữ) — Chân Dung Cổ Tự</title>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#16090b;--card:rgba(44,15,19,.9);--gold:#d4a34c;--gold2:#fae09f;--ivory:#f8efe0;--muted:#d3bfa2}
+:root{--bg:#30261e;--card:rgba(56,43,33,.94);--gold:#c9a966;--gold2:#efe4c8;--ivory:#faf7f0;--muted:#c8baa2;--terra:#913524}
 *{box-sizing:border-box}
-body{margin:0;font-family:Inter,sans-serif;background:radial-gradient(circle at 50% 0%,rgba(168,42,36,.28),transparent 55%),var(--bg);color:var(--ivory);min-height:100vh}
-header{position:sticky;top:0;z-index:20;background:rgba(22,9,11,.92);backdrop-filter:blur(12px);border-bottom:1px solid rgba(212,163,76,.3);padding:14px 20px}
+body{margin:0;font-family:Inter,sans-serif;background:radial-gradient(circle at 50% 0%,rgba(145,53,36,.16),transparent 55%),var(--bg);color:var(--ivory);min-height:100vh}
+header{position:sticky;top:0;z-index:20;background:rgba(48,38,30,.94);backdrop-filter:blur(12px);border-bottom:1px solid rgba(201,169,102,.32);padding:14px 20px}
 .wrap{max-width:1280px;margin:0 auto}
 .bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
-h1{margin:0;font-family:"Cormorant Garamond",Georgia,serif;font-size:1.75rem;background:linear-gradient(180deg,#fae09f,#d4a34c);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-.sub{font-size:.78rem;color:var(--muted);letter-spacing:.12em;text-transform:uppercase}
+h1{margin:0;font-family:"Cormorant Garamond",Georgia,serif;font-size:1.75rem;color:var(--gold2)}
+.sub{font-size:.74rem;color:var(--muted);letter-spacing:.14em;text-transform:uppercase;margin-top:2px}
+.navlinks{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.back{text-decoration:none;font-size:.8rem;color:var(--gold2);border:1px solid rgba(201,169,102,.4);padding:6px 12px;border-radius:999px}
+.back:hover{background:rgba(201,169,102,.15)}
 .filters{display:flex;gap:8px;flex-wrap:wrap}
-.fbtn{cursor:pointer;padding:7px 16px;border-radius:999px;border:1px solid rgba(212,163,76,.4);background:rgba(38,13,17,.7);color:var(--gold2);font-weight:600;font-size:.82rem}
-.fbtn.active{background:linear-gradient(135deg,#e5ba67,#9c6b1f);color:#1f0a0c;border-color:transparent}
-main{padding:28px 20px 60px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(195px,1fr));gap:16px}
-.card{cursor:pointer;background:linear-gradient(160deg,rgba(48,16,20,.92),rgba(24,9,12,.95));border:1px solid rgba(212,163,76,.32);border-radius:14px;overflow:hidden;transition:transform .2s,border-color .2s;box-shadow:0 12px 32px rgba(0,0,0,.45)}
-.card:hover{transform:translateY(-3px);border-color:var(--gold2)}
-.card img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover}
-.meta{padding:10px 12px}
-.badge{display:inline-block;font-size:.66rem;letter-spacing:.08em;text-transform:uppercase;color:#1f0a0c;background:#e5ba67;border-radius:999px;padding:2px 8px;font-weight:700;margin-bottom:5px}
+.fbtn{cursor:pointer;padding:6px 14px;border-radius:999px;border:1px solid rgba(201,169,102,.38);background:rgba(38,29,22,.72);color:var(--gold2);font-weight:600;font-size:.8rem}
+.fbtn.active{background:var(--terra);color:#fff;border-color:var(--terra)}
+main{padding:28px 20px 64px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px}
+.card{cursor:pointer;background:var(--card);border:1px solid rgba(201,169,102,.32);border-radius:6px;overflow:hidden;transition:transform .2s,border-color .2s;box-shadow:0 12px 28px rgba(0,0,0,.32)}
+.card:hover{transform:translateY(-3px);border-color:#efe4c8}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:2px;background:#241c16;border-bottom:1px solid rgba(201,169,102,.24)}
+.pair img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;object-position:top center;background:#f3ead7}
+.meta{padding:12px 14px}
+.badge{display:inline-block;font-size:.64rem;letter-spacing:.08em;text-transform:uppercase;color:#2c241d;background:#e6cf9c;border-radius:2px;padding:2px 7px;font-weight:700;margin-bottom:6px}
 .badge.battu{background:#d9c49e}
-.name{font-family:"Cormorant Garamond",Georgia,serif;font-size:1.25rem;font-weight:700;color:var(--gold2);line-height:1.15}
-.role{font-size:.82rem;color:var(--muted);margin-top:2px}
-.modal{position:fixed;inset:0;z-index:50;background:rgba(12,4,6,.86);backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;padding:20px}
+.name{font-family:"Cormorant Garamond",Georgia,serif;font-size:1.3rem;font-weight:700;color:var(--gold2);line-height:1.15}
+.role{font-size:.82rem;color:var(--muted);margin-top:3px}
+.glabel{display:flex;justify-content:space-between;font-size:.68rem;color:#c9b07e;letter-spacing:.08em;text-transform:uppercase;padding:4px 8px;background:rgba(36,28,22,.85)}
+.single-img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;object-position:top center;background:#f3ead7}
+.modal{position:fixed;inset:0;z-index:50;background:rgba(20,14,10,.86);backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;padding:20px}
 .modal.open{display:flex}
-.mbox{max-width:460px;width:100%;background:linear-gradient(160deg,#301014,#18090c);border:1px solid rgba(243,210,137,.5);border-radius:16px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.7)}
-.mbox img{display:block;width:100%;max-height:70vh;object-fit:contain;background:#f5ebd6}
-.mfoot{padding:14px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px}
-.close{cursor:pointer;padding:6px 14px;border-radius:999px;border:1px solid rgba(212,163,76,.45);background:transparent;color:var(--gold2);font-weight:600}
+.mbox{max-width:740px;width:100%;background:var(--ivory);border:1px solid var(--gold);border-radius:4px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.65);color:#2c241d}
+.mpair{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:16px;background:#efe8d6}
+.mpair figure{margin:0;text-align:center}
+.mpair img{display:block;width:100%;max-height:60vh;object-fit:contain;border:1px solid #c9a966;background:#faf7f0}
+.mpair figcaption{margin-top:8px;font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:#685b4d;font-weight:600}
+.mfoot{padding:14px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid #dfd6c2}
+.mfoot .name{color:#2c241d;font-size:1.45rem}
+.mfoot .role{color:#685b4d}
+.close{cursor:pointer;padding:7px 16px;border-radius:2px;border:1px solid var(--terra);background:transparent;color:var(--terra);font-weight:600}
+@media(max-width:640px){.mpair{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <header><div class="wrap bar">
-  <div><h1>Trọn Bộ 25 Nhân Vật Cổ Phục</h1><div class="sub">Thổ Kim Đường · 15 Chính Tinh Tử Vi &amp; 10 Thiên Can Bát Tự</div></div>
-  <div class="filters">
-    <button class="fbtn active" data-f="all">Tất cả (25)</button>
-    <button class="fbtn" data-f="tuvi">Tử Vi (15)</button>
-    <button class="fbtn" data-f="battu">Bát Tự (10)</button>
+  <div>
+    <h1>Năm Mươi Chân Dung Cổ Phục</h1>
+    <div class="sub">Chân Dung Cổ Tự · 25 Cặp Nam – Nữ (15 Tử Vi &amp; 10 Thiên Can Bát Tự)</div>
+  </div>
+  <div class="navlinks">
+    <a class="back" href="index.html">← Trang chủ</a>
+    <div class="filters">
+      <button class="fbtn active" data-f="all">Cặp Nam–Nữ (25)</button>
+      <button class="fbtn" data-f="tuvi">Tử Vi (15)</button>
+      <button class="fbtn" data-f="battu">Bát Tự (10)</button>
+      <button class="fbtn" data-f="male">Chỉ Nam (25)</button>
+      <button class="fbtn" data-f="female">Chỉ Nữ (25)</button>
+    </div>
   </div>
 </div></header>
 <main class="wrap"><div class="grid" id="grid"></div></main>
-<div class="modal" id="modal"><div class="mbox"><img id="mimg" alt=""><div class="mfoot"><div><div class="name" id="mname"></div><div class="role" id="mrole"></div></div><button class="close" id="mclose">Đóng</button></div></div></div>
+<div class="modal" id="modal"><div class="mbox">
+  <div class="mpair">
+    <figure><img id="mmale" alt=""><figcaption>Bản Nam</figcaption></figure>
+    <figure><img id="mfemale" alt=""><figcaption>Bản Nữ</figcaption></figure>
+  </div>
+  <div class="mfoot"><div><div class="name" id="mname"></div><div class="role" id="mrole"></div></div><button class="close" id="mclose">Đóng</button></div>
+</div></div>
 <script>
-const ITEMS=[{cat:"tuvi",slug:"tu-vi",name:"Tử Vi",role:"Đế Vương",elem:"Thổ",img:"portraits/tu-vi.jpg"},{cat:"tuvi",slug:"thien-phu",name:"Thiên Phủ",role:"Thủ Khố Đại Thần",elem:"Thổ",img:"portraits/thien-phu.jpg"},{cat:"tuvi",slug:"thien-co",name:"Thiên Cơ",role:"Quân Sư",elem:"Mộc",img:"portraits/thien-co.jpg"},{cat:"tuvi",slug:"thai-duong",name:"Thái Dương",role:"Minh Chủ",elem:"Hỏa",img:"portraits/thai-duong.jpg"},{cat:"tuvi",slug:"vu-khuc",name:"Vũ Khúc",role:"Quan Chấp Cán",elem:"Kim",img:"portraits/vu-khuc.jpg"},{cat:"tuvi",slug:"liem-trinh",name:"Liêm Trinh",role:"Quan Giữ Pháp",elem:"Hỏa",img:"portraits/liem-trinh.jpg"},{cat:"tuvi",slug:"thien-dong",name:"Thiên Đồng",role:"Phúc Vương",elem:"Thủy",img:"portraits/thien-dong.jpg"},{cat:"tuvi",slug:"thai-am",name:"Thái Âm",role:"Nguyệt Chủ",elem:"Thủy",img:"portraits/thai-am.jpg"},{cat:"tuvi",slug:"tham-lang",name:"Tham Lang",role:"Lãng Tử Kỳ Tài",elem:"Thủy",img:"portraits/tham-lang.jpg"},{cat:"tuvi",slug:"cu-mon",name:"Cự Môn",role:"Ngự Sử Đại Phu",elem:"Thủy",img:"portraits/cu-mon.jpg"},{cat:"tuvi",slug:"thien-tuong",name:"Thiên Tướng",role:"Tể Tướng",elem:"Thủy",img:"portraits/thien-tuong.jpg"},{cat:"tuvi",slug:"thien-luong",name:"Thiên Lương",role:"Thái Phó",elem:"Mộc",img:"portraits/thien-luong.jpg"},{cat:"tuvi",slug:"that-sat",name:"Thất Sát",role:"Đại Tướng Quân",elem:"Kim",img:"portraits/that-sat.jpg"},{cat:"tuvi",slug:"pha-quan",name:"Phá Quân",role:"Tiên Phong Phá Trận",elem:"Thủy",img:"portraits/pha-quan.jpg"},{cat:"tuvi",slug:"vo-chinh-dieu",name:"Vô Chính Diệu",role:"Ẩn Sĩ",elem:"Không",img:"portraits/vo-chinh-dieu.jpg"},{cat:"battu",slug:"giap",name:"Giáp",role:"Trụ Quốc",elem:"Mộc dương",img:"portraits/giap.jpg"},{cat:"battu",slug:"at",name:"Ất",role:"Thuyết Khách",elem:"Mộc âm",img:"portraits/at.jpg"},{cat:"battu",slug:"binh",name:"Bính",role:"Tông Chủ",elem:"Hỏa dương",img:"portraits/binh.jpg"},{cat:"battu",slug:"dinh",name:"Đinh",role:"Trạng Nguyên",elem:"Hỏa âm",img:"portraits/dinh.jpg"},{cat:"battu",slug:"mau",name:"Mậu",role:"Thành Chủ",elem:"Thổ dương",img:"portraits/mau.jpg"},{cat:"battu",slug:"ky",name:"Kỷ",role:"Quan Coi Kho Lương",elem:"Thổ âm",img:"portraits/ky.jpg"},{cat:"battu",slug:"canh",name:"Canh",role:"Mãnh Tướng",elem:"Kim dương",img:"portraits/canh.jpg"},{cat:"battu",slug:"tan",name:"Tân",role:"Giám Định Quan",elem:"Kim âm",img:"portraits/tan.jpg"},{cat:"battu",slug:"nham",name:"Nhâm",role:"Thủy Sư Đô Đốc",elem:"Thủy dương",img:"portraits/nham.jpg"},{cat:"battu",slug:"quy",name:"Quý",role:"Thái Y",elem:"Thủy âm",img:"portraits/quy.jpg"}];
+const ITEMS=[{cat:"tuvi",slug:"tu-vi",name:"Tử Vi",role:"Đế Vương",elem:"Thổ",male:"portraits/tu-vi.jpg",female:"portraits/female/tu-vi.jpg"},{cat:"tuvi",slug:"thien-phu",name:"Thiên Phủ",role:"Thủ Khố Đại Thần",elem:"Thổ",male:"portraits/thien-phu.jpg",female:"portraits/female/thien-phu.jpg"},{cat:"tuvi",slug:"thien-co",name:"Thiên Cơ",role:"Quân Sư",elem:"Mộc",male:"portraits/thien-co.jpg",female:"portraits/female/thien-co.jpg"},{cat:"tuvi",slug:"thai-duong",name:"Thái Dương",role:"Minh Chủ",elem:"Hỏa",male:"portraits/thai-duong.jpg",female:"portraits/female/thai-duong.jpg"},{cat:"tuvi",slug:"vu-khuc",name:"Vũ Khúc",role:"Quan Chấp Cán",elem:"Kim",male:"portraits/vu-khuc.jpg",female:"portraits/female/vu-khuc.jpg"},{cat:"tuvi",slug:"liem-trinh",name:"Liêm Trinh",role:"Quan Giữ Pháp",elem:"Hỏa",male:"portraits/liem-trinh.jpg",female:"portraits/female/liem-trinh.jpg"},{cat:"tuvi",slug:"thien-dong",name:"Thiên Đồng",role:"Phúc Vương",elem:"Thủy",male:"portraits/thien-dong.jpg",female:"portraits/female/thien-dong.jpg"},{cat:"tuvi",slug:"thai-am",name:"Thái Âm",role:"Nguyệt Chủ",elem:"Thủy",male:"portraits/thai-am.jpg",female:"portraits/female/thai-am.jpg"},{cat:"tuvi",slug:"tham-lang",name:"Tham Lang",role:"Lãng Tử Kỳ Tài",elem:"Thủy",male:"portraits/tham-lang.jpg",female:"portraits/female/tham-lang.jpg"},{cat:"tuvi",slug:"cu-mon",name:"Cự Môn",role:"Ngự Sử Đại Phu",elem:"Thủy",male:"portraits/cu-mon.jpg",female:"portraits/female/cu-mon.jpg"},{cat:"tuvi",slug:"thien-tuong",name:"Thiên Tướng",role:"Tể Tướng",elem:"Thủy",male:"portraits/thien-tuong.jpg",female:"portraits/female/thien-tuong.jpg"},{cat:"tuvi",slug:"thien-luong",name:"Thiên Lương",role:"Thái Phó",elem:"Mộc",male:"portraits/thien-luong.jpg",female:"portraits/female/thien-luong.jpg"},{cat:"tuvi",slug:"that-sat",name:"Thất Sát",role:"Đại Tướng Quân",elem:"Kim",male:"portraits/that-sat.jpg",female:"portraits/female/that-sat.jpg"},{cat:"tuvi",slug:"pha-quan",name:"Phá Quân",role:"Tiên Phong Phá Trận",elem:"Thủy",male:"portraits/pha-quan.jpg",female:"portraits/female/pha-quan.jpg"},{cat:"tuvi",slug:"vo-chinh-dieu",name:"Vô Chính Diệu",role:"Ẩn Sĩ",elem:"Không",male:"portraits/vo-chinh-dieu.jpg",female:"portraits/female/vo-chinh-dieu.jpg"},{cat:"battu",slug:"giap",name:"Giáp",role:"Trụ Quốc",elem:"Mộc dương",male:"portraits/giap.jpg",female:"portraits/female/giap.jpg"},{cat:"battu",slug:"at",name:"Ất",role:"Thuyết Khách",elem:"Mộc âm",male:"portraits/at.jpg",female:"portraits/female/at.jpg"},{cat:"battu",slug:"binh",name:"Bính",role:"Tông Chủ",elem:"Hỏa dương",male:"portraits/binh.jpg",female:"portraits/female/binh.jpg"},{cat:"battu",slug:"dinh",name:"Đinh",role:"Trạng Nguyên",elem:"Hỏa âm",male:"portraits/dinh.jpg",female:"portraits/female/dinh.jpg"},{cat:"battu",slug:"mau",name:"Mậu",role:"Thành Chủ",elem:"Thổ dương",male:"portraits/mau.jpg",female:"portraits/female/mau.jpg"},{cat:"battu",slug:"ky",name:"Kỷ",role:"Quan Coi Kho Lương",elem:"Thổ âm",male:"portraits/ky.jpg",female:"portraits/female/ky.jpg"},{cat:"battu",slug:"canh",name:"Canh",role:"Mãnh Tướng",elem:"Kim dương",male:"portraits/canh.jpg",female:"portraits/female/canh.jpg"},{cat:"battu",slug:"tan",name:"Tân",role:"Giám Định Quan",elem:"Kim âm",male:"portraits/tan.jpg",female:"portraits/female/tan.jpg"},{cat:"battu",slug:"nham",name:"Nhâm",role:"Thủy Sư Đô Đốc",elem:"Thủy dương",male:"portraits/nham.jpg",female:"portraits/female/nham.jpg"},{cat:"battu",slug:"quy",name:"Quý",role:"Thái Y",elem:"Thủy âm",male:"portraits/quy.jpg",female:"portraits/female/quy.jpg"}];
 const grid=document.getElementById("grid"),modal=document.getElementById("modal");
 function render(f){
   grid.innerHTML="";
-  ITEMS.filter(x=>f==="all"||x.cat===f).forEach(x=>{
+  const list=ITEMS.filter(x=>f==="all"||f==="male"||f==="female"||x.cat===f);
+  list.forEach(x=>{
     const el=document.createElement("div");el.className="card";
-    el.innerHTML=`<img src="${x.img}" alt="${x.name}"><div class="meta"><span class="badge ${x.cat==="battu"?"battu":""}">${x.cat==="tuvi"?"Tử Vi":"Bát Tự"} · ${x.elem}</span><div class="name">${x.name}</div><div class="role">${x.role}</div></div>`;
-    el.onclick=()=>{document.getElementById("mimg").src=x.img;document.getElementById("mname").textContent=x.name;document.getElementById("mrole").textContent=`${x.role} · Ngũ hành: ${x.elem}`;modal.classList.add("open");};
+    let visual="";
+    if(f==="male") visual=`<img class="single-img" src="${x.male}" alt="${x.name} (Nam)"><div class="glabel"><span>Bản Nam</span><span>${x.elem}</span></div>`;
+    else if(f==="female") visual=`<img class="single-img" src="${x.female}" alt="${x.name} (Nữ)"><div class="glabel"><span>Bản Nữ</span><span>${x.elem}</span></div>`;
+    else visual=`<div class="pair"><img src="${x.male}" alt="${x.name} (Nam)"><img src="${x.female}" alt="${x.name} (Nữ)"></div><div class="glabel"><span>Nam</span><span>Nữ</span></div>`;
+    el.innerHTML=`${visual}<div class="meta"><span class="badge ${x.cat==="battu"?"battu":""}">${x.cat==="tuvi"?"Tử Vi":"Bát Tự"} · ${x.elem}</span><div class="name">${x.name}</div><div class="role">${x.role}</div></div>`;
+    el.onclick=()=>{document.getElementById("mmale").src=x.male;document.getElementById("mfemale").src=x.female;document.getElementById("mname").textContent=x.name;document.getElementById("mrole").textContent=`${x.role} · Ngũ hành: ${x.elem}`;modal.classList.add("open");};
     grid.appendChild(el);
   });
 }
