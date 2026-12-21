@@ -279,6 +279,15 @@ header{position:sticky;top:0;z-index:40;background:rgba(242,237,224,.94);backdro
 .tkd-m-chi{font-size:9px;color:#7a6a58}
 .tkd-m-legend{font-size:11.5px;color:#5a4d3f;margin-top:8px;padding-top:6px;border-top:1px dashed rgba(138,115,71,.25)}
 
+
+.tkd-cc-wrap{margin:12px 0 6px}
+.tkd-cc-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px;margin-top:6px}
+.tkd-cc-item{border:1px solid #dfd3bd;background:#faf7f0;border-radius:10px;padding:9px 11px;font-size:12.5px;line-height:1.45;color:#3a2f26}
+.tkd-cc-item b{font-size:13px;color:#2c241d}
+.tkd-cc-item.tkd-cc-good{border-left:3px solid #2f6a4f;background:#f4f9f6}
+.tkd-cc-item.tkd-cc-warn{border-left:3px solid #913524;background:#fbf4f2}
+.tkd-cc-item.tkd-cc-mid{border-left:3px solid #c9a966}
+.tkd-cc-tag{display:inline-block;margin-left:5px;padding:1px 6px;border-radius:99px;font-size:10px;font-weight:700;background:#ede3cf;color:#5a4630;vertical-align:middle}
 </style>
 <link rel="stylesheet" href="tkd-footer.css">
 </head>
@@ -455,7 +464,7 @@ header{position:sticky;top:0;z-index:40;background:rgba(242,237,224,.94);backdro
         <input class="search-in" id="tocSearch" type="search" placeholder="Tìm nhanh (tiền, hôn nhân, nghề...)" oninput="renderToc()">
       </div>
       <div class="toc-grid" id="tocGrid"></div>
-      <p class="hint" style="margin-top:14px"><i>Lưu ý minh bạch:</i> Lá số mẫu <b>Nam · 14/03/1990 · 21:00</b> hiển thị đầy đủ bố cục 12 cung đối chiếu chuẩn. Với các ngày sinh khác, công cụ tự tính Can Chi năm &amp; dựng bố cục mô phỏng gợi ý đọc — để an sao tuyệt đối theo từng phút sinh, đối chiếu thêm với động cơ an sao gốc của Thổ Kim Đường.</p>
+      <p class="hint" style="margin-top:14px"><i>Lưu ý minh bạch:</i> Lá số mẫu <b>Nam · 14/03/1990 · 21:00</b> hiển thị đầy đủ bố cục 12 cung đối chiếu chuẩn. Hệ thống tự động an sao, tính Vòng Thái Tuế, đối chiếu Tá tinh an cung (Vô Chính Diệu), nhận diện cách cục &amp; Lưu Niên động theo từng năm xem.</p>
     </div>
   </section>
 </main>
@@ -472,7 +481,7 @@ header{position:sticky;top:0;z-index:40;background:rgba(242,237,224,.94);backdro
   </div>
 </div>
 
-<script src="tkd-engine-23.js?v=3"></script>
+<script src="tkd-engine-23.js?v=4"></script>
 <script>
 const PORTRAITS = {"tu-vi": "portraits/tu-vi.jpg", "thien-phu": "portraits/thien-phu.jpg", "thien-co": "portraits/thien-co.jpg", "thai-duong": "portraits/thai-duong.jpg", "vu-khuc": "portraits/vu-khuc.jpg", "liem-trinh": "portraits/liem-trinh.jpg", "thien-dong": "portraits/thien-dong.jpg", "thai-am": "portraits/thai-am.jpg", "tham-lang": "portraits/tham-lang.jpg", "cu-mon": "portraits/cu-mon.jpg", "thien-tuong": "portraits/thien-tuong.jpg", "thien-luong": "portraits/thien-luong.jpg", "that-sat": "portraits/that-sat.jpg", "pha-quan": "portraits/pha-quan.jpg", "vo-chinh-dieu": "portraits/vo-chinh-dieu.jpg", "giap": "portraits/giap.jpg", "dinh": "portraits/dinh.jpg", "tan": "portraits/tan.jpg"};
 const CHI = ['Tý','Sửu','Dần','Mão','Thìn','Tỵ','Ngọ','Mùi','Thân','Dậu','Tuất','Hợi'];
@@ -805,5 +814,5 @@ function openTopic(num){
 }
 document.getElementById('topicModal').addEventListener('click',e=>{if(e.target.id==='topicModal')e.currentTarget.classList.remove('open');});
 </script>
-<script src="tkd-footer.js" defer></script>
+<script src="tkd-footer.js?v=3" defer></script>
 </body></html>

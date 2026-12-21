@@ -1,4 +1,4 @@
-/* Thổ Kim Đường — Engine Luận Giải Tử Vi 23 Mục Tự Động (Client-side, 0 Backend, 0 API Cost) */
+/* Thổ Kim Đường — Engine Luận Giải Tử Vi 23 Mục v4.0 (Hợp nhất Tân Biên & Trung Châu Phái + Lưu Niên Động) */
 (function (global) {
   'use strict';
 
@@ -631,6 +631,250 @@
     return String(str || '').replace(/[&<>"]/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;' }[c]));
   }
 
+  
+  /* ==================== V4 ENGINE: VÒNG THÁI TUẾ, ĐỐI TINH, CÁCH CỤC & LƯU NIÊN ĐỘNG ==================== */
+  const THAI_TUE_12 = [
+    'Thái Tuế', 'Thiếu Dương', 'Tang Môn', 'Thiếu Âm',
+    'Quan Phù', 'Tử Phù', 'Tuế Phá', 'Long Đức',
+    'Bạch Hổ', 'Phúc Đức', 'Điếu Khách', 'Trực Phù'
+  ];
+
+  const THAI_TUE_GROUP = {
+    'Thái Tuế': { grp: 'Tuế – Phù – Hổ', note: 'nguyên tắc, chính danh, trọng đúng sai và hay tự gánh trách nhiệm' },
+    'Quan Phù': { grp: 'Tuế – Phù – Hổ', note: 'nguyên tắc, chính danh, trọng đúng sai và hay tự gánh trách nhiệm' },
+    'Bạch Hổ': { grp: 'Tuế – Phù – Hổ', note: 'nguyên tắc, chính danh, trọng đúng sai và hay tự gánh trách nhiệm' },
+    'Tuế Phá': { grp: 'Phá – Tang – Điếu', note: 'hay trăn trở, không chấp nhận lối cũ, trưởng thành qua va chạm và đổi thay' },
+    'Tang Môn': { grp: 'Phá – Tang – Điếu', note: 'hay trăn trở, không chấp nhận lối cũ, trưởng thành qua va chạm và đổi thay' },
+    'Điếu Khách': { grp: 'Phá – Tang – Điếu', note: 'hay trăn trở, không chấp nhận lối cũ, trưởng thành qua va chạm và đổi thay' },
+    'Thiếu Dương': { grp: 'Dương – Tử – Phúc', note: 'nhanh nhạy, khôn ngoan, hay tính đường dài nhưng dễ hao tâm lực' },
+    'Tử Phù': { grp: 'Dương – Tử – Phúc', note: 'nhanh nhạy, khôn ngoan, hay tính đường dài nhưng dễ hao tâm lực' },
+    'Phúc Đức': { grp: 'Dương – Tử – Phúc', note: 'nhanh nhạy, khôn ngoan, hay tính đường dài nhưng dễ hao tâm lực' },
+    'Thiếu Âm': { grp: 'Âm – Long – Trực', note: 'mềm mỏng, nhường nhịn, tích đức bền nhưng đôi khi chịu thiệt trước mắt' },
+    'Long Đức': { grp: 'Âm – Long – Trực', note: 'mềm mỏng, nhường nhịn, tích đức bền nhưng đôi khi chịu thiệt trước mắt' },
+    'Trực Phù': { grp: 'Âm – Long – Trực', note: 'mềm mỏng, nhường nhịn, tích đức bền nhưng đôi khi chịu thiệt trước mắt' }
+  };
+
+  // Trạng thái Sinh / Vượng / Bại / Tuyệt địa theo hành Bản Mệnh & chi cung Mệnh (Tân Biên)
+  function menhDiaState(banMenhHanh, chiIdx) {
+    const T = {
+      'Kim':  { sinh: [5], vượng: [8, 9], bại: [0], tuyệt: [2] },
+      'Mộc':  { sinh: [11], vượng: [2, 3], bại: [6], tuyệt: [8] },
+      'Thủy': { sinh: [8], vượng: [11, 0], bại: [3], tuyệt: [5] },
+      'Hỏa':  { sinh: [2], vượng: [5, 6], bại: [9], tuyệt: [11] },
+      'Thổ':  { sinh: [8], vượng: [1, 4, 7, 10], bại: [3], tuyệt: [5] }
+    };
+    const m = T[banMenhHanh] || T['Thổ'];
+    if (m.sinh.includes(chiIdx)) return 'Sinh địa (nền nảy nở, có sức hồi phục)';
+    if (m.vượng.includes(chiIdx)) return 'Vượng địa (đắc thế, dễ phát huy năng lực)';
+    if (m.bại.includes(chiIdx)) return 'Bại địa (nhiều biến động cảm xúc, cần kỷ luật giữ nhịp)';
+    if (m.tuyệt.includes(chiIdx)) return 'Tuyệt địa (dễ rơi vào cảnh đổi hướng mạnh, hợp tự lập)';
+    return 'Bình địa (ổn định vừa phải)';
+  }
+
+  // Tam phương tứ chính indices của cung idx
+  function tamPhuongTuChinh(idx) {
+    return [idx, (idx + 4) % 12, (idx + 8) % 12, (idx + 6) % 12];
+  }
+
+  // Lưu Niên động theo năm xem (Can/Chi năm xem)
+  function computeLuuNienStars(canTarget, chiTarget) {
+    const LOC_MAP = [2, 3, 5, 6, 5, 6, 8, 9, 11, 0];
+    const KHOI_MAP = [1, 0, 11, 11, 1, 0, 1, 6, 3, 3];
+    const VIET_MAP = [7, 8, 9, 9, 7, 8, 7, 2, 5, 5];
+    const locIdx = LOC_MAP[((canTarget % 10) + 10) % 10];
+    let maIdx = 2;
+    if ([2, 6, 10].includes(chiTarget)) maIdx = 8;
+    else if ([8, 0, 4].includes(chiTarget)) maIdx = 2;
+    else if ([5, 9, 1].includes(chiTarget)) maIdx = 11;
+    else maIdx = 5;
+
+    const map = {};
+    const add = (idx, name) => {
+      const i = ((idx % 12) + 12) % 12;
+      if (!map[i]) map[i] = [];
+      map[i].push(name);
+    };
+    add(chiTarget, 'Lưu Thái Tuế');
+    add(chiTarget + 2, 'Lưu Tang Môn');
+    add(chiTarget + 8, 'Lưu Bạch Hổ');
+    add(6 - chiTarget, 'Lưu Thiên Khốc');
+    add(6 + chiTarget, 'Lưu Thiên Hư');
+    add(locIdx, 'Lưu Lộc Tồn');
+    add(locIdx + 1, 'Lưu Kình Dương');
+    add(locIdx - 1, 'Lưu Đà La');
+    add(maIdx, 'Lưu Thiên Mã');
+    add(KHOI_MAP[canTarget], 'Lưu Thiên Khôi');
+    add(VIET_MAP[canTarget], 'Lưu Thiên Việt');
+    return { map, locIdx, maIdx };
+  }
+
+  // Nhận diện Cách cục & Tinh hệ hợp nhất (Tân Biên + Trung Châu)
+  function detectPatterns(cungInfo, houses, aux, tuanPair, trietPair, thYear, thTarget) {
+    const menh = cungInfo['Mệnh'];
+    const phumau = cungInfo['Phụ Mẫu'];
+    const dien = cungInfo['Điền Trạch'];
+    const mIdx = menh.idx;
+    const tptc = tamPhuongTuChinh(mIdx);
+
+    // Tá tinh an cung: khi Mệnh VCD, mượn toàn bộ chính tinh & phụ tinh đối cung
+    const effMainSet = new Set();
+    const effAuxSet = new Set();
+    tptc.forEach(idx => {
+      const st = houses[idx];
+      if (st.length) st.forEach(s => effMainSet.add(s));
+      else houses[(idx + 6) % 12].forEach(s => effMainSet.add(s));
+      aux[idx].forEach(s => effAuxSet.add(s));
+    });
+    const mDirect = new Set(menh.stars);
+    const mBorrow = menh.stars.length ? new Set(menh.stars) : new Set(houses[(mIdx + 6) % 12]);
+    const mAux = new Set(menh.aux);
+    const hasAll = (set, arr) => arr.every(x => set.has(x));
+    const hasAny = (set, arr) => arr.some(x => set.has(x));
+
+    const patterns = [];
+    const push = (name, kind, note) => patterns.push({ name, kind, note });
+
+    // 1. Nhóm đế tinh & quyền lực
+    if (hasAll(mBorrow, ['Tử Vi', 'Thiên Phủ'])) {
+      push('Tử Phủ Đồng Cung', 'Quý', 'Đế tinh gặp Kho tinh cùng trụ: thế đứng đầm, có năng lực vừa hoạch định vừa giữ nền bền bỉ.');
+    } else if (mBorrow.has('Tử Vi') && effMainSet.has('Thiên Phủ')) {
+      push('Tử Phủ Triều Viên', 'Quý', 'Trục Tử Vi – Thiên Phủ hội chiếu tam phương: hợp vai trò điều phối nguồn lực, giữ uy tín lâu dài.');
+    }
+    if (mBorrow.has('Tử Vi')) {
+      const support = ['Tả Phù', 'Hữu Bật', 'Thiên Khôi', 'Thiên Việt', 'Văn Xương', 'Văn Khúc'].filter(s => effAuxSet.has(s)).length;
+      if (support >= 3) {
+        push('Quân Thần Khánh Hội', 'Quý', 'Tử Vi hội đủ phụ tá (Tả Hữu / Khôi Việt / Xương Khúc): dễ quy tụ người giỏi, càng đứng đầu càng sáng.');
+      } else if (!effAuxSet.has('Tả Phù') && !effAuxSet.has('Hữu Bật')) {
+        push('Tại Dã Cô Quân', 'Lưu ý', 'Tử Vi thiếu Tả Phù – Hữu Bật nâng đỡ: dễ tự gánh một mình, phải chủ động xây cộng sự tin cậy.');
+      }
+    }
+
+    // 2. Bốn nhóm cách cục trục lớn
+    if (hasAny(mBorrow, ['Thất Sát', 'Phá Quân', 'Tham Lang']) &&
+        (effMainSet.has('Thất Sát') && effMainSet.has('Phá Quân') && effMainSet.has('Tham Lang'))) {
+      push('Sát Phá Liêm Tham', 'Biệt cách', 'Trục hành động – khai phá mạnh: càng va chạm, đổi môi trường và tự làm chủ càng bật lực lớn.');
+    } else if (hasAll(effMainSet, ['Thiên Cơ', 'Thái Âm', 'Thiên Đồng', 'Thiên Lương'])) {
+      push('Cơ Nguyệt Đồng Lương', 'Cát', 'Trục tham mưu – hoạch định – chuyên môn: thắng bằng chất xám, quy trình và độ bền đường dài.');
+    }
+    if (hasAll(mBorrow, ['Thái Dương', 'Cự Môn']) || (hasAny(mBorrow, ['Thái Dương', 'Cự Môn']) && effMainSet.has('Thái Dương') && effMainSet.has('Cự Môn'))) {
+      push('Cự Nhật Giao Hội', 'Cát', 'Năng lực diễn đạt, phản biện và sức ảnh hưởng công khai cao; hợp truyền thông, tư vấn, đối ngoại.');
+    }
+
+    // 3. Nhật Nguyệt & cách đặc biệt
+    const tdIdx = houses.findIndex(arr => arr.includes('Thái Dương'));
+    const taIdx = houses.findIndex(arr => arr.includes('Thái Âm'));
+    if (tdIdx >= 0 && taIdx >= 0) {
+      const tdB = brightLabel('Thái Dương', tdIdx);
+      const taB = brightLabel('Thái Âm', taIdx);
+      if (['Miếu', 'Vượng', 'Đắc'].includes(tdB) && ['Miếu', 'Vượng', 'Đắc'].includes(taB) && tptc.includes(tdIdx) && tptc.includes(taIdx)) {
+        push('Nhật Nguyệt Tịnh Minh', 'Quý', 'Cả Nhật và Nguyệt đều sáng và chiếu về Mệnh: danh lợi song hành, dễ được người tin cậy nâng đỡ.');
+      } else if (tdB === 'Hãm' && taB === 'Hãm' && tptc.includes(tdIdx) && tptc.includes(taIdx)) {
+        push('Nhật Nguyệt Phản Bối', 'Lưu ý', 'Nhật Nguyệt đều ở thế hãm chiếu Mệnh: tuổi trẻ dễ vất vả ngầm, phải lấy chuyên môn chắc làm điểm tựa.');
+      }
+    }
+    if (mBorrow.has('Cự Môn') && (mIdx === 0 || mIdx === 6) && hasAny(effAuxSet, ['Lộc Tồn']) ||
+        (mBorrow.has('Cự Môn') && (mIdx === 0 || mIdx === 6) && (thYear[0] === 'Cự Môn' || thYear[1] === 'Cự Môn' || thYear[2] === 'Cự Môn'))) {
+      push('Thạch Trung Ẩn Ngọc', 'Quý', 'Cự Môn ở Tý/Ngọ gặp Lộc/Quyền/Khoa: ngọc ẩn trong đá, cần rèn dũa sớm để hậu vận bật tiếng vang.');
+    }
+    if (mBorrow.has('Tham Lang') && (effAuxSet.has('Hỏa Tinh') || effAuxSet.has('Linh Tinh'))) {
+      push('Hỏa / Linh Tham', 'Biệt cách', 'Tham Lang gặp Hỏa/Linh: có cửa bứt phá nhanh nhưng cũng dễ dao động mạnh — phải khóa lãi và giữ kỷ luật.');
+    }
+    if (hasAll(effMainSet, ['Thái Dương', 'Thiên Lương']) && effAuxSet.has('Văn Xương') && (effAuxSet.has('Lộc Tồn') || thYear[0] === 'Thái Dương' || thYear[0] === 'Thiên Lương')) {
+      push('Dương Lương Xương Lộc', 'Quý', 'Văn tinh và quyền uy đi kèm Lộc: cực hợp nghiên cứu, giáo dục, tư vấn chuyên sâu và thi cử.');
+    }
+
+    // 4. Tài Ấn & Tứ Hóa hội chiếu
+    const hasLocTon = effAuxSet.has('Lộc Tồn');
+    const hasHoaLoc = tptc.some(i => houses[i].includes(thYear[0]) || aux[i].includes(thYear[0]));
+    if ((hasLocTon || hasHoaLoc) && effAuxSet.has('Thiên Mã')) {
+      push('Lộc Mã Giao Trì', 'Phú', 'Tiền bạc sinh ra từ sự di chuyển, mở rộng thị trường, giao thương và linh hoạt thay đổi kênh.');
+    }
+    const tkCount = [0, 1, 2].filter(k => tptc.some(i => houses[i].includes(thYear[k]) || aux[i].includes(thYear[k]))).length;
+    if (tkCount >= 3) {
+      push('Tam Kỳ Gia Hội', 'Quý', 'Khoa – Quyền – Lộc cùng hội tam phương tứ chính cung Mệnh: nội lực toàn diện, khó khăn lớn thường có lối mở.');
+    }
+
+    // 5. Vô Chính Diệu đắc Tam Không
+    if (mDirect.size === 0) {
+      const kCount = (tuanPair.includes(mIdx) ? 1 : 0) + (trietPair.includes(mIdx) ? 1 : 0) +
+        (mAux.has('Địa Không') ? 1 : 0) + (mAux.has('Địa Kiếp') ? 1 : 0);
+      if (kCount >= 2) {
+        push('Vô Chính Diệu Đắc Không', 'Biệt cách', 'Cung Mệnh mượn sáng từ đối cung lại gặp Tuần/Triệt/Không/Kiếp: biến hóa cực linh hoạt, tránh đi lối mòn.');
+      } else {
+        push('Mệnh Vô Chính Diệu', 'Trung tính', 'Mượn toàn bộ lực chính/phụ tinh từ đối cung (Tá tinh an cung): chọn đúng môi trường và thầy/đối tác là đổi vận.');
+      }
+    }
+
+    // 6. Kiểm tra Thiên Tướng bị Giáp (Tài Ấm vs Hình Kị)
+    const tuongIdx = houses.findIndex(arr => arr.includes('Thiên Tướng'));
+    if (tuongIdx >= 0 && tptc.includes(tuongIdx)) {
+      const prevS = houses[(tuongIdx + 11) % 12].concat(aux[(tuongIdx + 11) % 12]);
+      const nextS = houses[(tuongIdx + 1) % 12].concat(aux[(tuongIdx + 1) % 12]);
+      const around = prevS.concat(nextS);
+      if (around.includes('Thiên Lương') && (around.includes(thYear[0]) || around.includes('Lộc Tồn'))) {
+        push('Tài Ấm Giáp Ấn', 'Cát', 'Cung có Thiên Tướng được Tài & Ấm kẹp hai bên: dễ có chỗ dựa uy tín, giữ chữ tín là có lợi thế.');
+      } else if (around.includes('Thiên Hình') && around.includes(thYear[3])) {
+        push('Hình Kị Giáp Ấn', 'Lưu ý', 'Cung Thiên Tướng bị Hình và Kỵ kẹp: cẩn trọng giấy tờ pháp lý, hợp đồng và tranh chấp trách nhiệm.');
+      }
+    }
+
+    // 7. Tinh diệu hỗ thiệp & Đối tinh tiêu biểu tại Mệnh
+    if (mAux.has('Địa Không') && mAux.has('Địa Kiếp')) {
+      push('Không Kiếp Đồng Cung', 'Lưu ý', 'Tư duy đột phá ngược số đông nhưng dễ thăng trầm mạnh — tránh dồn hết vốn vào một kèo duy nhất.');
+    }
+    if (mAux.has('Đào Hoa') && (mAux.has('Địa Không') || mAux.has('Địa Kiếp') || mAux.has('Hóa Kỵ'))) {
+      push('Đào Hoa Hỗ Thiệp Sát', 'Lưu ý', 'Duyên giao tiếp cao nhưng dễ hao tâm lực hoặc vướng thị phi tình cảm/tiền bạc nếu thiếu ranh giới.');
+    }
+
+    // 8. Nền tảng gốc (Trung Châu: Phụ Mẫu + Điền Trạch)
+    const heritageScore = Math.round((phumau.score + dien.score) / 2);
+    const originType = heritageScore >= 62
+      ? { label: 'Khắc thiệu ki cừu', note: 'có nền tảng/điểm tựa gia đình hoặc cơ nghiệp khá vững, dễ kế thừa và phát huy' }
+      : { label: 'Bạch thủ hưng gia', note: 'tự tay gây dựng từ gốc, càng đi lên bằng thực lực càng bền' };
+
+    return { patterns, originType, heritageScore };
+  }
+
+  // Kiểm tra Bất trùng bất động cho Lưu Niên động
+  function detectLuuNienHits(cungInfo, luuMap, thYear, thTarget) {
+    const hits = [];
+    CUNG_NAMES.forEach(cn => {
+      const p = cungInfo[cn];
+      const lStars = luuMap[p.idx] || [];
+      const allNatal = p.stars.concat(p.aux);
+      if (allNatal.includes('Lộc Tồn') && lStars.includes('Lưu Lộc Tồn')) {
+        hits.push({ cung: cn, kind: 'cat', text: `Song Lộc trùng phùng tại ${cn} (Lộc Tồn gốc gặp Lưu Lộc Tồn)` });
+      }
+      if (allNatal.includes(thYear[0]) && allNatal.includes(thTarget[0])) {
+        hits.push({ cung: cn, kind: 'cat', text: `Hóa Lộc gốc gặp Lưu Hóa Lộc tại ${cn}` });
+      }
+      if (allNatal.includes(thYear[3]) && allNatal.includes(thTarget[3])) {
+        hits.push({ cung: cn, kind: 'warn', text: `Song Kỵ kích hoạt tại ${cn} (Hóa Kỵ gốc trùng Lưu Hóa Kỵ — cần rà kỹ quy trình & cảm xúc)` });
+      }
+      if ((allNatal.includes('Kình Dương') && lStars.includes('Lưu Kình Dương')) ||
+          (allNatal.includes('Đà La') && lStars.includes('Lưu Đà La'))) {
+        hits.push({ cung: cn, kind: 'warn', text: `Kình/Đà trùng phùng tại ${cn} — tránh tranh chấp, va chạm nóng vội` });
+      }
+      if ((allNatal.includes('Tang Môn') && lStars.includes('Lưu Tang Môn')) ||
+          (allNatal.includes('Bạch Hổ') && lStars.includes('Lưu Bạch Hổ'))) {
+        hits.push({ cung: cn, kind: 'warn', text: `Tang/Hổ giao hội tại ${cn} — giữ sức khỏe tinh thần và giảm ôm đồm` });
+      }
+    });
+    return hits.slice(0, 4);
+  }
+
+  function buildPatternChips(patterns) {
+    if (!patterns || !patterns.length) return '';
+    return `<div class="tkd-cc-wrap">
+      <div class="tkd-sub-head">Cách cục &amp; tổ hợp tinh hệ nổi bật trên lá số</div>
+      <div class="tkd-cc-list">${patterns.map(pt => {
+        const cls = pt.kind === 'Quý' || pt.kind === 'Phú' || pt.kind === 'Cát'
+          ? 'tkd-cc-good' : (pt.kind === 'Lưu ý' ? 'tkd-cc-warn' : 'tkd-cc-mid');
+        return `<div class="tkd-cc-item ${cls}"><b>${esc(pt.name)}</b> <span class="tkd-cc-tag">${esc(pt.kind)}</span><div>${esc(pt.note)}</div></div>`;
+      }).join('')}</div>
+    </div>`;
+  }
+
   function buildAnatomyCard(p, tagLabel) {
     const sl = scoreLabel(p.score);
     const auxHtml = p.aux.length
@@ -657,7 +901,7 @@
       </div>
       <div class="tkd-an-bar"><div class="tkd-an-fill ${sl.cls}" style="width:${p.score}%"></div></div>
       <div class="tkd-an-chips">${ttHtml}${thHtml}${auxHtml}</div>
-      <div class="tkd-an-meta">Cát tinh: <b>${p.catCount}</b> · Sát/Ám tinh: <b>${p.satCount}</b>${p.ttBadges.length ? ' · Có <b>' + esc(p.ttBadges.join('/')) + '</b> chặn/đảo lực cung' : ''}</div>
+      <div class="tkd-an-meta">Vòng Thái Tuế: <b>${esc(p.thaiTue || '—')}</b> · Cát tinh: <b>${p.catCount}</b> · Sát/Ám tinh: <b>${p.satCount}</b>${p.borrowedFrom ? ' · Tá tinh mượn từ đối cung <b>' + esc(p.borrowedFrom) + '</b>' : ''}${p.ttBadges.length ? ' · Có <b>' + esc(p.ttBadges.join('/')) + '</b> chặn/đảo lực cung' : ''}</div>
     </div>`;
   }
 
@@ -748,6 +992,13 @@
 
     const houses = placeStars(menhIdx, cuc.val, lunar.day);
     const { aux, tuanPair, trietPair, truongSinh } = placeSecondaryStars(canYear, chiYear, lunar.month, hourChi, isThuan, cuc.val);
+    const { map: luuMap } = computeLuuNienStars(canTarget, chiTarget);
+    const isMenhDuong = (menhIdx % 2 === 0);
+    const amDuongThuan = (isDuong === isMenhDuong);
+    const amDuongText = amDuongThuan
+      ? 'Âm Dương thuận lý (tính khí và hoàn cảnh dễ đồng pha, ít bị kéo ngược)'
+      : 'Âm Dương nghịch lý (hay có lực ngược dòng, rèn sớm nên bản lĩnh lì hơn)';
+    const diaState = menhDiaState(banMenhHanh, menhIdx);
 
     // Tứ Hóa năm sinh & năm xem (TU_HOA keyed by 0..9 -> {loc, quyen, khoa, ky})
     const thOf = (canIdx) => {
@@ -820,10 +1071,16 @@
       const dvStart = cuc.val + dvStep * 10;
       const dvEnd = dvStart + 9;
 
+      const thaiTue = THAI_TUE_12[(idx - chiYear + 12) % 12];
+      const borrowedFrom = (stars.length === 0 && oppStars.length > 0)
+        ? oppStars.map(s => `${s} (${brightLabel(s, oppIdx)})`).join(' · ')
+        : '';
+      const luuDynamic = luuMap[idx] || [];
       cungInfo[cn] = {
         name: cn, idx, chi: CHI[idx], hanh: CHI_HANH[idx],
         stars, oppStars, desc, aux: auxList, catCount, satCount,
         ttBadges, thBadges, truongSinh: truongSinh[idx],
+        thaiTue, borrowedFrom, luuDynamic,
         score, dvStart, dvEnd
       };
     });
@@ -902,6 +1159,17 @@
     const luuLoc = findStarCung(thTarget[0]);
     const luuKy = findStarCung(thTarget[3]);
 
+    // Hợp nhất cách cục, nền tảng gốc (Phụ Mẫu + Điền Trạch), cân bằng Mệnh–Phúc & Lưu Niên động
+    const { patterns, originType, heritageScore } = detectPatterns(cungInfo, houses, aux, tuanPair, trietPair, thYear, thTarget);
+    const luuHits = detectLuuNienHits(cungInfo, luuMap, thYear, thTarget);
+    const menhPhucDiff = menh.score - phuc.score;
+    const menhPhucText = Math.abs(menhPhucDiff) <= 10
+      ? 'Mệnh và Phúc Đức cân sức: bên ngoài làm được bao nhiêu thì bên trong giữ được độ yên tương ứng.'
+      : menhPhucDiff > 10
+        ? `Mệnh (${menh.score}) cao hơn Phúc Đức (${phuc.score}): dễ gặt thành quả vật chất nhưng tâm trí hay tự căng, cần giữ nhịp nghỉ và chiều sâu nội tâm.`
+        : `Phúc Đức (${phuc.score}) cao hơn Mệnh (${menh.score}): nội tâm vững, hay gặp sự cứu giải âm thầm lúc khó khăn dù đường ngoài nhiều va chạm.`;
+    const menhThaiTueMeta = THAI_TUE_GROUP[menh.thaiTue] || { grp: menh.thaiTue, note: '' };
+
     // Ma trận 8 năm (targetYear - 2 .. targetYear + 5)
     const sigOf = (score) => {
       if (score >= 4) return { label: 'Bứt phá', cls: 'sig-hi' };
@@ -969,11 +1237,11 @@
     const sections = [
       {
         num: 1, tag: 'TỔNG CỤC',
-        visual: buildAnatomyCard(menh, 'Giải phẫu cung Mệnh'),
+        visual: buildAnatomyCard(menh, 'Giải phẫu cung Mệnh') + buildPatternChips(patterns),
         body: buildFiveBeats({
           hook: `Mệnh ${mainStarName} ${mainStarBright} đặt vào ${cuc.name} — đây là lá số ${cucRel === 'sinh_to_dest' || cucRel === 'same' ? 'dễ tạo đà nhưng hay chủ quan ở chặng đầu' : 'ép rèn sớm nhưng càng có tuổi càng đầm lực'}.`,
-          verdict: `Lá số của ${name} (${canChiYear}, ${napAmName}, ${cuc.name}) thuộc trục <b>${isMenhBright ? 'tự cầm lái' : 'xoay chuyển qua va chạm'}</b>. Điểm nền cung Mệnh đạt <b>${menh.score}/100</b> (${scoreLabel(menh.score).text}). ${cucRelText}.`,
-          deep: `Cung Mệnh đóng tại <b>${menh.chi} (${menh.hanh})</b>, chính tinh <b>${menh.desc.names}</b>${ttText(menh)}, Vòng Trường Sinh <b>${menh.truongSinh}</b>, hội các phụ tinh <b>${auxText(menh)}</b>. Trong khi đó, cung Thân cư <b>${thanCungName} (${thanCung.score}/100)</b> quyết định nửa sau đời bạn nghiêng về ${thanCung.desc.main}.`,
+          verdict: `Lá số của ${name} (${canChiYear}, ${napAmName}, ${cuc.name}) thuộc trục <b>${isMenhBright ? 'tự cầm lái' : 'xoay chuyển qua va chạm'}</b> · <b>${originType.label}</b> (${originType.note}). Điểm nền cung Mệnh đạt <b>${menh.score}/100</b> (${scoreLabel(menh.score).text}). ${cucRelText}.`,
+          deep: `Cung Mệnh đóng tại <b>${menh.chi} (${menh.hanh})</b>, <b>${amDuongText}</b>, đứng ở <b>${diaState}</b>. Chính tinh <b>${menh.desc.names}</b>${menh.borrowedFrom ? ' (mượn lực ' + menh.borrowedFrom + ')' : ''}${ttText(menh)}, Trường Sinh <b>${menh.truongSinh}</b>, vòng Thái Tuế <b>${menh.thaiTue}</b> (${menhThaiTueMeta.grp}: ${menhThaiTueMeta.note}). Đối chiếu <b>Phụ Mẫu + Điền Trạch (${heritageScore}/100)</b> và <b>Mệnh – Phúc</b>: ${menhPhucText}`,
           twist: `Cái ít ai thấy là lá số này không thắng bằng may rủi ngắn hạn — nó thắng bằng <b>nhịp bền</b> của tam hợp Mệnh – Tài (${tai.score}/100) – Quan (${quan.score}/100). Chừng nào 3 cung này đồng bộ mục tiêu, sức bật vượt xa người chỉ có một cung sáng lẻ loi.`,
           warn: `Khi cung ${hoaKyLoc.cung} (<b>${hoaKyLoc.star} Hóa Kỵ</b>) căng lên, toàn bộ cục diện dễ bị kéo tụt bởi chính một thói quen kiểm soát lặp đi lặp lại.`,
           one: `Đánh đúng trục ${mainStarName} và giữ chặt nền ${thanCungName}, đường dài sẽ tự mở.`
@@ -1246,7 +1514,7 @@
         body: buildFiveBeats({
           hook: `Năm ${targetYear} (${canChiTarget}) không đều một màu — biết tháng nào đẩy, tháng nào ghìm mới giữ được thắng lợi.`,
           verdict: `Lưu Niên Thái Tuế nhập cung <b>${luuNienName} (${luuCung.chi}, ${luuCung.score}/100)</b>. Cửa mở lớn nhất của năm nằm ở <b>${luuLoc.name} (Lưu Hóa Lộc)</b>; điểm nghẽn phải canh kỹ là <b>${luuKy.name} (Lưu Hóa Kỵ)</b>.`,
-          deep: `Trên biểu đồ <b>12 tháng Âm lịch năm ${targetYear}</b> phía trên, 3 tháng có nhịp ròng sáng nhất là <b>${bestMonths.map(m => 'T' + m.m + ' (' + m.chi + ')').join(', ')}</b>. Ngược lại, 2 tháng cần chậm nhịp, tránh ký vội hoặc tranh cãi căng là <b>${hardMonths.map(m => 'T' + m.m + ' (' + m.chi + ')').join(', ')}</b>.`,
+          deep: `Trên biểu đồ <b>12 tháng Âm lịch năm ${targetYear}</b> phía trên, 3 tháng sáng nhất là <b>${bestMonths.map(m => 'T' + m.m + ' (' + m.chi + ')').join(', ')}</b>; 2 tháng cần chậm nhịp là <b>${hardMonths.map(m => 'T' + m.m + ' (' + m.chi + ')').join(', ')}</b>. Các điểm kích hoạt động nổi bật trong năm (<i>bất trùng bất động</i>): <b>${luuHits.length ? luuHits.map(h => h.text).join('; ') : 'không có sao sát/lộc trùng phùng đột biến — nhịp năm đi đều theo năng lực cung'}</b>.`,
           twist: `Cái ít ai thấy là năm có Lưu Hóa Kỵ ở ${luuKy.name} thường không xấu nếu bạn chủ động dọn sạch nợ tồn, rà giấy tờ và chốt quy trình ngay từ đầu năm.`,
           warn: `Cấm bung vốn lớn hoặc đổi hướng đột ngột vào đúng 2 tháng đáy (${hardMonths.map(m => 'Tháng ' + m.m).join(', ')}) của năm ${targetYear}.`,
           one: `Đánh mạnh ở ${bestMonths.map(m => 'T' + m.m).join('/')}, phòng thủ chắc ở ${hardMonths.map(m => 'T' + m.m).join('/')}.`
@@ -1276,6 +1544,7 @@
       mainStarName, mainStarBright, ageAm,
       dvCungName, dvStart: dvCung.dvStart, dvEnd: dvCung.dvEnd,
       luuNienName, tuanPair, trietPair,
+      amDuongThuan, diaState, patterns, originType, heritageScore, luuHits,
       tuHoaCards, matrixRows, months,
       cungInfo, sections
     };
@@ -1284,6 +1553,6 @@
   global.TKD23 = {
     CAN, CHI, CUNG_NAMES, TU_HOA, STARS,
     solarToLunar, buildReading,
-    version: '3.0'
+    version: '4.0'
   };
 })(typeof window !== 'undefined' ? window : globalThis);
