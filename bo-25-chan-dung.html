@@ -1,29 +1,66 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="vi">
 <head>
-<meta charset="utf-8">
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="tkd-revision" content="58-final">
-<meta name="theme-color" content="#f3efe2">
-<title>Chân dung cổ phục — Thổ Kim Đường V58</title>
-<link rel="icon" href="luc-ma-192.png">
-<link rel="stylesheet" href="tkd-gallery-v58.css">
+<title>Trọn Bộ 25 Chân Dung Cổ Phục — Thổ Kim Đường</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#16090b;--card:rgba(44,15,19,.9);--gold:#d4a34c;--gold2:#fae09f;--ivory:#f8efe0;--muted:#d3bfa2}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,sans-serif;background:radial-gradient(circle at 50% 0%,rgba(168,42,36,.28),transparent 55%),var(--bg);color:var(--ivory);min-height:100vh}
+header{position:sticky;top:0;z-index:20;background:rgba(22,9,11,.92);backdrop-filter:blur(12px);border-bottom:1px solid rgba(212,163,76,.3);padding:14px 20px}
+.wrap{max-width:1280px;margin:0 auto}
+.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+h1{margin:0;font-family:"Cormorant Garamond",Georgia,serif;font-size:1.75rem;background:linear-gradient(180deg,#fae09f,#d4a34c);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.sub{font-size:.78rem;color:var(--muted);letter-spacing:.12em;text-transform:uppercase}
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.fbtn{cursor:pointer;padding:7px 16px;border-radius:999px;border:1px solid rgba(212,163,76,.4);background:rgba(38,13,17,.7);color:var(--gold2);font-weight:600;font-size:.82rem}
+.fbtn.active{background:linear-gradient(135deg,#e5ba67,#9c6b1f);color:#1f0a0c;border-color:transparent}
+main{padding:28px 20px 60px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(195px,1fr));gap:16px}
+.card{cursor:pointer;background:linear-gradient(160deg,rgba(48,16,20,.92),rgba(24,9,12,.95));border:1px solid rgba(212,163,76,.32);border-radius:14px;overflow:hidden;transition:transform .2s,border-color .2s;box-shadow:0 12px 32px rgba(0,0,0,.45)}
+.card:hover{transform:translateY(-3px);border-color:var(--gold2)}
+.card img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover}
+.meta{padding:10px 12px}
+.badge{display:inline-block;font-size:.66rem;letter-spacing:.08em;text-transform:uppercase;color:#1f0a0c;background:#e5ba67;border-radius:999px;padding:2px 8px;font-weight:700;margin-bottom:5px}
+.badge.battu{background:#d9c49e}
+.name{font-family:"Cormorant Garamond",Georgia,serif;font-size:1.25rem;font-weight:700;color:var(--gold2);line-height:1.15}
+.role{font-size:.82rem;color:var(--muted);margin-top:2px}
+.modal{position:fixed;inset:0;z-index:50;background:rgba(12,4,6,.86);backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;padding:20px}
+.modal.open{display:flex}
+.mbox{max-width:460px;width:100%;background:linear-gradient(160deg,#301014,#18090c);border:1px solid rgba(243,210,137,.5);border-radius:16px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.7)}
+.mbox img{display:block;width:100%;max-height:70vh;object-fit:contain;background:#f5ebd6}
+.mfoot{padding:14px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.close{cursor:pointer;padding:6px 14px;border-radius:999px;border:1px solid rgba(212,163,76,.45);background:transparent;color:var(--gold2);font-weight:600}
+</style>
 </head>
 <body>
-<header class="sitebar"><div class="shell nav"><a href="./" class="brand"><img src="luc-ma.svg" width="38" height="38" alt="">Chân Dung Cổ Tự</a><a href="https://ducphuoc618.github.io/tho-kim-duong/#tu-vi">Lập lá số</a><a href="chan-dung.html">Luận giải 14 chính tinh</a></div></header>
-<main>
- <section class="intro shell"><p class="overline">Tử Vi · Bát Tự</p><h1>Chân dung <em>cổ phục</em></h1><p>25 hình tượng trong văn hóa Tử Vi và Bát Tự — 50 phiên bản nam và nữ. Chọn một chân dung để khám phá hình tượng tương ứng.</p><p id="inventory" role="status">Đang tải bộ sưu tập…</p></section>
- <section class="collection"><div class="shell">
-  <div class="controls" aria-label="Bộ lọc chân dung">
-   <div class="choice" role="group" aria-label="Phiên bản"><button type="button" data-gender="male" aria-pressed="true">Nam</button><button type="button" data-gender="female" aria-pressed="false">Nữ</button></div>
-   <div class="choice" role="group" aria-label="Nhóm hình tượng"><button type="button" data-cat="all" aria-pressed="true">Tất cả</button><button type="button" data-cat="tuvi" aria-pressed="false">Tử Vi</button><button type="button" data-cat="battu" aria-pressed="false">Bát Tự</button></div>
+<header><div class="wrap bar">
+  <div><h1>Trọn Bộ 25 Nhân Vật Cổ Phục</h1><div class="sub">Thổ Kim Đường · 15 Chính Tinh Tử Vi &amp; 10 Thiên Can Bát Tự</div></div>
+  <div class="filters">
+    <button class="fbtn active" data-f="all">Tất cả (25)</button>
+    <button class="fbtn" data-f="tuvi">Tử Vi (15)</button>
+    <button class="fbtn" data-f="battu">Bát Tự (10)</button>
   </div>
-  <p id="gallery-status" class="gallery-status" role="status"></p>
-  <div id="grid" class="grid" data-gallery-layout="grid" aria-live="polite"></div>
-  <noscript><p>Vui lòng bật JavaScript để xem bộ sưu tập. <a href="chan-dung.html">Xem 15 chân dung Tử Vi hiện có.</a></p></noscript>
- </div></section>
-</main>
-<footer class="shell"><a href="./">Trang chủ</a><a href="https://ducphuoc618.github.io/tho-kim-duong/chinh-sach.html">Chính sách</a><span>Hình tượng minh họa để chiêm nghiệm văn hóa, không phải kết luận lá số.</span></footer>
-<dialog id="detail" aria-labelledby="detail-name"><div class="dialog-body"><img id="detail-img" alt=""><div class="detail-copy"><div><p id="detail-group" class="overline"></p><h2 id="detail-name"></h2><p id="detail-role"></p><a href="https://ducphuoc618.github.io/tho-kim-duong/#tu-vi">Lập lá số Tử Vi</a></div><form method="dialog"><button type="submit" aria-label="Đóng chân dung">Đóng</button></form></div></div></dialog>
-<script src="tkd-portraits-v58.js" defer></script>
+</div></header>
+<main class="wrap"><div class="grid" id="grid"></div></main>
+<div class="modal" id="modal"><div class="mbox"><img id="mimg" alt=""><div class="mfoot"><div><div class="name" id="mname"></div><div class="role" id="mrole"></div></div><button class="close" id="mclose">Đóng</button></div></div></div>
+<script>
+const ITEMS=[{cat:"tuvi",slug:"tu-vi",name:"Tử Vi",role:"Đế Vương",elem:"Thổ",img:"portraits/tu-vi.jpg"},{cat:"tuvi",slug:"thien-phu",name:"Thiên Phủ",role:"Thủ Khố Đại Thần",elem:"Thổ",img:"portraits/thien-phu.jpg"},{cat:"tuvi",slug:"thien-co",name:"Thiên Cơ",role:"Quân Sư",elem:"Mộc",img:"portraits/thien-co.jpg"},{cat:"tuvi",slug:"thai-duong",name:"Thái Dương",role:"Minh Chủ",elem:"Hỏa",img:"portraits/thai-duong.jpg"},{cat:"tuvi",slug:"vu-khuc",name:"Vũ Khúc",role:"Quan Chấp Cán",elem:"Kim",img:"portraits/vu-khuc.jpg"},{cat:"tuvi",slug:"liem-trinh",name:"Liêm Trinh",role:"Quan Giữ Pháp",elem:"Hỏa",img:"portraits/liem-trinh.jpg"},{cat:"tuvi",slug:"thien-dong",name:"Thiên Đồng",role:"Phúc Vương",elem:"Thủy",img:"portraits/thien-dong.jpg"},{cat:"tuvi",slug:"thai-am",name:"Thái Âm",role:"Nguyệt Chủ",elem:"Thủy",img:"portraits/thai-am.jpg"},{cat:"tuvi",slug:"tham-lang",name:"Tham Lang",role:"Lãng Tử Kỳ Tài",elem:"Thủy",img:"portraits/tham-lang.jpg"},{cat:"tuvi",slug:"cu-mon",name:"Cự Môn",role:"Ngự Sử Đại Phu",elem:"Thủy",img:"portraits/cu-mon.jpg"},{cat:"tuvi",slug:"thien-tuong",name:"Thiên Tướng",role:"Tể Tướng",elem:"Thủy",img:"portraits/thien-tuong.jpg"},{cat:"tuvi",slug:"thien-luong",name:"Thiên Lương",role:"Thái Phó",elem:"Mộc",img:"portraits/thien-luong.jpg"},{cat:"tuvi",slug:"that-sat",name:"Thất Sát",role:"Đại Tướng Quân",elem:"Kim",img:"portraits/that-sat.jpg"},{cat:"tuvi",slug:"pha-quan",name:"Phá Quân",role:"Tiên Phong Phá Trận",elem:"Thủy",img:"portraits/pha-quan.jpg"},{cat:"tuvi",slug:"vo-chinh-dieu",name:"Vô Chính Diệu",role:"Ẩn Sĩ",elem:"Không",img:"portraits/vo-chinh-dieu.jpg"},{cat:"battu",slug:"giap",name:"Giáp",role:"Trụ Quốc",elem:"Mộc dương",img:"portraits/giap.jpg"},{cat:"battu",slug:"at",name:"Ất",role:"Thuyết Khách",elem:"Mộc âm",img:"portraits/at.jpg"},{cat:"battu",slug:"binh",name:"Bính",role:"Tông Chủ",elem:"Hỏa dương",img:"portraits/binh.jpg"},{cat:"battu",slug:"dinh",name:"Đinh",role:"Trạng Nguyên",elem:"Hỏa âm",img:"portraits/dinh.jpg"},{cat:"battu",slug:"mau",name:"Mậu",role:"Thành Chủ",elem:"Thổ dương",img:"portraits/mau.jpg"},{cat:"battu",slug:"ky",name:"Kỷ",role:"Quan Coi Kho Lương",elem:"Thổ âm",img:"portraits/ky.jpg"},{cat:"battu",slug:"canh",name:"Canh",role:"Mãnh Tướng",elem:"Kim dương",img:"portraits/canh.jpg"},{cat:"battu",slug:"tan",name:"Tân",role:"Giám Định Quan",elem:"Kim âm",img:"portraits/tan.jpg"},{cat:"battu",slug:"nham",name:"Nhâm",role:"Thủy Sư Đô Đốc",elem:"Thủy dương",img:"portraits/nham.jpg"},{cat:"battu",slug:"quy",name:"Quý",role:"Thái Y",elem:"Thủy âm",img:"portraits/quy.jpg"}];
+const grid=document.getElementById("grid"),modal=document.getElementById("modal");
+function render(f){
+  grid.innerHTML="";
+  ITEMS.filter(x=>f==="all"||x.cat===f).forEach(x=>{
+    const el=document.createElement("div");el.className="card";
+    el.innerHTML=`<img src="${x.img}" alt="${x.name}"><div class="meta"><span class="badge ${x.cat==="battu"?"battu":""}">${x.cat==="tuvi"?"Tử Vi":"Bát Tự"} · ${x.elem}</span><div class="name">${x.name}</div><div class="role">${x.role}</div></div>`;
+    el.onclick=()=>{document.getElementById("mimg").src=x.img;document.getElementById("mname").textContent=x.name;document.getElementById("mrole").textContent=`${x.role} · Ngũ hành: ${x.elem}`;modal.classList.add("open");};
+    grid.appendChild(el);
+  });
+}
+document.querySelectorAll(".fbtn").forEach(b=>b.onclick=()=>{document.querySelectorAll(".fbtn").forEach(x=>x.classList.remove("active"));b.classList.add("active");render(b.dataset.f);});
+document.getElementById("mclose").onclick=()=>modal.classList.remove("open");
+modal.onclick=e=>{if(e.target===modal)modal.classList.remove("open");};
+render("all");
+</script>
 </body></html>
