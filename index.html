@@ -110,6 +110,11 @@ nav a:hover{color:var(--terra)}
 .msec p{margin:0;font-size:.88rem;line-height:1.58;color:#44392f}
 .mactions{display:flex;flex-wrap:wrap;gap:10px;padding-top:12px;border-top:1px solid #e2d8c3}
 
+/* Gender toggle (Nam / Nữ) */
+.g-toggle{display:inline-flex;align-items:center;gap:4px;margin-top:18px;padding:4px;border-radius:999px;background:rgba(255,248,232,.08);border:1px solid rgba(201,169,102,.45)}
+.g-btn{appearance:none;border:0;background:transparent;color:#d6c8b0;font:600 .8rem/1 Inter,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:9px 20px;border-radius:999px;cursor:pointer;transition:all .18s}
+.g-btn:hover{color:#fff}
+.g-btn.active{background:#913524;color:#faf7f0;box-shadow:0 4px 14px rgba(0,0,0,.28)}
 
 @media(max-width:860px){
   .hero-grid,.cards,.mbox,.mgrid{grid-template-columns:1fr}
@@ -197,6 +202,10 @@ nav a:hover{color:var(--terra)}
     <div class="kicker">Bộ sưu tập cổ phục triều Nguyễn</div>
     <h2>Bạn là <em>bức nào?</em></h2>
     <p>Bấm trực tiếp vào một bức tranh để mở trọn phần luận giải khí chất, sự nghiệp và tình cảm.</p>
+    <div class="g-toggle" role="group" aria-label="Chọn bộ chân dung Nam hoặc Nữ">
+      <button type="button" class="g-btn active" id="gNam" onclick="setGender('nam')">Nam (25 bức)</button>
+      <button type="button" class="g-btn" id="gNu" onclick="setGender('nu')">Nữ (25 bức)</button>
+    </div>
   </div>
   <div id="marqueeWrap"></div>
   <div class="gallery-foot">
@@ -267,28 +276,49 @@ const ITEMS = [
 
 const rows = [ITEMS.slice(0,9), ITEMS.slice(9,17), ITEMS.slice(17)];
 const mw = document.getElementById("marqueeWrap");
-rows.forEach((arr, idx) => {
-  const row = document.createElement("div");
-  row.className = "mrow" + (idx === 1 ? " rev" : "");
-  const track = document.createElement("div");
-  track.className = "mtrack";
-  [...arr, ...arr].forEach(it => {
-    const b = document.createElement("button");
-    b.className = "tile";
-    b.title = it.n + " — " + it.r + " (bấm để đọc luận giải)";
-    b.innerHTML = `<img src="portraits/${it.s}.jpg" alt="${it.n}" loading="lazy">`;
-    b.onclick = () => openModal(it);
-    track.appendChild(b);
-  });
-  row.appendChild(track);
-  mw.appendChild(row);
-});
-
 const modal = document.getElementById("modal");
+let currentGender = (localStorage.getItem("tkd_gender") === "nu") ? "nu" : "nam";
+
+function imgSrcOf(slug, g){
+  return (g || currentGender) === "nu" ? `${slug}.jpg` : `portraits/${slug}.jpg`;
+}
+
+function renderGallery(){
+  mw.innerHTML = "";
+  rows.forEach((arr, idx) => {
+    const row = document.createElement("div");
+    row.className = "mrow" + (idx === 1 ? " rev" : "");
+    const track = document.createElement("div");
+    track.className = "mtrack";
+    [...arr, ...arr].forEach(it => {
+      const b = document.createElement("button");
+      b.className = "tile";
+      b.title = it.n + " — " + it.r + " (" + (currentGender === "nu" ? "Nữ" : "Nam") + ", bấm để đọc luận giải)";
+      b.innerHTML = `<img src="${imgSrcOf(it.s)}" alt="${it.n}" loading="lazy">`;
+      b.onclick = () => openModal(it);
+      track.appendChild(b);
+    });
+    row.appendChild(track);
+    mw.appendChild(row);
+  });
+}
+
+function setGender(g){
+  currentGender = (g === "nu") ? "nu" : "nam";
+  try { localStorage.setItem("tkd_gender", currentGender); } catch(e){}
+  const bNam = document.getElementById("gNam");
+  const bNu = document.getElementById("gNu");
+  if (bNam) bNam.classList.toggle("active", currentGender === "nam");
+  if (bNu) bNu.classList.toggle("active", currentGender === "nu");
+  const bookImg = document.querySelector(".page-l img");
+  if (bookImg) bookImg.src = imgSrcOf("tan");
+  renderGallery();
+}
+
 function openModal(it){
-  document.getElementById("mimg").src = `portraits/${it.s}.jpg`;
+  document.getElementById("mimg").src = imgSrcOf(it.s);
   document.getElementById("mimg").alt = it.n;
-  document.getElementById("mtag").textContent = it.c;
+  document.getElementById("mtag").textContent = it.c + (currentGender === "nu" ? " · Nữ" : " · Nam");
   document.getElementById("mname").textContent = it.n;
   document.getElementById("mrole").textContent = it.r;
   document.getElementById("mquote").textContent = "“" + it.q + "”";
@@ -302,6 +332,7 @@ function openModal(it){
 function closeModal(){ modal.classList.remove("open"); }
 modal.addEventListener("click", e => { if(e.target === modal) closeModal(); });
 document.addEventListener("keydown", e => { if(e.key === "Escape") closeModal(); });
+setGender(currentGender);
 </script>
 <script src="tkd-footer.js?v=2" defer></script>
 </body></html>
