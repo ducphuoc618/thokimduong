@@ -46,6 +46,7 @@ main{padding:28px 20px 64px}
 .close{cursor:pointer;padding:7px 16px;border-radius:2px;border:1px solid var(--terra);background:transparent;color:var(--terra);font-weight:600}
 @media(max-width:640px){.mpair{grid-template-columns:1fr}}
 </style>
+<link rel="stylesheet" href="tkd-footer.css">
 </head>
 <body>
 <header><div class="wrap bar">
@@ -94,4 +95,5 @@ document.getElementById("mclose").onclick=()=>modal.classList.remove("open");
 modal.onclick=e=>{if(e.target===modal)modal.classList.remove("open");};
 render("all");
 </script>
+<script src="tkd-footer.js" defer></script>
 </body></html>
