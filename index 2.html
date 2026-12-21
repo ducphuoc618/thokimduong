@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Thổ Kim Đường — Lá số là bản đồ, người lái vẫn là chính bạn</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--parchment:#f3efe2;--parchment-2:#ece6d5;--ivory:#faf7f0;--espresso:#2c241d;--espresso-band:#30261e;--muted:#685b4d;--bronze:#8a7347;--terra:#913524;--hair:#dfd6c2}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,system-ui,sans-serif;background:var(--parchment);color:var(--espresso);overflow-x:hidden}
+h1,h2,h3,h4,.serif{font-family:"Cormorant Garamond",Georgia,serif}
+
+/* Header */
+header{position:sticky;top:0;z-index:30;background:rgba(243,239,226,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--hair)}
+.navwrap{max-width:1180px;margin:0 auto;padding:0 24px;height:66px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--espresso);font-family:"Cormorant Garamond",Georgia,serif;font-weight:700;font-size:1.35rem;letter-spacing:.04em}
+.brand-mark{width:34px;height:34px;border-radius:50%;border:1px solid var(--bronze);display:grid;place-items:center;color:var(--terra);font-size:1rem;background:var(--ivory)}
+nav{display:flex;gap:22px;align-items:center}
+nav a{text-decoration:none;color:#4a3f35;font-size:.9rem;font-weight:500}
+nav a:hover{color:var(--terra)}
+
+/* Band 1: Hero */
+.hero{position:relative;padding:clamp(44px,6vw,84px) 24px clamp(50px,6vw,82px);background:radial-gradient(circle at 22% 45%,rgba(255,252,244,.7),transparent 55%),linear-gradient(180deg,#f5f1e6 0%,#ede7d5 100%);border-bottom:1px solid var(--hair);overflow:hidden}
+.hero-grid{max-width:1120px;margin:0 auto;display:grid;grid-template-columns:minmax(290px,1.02fr) minmax(300px,1fr);gap:clamp(32px,6vw,72px);align-items:center}
+.book-stage{position:relative;display:grid;place-items:center;min-height:370px;cursor:pointer}
+.wheel{position:absolute;width:430px;max-width:95%;height:auto;opacity:.42;color:var(--bronze);pointer-events:none}
+.book{position:relative;z-index:2;display:grid;grid-template-columns:1fr 1fr;width:min(420px,92vw);aspect-ratio:4/2.85;background:var(--ivory);border:1px solid #d9ceb5;box-shadow:0 26px 56px rgba(44,36,29,.18);border-radius:2px;transition:transform .2s}
+.book-stage:hover .book{transform:translateY(-3px)}
+.book::after{content:"";position:absolute;top:0;right:6px;width:7px;height:105%;background:linear-gradient(180deg,#8e261b,#6f1b13);clip-path:polygon(0 0,100% 0,100% 100%,50% 94%,0 100%)}
+.page-l{padding:12px 10px 14px;border-right:1px solid #e6decb;background:#f5eedc;display:flex;flex-direction:column;align-items:center;justify-content:space-between}
+.page-l img{width:100%;height:88%;object-fit:cover;border:1px solid #c9a966}
+.page-l span{font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;color:#6c5c46;font-weight:600}
+.page-r{padding:22px 24px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:#faf7f0}
+.page-r .eyebrow{font-size:.64rem;letter-spacing:.18em;text-transform:uppercase;color:#6f614d;margin-bottom:10px}
+.page-r h3{margin:0;font-size:clamp(1.35rem,2.4vw,1.72rem);line-height:1.15;color:var(--espresso);font-weight:600}
+.page-r h3 em{color:var(--bronze);font-style:italic;font-weight:500}
+.rule{width:68px;height:1px;background:#c9a966;margin:14px 0 12px}
+.page-r .subname{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;color:var(--terra);font-size:1.12rem;padding-bottom:6px;border-bottom:1px dashed #c8b896;width:82%}
+.page-r .meta{font-size:.72rem;color:#685b4d;margin-top:8px;letter-spacing:.05em}
+.book-hint{position:relative;z-index:2;margin-top:14px;font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:#6f614d}
+
+.hero-copy .kicker{font-size:.74rem;letter-spacing:.2em;text-transform:uppercase;color:#6f614d;font-weight:600;margin-bottom:14px}
+.hero-copy h1{margin:0;font-size:clamp(2.8rem,5.4vw,4.35rem);line-height:1.03;font-weight:500;color:var(--espresso)}
+.hero-copy h1 em{color:var(--bronze);font-style:italic;font-weight:500}
+.hero-copy p{margin:20px 0 26px;font-size:1.04rem;line-height:1.65;color:#52463a;max-width:44ch}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px}
+.btn-solid,.btn-outline{display:inline-flex;align-items:center;gap:10px;padding:13px 22px;font-size:.76rem;letter-spacing:.1em;text-transform:uppercase;font-weight:700;text-decoration:none;border-radius:2px;transition:all .18s;cursor:pointer}
+.btn-solid{background:var(--terra);color:#fff;border:1px solid var(--terra)}
+.btn-solid:hover{background:#75281a}
+.btn-outline{background:transparent;color:var(--terra);border:1px solid var(--terra)}
+.btn-outline:hover{background:rgba(145,53,36,.07)}
+.hero-foot{margin-top:14px;font-size:.82rem;color:#6b5e50}
+.hero-foot a{color:var(--espresso);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+
+/* Band 2: Hôm nay bạn cần gì */
+.actions-band{padding:clamp(54px,7vw,84px) 24px;background:var(--parchment)}
+.band-head{text-align:center;margin-bottom:40px}
+.band-head h2{margin:0;font-size:clamp(2.2rem,4.2vw,3.1rem);font-weight:500;color:var(--espresso)}
+.band-head h2 em{color:var(--bronze);font-style:italic}
+.cards{max-width:1080px;margin:0 auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.acard{display:flex;flex-direction:column;text-decoration:none;background:var(--ivory);border:1px solid #e4dcc8;border-top:2px solid #fff;box-shadow:0 12px 28px rgba(44,36,29,.07);transition:transform .2s,box-shadow .2s;overflow:hidden}
+.acard:hover{transform:translateY(-3px);box-shadow:0 18px 36px rgba(44,36,29,.12)}
+.acard-img{height:200px;background:#efe8d6;overflow:hidden;border-bottom:1px solid #e8e0cf}
+.acard-img img{width:100%;height:100%;object-fit:cover;object-position:top center}
+.acard-body{padding:22px 24px 20px;display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex:1}
+.acard-body h3{margin:0 0 6px;font-size:1.52rem;font-weight:600;color:var(--espresso)}
+.acard-body p{margin:0;font-size:.86rem;line-height:1.5;color:#685b4d}
+.acard-body .arr{color:var(--bronze);font-size:1.15rem;flex-shrink:0}
+
+/* Band 3: Chân dung & Luận giải — Deep Warm Espresso */
+.gallery-band{background:var(--espresso-band);color:#f3ead7;padding:clamp(60px,8vw,92px) 0 68px;overflow:hidden}
+.gallery-head{text-align:center;padding:0 24px;margin-bottom:38px}
+.gallery-head .kicker{font-size:.7rem;letter-spacing:.22em;text-transform:uppercase;color:#c9b07e;margin-bottom:10px}
+.gallery-head h2{margin:0;font-size:clamp(2.3rem,4.6vw,3.3rem);font-weight:500;color:#efe4c8}
+.gallery-head h2 em{color:#d6b87c;font-style:italic}
+.gallery-head p{margin:10px 0 0;font-size:.92rem;color:#c8baa2}
+
+.mrow{overflow:hidden;margin-bottom:18px}
+.mtrack{display:flex;gap:16px;width:max-content;animation:scrollL 52s linear infinite}
+.mrow.rev .mtrack{animation:scrollR 58s linear infinite}
+.mrow:hover .mtrack{animation-play-state:paused}
+@keyframes scrollL{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes scrollR{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+.tile{padding:0;border:2px solid #c9a966;background:#efe4cb;width:136px;aspect-ratio:3/4;cursor:pointer;overflow:hidden;box-shadow:0 10px 24px rgba(0,0,0,.35);transition:transform .2s,border-color .2s;flex-shrink:0}
+.tile:hover{transform:scale(1.06);border-color:#fae09f}
+.tile img{width:100%;height:100%;object-fit:cover;display:block}
+
+.gallery-foot{text-align:center;padding:24px 24px 0}
+.gallery-foot small{display:block;color:#bcae96;margin-bottom:12px;font-size:.82rem}
+.gallery-foot a{color:#e6cf9c;font-size:.88rem;margin:0 14px;text-decoration:none;border-bottom:1px solid rgba(230,207,156,.45);padding-bottom:3px}
+
+/* Full Reading Modal */
+.modal{position:fixed;inset:0;z-index:60;background:rgba(20,14,10,.78);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:18px}
+.modal.open{display:flex}
+.mbox{max-width:860px;width:100%;max-height:90vh;background:var(--ivory);border:1px solid #c9a966;border-radius:3px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.55);color:var(--espresso);display:grid;grid-template-columns:280px minmax(0,1fr)}
+.mleft{background:#efe4cf;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:18px;border-right:1px solid #dfd2b6}
+.mleft img{width:100%;max-height:360px;object-fit:cover;border:2px solid #c9a966;box-shadow:0 10px 24px rgba(44,36,29,.18)}
+.mleft .mtag{margin-top:12px;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:#6f5b3f;font-weight:700;text-align:center}
+.mright{padding:24px 26px;overflow-y:auto;max-height:90vh}
+.mhead{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;border-bottom:1px solid #e2d8c3;padding-bottom:14px;margin-bottom:16px}
+.mhead h3{margin:0;font-size:2rem;line-height:1.1;color:var(--espresso)}
+.mhead .mrole{font-size:.9rem;color:var(--terra);font-weight:600;margin-top:4px}
+.mclose{cursor:pointer;padding:6px 14px;border:1px solid #c8b896;background:transparent;color:#4a3f35;font-weight:600;border-radius:2px;flex-shrink:0}
+.mclose:hover{border-color:var(--terra);color:var(--terra)}
+.mquote{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-size:1.22rem;line-height:1.45;color:#5a4629;background:#f4ecda;border-left:3px solid #c9a966;padding:12px 16px;margin:0 0 18px}
+.mgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:18px}
+.msec{background:#fffdf8;border:1px solid #e7decb;padding:12px 14px;border-radius:2px}
+.msec h4{margin:0 0 6px;font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:var(--terra);font-family:Inter,sans-serif;font-weight:700}
+.msec p{margin:0;font-size:.88rem;line-height:1.58;color:#44392f}
+.mactions{display:flex;flex-wrap:wrap;gap:10px;padding-top:12px;border-top:1px solid #e2d8c3}
+
+
+@media(max-width:860px){
+  .hero-grid,.cards,.mbox,.mgrid{grid-template-columns:1fr}
+  .mleft{border-right:none;border-bottom:1px solid #dfd2b6;padding:14px}
+  .mleft img{max-height:240px;width:auto}
+  nav{gap:14px;font-size:.84rem}
+}
+</style>
+<link rel="stylesheet" href="tkd-footer.css">
+</head>
+<body>
+<header><div class="navwrap">
+  <a class="brand" href="#"><span class="brand-mark">圖</span>Thổ Kim Đường</a>
+  <nav>
+    <a href="luan-giai.html">Luận giải</a>
+    <a href="chan-dung.html">Chân Dung Các</a>
+    <a href="#chuyen-muc">Chuyên mục</a>
+    <a href="#chan-dung">Khám phá</a>
+  </nav>
+</div></header>
+
+<section class="hero">
+  <div class="hero-grid">
+    <div style="text-align:center">
+      <div class="book-stage" onclick="location.href='luan-giai.html'">
+        <svg class="wheel" viewBox="0 0 448 448" aria-hidden="true">
+          <g fill="none" stroke="currentColor" stroke-width="1">
+            <circle cx="224" cy="224" r="154"/><circle cx="224" cy="224" r="184"/><circle cx="224" cy="224" r="214"/>
+            <path d="M224,10 L224,70M224,378 L224,438M10,224 L70,224M378,224 L438,224M72,72 L115,115M333,333 L376,376M376,72 L333,115M115,333 L72,376"/>
+          </g>
+          <g fill="currentColor" font-family="Georgia,serif" font-size="13" text-anchor="middle">
+            <text x="224" y="34">Tý</text><text x="322" y="60">Sửu</text><text x="394" y="132">Dần</text>
+            <text x="422" y="228">Mão</text><text x="394" y="324">Thìn</text><text x="322" y="396">Tỵ</text>
+            <text x="224" y="424">Ngọ</text><text x="126" y="396">Mùi</text><text x="54" y="324">Thân</text>
+            <text x="26" y="228">Dậu</text><text x="54" y="132">Tuất</text><text x="126" y="60">Hợi</text>
+          </g>
+        </svg>
+        <div class="book">
+          <div class="page-l"><img src="portraits/tan.jpg" alt="Giám Định Quan"><span>Giám Định Quan</span></div>
+          <div class="page-r">
+            <div class="eyebrow">Luận giải lá số</div>
+            <h3>Một Đời Người<br><em>trên</em> Một Lá Số</h3>
+            <div class="rule"></div>
+            <div class="subname">Tên của bạn</div>
+            <div class="meta">Tử Vi · Bát Tự</div>
+          </div>
+        </div>
+      </div>
+      <div class="book-hint">Chạm để mở luận giải</div>
+    </div>
+
+    <div class="hero-copy">
+      <div class="kicker">Tử Vi · Bát Tự · Đức Thánh Trần</div>
+      <h1>Lá số là bản đồ, người lái vẫn là <em>chính bạn</em></h1>
+      <p>Đọc hồ sơ nhân vật ứng với từng chính tinh Tử Vi và Thiên Can Bát Tự: khí chất, công việc, tài lộc, tình cảm và lời khuyên trưởng thành.</p>
+      <div class="cta-row">
+        <a class="btn-solid" href="luan-giai.html">Lập &amp; đọc luận giải</a>
+        <a class="btn-outline" href="chan-dung.html">Mở Chân Dung Các →</a>
+      </div>
+      <div class="hero-foot">Phong thủy tại tâm · <a href="#chan-dung">Bấm vào chân dung để đọc luận giải</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="actions-band" id="chuyen-muc">
+  <div class="band-head"><h2>Hôm nay bạn <em>cần gì</em></h2></div>
+  <div class="cards">
+    <a class="acard" href="luan-giai.html">
+      <div class="acard-img"><img src="portraits/tu-vi.jpg" alt="Luận giải Tử Vi"></div>
+      <div class="acard-body"><div><h3>Luận giải lá số</h3><p>Đọc chi tiết khí chất, sự nghiệp, tiền bạc và vận trình theo bản mệnh.</p></div><span class="arr">→</span></div>
+    </a>
+    <a class="acard" href="chan-dung.html">
+      <div class="acard-img"><img src="portraits/thai-am.jpg" alt="Chân Dung Các"></div>
+      <div class="acard-body"><div><h3>Chân Dung Các</h3><p>Khám phá trọn bộ sao chính tinh, bản đồ độ sáng 12 cung và so sánh 2 sao.</p></div><span class="arr">→</span></div>
+    </a>
+    <a class="acard" href="#chan-dung">
+      <div class="acard-img"><img src="portraits/thien-luong.jpg" alt="Hồ sơ cổ phục"></div>
+      <div class="acard-body"><div><h3>Hồ sơ nhân vật</h3><p>Chọn trực tiếp bất kỳ bức cổ phục nào bên dưới để đọc trọn phần luận giải.</p></div><span class="arr">→</span></div>
+    </a>
+  </div>
+</section>
+
+<section class="gallery-band" id="chan-dung">
+  <div class="gallery-head">
+    <div class="kicker">Bộ sưu tập cổ phục triều Nguyễn</div>
+    <h2>Bạn là <em>bức nào?</em></h2>
+    <p>Bấm trực tiếp vào một bức tranh để mở trọn phần luận giải khí chất, sự nghiệp và tình cảm.</p>
+  </div>
+  <div id="marqueeWrap"></div>
+  <div class="gallery-foot">
+    <small>Chạm bất kỳ bức nào để xem hồ sơ luận giải</small>
+    <a href="luan-giai.html">Mở trang luận giải đầy đủ</a>
+    <a href="chan-dung.html">Tra cứu Chân Dung Các</a>
+  </div>
+</section>
+
+
+<div class="modal" id="modal">
+  <div class="mbox">
+    <div class="mleft">
+      <img id="mimg" alt="">
+      <div class="mtag" id="mtag"></div>
+    </div>
+    <div class="mright">
+      <div class="mhead">
+        <div>
+          <h3 id="mname"></h3>
+          <div class="mrole" id="mrole"></div>
+        </div>
+        <button class="mclose" onclick="closeModal()">Đóng</button>
+      </div>
+      <blockquote class="mquote" id="mquote"></blockquote>
+      <div class="mgrid">
+        <div class="msec"><h4>Khí chất &amp; Điểm mạnh</h4><p id="mstr"></p></div>
+        <div class="msec"><h4>Góc khuất cần giữ</h4><p id="mweak"></p></div>
+        <div class="msec"><h4>Công việc &amp; Tiền bạc</h4><p id="mwork"></p></div>
+        <div class="msec"><h4>Tình cảm &amp; Ứng xử</h4><p id="mlove"></p></div>
+      </div>
+      <div class="mactions">
+        <a class="btn-solid" id="mfull" href="luan-giai.html">Đọc luận giải chi tiết →</a>
+        <a class="btn-outline" href="chan-dung.html">Xem Chân Dung Các</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const ITEMS = [
+  {s:"tu-vi",n:"Tử Vi",r:"Đế Vương",c:"Tử Vi · Hành Thổ",q:"Không cần tranh phần ồn ào, chỉ cần giữ vững vị thế và trọng tâm của mình.",str:"Có khí độ điều phối, thích nhìn tổng thể và chịu trách nhiệm cuối cùng. Dễ trở thành điểm tựa khi nhóm gặp rối.",weak:"Dễ mang tâm thế ôm hết việc hoặc khó hạ cái tôi khi bị góp ý trực diện.",work:"Hợp quản trị, điều hành, định hướng chiến lược, xây dựng hệ thống hoặc làm chủ.",love:"Coi trọng sự tôn trọng và đồng hành bền vững hơn những lời ngọt ngào ngắn hạn.",link:"chan-dung.html#tu-vi"},
+  {s:"thien-phu",n:"Thiên Phủ",r:"Thủ Khố Đại Thần",c:"Tử Vi · Hành Thổ",q:"Giàu có bền lâu không nằm ở kiếm nhanh, mà ở biết giữ đúng chỗ.",str:"Điềm tĩnh, thực tế, giỏi tích lũy nguồn lực và giữ nhịp ổn định cho cả tập thể.",weak:"Đôi khi quá thận trọng khiến bỏ lỡ cơ hội cần bứt phá sớm.",work:"Hợp tài chính, vận hành, quản lý kho/chuỗi cung ứng, bất động sản, hậu phương điều hành.",love:"Chân thành, chu đáo, thể hiện tình cảm qua sự chăm lo thực tế mỗi ngày.",link:"chan-dung.html#thien-phu"},
+  {s:"thien-co",n:"Thiên Cơ",r:"Quân Sư",c:"Tử Vi · Hành Mộc",q:"Một nước cờ đi sớm hơn ba nhịp đáng giá hơn trăm lần gắng sức.",str:"Tư duy nhanh nhạy, giỏi phân tích hệ thống, lập kế hoạch và xoay chuyển linh hoạt.",weak:"Dễ nghĩ quá nhiều, tự làm rối mình vì cân nhắc quá nhiều kịch bản.",work:"Hợp chiến lược, marketing, công nghệ, tư vấn, sản phẩm, phân tích dữ liệu.",love:"Cần người đồng điệu về suy nghĩ và tôn trọng khoảng không gian riêng tư.",link:"chan-dung.html#thien-co"},
+  {s:"thai-duong",n:"Thái Dương",r:"Minh Chủ",c:"Tử Vi · Hành Hỏa",q:"Ánh sáng thật không cần tự khoe, cứ chiếu đủ rộng tự khắc người tìm về.",str:"Hào sảng, nhiệt huyết, thích cống hiến và truyền năng lượng rõ ràng cho người xung quanh.",weak:"Dễ kiệt sức vì lo cho người khác quá nhiều mà quên giữ lực cho chính mình.",work:"Hợp truyền thông, đối ngoại, thương hiệu, dẫn dắt cộng đồng, kinh doanh dịch vụ.",love:"Rõ ràng, nồng nhiệt, muốn yêu trong sự minh bạch và cùng tiến lên.",link:"chan-dung.html#thai-duong"},
+  {s:"vu-khuc",n:"Vũ Khúc",r:"Quan Chấp Cán",c:"Tử Vi · Hành Kim",q:"Nói ít lại, làm ra kết quả rõ ràng hơn mọi lời hứa.",str:"Quyết đoán, kỷ luật, thực dụng lành mạnh và rất nhạy với giá trị thật – tiền thật.",weak:"Đôi khi cứng rắn quá mức, khó mềm giọng khi giao tiếp chuyện tình cảm.",work:"Hợp kinh doanh, bán hàng B2B, tài chính, vận hành KPI, sản xuất – thương mại.",love:"Thương bằng hành động và trách nhiệm; học cách bộc lộ cảm xúc nhẹ nhàng sẽ ấm hơn.",link:"chan-dung.html#vu-khuc"},
+  {s:"liem-trinh",n:"Liêm Trinh",r:"Quan Giữ Pháp",c:"Tử Vi · Hành Hỏa",q:"Nguyên tắc là ranh giới giữ cho tài năng không bị trượt khỏi đường ray.",str:"Sắc sảo, có gu, giữ chuẩn mực riêng và rất bền bỉ khi đã nhận mục tiêu.",weak:"Dễ căng thẳng nội tâm giữa lý trí chuẩn mực và cảm xúc mãnh liệt.",work:"Hợp quản trị thương hiệu, pháp chế, nghệ thuật ứng dụng, ngoại giao, quản lý chất lượng.",love:"Sâu sắc và trọn vẹn, nhưng cần tránh ghen tuông ngầm hoặc giữ chuyện trong lòng quá lâu.",link:"chan-dung.html#liem-trinh"},
+  {s:"thien-dong",n:"Thiên Đồng",r:"Phúc Vương",c:"Tử Vi · Hành Thủy",q:"Tâm an thì việc khó tự có lối mở nhẹ hơn một nửa.",str:"Dễ gần, giàu cảm thông, thích khám phá điều mới và tạo không khí dễ chịu cho người khác.",weak:"Dễ trì hoãn hoặc đổi hướng khi gặp áp lực kéo dài quá lâu.",work:"Hợp sáng tạo nội dung, trải nghiệm khách hàng, giáo dục, du lịch, thiết kế.",love:"Cần sự dịu dàng, chân thành và cảm giác được lắng nghe thật sự.",link:"chan-dung.html#thien-dong"},
+  {s:"thai-am",n:"Thái Âm",r:"Nguyệt Chủ",c:"Tử Vi · Hành Thủy",q:"Nước lặng mới soi tỏ trăng; tĩnh lại mới thấy rõ đường đi.",str:"Tinh tế, giàu trực giác, giỏi quan sát ngầm và tích lũy bền bỉ theo thời gian.",weak:"Dễ nhạy cảm quá mức, giữ nỗi buồn lâu hơn cần thiết.",work:"Hợp tài chính, bất động sản, thiết kế, nội dung chiều sâu, chăm sóc khách hàng.",love:"Âm thầm mà sâu nặng, rất cần sự an toàn tinh thần và lời khẳng định rõ ràng.",link:"chan-dung.html#thai-am"},
+  {s:"tham-lang",n:"Tham Lang",r:"Lãng Tử Kỳ Tài",c:"Tử Vi · Hành Thủy",q:"Đời người như một khúc đàn muôn điệu, điệu nào cũng muốn hiểu cho thấu.",str:"Tài hoa, linh hoạt, giao tiếp cuốn hút, nhạy với xu hướng mới và kết nối con người giỏi.",weak:"Dễ dàn trải hứng thú, mở nhiều việc cùng lúc mà khó đi sâu tới cuối.",work:"Hợp marketing, sáng tạo, bán hàng, giải trí, thương mại, xây dựng mạng lưới.",love:"Cuốn hút tự nhiên; giữ nhịp chân thành và rõ ràng sẽ giúp gắn bó lâu dài.",link:"chan-dung.html#tham-lang"},
+  {s:"cu-mon",n:"Cự Môn",r:"Ngự Sử Đại Phu",c:"Tử Vi · Hành Thủy",q:"Câu hỏi đúng lúc mở ra sự thật mà mười lời khen không làm được.",str:"Tư duy phản biện sắc, nhìn thấu kẽ hở vấn đề, giỏi lập luận và kiểm chứng thông tin.",weak:"Lời nói thẳng quá dễ gây hiểu lầm nếu thiếu chút mềm mại lúc góp ý.",work:"Hợp nghiên cứu, viết lách, truyền thông, đào tạo, tư vấn, kiểm toán, pháp lý.",love:"Cần sự thẳng thắn và minh bạch; nói rõ mong muốn sớm sẽ tránh tranh cãi vụn vặt.",link:"chan-dung.html#cu-mon"},
+  {s:"thien-tuong",n:"Thiên Tướng",r:"Tể Tướng",c:"Tử Vi · Hành Thủy",q:"Giữ trọn chữ tín là ấn tín mạnh nhất giữa chốn đông người.",str:"Chuẩn mực, chỉn chu, trọng nghĩa khí, giỏi kết nối và điều phối hài hòa giữa nhiều bên.",weak:"Đôi lúc quá lo giữ thể diện hoặc nể nang khiến khó từ chối đúng lúc.",work:"Hợp quản lý dự án, nhân sự, đối tác B2B, dịch vụ cao cấp, trợ lý điều hành.",love:"Lịch thiệp, chung thủy, coi trọng sự tương xứng và cách cư xử tử tế.",link:"chan-dung.html#thien-tuong"},
+  {s:"thien-luong",n:"Thiên Lương",r:"Thái Phó",c:"Tử Vi · Hành Mộc",q:"Người đi trước một bước không chỉ để thắng, mà để che chở cho người theo sau.",str:"Điềm đạm, từng trải, giàu tinh thần hướng dẫn và giữ được sự bình tĩnh trước biến cố.",weak:"Dễ nói nhiều lý lẽ hoặc vô tình đóng vai người dạy bảo với người thân.",work:"Hợp cố vấn, đào tạo, quản trị rủi ro, y tế, giáo dục, hậu cần chuyên sâu.",love:"Ấm áp, bao dung, thiên về đồng hành lâu bền và chăm sóc lẫn nhau.",link:"chan-dung.html#thien-luong"},
+  {s:"that-sat",n:"Thất Sát",r:"Đại Tướng Quân",c:"Tử Vi · Hành Kim",q:"Đứng trước sóng lớn không cần do dự, chỉ cần xác định đúng hướng mà chém.",str:"Dũng cảm, quyết liệt, tự lập cao và rất giỏi xử lý tình huống khó cần ra quyết định nhanh.",weak:"Nóng vội hoặc cô độc khi không quen chia sẻ áp lực cho người bên cạnh.",work:"Hợp kinh doanh đột phá, phát triển thị trường, tái cấu trúc, dự án mới.",love:"Chân thành và mạnh mẽ; cần học cách lắng nghe chậm lại trong những lúc bất đồng.",link:"chan-dung.html#that-sat"},
+  {s:"pha-quan",n:"Phá Quân",r:"Tiên Phong Phá Trận",c:"Tử Vi · Hành Thủy",q:"Muốn xây một trật tự mới thì đôi khi phải dám phá bỏ khuôn cũ trước.",str:"Táo bạo, tiên phong, sức bật lớn, không ngại làm lại từ đầu để tìm con đường tốt hơn.",weak:"Dễ bốc đồng phá cả phần nền tốt đang có chỉ vì thấy chán nhịp cũ.",work:"Hợp khởi nghiệp, đổi mới sản phẩm, chiến dịch tăng trưởng, mở kênh mới.",love:"Cần người bao dung, linh hoạt và đủ vững vàng để đồng hành qua những giai đoạn chuyển đổi.",link:"chan-dung.html#pha-quan"},
+  {s:"vo-chinh-dieu",n:"Vô Chính Diệu",r:"Ẩn Sĩ",c:"Tử Vi · Tự tại",q:"Không mang khuôn cứng sẵn có nghĩa là bạn có quyền tự viết vai diễn của mình.",str:"Thích ứng rất nhanh, dễ tiếp thu tinh hoa xung quanh và nhạy với môi trường sống.",weak:"Dễ mất phương hướng nếu đứng giữa tập thể thiếu định hướng rõ ràng.",work:"Càng hợp môi trường tốt, người thầy giỏi và cộng sự rõ nguyên tắc; tỏa sáng khi chọn đúng hệ sinh thái.",love:"Mềm dẻo và biết thấu hiểu; nên giữ ranh giới cá nhân để không bị cuốn theo người khác.",link:"chan-dung.html#vo-chinh-dieu"},
+  {s:"giap",n:"Giáp",r:"Trụ Quốc",c:"Bát Tự · Mộc Dương",q:"Cây lớn đứng giữa trời không cầu bão dừng, chỉ cần rễ đủ sâu để đứng vững.",str:"Chính trực, bền bỉ, có tinh thần gánh vác và luôn hướng tới sự phát triển dài hạn.",weak:"Khó uốn cong khi cần nhượng bộ chiến thuật.",work:"Hợp vai trò trụ cột dự án, quản trị vận hành, giáo dục, xây dựng nền móng.",love:"Chân thật, đáng tin cậy, yêu bền chứ không ồn ào.",link:"luan-giai.html"},
+  {s:"at",n:"Ất",r:"Thuyết Khách",c:"Bát Tự · Mộc Âm",q:"Mềm mại mà dẻo dai, gió lớn qua đi cỏ trúc vẫn bật dậy xanh nguyên.",str:"Khéo léo, thích nghi cực tốt, giỏi thuyết phục bằng sự mềm mỏng và tinh tế.",weak:"Dễ nhún nhường quá mức để giữ hòa khí.",work:"Hợp quan hệ khách hàng, thương lượng, sáng tạo, nội dung, tư vấn.",love:"Dịu dàng, giàu cảm xúc, rất nhạy với thái độ của đối phương.",link:"luan-giai.html"},
+  {s:"binh",n:"Bính",r:"Tông Chủ",c:"Bát Tự · Hỏa Dương",q:"Nhiệt lượng chân thành luôn có sức lan tỏa xa hơn mọi khẩu hiệu.",str:"Sôi nổi, rộng lượng, thẳng tính và dễ thắp lửa tinh thần cho cả tập thể.",weak:"Cảm xúc lên xuống nhanh, dễ mất kiên nhẫn với việc lặp lại nhàm chán.",work:"Hợp lãnh đạo đội ngũ, kinh doanh, truyền thông, sự kiện, xây dựng cộng đồng.",love:"Nhiệt thành, phóng khoáng, muốn sự rõ ràng và rạng rỡ.",link:"luan-giai.html"},
+  {s:"dinh",n:"Đinh",r:"Trạng Nguyên",c:"Bát Tự · Hỏa Âm",q:"Ngọn đèn nhỏ trong đêm tĩnh đủ soi sáng cả một trang sách lớn.",str:"Tập trung sâu, tinh tế, giàu chiều sâu nội tâm và có năng lực chuyên môn sắc.",weak:"Dễ tự tạo áp lực âm thầm cho chính mình.",work:"Hợp nghiên cứu, viết chuyên sâu, chiến lược thương hiệu, thiết kế, phân tích.",love:"Ấm áp, sâu lắng, coi trọng sự thấu cảm tinh thần hơn hình thức.",link:"luan-giai.html"},
+  {s:"mau",n:"Mậu",r:"Thành Chủ",c:"Bát Tự · Thổ Dương",q:"Tường thành kiên cố không cần ồn ào vẫn giữ bình yên cho cả vùng đất.",str:"Điềm đạm, chắc chắn, giữ chữ tín và mang lại cảm giác an tâm cho mọi người.",weak:"Đôi khi chậm đổi mới khi môi trường biến chuyển gấp.",work:"Hợp quản lý tổng thể, vận hành, hậu cần, tài sản, phát triển bền vững.",love:"Vững chãi, chung thủy, ít nói nhưng làm trọn trách nhiệm.",link:"luan-giai.html"},
+  {s:"ky",n:"Kỷ",r:"Quan Coi Kho Lương",c:"Bát Tự · Thổ Âm",q:"Sự sung túc bền bỉ sinh ra từ việc chăm chút từng chi tiết nhỏ mỗi ngày.",str:"Cẩn thận, chu đáo, giỏi sắp xếp nguồn lực và nuôi dưỡng những điều đang lớn lên.",weak:"Dễ lo nghĩ vụn vặt hoặc ôm việc nhỏ vào người.",work:"Hợp tài chính, vận hành e-commerce, kho vận, kế hoạch chi tiết, dịch vụ.",love:"Ân cần, tinh tế, gắn kết bền chặt qua sự quan tâm đều đặn.",link:"luan-giai.html"},
+  {s:"canh",n:"Canh",r:"Mãnh Tướng",c:"Bát Tự · Kim Dương",q:"Rèn qua lửa lớn mới thành thép sắc; thử thách là nơi bộc lộ bản lĩnh.",str:"Thẳng thắn, trọng công bằng, quyết liệt và chịu được áp lực cường độ cao.",weak:"Dễ cứng lời khi gặp chuyện thiếu minh bạch.",work:"Hợp thực thi mục tiêu khó, bán hàng, quản trị kỷ luật, xử lý khủng hoảng.",love:"Rạch ròi và bảo vệ người mình thương bằng hành động cụ thể.",link:"luan-giai.html"},
+  {s:"tan",n:"Tân",r:"Giám Định Quan",c:"Bát Tự · Kim Âm",q:"Giá trị thật luôn nằm ở đường nét tinh xảo mà người vội vã dễ bỏ qua.",str:"Tinh nhạy, có gu thẩm mỹ, chuẩn xác và đề cao chất lượng trong từng sản phẩm.",weak:"Đôi lúc cầu toàn quá mức khiến tự mệt mỏi.",work:"Hợp kiểm soát chất lượng, định vị sản phẩm cao cấp, quà tặng B2B, sáng tạo.",love:"Kín đáo, tinh tế, trân trọng sự chỉn chu và chân thành.",link:"luan-giai.html"},
+  {s:"nham",n:"Nhâm",r:"Thủy Sư Đô Đốc",c:"Bát Tự · Thủy Dương",q:"Biển rộng không chặn dòng chảy, chỉ điều hướng con sóng theo đúng thế thời.",str:"Phóng khoáng, tầm nhìn rộng, thông minh và rất giỏi nắm bắt cơ hội chuyển dịch.",weak:"Dễ phân tán nếu không có mục tiêu neo giữ rõ ràng.",work:"Hợp mở rộng thị trường, truyền thông, thương mại đa kênh, quản trị linh hoạt.",love:"Tự do, cởi mở, cần người hiểu nhịp phiêu lưu mà vẫn biết neo đậu.",link:"luan-giai.html"},
+  {s:"quy",n:"Quý",r:"Thái Y",c:"Bát Tự · Thủy Âm",q:"Cơn mưa nhỏ thấm sâu vào đất hơn một trận giông ồn ào rồi tạnh ngay.",str:"Mềm mỏng, thấu cảm, giàu trực giác và có năng lực xoa dịu căng thẳng rất tự nhiên.",weak:"Dễ giữ tâm tư riêng mà ít chia sẻ ra ngoài.",work:"Hợp tư vấn, chăm sóc khách hàng, đào tạo, nghiên cứu hành vi, chữa lành.",love:"Nhẹ nhàng, sâu sắc, cần sự lắng nghe chân thành và tin tưởng lẫn nhau.",link:"luan-giai.html"}
+];
+
+const rows = [ITEMS.slice(0,9), ITEMS.slice(9,17), ITEMS.slice(17)];
+const mw = document.getElementById("marqueeWrap");
+rows.forEach((arr, idx) => {
+  const row = document.createElement("div");
+  row.className = "mrow" + (idx === 1 ? " rev" : "");
+  const track = document.createElement("div");
+  track.className = "mtrack";
+  [...arr, ...arr].forEach(it => {
+    const b = document.createElement("button");
+    b.className = "tile";
+    b.title = it.n + " — " + it.r + " (bấm để đọc luận giải)";
+    b.innerHTML = `<img src="portraits/${it.s}.jpg" alt="${it.n}" loading="lazy">`;
+    b.onclick = () => openModal(it);
+    track.appendChild(b);
+  });
+  row.appendChild(track);
+  mw.appendChild(row);
+});
+
+const modal = document.getElementById("modal");
+function openModal(it){
+  document.getElementById("mimg").src = `portraits/${it.s}.jpg`;
+  document.getElementById("mimg").alt = it.n;
+  document.getElementById("mtag").textContent = it.c;
+  document.getElementById("mname").textContent = it.n;
+  document.getElementById("mrole").textContent = it.r;
+  document.getElementById("mquote").textContent = "“" + it.q + "”";
+  document.getElementById("mstr").textContent = it.str;
+  document.getElementById("mweak").textContent = it.weak;
+  document.getElementById("mwork").textContent = it.work;
+  document.getElementById("mlove").textContent = it.love;
+  document.getElementById("mfull").href = it.link;
+  modal.classList.add("open");
+}
+function closeModal(){ modal.classList.remove("open"); }
+modal.addEventListener("click", e => { if(e.target === modal) closeModal(); });
+document.addEventListener("keydown", e => { if(e.key === "Escape") closeModal(); });
+</script>
+<script src="tkd-footer.js" defer></script>
+</body></html>
