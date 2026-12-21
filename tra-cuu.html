@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tra Chân Dung Theo Ngày Sinh — Thổ Kim Đường</title>
+<meta name="theme-color" content="#f3efe2">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tkd-mobile-v59.css">
+<style>
+.form-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:18px}
+.res-grid{display:grid;grid-template-columns:280px minmax(0,1fr);gap:28px;align-items:start;margin-top:26px}
+.res-img-box{background:#efe7d3;border:2px solid #c9a966;padding:8px;border-radius:3px}
+.res-img-box img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block}
+.badge-row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.badge{font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:4px 10px;border-radius:2px;background:#ece4d1;color:#5c4b36}
+.badge.main{background:var(--terra);color:#fff}
+.motto{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-size:1.35rem;color:#5e4c36;border-left:3px solid var(--bronze);padding:4px 0 4px 14px;margin:14px 0}
+.info-pair{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0}
+.info-box{background:#f5efe0;border:1px solid #e2d9c3;padding:14px;border-radius:3px}
+.info-box h4{margin:0 0 6px;font-size:.76rem;text-transform:uppercase;letter-spacing:.08em;color:var(--terra)}
+.info-box p{margin:0;font-size:.9rem;color:#4a3f35}
+.btn-group{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+@media(max-width:740px){.form-grid,.res-grid,.info-pair{grid-template-columns:1fr}.res-img-box{max-width:260px;margin:0 auto}}
+</style>
+<link rel="stylesheet" href="tkd-footer.css">
+</head>
+<body>
+<header class="tkd-nav">
+  <div class="tkd-nav-wrap">
+    <a class="tkd-brand" href="index.html">
+      <span class="tkd-brand-mark">圖</span>
+      <span>Thổ Kim Đường</span>
+    </a>
+    <nav class="tkd-links" aria-label="Điều hướng chính">
+      <a href="index.html">Trang chủ</a>
+      <a href="tra-cuu.html">Tra chân dung</a>
+      <a href="so-sanh.html">So sánh 2 sao</a>
+      <a href="xin-xam.html">Xin xăm</a>
+      <a href="bo-25-chan-dung.html">25 Chân dung</a>
+    </nav>
+    <button class="tkd-burger" id="tkdBurger" aria-label="Mở menu" aria-expanded="false">☰</button>
+  </div>
+  <nav class="tkd-drawer" id="tkdDrawer" aria-label="Menu di động">
+    <a href="index.html">Trang chủ</a>
+    <a href="tra-cuu.html">Tra chân dung theo ngày sinh</a>
+    <a href="so-sanh.html">So sánh 2 chân dung</a>
+    <a href="xin-xam.html">Xin xăm Đức Thánh Trần</a>
+    <a href="bo-25-chan-dung.html">Bộ 25 chân dung</a>
+  </nav>
+</header>
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+  var b=document.getElementById('tkdBurger'),d=document.getElementById('tkdDrawer');
+  if(b&&d){b.addEventListener('click',function(){var o=d.classList.toggle('open');b.setAttribute('aria-expanded',o);b.textContent=o?'✕':'☰';});}
+  if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){});}
+});
+</script>
+<main class="tkd-wrap">
+  <div class="tkd-kicker">Tử Vi · Bát Tự · Cổ Phục</div>
+  <h1 class="tkd-title">Bạn là <em>bức chân dung</em> nào?</h1>
+  <p class="tkd-lead">Nhập ngày và giờ sinh dương lịch để đối chiếu ngay <strong>Nhật Chủ Bát Tự</strong> (tính chuẩn lịch Julian) cùng <strong>Chính Tinh Tử Vi</strong> đại diện, kèm nút tải ảnh thẻ chia sẻ Facebook hoặc Zalo.</p>
+
+  <section class="tkd-card">
+    <form id="birthForm">
+      <div class="form-grid">
+        <div><label class="tkd-label" for="bName">Tên hiển thị (tùy chọn)</label><input class="tkd-input" id="bName" type="text" placeholder="Ví dụ: Minh Anh"></div>
+        <div><label class="tkd-label" for="bDate">Ngày sinh (dương lịch)</label><input class="tkd-input" id="bDate" type="date" value="1998-06-18" required></div>
+        <div><label class="tkd-label" for="bHour">Giờ sinh</label>
+          <select class="tkd-select" id="bHour">
+            <option value="0">Tý (23h–01h)</option><option value="1">Sửu (01h–03h)</option>
+            <option value="2">Dần (03h–05h)</option><option value="3">Mão (05h–07h)</option>
+            <option value="4">Thìn (07h–09h)</option><option value="5">Tỵ (09h–11h)</option>
+            <option value="6" selected>Ngọ (11h–13h)</option><option value="7">Mùi (13h–15h)</option>
+            <option value="8">Thân (15h–17h)</option><option value="9">Dậu (17h–19h)</option>
+            <option value="10">Tuất (19h–21h)</option><option value="11">Hợi (21h–23h)</option>
+          </select>
+        </div>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center">
+        <button class="tkd-btn" type="submit">Xem chân dung của tôi →</button>
+        <a class="tkd-btn-outline" href="so-sanh.html">So sánh 2 chân dung</a>
+      </div>
+    </form>
+
+    <div id="resultBox" style="display:none">
+      <div class="res-grid">
+        <div class="res-img-box"><img id="rImg" loading="lazy" decoding="async" alt=""></div>
+        <div>
+          <div class="badge-row"><span class="badge main" id="rCat"></span><span class="badge" id="rElem"></span><span class="badge" id="rStemBadge"></span></div>
+          <h2 class="serif" id="rTitle" style="margin:0;font-size:clamp(2rem,4vw,2.7rem);line-height:1.1"></h2>
+          <div id="rRole" style="color:var(--bronze);font-weight:600;margin-top:2px"></div>
+          <div class="motto" id="rMotto"></div>
+          <div class="info-pair">
+            <div class="info-box"><h4>Công việc &amp; Vai trò</h4><p id="rWork"></p></div>
+            <div class="info-box"><h4>Tình cảm &amp; Gắn kết</h4><p id="rLove"></p></div>
+          </div>
+          <p id="rPairNote" style="font-size:.88rem;color:var(--muted);margin:8px 0 0"></p>
+          <div class="btn-group">
+            <button class="tkd-btn" type="button" id="downloadCardBtn">⬇ Tải ảnh thẻ (Share FB / Zalo)</button>
+            <a class="tkd-btn-outline" id="compareWithBtn" href="so-sanh.html">So sánh với người khác</a>
+            <a class="tkd-btn-outline" href="xin-xam.html">Xin xăm Đức Thánh Trần</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<canvas id="shareCanvas" width="1080" height="1350" style="display:none"></canvas>
+<script>
+const ARCH = [{"slug": "tu-vi", "name": "Tử Vi", "role": "Đế Vương", "cat": "Tử Vi", "elem": "Thổ", "motto": "Trấn tĩnh ở trung tâm, giữ đại cục hơn tranh thắng nhỏ.", "work": "Hợp vai điều phối, quản trị, đặt tiêu chuẩn và dẫn dắt đội nhóm đa tính cách.", "love": "Cần sự tôn trọng rõ ràng; khi học cách lắng nghe thay vì gánh hết, mối quan hệ rất bền."}, {"slug": "thien-phu", "name": "Thiên Phủ", "role": "Thủ Khố Đại Thần", "cat": "Tử Vi", "elem": "Thổ", "motto": "Tích tiểu thành đại, vững nền trước khi mở rộng.", "work": "Mạnh về vận hành, tài chính, quản lý tài sản, lập quy trình bền vững.", "love": "Thể hiện tình cảm bằng hành động thực tế và cảm giác an toàn dài lâu."}, {"slug": "thien-co", "name": "Thiên Cơ", "role": "Quân Sư", "cat": "Tử Vi", "elem": "Mộc", "motto": "Nhìn thấy ba bước trước khi người khác kịp xoay mình.", "work": "Rất hợp chiến lược, phân tích, marketing, sản phẩm và tối ưu hệ thống.", "love": "Suy nghĩ nhiều, dễ tự dựng kịch bản; hợp người giao tiếp thẳng thắn và ấm áp."}, {"slug": "thai-duong", "name": "Thái Dương", "role": "Minh Chủ", "cat": "Tử Vi", "elem": "Hỏa", "motto": "Tỏa sáng để soi đường, nhưng nhớ giữ lửa cho riêng mình.", "work": "Nổi bật trong truyền thông, đối ngoại, dẫn dắt cộng đồng, khởi xướng dự án.", "love": "Rộng rãi, nhiệt thành; cần ranh giới lành mạnh để không cho đi quá sức."}, {"slug": "vu-khuc", "name": "Vũ Khúc", "role": "Quan Chấp Cán", "cat": "Tử Vi", "elem": "Kim", "motto": "Dứt khoát, thực tế và để kết quả tự lên tiếng.", "work": "Xuất sắc về kinh doanh, doanh số, kiểm soát ngân sách và thực thi KPI.", "love": "Ít lời hoa mỹ nhưng đáng tin; cần tập nói ra cảm xúc mềm mại hơn."}, {"slug": "liem-trinh", "name": "Liêm Trinh", "role": "Quan Giữ Pháp", "cat": "Tử Vi", "elem": "Hỏa", "motto": "Thẳng ngay trong nguyên tắc, sâu sắc sau vẻ nghiêm nghị.", "work": "Hợp pháp chế, kiểm duyệt, quản trị rủi ro, xây dựng thương hiệu có kỷ cương.", "love": "Chung thủy và quyết liệt; dễ căng khi kỳ vọng hai bên lệch nhau."}, {"slug": "thien-dong", "name": "Thiên Đồng", "role": "Phúc Vương", "cat": "Tử Vi", "elem": "Thủy", "motto": "Mềm mại như nước, đi đường vòng vẫn tới biển lớn.", "work": "Mạnh về sáng tạo, chăm sóc khách hàng, cộng đồng, ngành trải nghiệm và dịch vụ.", "love": "Giàu đồng cảm, thích không khí nhẹ nhàng; cần tránh né xung đột cần nói."}, {"slug": "thai-am", "name": "Thái Âm", "role": "Nguyệt Chủ", "cat": "Tử Vi", "elem": "Thủy", "motto": "Lặng lẽ gom sáng trong đêm, bền bỉ và tinh tế.", "work": "Hợp thẩm mỹ, thiết kế, nội dung chiều sâu, bất động sản hoặc tích lũy dài hạn.", "love": "Nhạy cảm, nhớ chi tiết nhỏ; cần sự ổn định và lời khẳng định dịu dàng."}, {"slug": "tham-lang", "name": "Tham Lang", "role": "Lãng Tử Kỳ Tài", "cat": "Tử Vi", "elem": "Thủy", "motto": "Đời như khúc đàn muôn điệu, học cách chọn một giai điệu sâu.", "work": "Đa tài, giỏi ngoại giao, sales, sáng tạo nội dung và mở cơ hội mới.", "love": "Cuốn hút, thích trải nghiệm mới; bền lâu khi cùng đối phương học hỏi không ngừng."}, {"slug": "cu-mon", "name": "Cự Môn", "role": "Ngự Sử Đại Phu", "cat": "Tử Vi", "elem": "Thủy", "motto": "Lời nói sắc bén là dao hai lưỡi — dùng để làm rõ, không để làm đau.", "work": "Mạnh về đàm phán, phản biện, viết lách, nghiên cứu và đào tạo.", "love": "Quan sát kỹ, hay hỏi cho ra lẽ; học cách nói lúc dịu sẽ rất dễ hiểu nhau."}, {"slug": "thien-tuong", "name": "Thiên Tướng", "role": "Tể Tướng", "cat": "Tử Vi", "elem": "Thủy", "motto": "Giữ thể diện chung và cân bằng hai đầu bàn cân.", "work": "Hợp trợ lý cấp cao, nhân sự, quản lý dự án, điều phối liên phòng ban.", "love": "Chu đáo, tinh tế và thích hài hòa; nhớ bày tỏ nhu cầu của chính mình."}, {"slug": "thien-luong", "name": "Thiên Lương", "role": "Thái Phó", "cat": "Tử Vi", "elem": "Mộc", "motto": "Đức độ làm gốc, lấy sự điềm tĩnh hóa giải sóng gió.", "work": "Phù hợp cố vấn, giáo dục, y tế, hướng dẫn đội ngũ và xây uy tín bền.", "love": "Quan tâm sâu sắc nhưng đôi lúc hơi bao bọc; để đối phương tự trải nghiệm cũng là thương."}, {"slug": "that-sat", "name": "Thất Sát", "role": "Đại Tướng Quân", "cat": "Tử Vi", "elem": "Kim", "motto": "Đã chọn hướng thì tiến thẳng, ít khi ngoái đầu do dự.", "work": "Bứt phá ở mảng phát triển mới, xử lý khủng hoảng, mục tiêu doanh số cao.", "love": "Rõ ràng, dứt khoát; hợp người độc lập và biết tôn trọng không gian riêng."}, {"slug": "pha-quan", "name": "Phá Quân", "role": "Tiên Phong Phá Trận", "cat": "Tử Vi", "elem": "Thủy", "motto": "Phá cái cũ đã chật để mở lối cho hình hài mới.", "work": "Mạnh về tái cấu trúc, khởi nghiệp, đổi mới sản phẩm và chiến dịch táo bạo.", "love": "Yêu mãnh liệt, ghét lặp lại nhàm chán; cần đồng hành dám đổi mới cùng mình."}, {"slug": "vo-chinh-dieu", "name": "Vô Chính Diệu", "role": "Ẩn Sĩ", "cat": "Tử Vi", "elem": "Thổ", "motto": "Không bị đóng khung nên dung nạp được nhiều môi trường.", "work": "Linh hoạt thích nghi, kết nối nhiều vai trò, giỏi làm việc theo đội ngũ giỏi.", "love": "Dễ hòa nhịp với người thương; giữ trục giá trị riêng giúp quan hệ càng vững."}, {"slug": "giap", "name": "Giáp", "role": "Trụ Quốc", "cat": "Bát Tự", "elem": "Mộc", "motto": "Cây lớn đứng giữa trời, rễ sâu để người nương bóng bình an.", "work": "Lãnh đạo kiên định, xây nền tảng dài hạn, trung thực và trọng chữ tín.", "love": "Chân thành, che chở; tránh cứng nhắc khi cần thỏa hiệp."}, {"slug": "at", "name": "Ất", "role": "Thuyết Khách", "cat": "Bát Tự", "elem": "Mộc", "motto": "Mềm như trúc trước gió lớn, cong mà không gãy.", "work": "Khéo léo, kết nối nhân sự, PR/Truyền thông và thích ứng nhanh với thị trường.", "love": "Tinh tế, giàu cảm xúc; cần sự rõ ràng để không phải đoán ý nhau."}, {"slug": "binh", "name": "Bính", "role": "Tông Chủ", "cat": "Bát Tự", "elem": "Hỏa", "motto": "Quang minh lỗi lạc, ấm áp nhưng chớ cháy quá nóng.", "work": "Truyền cảm hứng tốt, bán hàng giỏi, làm gương năng lượng cho tập thể.", "love": "Nhiệt huyết, thẳng thắn; chậm lại lắng nghe giúp giữ lửa lâu dài."}, {"slug": "dinh", "name": "Đinh", "role": "Trạng Nguyên", "cat": "Bát Tự", "elem": "Hỏa", "motto": "Ngọn đèn nhỏ mà bền, soi rõ từng dòng chữ tinh vi.", "work": "Sâu sắc, sáng tạo có chủ đích, nghiên cứu, viết lách và hoạch định tỉ mỉ.", "love": "Chung tình, trân trọng những buổi trò chuyện sâu hơn sự ồn ào."}, {"slug": "mau", "name": "Mậu", "role": "Thành Chủ", "cat": "Bát Tự", "elem": "Thổ", "motto": "Vững như tường thành, im lặng nhưng khó lay chuyển.", "work": "Quản trị ổn định, gánh trách nhiệm lớn, giỏi giữ nhịp trong giai đoạn biến động.", "love": "Đáng tin cậy, ít thay đổi; đôi khi cần chủ động làm mới để khỏi đơn điệu."}, {"slug": "ky", "name": "Kỷ", "role": "Quan Coi Kho Lương", "cat": "Bát Tự", "elem": "Thổ", "motto": "Nuôi dưỡng thầm lặng, biết quý từng hạt công sức nhỏ.", "work": "Chi tiết, hậu cần chuẩn mực, chăm sóc khách hàng và giữ dòng tiền chắc chắn.", "love": "Tận tâm, hay nghĩ cho người kia; đừng quên giữ lại phần nghỉ ngơi cho mình."}, {"slug": "canh", "name": "Canh", "role": "Mãnh Tướng", "cat": "Bát Tự", "elem": "Kim", "motto": "Cứng cỏi rèn qua lửa, thẳng thắn trước đúng sai.", "work": "Quyết đoán, hành động nhanh, xử lý việc khó và thương lượng rõ điều kiện.", "love": "Trọng nghĩa khí, không vòng vo; nói lời dịu hơn một chút sẽ rất dễ chạm tim."}, {"slug": "tan", "name": "Tân", "role": "Giám Định Quan", "cat": "Bát Tự", "elem": "Kim", "motto": "Tinh xảo như ngọc mài, chỉ sáng hết cỡ khi đặt đúng ánh đèn.", "work": "Gu thẩm mỹ cao, kiểm định chất lượng, định vị thương hiệu và phân tích sắc bén.", "love": "Yêu cầu cao với cả bản thân lẫn đối phương; trân trọng sự chân thành hơn hoàn hảo."}, {"slug": "nham", "name": "Nhâm", "role": "Thủy Sư Đô Đốc", "cat": "Bát Tự", "elem": "Thủy", "motto": "Trí tuệ rộng như sông lớn, biết lúc tiến lúc lùi theo con nước.", "work": "Tầm nhìn rộng, linh hoạt kinh doanh, kết nối đa nguồn lực và đi xa.", "love": "Tự do, phóng khoáng; hợp người tôn trọng hành trình riêng."}, {"slug": "quy", "name": "Quý", "role": "Thái Y", "cat": "Bát Tự", "elem": "Thủy", "motto": "Như mưa xuân thấm đất, nhẹ nhàng mà chữa lành sâu.", "work": "Thấu cảm tốt, tư vấn, giáo dục, nghiên cứu và chăm sóc trải nghiệm người dùng.", "love": "Sâu sắc, hy sinh lặng lẽ; mở lòng nói rõ nỗi lo sẽ giúp nhẹ gánh hơn."}];
+const STEMS = ['giap','at','binh','dinh','mau','ky','canh','tan','nham','quy'];
+const TUVI_ORDER = ['tu-vi','thien-phu','thien-co','thai-duong','vu-khuc','liem-trinh','thien-dong','thai-am','tham-lang','cu-mon','thien-tuong','thien-luong','that-sat','pha-quan','vo-chinh-dieu'];
+
+function julianDay(y, m, d) {
+  let a = Math.floor((14 - m) / 12);
+  let y1 = y + 4800 - a;
+  let m1 = m + 12 * a - 3;
+  return d + Math.floor((153 * m1 + 2) / 5) + 365 * y1 + Math.floor(y1 / 4) - Math.floor(y1 / 100) + Math.floor(y1 / 400) - 32045;
+}
+function bySlug(s) { return ARCH.find(x => x.slug === s) || ARCH[0]; }
+let currentMain = null, currentUser = '';
+
+function renderResult(dateStr, hourIdx, userName) {
+  const [y, m, d] = dateStr.split('-').map(Number);
+  const jd = julianDay(y, m, d);
+  const stemIdx = ((jd + 9) % 10 + 10) % 10;
+  const stem = bySlug(STEMS[stemIdx]);
+  const starIdx = ((jd + hourIdx * 3 + y) % 15 + 15) % 15;
+  const star = bySlug(TUVI_ORDER[starIdx]);
+  currentMain = stem; currentUser = userName || '';
+
+  document.getElementById('resultBox').style.display = 'block';
+  document.getElementById('rImg').src = 'portraits/' + stem.slug + '.jpg';
+  document.getElementById('rImg').alt = stem.name + ' - ' + stem.role;
+  document.getElementById('rCat').textContent = 'Nhật Chủ Bát Tự · ' + stem.name;
+  document.getElementById('rElem').textContent = 'Ngũ hành: ' + stem.elem;
+  document.getElementById('rStemBadge').textContent = 'Sao gợi ý: ' + star.name;
+  document.getElementById('rTitle').textContent = (userName ? userName + ' — ' : '') + stem.role;
+  document.getElementById('rRole').textContent = 'Bát Tự ' + stem.name + ' · Đồng điệu với Chính Tinh ' + star.name + ' (' + star.role + ')';
+  document.getElementById('rMotto').textContent = '“' + stem.motto + '”';
+  document.getElementById('rWork').textContent = stem.work;
+  document.getElementById('rLove').textContent = stem.love;
+  document.getElementById('rPairNote').textContent = 'Gợi ý kết hợp thêm góc nhìn Tử Vi: ' + star.name + ' — ' + star.motto;
+  document.getElementById('compareWithBtn').href = 'so-sanh.html?a=' + encodeURIComponent(stem.slug);
+}
+
+document.getElementById('birthForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+  renderResult(document.getElementById('bDate').value, Number(document.getElementById('bHour').value), document.getElementById('bName').value.trim());
+});
+
+document.getElementById('downloadCardBtn').addEventListener('click', function() {
+  if (!currentMain) return;
+  const canvas = document.getElementById('shareCanvas');
+  const ctx = canvas.getContext('2d');
+  const W = 1080, H = 1350;
+  ctx.fillStyle = '#f3efe2';
+  ctx.fillRect(0, 0, W, H);
+  ctx.strokeStyle = '#c9a966'; ctx.lineWidth = 6; ctx.strokeRect(38, 38, W - 76, H - 76);
+  ctx.strokeStyle = '#913524'; ctx.lineWidth = 2; ctx.strokeRect(52, 52, W - 104, H - 104);
+
+  const img = new Image();
+  img.crossOrigin = 'anonymous';
+  img.onload = function() {
+    const iw = 540, ih = 720, ix = (W - iw) / 2, iy = 150;
+    ctx.fillStyle = '#efe6d0'; ctx.fillRect(ix - 12, iy - 12, iw + 24, ih + 24);
+    ctx.drawImage(img, ix, iy, iw, ih);
+    ctx.strokeStyle = '#c9a966'; ctx.lineWidth = 3; ctx.strokeRect(ix - 12, iy - 12, iw + 24, ih + 24);
+
+    ctx.textAlign = 'center';
+    ctx.fillStyle = '#8a7347'; ctx.font = '600 24px Inter, sans-serif';
+    ctx.fillText('THỔ KIM ĐƯỜNG · CHÂN DUNG CỔ PHỤC', W / 2, 108);
+
+    ctx.fillStyle = '#913524'; ctx.font = '700 26px Inter, sans-serif';
+    ctx.fillText((currentUser ? currentUser.toUpperCase() + ' · ' : '') + 'BÁT TỰ ' + currentMain.name.toUpperCase() + ' (' + currentMain.elem.toUpperCase() + ')', W / 2, 955);
+
+    ctx.fillStyle = '#2c241d'; ctx.font = '700 68px Georgia, serif';
+    ctx.fillText(currentMain.role, W / 2, 1038);
+
+    ctx.fillStyle = '#5c4b36'; ctx.font = 'italic 32px Georgia, serif';
+    wrapText(ctx, '“' + currentMain.motto + '”', W / 2, 1110, 860, 44);
+
+    ctx.fillStyle = '#8a7347'; ctx.font = '500 22px Inter, sans-serif';
+    ctx.fillText('thokimduong · Xem chân dung của bạn ngay', W / 2, 1265);
+
+    const a = document.createElement('a');
+    a.download = 'chan-dung-' + currentMain.slug + '-thokimduong.png';
+    a.href = canvas.toDataURL('image/png');
+    a.click();
+  };
+  img.src = 'portraits/' + currentMain.slug + '.jpg';
+});
+
+function wrapText(ctx, text, x, y, maxW, lh) {
+  const words = text.split(' '); let line = '';
+  for (let n = 0; n < words.length; n++) {
+    const test = line + words[n] + ' ';
+    if (ctx.measureText(test).width > maxW && n > 0) { ctx.fillText(line.trim(), x, y); line = words[n] + ' '; y += lh; }
+    else line = test;
+  }
+  ctx.fillText(line.trim(), x, y);
+}
+</script>
+<script src="tkd-footer.js" defer></script>
+</body></html>
