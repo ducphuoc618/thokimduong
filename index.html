@@ -128,6 +128,35 @@ nav a:hover{color:var(--terra)}
   .mleft img{max-height:240px;width:auto}
   nav{gap:14px;font-size:.84rem}
 }
+
+/* Band 2.5: Câu chuyện miễn phí không lợi nhuận */
+.story-band{background:linear-gradient(125deg,#913524 0%,#6f2217 100%);color:#fbf6ec;padding:clamp(46px,6vw,74px) 24px;border-top:1px solid rgba(230,203,142,.35);border-bottom:2px solid #c9a966}
+.story-inner{max-width:1080px;margin:0 auto;display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(28px,5vw,56px);align-items:center}
+.story-eyebrow{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:#f0d8a0;font-weight:700;margin-bottom:12px}
+.story-copy h2{margin:0 0 16px;font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(2.25rem,4.4vw,3.35rem);line-height:1.08;font-weight:700;color:#fff}
+.story-copy p{margin:0 0 24px;font-size:.98rem;line-height:1.72;color:rgba(255,248,236,.92);max-width:52ch}
+.story-actions{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.story-btn{display:inline-flex;align-items:center;gap:8px;cursor:pointer;background:#fbf8f2;color:#74281a;border:0;padding:12px 24px;border-radius:999px;font-family:"Inter",system-ui,sans-serif;font-size:.88rem;font-weight:700;box-shadow:0 8px 22px rgba(31,24,18,.22);transition:all .18s ease}
+.story-btn:hover{background:#fff;transform:translateY(-1px);box-shadow:0 12px 26px rgba(31,24,18,.28)}
+.story-photo{position:relative;border-radius:16px;overflow:hidden;border:1.5px solid rgba(230,203,142,.55);box-shadow:0 18px 42px rgba(31,24,18,.32);background:#2d2219}
+.story-photo img{width:100%;height:auto;display:block;object-fit:cover;object-position:top center}
+
+.story-modal{position:fixed;inset:0;z-index:985;background:rgba(31,24,18,.72);backdrop-filter:blur(3px);display:none;align-items:center;justify-content:center;padding:16px}
+.story-modal.open{display:flex}
+.story-mbox{width:100%;max-width:620px;max-height:90dvh;overflow-y:auto;-webkit-overflow-scrolling:touch;background:#fbf8f2;color:#2b231c;border:1px solid #c9a966;border-top:3px solid #913524;border-radius:6px;padding:28px 26px 24px;box-shadow:0 24px 56px rgba(31,24,18,.38);position:relative}
+.story-mclose{position:sticky;top:0;float:right;cursor:pointer;background:#fbf8f2;border:1px solid #dcd2bc;color:#2b231c;width:32px;height:32px;border-radius:50%;font-size:15px;display:grid;place-items:center}
+.story-mclose:hover{border-color:#913524;color:#913524}
+.story-mk{font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:#8a7246;font-weight:700;margin-bottom:6px}
+.story-mbox h3{margin:0 0 14px;font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(1.75rem,3vw,2.2rem);line-height:1.15;color:#2d2219}
+.story-mbox p{margin:0 0 12px;font-size:.94rem;line-height:1.72;color:#3d332a}
+.story-pledge{background:#f3efe2;border-left:3px solid #913524;padding:12px 14px;margin:14px 0 16px;font-size:.9rem;line-height:1.65;color:#2d2219}
+.story-pledge b{color:#74281a}
+.story-mfoot{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:16px;padding-top:14px;border-top:1px solid #e4dcc8}
+.story-mcta{display:inline-flex;align-items:center;gap:6px;cursor:pointer;background:#913524;color:#fff;border:0;padding:10px 18px;border-radius:3px;font-size:.84rem;font-weight:600;text-decoration:none}
+.story-mcta:hover{background:#74281a}
+.story-mghost{display:inline-flex;align-items:center;gap:6px;cursor:pointer;background:transparent;color:#2d2219;border:1px solid #c9a966;padding:9px 16px;border-radius:3px;font-size:.84rem;font-weight:600;text-decoration:none}
+.story-mghost:hover{border-color:#913524;color:#913524}
+@media (max-width:860px){.story-inner{grid-template-columns:1fr;gap:24px}.story-photo{max-width:440px;margin:0 auto;width:100%}.story-copy{text-align:left}}
 </style>
 <link rel="stylesheet" href="tkd-footer.css">
 </head>
@@ -200,6 +229,23 @@ nav a:hover{color:var(--terra)}
       <div class="acard-img"><img src="assets/card-xin-xam.jpg" alt="Xin xăm Đức Thánh Trần"></div>
       <div class="acard-body"><div><h3>Xin xăm Đức Thánh Trần</h3><p>Thành tâm xin quẻ 50 lá xăm cổ truyền để soi sáng quyết định hiện tại.</p></div><span class="arr">→</span></div>
     </a>
+  </div>
+</section>
+
+
+<section class="story-band" id="cau-chuyen">
+  <div class="story-inner">
+    <div class="story-copy">
+      <div class="story-eyebrow">/// NGUYỄN VÕ ĐỨC PHƯỚC · THỔ KIM ĐƯỜNG</div>
+      <h2>Miễn phí hoàn toàn,<br>không lợi nhuận</h2>
+      <p>Sau nhiều lần chứng kiến mọi người phải trả phí chỉ để mở những mục luận giải cơ bản — thậm chí còn hoang mang vì lời phán mập mờ, mê tín — mình dựng Thổ Kim Đường để mở trọn bộ Tử Vi, Bát Tự, 50 chân dung và 50 quẻ xăm gốc miễn phí. Giản lược, dễ hiểu, giúp bạn hiểu mình và tu tâm dưỡng tính hơn.</p>
+      <div class="story-actions">
+        <button type="button" class="story-btn" onclick="openStoryModal()">Đọc thêm về lý do mở miễn phí</button>
+      </div>
+    </div>
+    <div class="story-photo">
+      <img src="phuoc-story.jpg" alt="Nguyễn Võ Đức Phước — người dựng Thổ Kim Đường">
+    </div>
   </div>
 </section>
 
@@ -367,5 +413,32 @@ modal.addEventListener("click", e => { if(e.target === modal) closeModal(); });
 document.addEventListener("keydown", e => { if(e.key === "Escape") closeModal(); });
 setGender(currentGender);
 </script>
-<script src="tkd-footer.js?v=4" defer></script>
+<script src="tkd-footer.js?v=5" defer></script>
+
+<div class="story-modal" id="storyModal" role="dialog" aria-modal="true" aria-labelledby="storyModalTitle">
+  <div class="story-mbox">
+    <button type="button" class="story-mclose" onclick="closeStoryModal()" aria-label="Đóng">✕</button>
+    <div class="story-mk">Câu chuyện dự án phi lợi nhuận</div>
+    <h3 id="storyModalTitle">Vì sao Thổ Kim Đường mở miễn phí tất cả?</h3>
+    <p>Khi bắt đầu tìm hiểu Tử Vi, Bát Tự và văn hóa cổ truyền, mình nhận ra rất nhiều người phải trả phí chỉ để đọc những mục lục rất cơ bản. Đáng tiếc hơn, không ít nơi dùng câu chữ hàn lâm hoặc hù dọa mê tín khiến người xem càng thêm lo lắng thay vì sáng lòng.</p>
+    <p>Từ đó mình quyết định làm <b>Thổ Kim Đường</b> theo hướng ngược lại: <b>mở full mọi mục lục luận giải, hoàn toàn miễn phí và không lợi nhuận</b>. Mọi kiến thức đều đối chiếu từ sách kinh điển (<i>Tử Vi Đẩu Số Tân Biên, Trung Châu Phái, Tử Bình Chân Thuyên, Trích Thiên Tủy, 50 quẻ xăm gốc Đức Thánh Trần</i>) rồi viết lại bằng tiếng Việt giản lược, đời thường.</p>
+    <div class="story-pledge">
+      <b>3 cam kết của Thổ Kim Đường:</b><br>
+      1. Không khóa nội dung sau tường phí.<br>
+      2. Không gieo mê tín, không phán số phận cố định hay hù dọa.<br>
+      3. Dùng cổ học như tấm gương soi lại chính mình để sống chủ động và <b>tu tâm dưỡng tính</b>.
+    </div>
+    <p>Dự án vận hành hoàn toàn tự nguyện. Nếu bạn thấy hữu ích và muốn gửi chút duyên trà duy trì tên miền, bạn có thể bấm nút ủng hộ bất cứ lúc nào — còn không, cứ dùng thoải mái, trọn vẹn miễn phí.</p>
+    <div class="story-mfoot">
+      <a class="story-mcta" href="luan-giai.html">Xem luận giải miễn phí</a>
+      <button type="button" class="story-mghost" onclick="closeStoryModal();if(window.openTKDDonate)window.openTKDDonate();">Gửi duyên trà ủng hộ</button>
+    </div>
+  </div>
+</div>
+<script>
+function openStoryModal(){document.getElementById("storyModal").classList.add("open");}
+function closeStoryModal(){document.getElementById("storyModal").classList.remove("open");}
+document.getElementById("storyModal").addEventListener("click",function(e){if(e.target===this)closeStoryModal();});
+document.addEventListener("keydown",function(e){if(e.key==="Escape")closeStoryModal();});
+</script>
 </body></html>
