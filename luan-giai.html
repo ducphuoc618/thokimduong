@@ -428,9 +428,9 @@ header{position:sticky;top:0;z-index:40;background:rgba(242,237,224,.94);backdro
   <section class="step-view active" id="step1">
     <div class="split">
       <div class="sheet">
-        <div class="eyebrow">Luận giải Tử Vi · Bát Tự · Dễ đọc &amp; Thực tế</div>
-        <h1>Bài luận giải viết về <em>cuộc đời bạn</em></h1>
-        <p class="sheet-sub">Không cần tạo tài khoản hay nhập email bắt buộc. Thông tin chỉ chạy ngay trên trình duyệt để dựng lá số và gợi ý đọc dễ hiểu.</p>
+        <div class="eyebrow">Thổ Kim Đường · Cổ học đời thường · Miễn phí</div>
+        <h1>Đọc lại mình qua <em>một lá số rõ ràng</em></h1>
+        <p class="sheet-sub">Mở miễn phí toàn bộ, không cần tạo tài khoản hay để lại email. Mọi phép tính chạy ngay trên máy bạn — rõ ràng để hiểu mình, không gieo mê tín.</p>
 
         <span class="lbl">Xem theo hệ</span>
         <div class="seg c3" id="sysSeg">
@@ -529,7 +529,7 @@ header{position:sticky;top:0;z-index:40;background:rgba(242,237,224,.94);backdro
     <div class="sec">
       <div class="sec-head">
         <div class="eyebrow">Bản đồ gốc</div>
-        <h2>Mười hai cung đã an từ ngày giờ sinh</h2>
+        <h2>Bàn lá số 12 cung của riêng bạn</h2>
         <p>Bấm vào từng cung để đọc giải nghĩa ngắn gọn bằng tiếng Việt đời thường, hoặc kéo thước năm xem để đổi cung Lưu Niên.</p>
       </div>
       <div class="chart-shell">
@@ -580,8 +580,8 @@ header{position:sticky;top:0;z-index:40;background:rgba(242,237,224,.94);backdro
     <div class="sec">
       <div class="sec-head">
         <div class="eyebrow">Mục lục có lọc &amp; tra cứu</div>
-        <h2>Năm phần, đọc thẳng điều bạn cần</h2>
-        <p>Thay vì đọc một mạch dài khó nhớ, hãy lọc theo chủ đề hoặc chỉ mở các mục ★ Trọng điểm.</p>
+        <h2>Năm chặng tự soi — chọn đúng phần bạn quan tâm</h2>
+        <p>Không cần đọc dồn một lúc — lọc theo từng mảng cuộc sống hoặc mở các mục ★ Điểm chốt để dễ nhớ, dễ áp dụng.</p>
       </div>
       <div class="toc-bar">
         <div class="tabs" id="partTabs"></div>
@@ -661,11 +661,11 @@ const SAMPLE_1990 = [
 ];
 
 const PARTS = [
-  { id:'I', title:'Gốc rễ & Nội tâm' },
-  { id:'II', title:'Sự nghiệp & Tài lộc' },
-  { id:'III', title:'Gia đạo & Tình cảm' },
-  { id:'IV', title:'Sức khỏe & Quan hệ' },
-  { id:'V', title:'Vận hạn & Hành động' }
+  { id:'I', title:'Hiểu mình & Nền tính cách' },
+  { id:'II', title:'Đường làm ăn & Giữ tiền' },
+  { id:'III', title:'Nhà cửa & Người đồng hành' },
+  { id:'IV', title:'Giữ sức bền & Cách đối nhân' },
+  { id:'V', title:'Nhịp vận & Hướng tu tâm' }
 ];
 const TOPICS = [
   ['I',1,'Hé lộ cục diện Mệnh bàn',true,'Cung Mệnh + Mệnh Cục','Cách bạn phản xạ đầu tiên trước áp lực và cơ hội.','Viết ra 3 nguyên tắc ra quyết định cốt lõi của riêng bạn.'],
@@ -769,7 +769,7 @@ function toReview(){
 function buildChart(){
   const isSample = (state.day===14 && state.month===3 && state.year===1990 && state.hour===21);
   if(isSample){ state.chart = JSON.parse(JSON.stringify(SAMPLE_1990)); state.mainStar = 'Vũ Khúc'; return; }
-  // Deterministic readable demo mapping for other dates
+  // Fallback mapping when tkd-engine-23.js is unavailable
   const starNames = Object.keys(ARCHETYPES);
   const seed = (state.year*31 + state.month*13 + state.day*7 + state.hour) % 12;
   const names = ['MỆNH','PHỤ MẪU','PHÚC ĐỨC','ĐIỀN TRẠCH','QUAN LỘC','NÔ BỘC','THIÊN DI','TẬT ÁCH','TÀI BẠCH','TỬ TỨC','PHU THÊ','HUYNH ĐỆ'];

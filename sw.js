@@ -1,5 +1,5 @@
 'use strict';
-const CACHE = 'thokimduong-v62';
+const CACHE = 'thokimduong-v63';
 const CORE = [
   './',
   'index.html',
@@ -8,7 +8,11 @@ const CORE = [
   'xin-xam.html',
   'tkd-footer.css',
   'tkd-footer.js',
-  'tkd-mobile-v59.css'
+  'tkd-mobile-v59.css',
+  'tkd-battu.js',
+  'tkd-engine-23.js',
+  'qr-donate-bidv.jpg',
+  'phuoc-story.jpg'
 ];
 
 self.addEventListener('install', e => {
