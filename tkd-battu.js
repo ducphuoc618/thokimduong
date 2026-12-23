@@ -1,9 +1,10 @@
 /* =====================================================================
- * THỔ KIM ĐƯỜNG — ENGINE BÁT TỰ TỬ BÌNH (tkd-battu.js v2.0 (Grounded in Tu binh chan thuyen.pdf))
+ * THỔ KIM ĐƯỜNG — ENGINE BÁT TỰ TỬ BÌNH (tkd-battu.js v3.0 · Tử Bình Chân Thuyên + Trích Thiên Tủy)
  * Kiến trúc tri thức:
  *   - Nền tảng: Tứ Trụ – Nhật Chủ (chuẩn 24 Tiết khí dương lịch UTC+7)
  *   - Cách cục & Thập thần: Tử Bình Chân Thuyên (Thẩm Hiếu Chiêm)
- *   - Điều hầu & mùa sinh: Cùng Thông Bảo Giám (Dư Xuân Đài)
+ *   - Điều hầu & mùa sinh: Bát Tự Dụng Thần Đề Yếu (120 ca 10 Can × 12 tháng)
+ *   - Khí thế, cân bằng & Thần sát: Trích Thiên Tủy (Nhậm Thiết Tiều bình chú)
  * Lưu ý: Chỉ số định lượng vượng/nhược là quy ước nội bộ tham khảo,
  *        chưa được kiểm chứng khoa học thực nghiệm.
  * ===================================================================== */
@@ -309,12 +310,20 @@
     };
   }
 
-  // Phát hiện Hình – Xung – Hội – Hợp theo Tử Bình Chân Thuyên (Chương 4, 5, 7)
-  const CAN_HOP = [['Giáp','Kỷ','Thổ'], ['Ất','Canh','Kim'], ['Bính','Tân','Thủy'], ['Đinh','Nhâm','Mộc'], ['Mậu','Quý','Hỏa']];
+  // Phát hiện Hình – Xung – Hội – Hợp theo Tử Bình Chân Thuyên (Ch. 4, 5, 7)
+  // Bổ sung tên đức tính Ngũ Hợp, Thiên Can Tương Xung & Tiền/Hậu Bán Tam Hợp theo Trích Thiên Tủy (tr. 49–50)
+  const CAN_HOP = [
+    ['Giáp','Kỷ','Thổ','Trung Chính · chủ Tín'],
+    ['Ất','Canh','Kim','Nhân Nghĩa · chủ Nghĩa'],
+    ['Bính','Tân','Thủy','Uy Thế · chủ Trí'],
+    ['Đinh','Nhâm','Mộc','Nhân Thọ · chủ Nhân'],
+    ['Mậu','Quý','Hỏa','Đa Lễ · chủ Lễ']
+  ];
+  const CAN_XUNG = [['Giáp','Canh'], ['Ất','Tân'], ['Bính','Nhâm'], ['Đinh','Quý']];
   const CHI_LUC_HOP = [['Tý','Sửu','Thổ'], ['Dần','Hợi','Mộc'], ['Mão','Tuất','Hỏa'], ['Thìn','Dậu','Kim'], ['Tỵ','Thân','Thủy'], ['Ngọ','Mùi','Thổ/Hỏa']];
   const CHI_LUC_XUNG = [['Tý','Ngọ'], ['Sửu','Mùi'], ['Dần','Thân'], ['Mão','Dậu'], ['Thìn','Tuất'], ['Tỵ','Hợi']];
   const CHI_TAM_HOP = [['Thân','Tý','Thìn','Thủy'], ['Hợi','Mão','Mùi','Mộc'], ['Dần','Ngọ','Tuất','Hỏa'], ['Tỵ','Dậu','Sửu','Kim']];
-  const CHI_TU_HINH = ['Thìn', 'Ngọ', 'Dậu', 'Hợi'];
+  const CHI_TU_HINH = ['Thìn','Ngọ','Dậu','Hợi'];
 
   function detectRelations(pillars) {
     const cans = pillars.map(p => p.canName);
@@ -324,19 +333,24 @@
 
     for (let i = 0; i < 4; i++) {
       for (let j = i + 1; j < 4; j++) {
-        for (const [a, b, el] of CAN_HOP) {
+        for (const [a, b, el, virtue] of CAN_HOP) {
           if ((cans[i] === a && cans[j] === b) || (cans[i] === b && cans[j] === a)) {
-            out.push({ type: 'Thiên Can Ngũ Hợp', tone: 'good', text: `${a} (${names[i]}) hợp ${b} (${names[j]}) → thiên hướng hóa ${el}` });
+            out.push({ type: 'Thiên Can Ngũ Hợp', tone: 'good', text: `${a} (${names[i]}) hợp ${b} (${names[j]}) — hợp ${virtue}, hướng ${el}` });
+          }
+        }
+        for (const [a, b] of CAN_XUNG) {
+          if ((cans[i] === a && cans[j] === b) || (cans[i] === b && cans[j] === a)) {
+            out.push({ type: 'Thiên Can Tương Xung', tone: 'warn', text: `${a} (${names[i]}) xung ${b} (${names[j]}) → dễ giằng co quan điểm, cần giữ bình tĩnh` });
           }
         }
         for (const [a, b, el] of CHI_LUC_HOP) {
           if ((chis[i] === a && chis[j] === b) || (chis[i] === b && chis[j] === a)) {
-            out.push({ type: 'Địa Chi Lục Hợp', tone: 'good', text: `${a} (${names[i]}) hợp ${b} (${names[j]}) → hướng ${el} (có thể giải xung)` });
+            out.push({ type: 'Địa Chi Lục Hợp', tone: 'good', text: `${a} (${names[i]}) hợp ${b} (${names[j]}) → hướng ${el} (có thể giảm xung)` });
           }
         }
         for (const [a, b] of CHI_LUC_XUNG) {
           if ((chis[i] === a && chis[j] === b) || (chis[i] === b && chis[j] === a)) {
-            out.push({ type: 'Địa Chi Lục Xung', tone: 'warn', text: `${a} (${names[i]}) xung ${b} (${names[j]}) → biến động, đổi hướng` });
+            out.push({ type: 'Địa Chi Lục Xung', tone: 'warn', text: `${a} (${names[i]}) xung ${b} (${names[j]}) → biến động, đổi hướng linh hoạt` });
           }
         }
         if (chis[i] === chis[j] && CHI_TU_HINH.includes(chis[i])) {
@@ -351,8 +365,113 @@
       if (matched.length === 3) {
         out.push({ type: 'Tam Hợp Cục', tone: 'good', text: `${a}–${b}–${c} hợp trọn cục ${el}` });
       } else if (matched.length === 2 && matched.includes(b)) {
-        out.push({ type: 'Bán Hợp Cục', tone: 'good', text: `${matched.join('–')} bán hợp hướng ${el}` });
+        const isFront = matched.includes(a);
+        const label = isFront ? 'Tiền Bán Tam Hợp' : 'Hậu Bán Tam Hợp';
+        const strengthNote = isFront ? 'lực khá mạnh' : 'lực vừa phải';
+        out.push({ type: label, tone: 'good', text: `${matched.join('–')} ${label.toLowerCase()} hướng ${el} (${strengthNote})` });
       }
+    }
+    return out;
+  }
+
+  // Phân tích Khí thế, Vượng–Tướng–Hưu–Tù–Tử & Cân bằng Trung hòa theo Trích Thiên Tủy (tr. 77–79, 93–99, 116–119)
+  const SEASON_EL_MAP = { 2:'Mộc', 3:'Mộc', 4:'Thổ', 5:'Hỏa', 6:'Hỏa', 7:'Thổ', 8:'Kim', 9:'Kim', 10:'Thổ', 11:'Thủy', 0:'Thủy', 1:'Thổ' };
+  const GEN_NEXT = { 'Mộc':'Hỏa', 'Hỏa':'Thổ', 'Thổ':'Kim', 'Kim':'Thủy', 'Thủy':'Mộc' };
+  const GEN_BY   = { 'Mộc':'Thủy', 'Hỏa':'Mộc', 'Thổ':'Hỏa', 'Kim':'Thổ', 'Thủy':'Kim' };
+  const CTRL_BY  = { 'Mộc':'Kim', 'Hỏa':'Thủy', 'Thổ':'Mộc', 'Kim':'Hỏa', 'Thủy':'Thổ' };
+
+  function analyzeTrichThienTuy(pillars, dayCan, monthChi, elScore) {
+    const dmEl = CAN_EL[dayCan];
+    const mEl = SEASON_EL_MAP[monthChi];
+    let phase = 'Tù', phaseMeaning = '';
+    if (dmEl === mEl) {
+      phase = 'Vượng';
+      phaseMeaning = 'Khí đang ở đỉnh theo mùa sinh. Thuận để phát huy nhưng nhắc giữ cân bằng, tránh chủ quan (vật cực tất phản).';
+    } else if (GEN_NEXT[mEl] === dmEl) {
+      phase = 'Tướng';
+      phaseMeaning = 'Trạng thái đẹp nhất theo Trích Thiên Tủy: khí đang đà đi lên, còn nhiều dư địa trưởng thành.';
+    } else if (GEN_BY[mEl] === dmEl) {
+      phase = 'Hưu';
+      phaseMeaning = 'Khí đang lui dần sau khi làm xong vai trò. Hợp làm chắc nền tảng, tránh dàn trải quá sức.';
+    } else if (CTRL_BY[mEl] === dmEl) {
+      phase = 'Tù';
+      phaseMeaning = 'Nền lực đang thấp, nhưng theo sách lại ẩn sinh cơ phục hồi — kiên nhẫn dưỡng lực sẽ bật lại.';
+    } else {
+      phase = 'Tử';
+      phaseMeaning = 'Chạm đáy theo mùa sinh — cần nương nhờ ấn/tỷ phù trợ và môi trường thuận lợi, không gồng một mình.';
+    }
+
+    const isYang = dayCan % 2 === 0;
+    const qiTrait = isYang
+      ? {
+          label: 'Dương Can · Tòng khí bất tòng thế',
+          text: 'Thiên về chủ động, cương trực và giữ lập trường. Miễn còn gốc rễ hoặc người nâng đỡ thì khó chịu khuất phục trước áp lực.'
+        }
+      : {
+          label: 'Âm Can · Tòng thế linh hoạt',
+          text: 'Thiên về mềm dẻo, quan sát nhanh và thích nghi tốt theo hoàn cảnh lớn. Dùng đúng sẽ khéo xoay chuyển mà vẫn giữ được cốt lõi.'
+        };
+
+    // Trung hòa & lưu thông 5 hành
+    const els = ['Mộc','Hỏa','Thổ','Kim','Thủy'];
+    const vals = els.map(e => elScore[e] || 0);
+    const missing = els.filter(e => (elScore[e] || 0) < 0.15);
+    const maxV = Math.max(...vals), minV = Math.min(...vals);
+    let balanceLabel = 'Khá Trung Hòa';
+    let balanceAdvice = 'Ngũ hành phân bố tương đối đều — giữ nhịp sống ổn định, không cực đoan sẽ đi rất bền.';
+    if (missing.length >= 2) {
+      balanceLabel = 'Hơi Thiên Lệch';
+      balanceAdvice = `Thiếu hẳn hành ${missing.join(', ')}. Tu tâm bằng thói quen đối trọng (hành Dụng/Hỷ) để khí thế lưu thông hơn.`;
+    } else if (maxV - minV >= 2.8) {
+      balanceLabel = 'Có Hành Quá Vượng';
+      balanceAdvice = 'Một vài hành trội mạnh hơn phần còn lại — nên tiết bớt chỗ dư thay vì đối đầu trực diện.';
+    }
+
+    return { phase, phaseMeaning, qiTrait, balanceLabel, balanceAdvice, missing };
+  }
+
+  // Thần Sát chuẩn theo Trích Thiên Tủy (tr. 107–108 Thiên Đức, tr. 120 Lộc Thần)
+  const THIEN_DUC_BY_MONTH = {
+    2:'Đinh', 3:'Thân', 4:'Nhâm', 5:'Tân', 6:'Hợi', 7:'Giáp',
+    8:'Quý',  9:'Dần',  10:'Bính', 11:'Ất', 0:'Tỵ',  1:'Canh'
+  };
+  const LOC_THAN_BY_DAY = {
+    'Giáp':'Dần', 'Ất':'Mão', 'Bính':'Tỵ', 'Đinh':'Ngọ', 'Mậu':'Tỵ',
+    'Kỷ':'Ngọ', 'Canh':'Thân', 'Tân':'Dậu', 'Nhâm':'Hợi', 'Quý':'Tý'
+  };
+  const LOC_POS_NAME = ['Tuế lộc (Năm)', 'Kiến lộc (Tháng)', 'Chuyên lộc (Ngày)', 'Quy lộc (Giờ)'];
+
+  function detectThanSat(pillars, dayCan, monthChi) {
+    const out = [];
+    const tdTarget = THIEN_DUC_BY_MONTH[monthChi];
+    const tdHits = [];
+    pillars.forEach((p, idx) => {
+      if (p.canName === tdTarget || p.chiName === tdTarget) {
+        tdHits.push(['Năm','Tháng','Ngày','Giờ'][idx] + ' (' + tdTarget + ')');
+      }
+    });
+    if (tdHits.length) {
+      out.push({
+        name: 'Thiên Đức Quý Nhân',
+        tone: 'good',
+        pos: tdHits.join(', '),
+        desc: 'Tính hiền lành, cẩn trọng, thành thật — khi gặp trắc trở thường có hướng gỡ nhẹ hơn (tr. 107–108).'
+      });
+    }
+
+    const dmName = CAN[dayCan];
+    const locChi = LOC_THAN_BY_DAY[dmName];
+    const locHits = [];
+    pillars.forEach((p, idx) => {
+      if (p.chiName === locChi) locHits.push(LOC_POS_NAME[idx] + ' · ' + locChi);
+    });
+    if (locHits.length) {
+      out.push({
+        name: 'Lộc Thần',
+        tone: 'good',
+        pos: locHits.join(', '),
+        desc: 'Chủ tinh thần tự lập, có năng lực tự tạo nguồn sống và công danh; giữ chữ tín thì lộc bền (tr. 120).'
+      });
     }
     return out;
   }
@@ -586,10 +705,12 @@
     const relations = detectRelations(pillars);
     const exposedGods = [pillars[0].tenGod, pillars[1].tenGod, pillars[3].tenGod];
     const tuongThan = checkTuongThan(patternName, exposedGods);
+    const ttt = analyzeTrichThienTuy(pillars, dayCan, monthChi, elScore);
+    const thanSat = detectThanSat(pillars, dayCan, monthChi);
 
     return {
       input: { year, month, day, hour, min, sex, viewYear: lnYear },
-      relations, tuongThan,
+      relations, tuongThan, ttt, thanSat,
       solarYear, tietName, sunLong: +sLong.toFixed(2),
       pillars,
       dayMaster: DAY_MASTER_INFO[dayCan],
@@ -724,8 +845,30 @@
         </div>
       </div>
 
+      <div class="sec">
+        <div class="bt-grid2">
+          <div class="bt-card">
+            <div class="bt-card-k">Trích Thiên Tủy · Khí thế &amp; Trung hòa</div>
+            <h3>Mùa khí: ${bt.ttt ? bt.ttt.phase : '—'} · ${bt.ttt ? bt.ttt.balanceLabel : '—'}</h3>
+            <p class="bt-p">${bt.ttt ? bt.ttt.phaseMeaning : ''}</p>
+            <div class="bt-mini"><b>${bt.ttt ? bt.ttt.qiTrait.label : ''}:</b> ${bt.ttt ? bt.ttt.qiTrait.text : ''}</div>
+            <div class="bt-mini bt-tip"><b>Gợi ý tu tâm:</b> ${bt.ttt ? bt.ttt.balanceAdvice : ''}</div>
+          </div>
+          <div class="bt-card">
+            <div class="bt-card-k">Trích Thiên Tủy · Thần Sát tham khảo</div>
+            <h3>${bt.thanSat && bt.thanSat.length ? bt.thanSat.length + ' cát thần đáng chú ý' : 'Không nổi bật Thiên Đức / Lộc Thần'}</h3>
+            <div class="bt-el-list">
+              ${bt.thanSat && bt.thanSat.length
+                ? bt.thanSat.map(s => `<div class="bt-mini"><b>${s.name}</b> <span style="color:var(--muted)">(${s.pos})</span><br>${s.desc}</div>`).join('')
+                : '<p class="bt-p">Lá số không nhấn mạnh hai cát thần này — và đúng như Nhậm Thiết Tiều nhắc, cốt lõi vẫn là sự cân bằng ngũ hành và cách sống của chính bạn.</p>'}
+            </div>
+            <div class="bt-mini"><b>Nguyên tắc tránh mê tín (tr. 61–63, 80):</b> Thần sát chỉ là điểm phụ tham khảo. Vận mệnh không cố định — hiểu mình để giữ tâm sáng và hành xử đúng mới là gốc.</div>
+          </div>
+        </div>
+      </div>
+
       <div class="bt-source-note">
-        <b>Nguồn sách gốc đã đối chiếu:</b> <b>Tử Bình Chân Thuyên Bình Chú</b> (Thẩm Hiếu Chiêm / Từ Nhạc Ngô — đủ 48 chương cách cục, thành bại cứu ứng, hình xung hội hợp) &amp; <b>Bát Tự Dụng Thần Đề Yếu</b> (đủ 120 trường hợp 10 Thiên Can × 12 tháng sinh). Nội dung mang tính tham khảo văn hóa cổ học.
+        <b>Nguồn sách gốc đã đối chiếu:</b> <b>Tử Bình Chân Thuyên Bình Chú</b> (Thẩm Hiếu Chiêm / Từ Nhạc Ngô — cách cục, thành bại cứu ứng, hình xung hội hợp), <b>Bát Tự Dụng Thần Đề Yếu</b> (đủ 120 trường hợp 10 Thiên Can × 12 tháng sinh) &amp; <b>Trích Thiên Tủy</b> (Nhậm Thiết Tiều bình chú — khí thế vượng/tướng/hưu/tù/tử, trung hòa, thiên can tương xung, tiền/hậu bán tam hợp, Thiên Đức &amp; Lộc Thần). <i>Thổ Kim Đường mở miễn phí toàn bộ để bạn hiểu mình và tu tâm dưỡng tính — không cổ xúy mê tín.</i>
       </div>`;
   }
 
