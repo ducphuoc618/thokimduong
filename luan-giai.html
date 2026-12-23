@@ -4,6 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Luận Giải Lá Số — Thổ Kim Đường</title>
+<link rel="icon" type="image/png" sizes="64x64" href="favicon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
@@ -97,7 +99,7 @@ header{position:sticky;top:0;z-index:40;background:rgba(242,237,224,.94);backdro
 .grid12{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:#cfc4ac;border:1px solid #bcae92}
 .palace{background:#fbf8f1;padding:9px 10px 8px;min-height:132px;display:flex;flex-direction:column;justify-content:space-between;cursor:pointer;transition:background .16s;position:relative}
 .palace:hover{background:#f3ebda}
-.palace.menh{background:#f7ece6;box-shadow:inset 3px 0 0 var(--terra)}
+.palace.menh{background:#f7ece6;border-left:3px solid var(--terra);box-shadow:none}
 .palace.luu{outline:2px solid var(--bronze);outline-offset:-2px;background:#f5eedc}
 .p-top{display:flex;justify-content:space-between;align-items:baseline;font-size:.66rem;color:var(--muted)}
 .p-name{font-size:.72rem;font-weight:700;letter-spacing:.06em;color:var(--ink);text-align:center;margin:2px 0 1px}
@@ -346,7 +348,7 @@ header{position:sticky;top:0;z-index:40;background:rgba(242,237,224,.94);backdro
 .bt-pillars{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:12px 0}
 @media(max-width:640px){.bt-pillars{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .bt-pillar{background:#fbf8f1;border:1px solid var(--hair);border-radius:6px;padding:12px 10px;text-align:center;display:flex;flex-direction:column;gap:5px}
-.bt-pillar.is-day{background:#f7ece6;border-color:var(--terra);box-shadow:inset 0 3px 0 var(--terra)}
+.bt-pillar.is-day{background:#f7ece6;border-color:var(--terra);border-top:3px solid var(--terra);box-shadow:none}
 .bt-pl-top{font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:700}
 .bt-pl-god{font-size:.72rem;color:var(--bronze);font-weight:600;background:#f2ebda;padding:2px 8px;border-radius:999px;align-self:center}
 .bt-pillar.is-day .bt-pl-god{background:var(--terra);color:#fff}
@@ -421,12 +423,27 @@ header{position:sticky;top:0;z-index:40;background:rgba(242,237,224,.94);backdro
 .five-note{margin:14px 0 0;font-size:.82rem;color:#6f614d;font-style:italic;border-top:1px dashed #d9ceb5;padding-top:11px}
 @media(max-width:860px){.five-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.five-wrap{padding:18px 16px}.five-grid{grid-template-columns:1fr}}
+
+.brand-logo{width:34px;height:34px;border-radius:50%;object-fit:cover;display:inline-block;vertical-align:middle;margin-right:8px;flex-shrink:0}
+
+.pdf-part-sheet{width:860px;background:#f2ede0;color:#2c241d;padding:24px 28px;font-family:'Inter',system-ui,sans-serif;box-sizing:border-box}
+.pdf-part-head{border-bottom:2px solid #913524;padding-bottom:8px;margin-bottom:16px}
+.pdf-part-head .pk{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#913524;font-weight:700}
+.pdf-part-head h3{font-family:'Cormorant Garamond',Georgia,serif;font-size:26px;margin:4px 0 0;color:#2d2219}
+.pdf-tcard{background:#fbf8f2;border:1px solid #d9ceb5;border-left:3px solid #913524;border-radius:4px;padding:14px 16px;margin-bottom:12px}
+.pdf-tcard-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;border-bottom:1px dashed #dfd2b6;padding-bottom:6px;margin-bottom:8px}
+.pdf-tcard-title{font-family:'Cormorant Garamond',Georgia,serif;font-size:19px;font-weight:700;color:#2d2219;margin:0}
+.pdf-tcard-tag{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#7a6a55;font-weight:600}
+.pdf-tcard-body{font-size:12.5px;line-height:1.6;color:#3b3128}
+.pdf-tcard-body p{margin:0 0 6px}
+.pdf-tcard-action{margin-top:8px;background:#f2ead8;border-radius:3px;padding:8px 10px;font-size:12px;color:#2d2219;line-height:1.5}
+.pdf-tcard-action b{color:#913524;text-transform:uppercase;font-size:10px;letter-spacing:.08em;display:block;margin-bottom:2px}
 </style>
 <link rel="stylesheet" href="tkd-footer.css">
 </head>
 <body>
 <header><div class="nav">
-  <a class="brand" href="index.html"><span class="mark">圖</span>Thổ Kim Đường</a>
+  <a class="brand" href="index.html"><img class="brand-logo" src="logo-luc-ma-moi.png" alt="Logo Lục Mã Thổ Kim Đường">Thổ Kim Đường</a>
   <div class="nav-links">
     <a class="nbtn" href="index.html" style="text-decoration:none">Trang chủ</a>
     <a class="nbtn" href="bo-25-chan-dung.html" style="text-decoration:none">Chân dung</a>
@@ -1140,7 +1157,7 @@ document.getElementById('topicModal').addEventListener('click',e=>{if(e.target.i
       await new Promise(r => requestAnimationFrame(()=>requestAnimationFrame(r)));
 
       const canvas = await window.html2canvas(clone, {
-        scale: 2,
+        scale: 1.5,
         useCORS: true,
         allowTaint: false,
         backgroundColor: '#f2ede0',
@@ -1183,6 +1200,63 @@ document.getElementById('topicModal').addEventListener('click',e=>{if(e.target.i
         pageIndex++;
       }
 
+      // Append all 23 expanded Tử Vi topic readings (grouped by Part I-V so mobile canvas stays safe)
+      const stPre = (typeof state !== 'undefined' && state) ? state : {};
+      if (stPre.sys !== 'Bát Tự' && typeof PARTS !== 'undefined' && typeof TOPICS !== 'undefined') {
+        const r23 = (typeof getReading23 === 'function') ? getReading23() : null;
+        if (r23 && Array.isArray(r23.sections) && r23.sections.length) {
+          for (const part of PARTS) {
+            const pTopics = TOPICS.filter(t => t[0] === part.id);
+            if (!pTopics.length) continue;
+            showToast(`Đang xuất nội dung Phần ${part.id}/V...`, false, 0);
+            const pBox = document.createElement('div');
+            pBox.className = 'pdf-part-sheet';
+            let inner = `<div class="pdf-part-head"><div class="pk">Phần ${part.id} · Chi tiết luận giải</div><h3>${part.title}</h3></div>`;
+            for (const t of pTopics) {
+              const sec = r23.sections.find(s => s.num === t[1]);
+              const tag = (sec && sec.tag) ? sec.tag : (t[3] || '');
+              const bodyHtml = (sec && sec.body) ? sec.body : `<p>${t[5] || ''}</p>`;
+              const actionTxt = (sec && sec.action) ? sec.action : (t[6] || '');
+              inner += `<div class="pdf-tcard">`
+                + `<div class="pdf-tcard-head"><div class="pdf-tcard-title">${t[1]}. ${t[2]}</div><span class="pdf-tcard-tag">${tag}</span></div>`
+                + `<div class="pdf-tcard-body">${bodyHtml}</div>`
+                + (actionTxt ? `<div class="pdf-tcard-action"><b>Gợi ý hành động</b>${actionTxt}</div>` : '')
+                + `</div>`;
+            }
+            pBox.innerHTML = inner;
+            cloneWrap.innerHTML = '';
+            cloneWrap.appendChild(pBox);
+            await new Promise(r => requestAnimationFrame(()=>requestAnimationFrame(r)));
+            const pc = await window.html2canvas(pBox, {
+              scale: 1.5,
+              useCORS: true,
+              allowTaint: false,
+              backgroundColor: '#f2ede0',
+              windowWidth: 900,
+              logging: false
+            });
+            const pPxPerMm = pc.width / contentW;
+            const pSliceH = Math.floor(contentH * pPxPerMm);
+            let py = 0;
+            while (py < pc.height) {
+              const ch = Math.min(pSliceH, pc.height - py);
+              const sliceC = document.createElement('canvas');
+              sliceC.width = pc.width;
+              sliceC.height = ch;
+              const sctx = sliceC.getContext('2d');
+              sctx.fillStyle = '#f2ede0';
+              sctx.fillRect(0, 0, sliceC.width, sliceC.height);
+              sctx.drawImage(pc, 0, py, pc.width, ch, 0, 0, pc.width, ch);
+              pdf.addPage();
+              pdf.setFillColor(242, 237, 224);
+              pdf.rect(0, 0, pageW, pageH, 'F');
+              pdf.addImage(sliceC.toDataURL('image/jpeg', 0.88), 'JPEG', margin, margin, contentW, ch / pPxPerMm, undefined, 'FAST');
+              py += ch;
+            }
+          }
+        }
+      }
+
       const st = (typeof state !== 'undefined' && state) ? state : {};
       const dateTag = String(st.day || 14).padStart(2,'0') + String(st.month || 3).padStart(2,'0') + String(st.year || 1990);
       const fname = 'ThoKimDuong-' + slugifyVi(st.name || 'la-so') + '-' + dateTag + '-' + slugifyVi(st.sys || 'tu-vi') + '.pdf';
@@ -1221,5 +1295,5 @@ document.getElementById('topicModal').addEventListener('click',e=>{if(e.target.i
   };
 })();
 </script>
-<script src="tkd-footer.js?v=5" defer></script>
+<script src="tkd-footer.js?v=6" defer></script>
 </body></html>

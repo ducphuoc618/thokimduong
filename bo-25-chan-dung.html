@@ -4,6 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Phòng Tranh 50 Cổ Phục Việt (25 Cặp) — Thổ Kim Đường</title>
+<link rel="icon" type="image/png" sizes="64x64" href="favicon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#30261e;--card:rgba(56,43,33,.94);--gold:#c9a966;--gold2:#efe4c8;--ivory:#faf7f0;--muted:#c8baa2;--terra:#913524}
@@ -45,6 +47,8 @@ main{padding:28px 20px 64px}
 .mfoot .role{color:#685b4d}
 .close{cursor:pointer;padding:7px 16px;border-radius:2px;border:1px solid var(--terra);background:transparent;color:var(--terra);font-weight:600}
 @media(max-width:640px){.mpair{grid-template-columns:1fr}}
+
+.brand-logo{width:34px;height:34px;border-radius:50%;object-fit:cover;display:inline-block;vertical-align:middle;margin-right:8px;flex-shrink:0}
 </style>
 <link rel="stylesheet" href="tkd-footer.css">
 </head>
@@ -95,5 +99,5 @@ document.getElementById("mclose").onclick=()=>modal.classList.remove("open");
 modal.onclick=e=>{if(e.target===modal)modal.classList.remove("open");};
 render("all");
 </script>
-<script src="tkd-footer.js?v=5" defer></script>
+<script src="tkd-footer.js?v=6" defer></script>
 </body></html>

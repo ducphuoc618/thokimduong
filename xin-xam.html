@@ -4,8 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>50 Quẻ Xăm Đức Thánh Trần — Thổ Kim Đường</title>
+<link rel="icon" type="image/png" sizes="64x64" href="favicon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <meta name="description" content="Xin xăm Đức Thánh Trần với trọn bộ 50 quẻ gốc, nghi thức xin keo âm dương và lời giải chi tiết.">
-<link rel="icon" href="luc-ma.svg" type="image/svg+xml">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--parchment:#f3efe2;--parchment-2:#ece6d5;--ivory:#faf7f0;--espresso:#2c241d;--espresso-band:#30261e;--muted:#5c5044;--bronze:#8a7347;--terra:#913524;--hair:#dfd6c2}
@@ -104,12 +105,14 @@ body{overflow-x:hidden}
   header nav{width:100%;gap:10px 14px;overflow-x:auto;-webkit-overflow-scrolling:touch;white-space:nowrap;padding-bottom:2px;font-size:.86rem}
   header nav::-webkit-scrollbar{display:none}
 }
+
+.brand-logo{width:34px;height:34px;border-radius:50%;object-fit:cover;display:inline-block;vertical-align:middle;margin-right:8px;flex-shrink:0}
 </style>
 <link rel="stylesheet" href="tkd-footer.css">
 </head>
 <body>
 <header><div class="navwrap">
-  <a class="brand" href="index.html"><img src="luc-ma.svg" alt="">Thổ Kim Đường</a>
+  <a class="brand" href="index.html"><img class="brand-logo" src="logo-luc-ma-moi.png" alt="Logo Lục Mã Thổ Kim Đường">Thổ Kim Đường</a>
   <nav>
     <a href="index.html">Trang chủ</a>
     <a href="chan-dung.html">Chân dung</a>
@@ -338,6 +341,6 @@ function renderGrid(q) {
 document.getElementById('searchInput').oninput = e => renderGrid(e.target.value);
 renderGrid('');
 </script>
-<script src="tkd-footer.js?v=5" defer></script>
+<script src="tkd-footer.js?v=6" defer></script>
 </body>
 </html>
