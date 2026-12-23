@@ -335,22 +335,22 @@
       for (let j = i + 1; j < 4; j++) {
         for (const [a, b, el, virtue] of CAN_HOP) {
           if ((cans[i] === a && cans[j] === b) || (cans[i] === b && cans[j] === a)) {
-            out.push({ type: 'Thiên Can Ngũ Hợp', tone: 'good', text: `${a} (${names[i]}) hợp ${b} (${names[j]}) — hợp ${virtue}, hướng ${el}` });
+            out.push({ type: 'Thiên Can Ngũ Hợp', tone: 'good', text: `${cans[i]} (${names[i]}) hợp ${cans[j]} (${names[j]}) — hợp ${virtue}, hướng ${el}` });
           }
         }
         for (const [a, b] of CAN_XUNG) {
           if ((cans[i] === a && cans[j] === b) || (cans[i] === b && cans[j] === a)) {
-            out.push({ type: 'Thiên Can Tương Xung', tone: 'warn', text: `${a} (${names[i]}) xung ${b} (${names[j]}) → dễ giằng co quan điểm, cần giữ bình tĩnh` });
+            out.push({ type: 'Thiên Can Tương Xung', tone: 'warn', text: `${cans[i]} (${names[i]}) xung ${cans[j]} (${names[j]}) → dễ giằng co quan điểm, cần giữ bình tĩnh` });
           }
         }
         for (const [a, b, el] of CHI_LUC_HOP) {
           if ((chis[i] === a && chis[j] === b) || (chis[i] === b && chis[j] === a)) {
-            out.push({ type: 'Địa Chi Lục Hợp', tone: 'good', text: `${a} (${names[i]}) hợp ${b} (${names[j]}) → hướng ${el} (có thể giảm xung)` });
+            out.push({ type: 'Địa Chi Lục Hợp', tone: 'good', text: `${chis[i]} (${names[i]}) hợp ${chis[j]} (${names[j]}) → hướng ${el} (có thể giảm xung)` });
           }
         }
         for (const [a, b] of CHI_LUC_XUNG) {
           if ((chis[i] === a && chis[j] === b) || (chis[i] === b && chis[j] === a)) {
-            out.push({ type: 'Địa Chi Lục Xung', tone: 'warn', text: `${a} (${names[i]}) xung ${b} (${names[j]}) → biến động, đổi hướng linh hoạt` });
+            out.push({ type: 'Địa Chi Lục Xung', tone: 'warn', text: `${chis[i]} (${names[i]}) xung ${chis[j]} (${names[j]}) → biến động, đổi hướng linh hoạt` });
           }
         }
         if (chis[i] === chis[j] && CHI_TU_HINH.includes(chis[i])) {
@@ -747,7 +747,7 @@
 
     const currentAge = bt.liuNien.year - bt.solarYear + 1;
     const dyCards = bt.daYun.map(d => {
-      const isNow = currentAge >= d.ageFrom && currentAge <= d.ageTo;
+      const isNow = bt.liuNien.year >= d.yearFrom && bt.liuNien.year <= d.yearTo;
       return `
         <div class="bt-dy-card ${isNow ? 'is-now' : ''} tone-${d.tone}">
           <div class="bt-dy-age">${d.ageFrom}–${d.ageTo} tuổi${isNow ? ' · <b>HIỆN TẠI</b>' : ''}</div>

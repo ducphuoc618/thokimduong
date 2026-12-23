@@ -829,7 +829,7 @@
     // 8. Nền tảng gốc (Trung Châu: Phụ Mẫu + Điền Trạch)
     const heritageScore = Math.round((phumau.score + dien.score) / 2);
     const originType = heritageScore >= 62
-      ? { label: 'Khắc thiệu ki cừu', note: 'có nền tảng/điểm tựa gia đình hoặc cơ nghiệp khá vững, dễ kế thừa và phát huy' }
+      ? { label: 'Khắc thiệu cơ cừu', note: 'có nền tảng/điểm tựa gia đình hoặc cơ nghiệp khá vững, dễ kế thừa và phát huy' }
       : { label: 'Bạch thủ hưng gia', note: 'tự tay gây dựng từ gốc, càng đi lên bằng thực lực càng bền' };
 
     return { patterns, originType, heritageScore };

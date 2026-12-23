@@ -407,6 +407,20 @@ header{position:sticky;top:0;z-index:40;background:rgba(242,237,224,.94);backdro
   .nav{height:auto!important;min-height:56px;padding:10px 14px!important;flex-wrap:wrap;gap:8px!important}
   .nav-links{flex-wrap:wrap;gap:8px}
 }
+
+/* 5-point plain-language philosophy card */
+.five-wrap{margin-top:34px;background:var(--ivory,#fbf8f2);border:1px solid #d9ceb5;border-radius:6px;padding:24px 26px}
+.five-kicker{font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:#913524;font-weight:700;margin-bottom:6px}
+.five-wrap h3{font-family:'Cormorant Garamond',Georgia,serif;font-size:1.55rem;line-height:1.25;margin:0 0 8px;color:#2d2219}
+.five-lead{margin:0 0 18px;font-size:.93rem;line-height:1.65;color:#55483a;max-width:780px}
+.five-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.five-item{background:#f5efe2;border:1px solid #e2d7be;border-radius:4px;padding:12px 12px 13px}
+.five-num{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:#913524;color:#fbf8f2;font-size:.72rem;font-weight:700;margin-bottom:8px}
+.five-item b{display:block;font-size:.86rem;color:#2d2219;margin-bottom:4px;line-height:1.35}
+.five-item span{display:block;font-size:.79rem;color:#5e5041;line-height:1.5}
+.five-note{margin:14px 0 0;font-size:.82rem;color:#6f614d;font-style:italic;border-top:1px dashed #d9ceb5;padding-top:11px}
+@media(max-width:860px){.five-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.five-wrap{padding:18px 16px}.five-grid{grid-template-columns:1fr}}
 </style>
 <link rel="stylesheet" href="tkd-footer.css">
 </head>
@@ -485,6 +499,20 @@ header{position:sticky;top:0;z-index:40;background:rgba(242,237,224,.94);backdro
         </div>
         <p class="book-cap">Bản luận giải cá nhân hóa, gom gọn điểm mạnh, điểm dễ vấp và gợi ý hành động rõ ràng.</p>
       </div>
+    </div>
+  
+    <div class="five-wrap">
+      <div class="five-kicker">Triết lý Thổ Kim Đường · Đủ dùng, không rườm rà</div>
+      <h3>Không cần 100+ mục rối rắm — chỉ cần 5 ý là đủ xài cả đời</h3>
+      <p class="five-lead">Nhiều nơi xé lá số thành hàng trăm mục nhỏ kèm từ ngữ khó hiểu rồi làm mờ để thu phí mở khóa. Với người bình thường không chuyên học thuật, bạn không cần đọc ngợp như vậy — chỉ cần nắm chắc đúng 5 ý này là đủ hiểu mình để sống chủ động và bớt lo âu:</p>
+      <div class="five-grid">
+        <div class="five-item"><span class="five-num">1</span><b>Mình là ai</b><span>Nhật chủ (hoặc chính tinh thủ mệnh) và nền năng lượng đang dư hay thiếu.</span></div>
+        <div class="five-item"><span class="five-num">2</span><b>Thế mạnh &amp; chỗ dễ vấp</b><span>Cách cục cốt lõi: khi nào phát huy tốt, khi nào dễ nóng vội hay chững nhịp.</span></div>
+        <div class="five-item"><span class="five-num">3</span><b>Nên bồi gì, bớt gì</b><span>Dụng / Hỷ / Kỵ thần — biết hướng cân bằng công việc, nếp sống và tiền bạc.</span></div>
+        <div class="five-item"><span class="five-num">4</span><b>Các lực kéo trong lá số</b><span>Hợp, xung, hóa giải giữa các trụ (hay các cung) để không hiểu sai từng mảnh lẻ.</span></div>
+        <div class="five-item"><span class="five-num">5</span><b>Hiện tại nên làm gì</b><span>Đại vận đang đi và năm hiện tại — giữ nhịp, mở rộng hay tập trung rèn mình.</span></div>
+      </div>
+      <p class="five-note">Đọc 3–5 phút là hiểu rõ gốc rễ, mở miễn phí hoàn toàn — không khóa tường phí, không phán số phận cố định hay gieo mê tín.</p>
     </div>
   </section>
 
@@ -619,8 +647,8 @@ header{position:sticky;top:0;z-index:40;background:rgba(242,237,224,.94);backdro
   </div>
 </div>
 
-<script src="tkd-engine-23.js?v=5"></script>
-<script src="tkd-battu.js?v=3"></script>
+<script src="tkd-engine-23.js?v=6"></script>
+<script src="tkd-battu.js?v=5"></script>
 <script>
 const PORTRAITS = {"tu-vi": "portraits/tu-vi.jpg", "thien-phu": "portraits/thien-phu.jpg", "thien-co": "portraits/thien-co.jpg", "thai-duong": "portraits/thai-duong.jpg", "vu-khuc": "portraits/vu-khuc.jpg", "liem-trinh": "portraits/liem-trinh.jpg", "thien-dong": "portraits/thien-dong.jpg", "thai-am": "portraits/thai-am.jpg", "tham-lang": "portraits/tham-lang.jpg", "cu-mon": "portraits/cu-mon.jpg", "thien-tuong": "portraits/thien-tuong.jpg", "thien-luong": "portraits/thien-luong.jpg", "that-sat": "portraits/that-sat.jpg", "pha-quan": "portraits/pha-quan.jpg", "vo-chinh-dieu": "portraits/vo-chinh-dieu.jpg", "giap": "portraits/giap.jpg", "dinh": "portraits/dinh.jpg", "tan": "portraits/tan.jpg"};
 const CHI = ['Tý','Sửu','Dần','Mão','Thìn','Tỵ','Ngọ','Mùi','Thân','Dậu','Tuất','Hợi'];
