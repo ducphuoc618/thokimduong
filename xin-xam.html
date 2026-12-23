@@ -96,6 +96,14 @@ footer{background:var(--espresso-band);color:#e6dac2;padding:38px 20px 30px;marg
 .orig-doan{margin-top:12px;padding:10px 13px;background:#f7efe2;border-left:3px solid #913524;border-radius:6px;font-size:13.5px;line-height:1.55;color:#3a2f26}
 .orig-doan b{color:#913524}
 @media (max-width:680px){.orig-poems,.orig-cg-grid{grid-template-columns:1fr}}
+
+/* Mobile audit fixes v66 */
+body{overflow-x:hidden}
+@media(max-width:680px){
+  .navwrap{height:auto!important;min-height:56px;padding:10px 14px!important;flex-wrap:wrap;gap:8px!important}
+  header nav{width:100%;gap:10px 14px;overflow-x:auto;-webkit-overflow-scrolling:touch;white-space:nowrap;padding-bottom:2px;font-size:.86rem}
+  header nav::-webkit-scrollbar{display:none}
+}
 </style>
 <link rel="stylesheet" href="tkd-footer.css">
 </head>

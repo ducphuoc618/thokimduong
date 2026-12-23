@@ -157,6 +157,20 @@ nav a:hover{color:var(--terra)}
 .story-mghost{display:inline-flex;align-items:center;gap:6px;cursor:pointer;background:transparent;color:#2d2219;border:1px solid #c9a966;padding:9px 16px;border-radius:3px;font-size:.84rem;font-weight:600;text-decoration:none}
 .story-mghost:hover{border-color:#913524;color:#913524}
 @media (max-width:860px){.story-inner{grid-template-columns:1fr;gap:24px}.story-photo{max-width:440px;margin:0 auto;width:100%}.story-copy{text-align:left}}
+
+/* Mobile audit fixes v66 */
+@media(max-width:860px){
+  .navwrap{height:auto!important;min-height:58px;padding:10px 16px!important;flex-wrap:wrap;gap:8px!important}
+  header nav{width:100%;justify-content:flex-start;gap:14px;overflow-x:auto;-webkit-overflow-scrolling:touch;white-space:nowrap;padding-bottom:2px;font-size:.86rem}
+  header nav::-webkit-scrollbar{display:none}
+}
+@media(max-width:600px){
+  .hero{padding:36px 16px 44px}
+  .book-stage{min-height:300px!important}
+  .book-hint{margin-top:34px!important}
+  .story-band{padding:44px 16px}
+  .actions-band{padding:44px 16px}
+}
 </style>
 <link rel="stylesheet" href="tkd-footer.css">
 </head>
