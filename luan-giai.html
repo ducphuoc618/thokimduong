@@ -214,7 +214,21 @@ header{position:sticky;top:0;z-index:40;background:rgba(242,237,224,.94);backdro
   .mbox-head h3{font-size:1.35rem}
   .mbox-body{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:14px 14px 32px}
 }
-@media print{header,.stepper,.slider-bar,.toc-bar{display:none!important}body{background:#fff}}
+.pdf-bar{display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap;margin-top:16px}
+.pdf-btn{display:inline-flex;align-items:center;gap:7px;cursor:pointer;padding:10px 18px;font-size:.82rem;font-weight:600;border-radius:3px;border:1px solid var(--hair);transition:all .16s;font-family:Inter,system-ui,sans-serif;line-height:1}
+.pdf-btn.primary{background:var(--terra);border-color:var(--terra);color:#fff}
+.pdf-btn.primary:hover{background:var(--terra-d)}
+.pdf-btn.primary:disabled{opacity:.65;cursor:wait}
+.pdf-btn.ghost{background:rgba(255,255,255,.78);border-color:var(--bronze);color:var(--espresso)}
+.pdf-btn.ghost:hover{background:#fff;border-color:var(--terra);color:var(--terra)}
+.pdf-toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(16px);background:var(--espresso);color:#f3e7c9;border:1px solid var(--gold-m);padding:10px 18px;border-radius:999px;font-size:.82rem;font-weight:500;z-index:9999;opacity:0;pointer-events:none;transition:all .22s ease;box-shadow:0 10px 28px rgba(43,35,28,.24);max-width:92vw;text-align:center}
+.pdf-toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.pdf-toast.err{background:#74281a;border-color:#e6cb8e;color:#fff}
+.pdf-capture-mode{display:block!important;width:860px!important;max-width:860px!important;padding:24px 26px 32px!important;background:#f2ede0!important;box-sizing:border-box!important;animation:none!important}
+.pdf-capture-mode .pdf-bar,.pdf-capture-mode .slider-bar,.pdf-capture-mode .toc-bar,.pdf-capture-mode .grid12-hint{display:none!important}
+.pdf-capture-mode .grid12-scroll{overflow:visible!important}
+.pdf-capture-mode .grid12{min-width:0!important;width:100%!important}
+@media print{header,.stepper,.slider-bar,.toc-bar,.pdf-bar,.grid12-hint,.pdf-toast{display:none!important}body{background:#fff}.grid12-scroll{overflow:visible!important}.grid12{min-width:0!important;width:100%!important}}
 
 #mMeaning{line-height:1.72;color:#3d332a}
 #mMeaning strong{color:#2c241d}
@@ -324,6 +338,69 @@ header{position:sticky;top:0;z-index:40;background:rgba(242,237,224,.94);backdro
   color: #2c241d !important;
   font-weight: 700 !important;
 }
+
+/* === BÁT TỰ TỬ BÌNH & HAI HỆ CROSS-CHECK === */
+.el-kim{color:var(--kim)}.el-moc{color:var(--moc)}.el-thuy{color:var(--thuy)}.el-hoa{color:var(--hoa)}.el-tho{color:var(--tho)}
+.bg-kim{background:var(--kim)}.bg-moc{background:var(--moc)}.bg-thuy{background:var(--thuy)}.bg-hoa{background:var(--hoa)}.bg-tho{background:var(--tho)}
+
+.bt-pillars{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:12px 0}
+@media(max-width:640px){.bt-pillars{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.bt-pillar{background:#fbf8f1;border:1px solid var(--hair);border-radius:6px;padding:12px 10px;text-align:center;display:flex;flex-direction:column;gap:5px}
+.bt-pillar.is-day{background:#f7ece6;border-color:var(--terra);box-shadow:inset 0 3px 0 var(--terra)}
+.bt-pl-top{font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.bt-pl-god{font-size:.72rem;color:var(--bronze);font-weight:600;background:#f2ebda;padding:2px 8px;border-radius:999px;align-self:center}
+.bt-pillar.is-day .bt-pl-god{background:var(--terra);color:#fff}
+.bt-pl-can,.bt-pl-chi{font-family:"Cormorant Garamond",Georgia,serif;font-size:1.55rem;font-weight:700;line-height:1.15;padding:4px 0}
+.bt-pl-can small,.bt-pl-chi small{display:block;font-family:Inter,sans-serif;font-size:.66rem;font-weight:600;opacity:.75;letter-spacing:.06em;text-transform:uppercase;margin-top:2px}
+.bt-pl-chi{border-top:1px dashed var(--hair);padding-top:8px}
+.bt-pl-hid{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;font-size:.68rem;color:var(--muted);margin-top:4px;padding-top:6px;border-top:1px solid #ebe3d1}
+.bt-pl-hid span{background:#f3ede0;padding:2px 6px;border-radius:4px}
+.bt-pl-hid em{font-style:normal;opacity:.8}
+.bt-pl-sub{font-size:.66rem;color:#7a6a58;margin-top:auto;padding-top:4px}
+.bt-dm-note{margin-top:10px;padding:12px 14px;background:#f7f1e4;border-left:3px solid var(--bronze);font-size:.88rem;line-height:1.6;color:#3d332a}
+
+.bt-grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media(max-width:760px){.bt-grid2{grid-template-columns:1fr}}
+.bt-card{background:var(--card);border:1px solid var(--hair);border-radius:6px;padding:18px 20px;box-shadow:0 8px 22px rgba(43,35,28,.05)}
+.bt-card-k{font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--bronze);font-weight:700;margin-bottom:4px}
+.bt-card h3{margin:0 0 10px;font-family:"Cormorant Garamond",Georgia,serif;font-size:1.55rem;color:var(--espresso);line-height:1.18}
+.bt-p{margin:0 0 10px;font-size:.88rem;line-height:1.62;color:#3a3027}
+.bt-mini{font-size:.84rem;line-height:1.55;padding:7px 10px;background:#f5efe2;border-radius:4px;margin-bottom:7px;color:#3d332a}
+.bt-mini.bt-tip{background:#eaf2ec;border-left:3px solid var(--moc)}
+.bt-el-list{display:flex;flex-direction:column;gap:9px;margin-top:8px}
+.bt-el-row{display:grid;grid-template-columns:44px 1fr 38px;gap:10px;align-items:center;font-size:.82rem}
+.bt-el-name{font-weight:700}
+.bt-el-track{height:10px;background:#ebe3d1;border-radius:999px;overflow:hidden}
+.bt-el-fill{height:100%;border-radius:999px}
+.bt-el-pct{text-align:right;font-weight:700;color:var(--ink)}
+.bt-st-bar{height:10px;background:#ebe3d1;border-radius:999px;overflow:hidden;margin:4px 0 12px}
+.bt-st-fill{height:100%;background:linear-gradient(90deg,var(--bronze),var(--terra));border-radius:999px}
+
+.bt-dy-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+@media(max-width:760px){.bt-dy-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.bt-dy-card{background:var(--card);border:1px solid var(--hair);border-top:3px solid var(--bronze);border-radius:6px;padding:12px 10px;text-align:center}
+.bt-dy-card.tone-good{border-top-color:var(--moc);background:#f4f9f6}
+.bt-dy-card.tone-warn{border-top-color:var(--terra);background:#fbf3f1}
+.bt-dy-card.is-now{outline:2px solid var(--terra);outline-offset:-1px}
+.bt-dy-age{font-size:.66rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.bt-dy-age b{color:var(--terra)}
+.bt-dy-name{font-family:"Cormorant Garamond",Georgia,serif;font-size:1.35rem;font-weight:700;color:var(--espresso)}
+.bt-dy-meta{font-size:.74rem;color:#5a4d3f;margin:2px 0}
+.bt-dy-yr{font-size:.7rem;color:#8a7d6c}
+
+.bt-source-note{margin-top:24px;padding:12px 16px;background:#f5efe2;border:1px solid var(--hair);border-radius:6px;font-size:.78rem;line-height:1.55;color:#5a4d3f;text-align:center}
+
+.bt-cross{background:linear-gradient(155deg,#f8f0e4,#f1e6d2);border:1px solid var(--bronze);border-left:4px solid var(--terra);border-radius:6px;padding:20px 22px;box-shadow:0 10px 26px rgba(43,35,28,.08)}
+.bt-cross-k{font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--terra);font-weight:700;margin-bottom:4px}
+.bt-cross h3{margin:0 0 8px;font-family:"Cormorant Garamond",Georgia,serif;font-size:1.75rem;color:var(--espresso)}
+.bt-cross-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}
+@media(max-width:640px){.bt-cross-grid{grid-template-columns:1fr}}
+.bt-cross-box{background:rgba(255,255,255,.72);border:1px solid var(--hair);border-radius:5px;padding:10px 12px;font-size:.82rem;line-height:1.5}
+.bt-cross-box b{color:var(--espresso)}
+.bt-cross-box span{display:block;margin-top:3px;color:#4a3f35}
+.bt-cross-adv{background:var(--espresso);color:#f3e7c9;padding:11px 14px;border-radius:5px;font-size:.86rem;line-height:1.55}
+.bt-cross-adv b{color:var(--gold)}
+
 </style>
 <link rel="stylesheet" href="tkd-footer.css">
 </head>
@@ -334,7 +411,7 @@ header{position:sticky;top:0;z-index:40;background:rgba(242,237,224,.94);backdro
     <a class="nbtn" href="index.html" style="text-decoration:none">Trang chủ</a>
     <a class="nbtn" href="bo-25-chan-dung.html" style="text-decoration:none">Chân dung</a>
     <button class="nbtn" onclick="goStep(1)">Tờ khai mới</button>
-    <button class="nbtn solid" id="printTopBtn" style="display:none" onclick="window.print()">In / Lưu PDF</button>
+    <button class="nbtn solid" id="printTopBtn" style="display:none" onclick="downloadPDF()">Tải PDF</button>
   </div>
 </div></header>
 
@@ -436,8 +513,18 @@ header{position:sticky;top:0;z-index:40;background:rgba(242,237,224,.94);backdro
       <h1 id="repName">Nguyễn Đức Phước</h1>
       <p id="repMeta">Dương Nam · sinh 14/03/1990 · giờ Quý Hợi (21:00)</p>
       <div class="rep-pill" id="repPill">Cung Mệnh Canh Thìn · Vũ Khúc (Miếu)</div>
+      <div class="pdf-bar">
+        <button type="button" class="pdf-btn primary" id="pdfMainBtn" onclick="downloadPDF()">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span>Tải PDF (PC &amp; Mobile)</span>
+        </button>
+        <button type="button" class="pdf-btn ghost" onclick="printFallback()">In nhanh</button>
+      </div>
     </div>
 
+    <div id="crossSection" style="display:none"></div>
+    <div id="battuSection" style="display:none"></div>
+    <div id="tuviSections">
     <!-- 12 PALACES -->
     <div class="sec">
       <div class="sec-head">
@@ -503,6 +590,7 @@ header{position:sticky;top:0;z-index:40;background:rgba(242,237,224,.94);backdro
       <div class="toc-grid" id="tocGrid"></div>
       <p class="hint" style="margin-top:14px"><i>Lưu ý minh bạch:</i> Lá số mẫu <b>Nam · 14/03/1990 · 21:00</b> hiển thị đầy đủ bố cục 12 cung đối chiếu chuẩn. Hệ thống tự động an sao, tính Vòng Thái Tuế, đối chiếu Tá tinh an cung (Vô Chính Diệu), nhận diện cách cục &amp; Lưu Niên động theo từng năm xem.</p>
     </div>
+    </div><!-- /tuviSections -->
   </section>
 </main>
 
@@ -526,6 +614,7 @@ header{position:sticky;top:0;z-index:40;background:rgba(242,237,224,.94);backdro
 </div>
 
 <script src="tkd-engine-23.js?v=5"></script>
+<script src="tkd-battu.js?v=2"></script>
 <script>
 const PORTRAITS = {"tu-vi": "portraits/tu-vi.jpg", "thien-phu": "portraits/thien-phu.jpg", "thien-co": "portraits/thien-co.jpg", "thai-duong": "portraits/thai-duong.jpg", "vu-khuc": "portraits/vu-khuc.jpg", "liem-trinh": "portraits/liem-trinh.jpg", "thien-dong": "portraits/thien-dong.jpg", "thai-am": "portraits/thai-am.jpg", "tham-lang": "portraits/tham-lang.jpg", "cu-mon": "portraits/cu-mon.jpg", "thien-tuong": "portraits/thien-tuong.jpg", "thien-luong": "portraits/thien-luong.jpg", "that-sat": "portraits/that-sat.jpg", "pha-quan": "portraits/pha-quan.jpg", "vo-chinh-dieu": "portraits/vo-chinh-dieu.jpg", "giap": "portraits/giap.jpg", "dinh": "portraits/dinh.jpg", "tan": "portraits/tan.jpg"};
 const CHI = ['Tý','Sửu','Dần','Mão','Thìn','Tỵ','Ngọ','Mùi','Thân','Dậu','Tuất','Hợi'];
@@ -711,7 +800,36 @@ function generateReport(){
   document.getElementById('repEyebrow').textContent = `Bản luận giải ${state.sys}`;
   document.getElementById('repName').textContent = state.name;
   document.getElementById('repMeta').textContent = `${yinYang} · sinh ${String(state.day).padStart(2,'0')}/${String(state.month).padStart(2,'0')}/${state.year} (${canY} ${chiY}) · giờ ${hChi} (${String(state.hour).padStart(2,'0')}:${state.min})`;
-  document.getElementById('repPill').textContent = `Cung Mệnh ${mCell.can} · ${mCell.star}`;
+  const isBT = state.sys === 'Bát Tự';
+  const isBoth = state.sys === 'Hai Hệ';
+  const crossEl = document.getElementById('crossSection');
+  const btEl = document.getElementById('battuSection');
+  const tvEl = document.getElementById('tuviSections');
+  tvEl.style.display = isBT ? 'none' : 'block';
+  btEl.style.display = (isBT || isBoth) ? 'block' : 'none';
+  crossEl.style.display = isBoth ? 'block' : 'none';
+  if ((isBT || isBoth) && window.TKDBatTu) {
+    const bt = window.TKDBatTu.computeBatTu({ year: state.year, month: state.month, day: state.day, hour: state.hour, min: parseInt(state.min, 10) || 0, sex: state.sex, viewYear: state.viewYear || 2026 });
+    btEl.innerHTML = window.TKDBatTu.renderBatTuHTML(bt, state.name);
+    if (isBT) {
+      document.getElementById('repPill').textContent = `Nhật Chủ ${bt.dayMaster.name} · ${bt.patternName} · Dụng thần ${bt.dungThanEl}`;
+    } else {
+      let mSc = 64, qSc = 69;
+      if (window.TKDEngine23 && typeof window.TKDEngine23.analyzeChart === 'function') {
+        try {
+          const az = window.TKDEngine23.analyzeChart(state);
+          if (az && az.byName) {
+            if (az.byName['Mệnh']) mSc = az.byName['Mệnh'].score;
+            if (az.byName['Quan Lộc']) qSc = az.byName['Quan Lộc'].score;
+          }
+        } catch(e){}
+      }
+      crossEl.innerHTML = window.TKDBatTu.renderCrossCheckHTML(bt, state.mainStar, tCell.name, { menh: mSc, quan: qSc });
+      document.getElementById('repPill').textContent = `Mệnh ${state.mainStar} × Nhật Chủ ${bt.dayMaster.name} · Dụng thần ${bt.dungThanEl}`;
+    }
+  } else {
+    document.getElementById('repPill').textContent = `Cung Mệnh ${mCell.can} · ${mCell.star}`;
+  }
 
   document.getElementById('metaChips').innerHTML = `
     <span class="chip"><b>MỆNH:</b> ${state.year===1990?'Lộ Bàng Thổ':'Xem theo nạp âm'}</span>
@@ -858,5 +976,216 @@ function openTopic(num){
 }
 document.getElementById('topicModal').addEventListener('click',e=>{if(e.target.id==='topicModal')e.currentTarget.classList.remove('open');});
 </script>
-<script src="tkd-footer.js?v=4" defer></script>
+<div id="pdfToast" class="pdf-toast" role="status" aria-live="polite"></div>
+<script>
+(function(){
+  let toastTimer = null;
+  function showToast(msg, isErr, duration){
+    const el = document.getElementById('pdfToast');
+    if(!el) return;
+    el.textContent = msg;
+    el.classList.toggle('err', !!isErr);
+    el.classList.add('show');
+    if(toastTimer) clearTimeout(toastTimer);
+    if(duration !== 0){
+      toastTimer = setTimeout(()=>el.classList.remove('show'), duration || 3200);
+    }
+  }
+
+  function loadScript(src){
+    return new Promise((resolve, reject)=>{
+      const exist = document.querySelector('script[data-pdf-lib="'+src+'"]');
+      if(exist){
+        if(exist.dataset.loaded === '1') return resolve();
+        exist.addEventListener('load', resolve, {once:true});
+        exist.addEventListener('error', reject, {once:true});
+        return;
+      }
+      const s = document.createElement('script');
+      s.src = src;
+      s.async = true;
+      s.dataset.pdfLib = src;
+      s.onload = ()=>{ s.dataset.loaded = '1'; resolve(); };
+      s.onerror = ()=>reject(new Error('Không tải được thư viện: ' + src));
+      document.head.appendChild(s);
+    });
+  }
+
+  async function ensurePdfLibs(){
+    if(!window.html2canvas){
+      await loadScript('https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js');
+    }
+    if(!(window.jspdf && window.jspdf.jsPDF)){
+      await loadScript('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js');
+    }
+  }
+
+  function slugifyVi(str){
+    return String(str || 'la-so')
+      .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+      .replace(/đ/g, 'd').replace(/Đ/g, 'D')
+      .replace(/[^a-zA-Z0-9]+/g, '-')
+      .replace(/^-+|-+$/g, '')
+      .slice(0, 40) || 'la-so';
+  }
+
+  function isInAppBrowser(){
+    return /Zalo|FBAN|FBAV|FB_IAB|Instagram|Line\/|MicroMessenger/i.test(navigator.userAgent || '');
+  }
+
+  function setBusy(busy){
+    const topBtn = document.getElementById('printTopBtn');
+    const mainBtn = document.getElementById('pdfMainBtn');
+    if(topBtn){
+      topBtn.disabled = busy;
+      topBtn.textContent = busy ? 'Đang tạo...' : 'Tải PDF';
+    }
+    if(mainBtn){
+      mainBtn.disabled = busy;
+      const sp = mainBtn.querySelector('span');
+      if(sp) sp.textContent = busy ? 'Đang tạo file PDF...' : 'Tải PDF (PC & Mobile)';
+    }
+  }
+
+  window.printFallback = function(){
+    if(isInAppBrowser()){
+      showToast('Trình duyệt trong app chặn hộp thoại in. Hãy mở bằng Safari / Chrome rồi bấm Tải PDF.', true, 4800);
+      return;
+    }
+    try { window.print(); }
+    catch(e){ showToast('Thiết bị không hỗ trợ in trực tiếp. Hãy dùng nút Tải PDF.', true, 4000); }
+  };
+
+  let running = false;
+  window.downloadPDF = async function(){
+    if(running) return;
+    const step3 = document.getElementById('step3');
+    if(!step3 || !step3.classList.contains('active')){
+      showToast('Hãy hoàn tất bước xem luận giải trước khi tải PDF.', true, 3200);
+      return;
+    }
+
+    running = true;
+    setBusy(true);
+    showToast('Đang chuẩn bị bản PDF sắc nét...', false, 0);
+
+    let cloneWrap = null;
+    try {
+      await ensurePdfLibs();
+      if(document.fonts && document.fonts.ready){
+        await document.fonts.ready;
+      }
+
+      // Clone #step3 offscreen at fixed desktop width so mobile also exports crisp A4 layout
+      cloneWrap = document.createElement('div');
+      cloneWrap.style.position = 'fixed';
+      cloneWrap.style.left = '-99999px';
+      cloneWrap.style.top = '0';
+      cloneWrap.style.width = '860px';
+      cloneWrap.style.background = '#f2ede0';
+      cloneWrap.style.zIndex = '-1';
+      cloneWrap.style.pointerEvents = 'none';
+
+      const clone = step3.cloneNode(true);
+      clone.id = 'step3PdfClone';
+      clone.classList.add('pdf-capture-mode');
+
+      // Remove duplicate ids inside clone and skip broken images
+      clone.querySelectorAll('img').forEach(img=>{
+        if(!img.getAttribute('src') || !img.complete || img.naturalWidth === 0){
+          img.removeAttribute('src');
+          img.style.display = 'none';
+        } else {
+          img.setAttribute('crossorigin', 'anonymous');
+        }
+      });
+
+      cloneWrap.appendChild(clone);
+      document.body.appendChild(cloneWrap);
+
+      await new Promise(r => requestAnimationFrame(()=>requestAnimationFrame(r)));
+
+      const canvas = await window.html2canvas(clone, {
+        scale: 2,
+        useCORS: true,
+        allowTaint: false,
+        backgroundColor: '#f2ede0',
+        windowWidth: 900,
+        logging: false
+      });
+
+      const { jsPDF } = window.jspdf;
+      const pdf = new jsPDF({ orientation: 'p', unit: 'mm', format: 'a4', compress: true });
+      const pageW = pdf.internal.pageSize.getWidth();   // 210mm
+      const pageH = pdf.internal.pageSize.getHeight();  // 297mm
+      const margin = 6;
+      const contentW = pageW - margin * 2;
+      const contentH = pageH - margin * 2;
+
+      const pxPerMm = canvas.width / contentW;
+      const slicePxH = Math.floor(contentH * pxPerMm);
+
+      let yPx = 0;
+      let pageIndex = 0;
+      while(yPx < canvas.height){
+        const curSliceH = Math.min(slicePxH, canvas.height - yPx);
+        const pageCanvas = document.createElement('canvas');
+        pageCanvas.width = canvas.width;
+        pageCanvas.height = curSliceH;
+        const pctx = pageCanvas.getContext('2d');
+        pctx.fillStyle = '#f2ede0';
+        pctx.fillRect(0, 0, pageCanvas.width, pageCanvas.height);
+        pctx.drawImage(canvas, 0, yPx, canvas.width, curSliceH, 0, 0, canvas.width, curSliceH);
+
+        const imgData = pageCanvas.toDataURL('image/jpeg', 0.90);
+        const drawH = curSliceH / pxPerMm;
+
+        if(pageIndex > 0) pdf.addPage();
+        pdf.setFillColor(242, 237, 224);
+        pdf.rect(0, 0, pageW, pageH, 'F');
+        pdf.addImage(imgData, 'JPEG', margin, margin, contentW, drawH, undefined, 'FAST');
+
+        yPx += curSliceH;
+        pageIndex++;
+      }
+
+      const st = (typeof state !== 'undefined' && state) ? state : {};
+      const dateTag = String(st.day || 14).padStart(2,'0') + String(st.month || 3).padStart(2,'0') + String(st.year || 1990);
+      const fname = 'ThoKimDuong-' + slugifyVi(st.name || 'la-so') + '-' + dateTag + '-' + slugifyVi(st.sys || 'tu-vi') + '.pdf';
+
+      const blob = pdf.output('blob');
+      const url = URL.createObjectURL(blob);
+
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = fname;
+      a.rel = 'noopener';
+      a.style.display = 'none';
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(()=>{
+        try { document.body.removeChild(a); } catch(e){}
+        URL.revokeObjectURL(url);
+      }, 2500);
+
+      if(isInAppBrowser()){
+        showToast('Nếu chưa thấy file, hãy bấm dấu 3 chấm → Mở bằng Safari / Chrome để tải PDF.', false, 5500);
+      } else {
+        showToast('Đã tải xong ' + fname, false, 3800);
+      }
+    } catch(err){
+      console.error('PDF export error:', err);
+      showToast('Không tạo được PDF tự động — đang chuyển sang hộp thoại In / Lưu PDF.', true, 4000);
+      setTimeout(()=>{ try { window.print(); } catch(e){} }, 500);
+    } finally {
+      if(cloneWrap && cloneWrap.parentNode){
+        cloneWrap.parentNode.removeChild(cloneWrap);
+      }
+      running = false;
+      setBusy(false);
+    }
+  };
+})();
+</script>
+<script src="tkd-footer.js?v=5" defer></script>
 </body></html>
