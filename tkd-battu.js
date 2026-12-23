@@ -726,7 +726,42 @@
   }
 
   function renderBatTuHTML(bt, userName) {
-    const pillarCards = bt.pillars.map(p => `
+    
+  // Bảng 30 Nạp Âm Lục Thập Hoa Giáp (chuẩn cổ điển)
+  const NAP_AM_30 = [
+    'Hải Trung Kim','Lư Trung Hỏa','Đại Lâm Mộc','Lộ Bàng Thổ','Kiếm Phong Kim',
+    'Sơn Đầu Hỏa','Giản Hạ Thủy','Thành Đầu Thổ','Bạch Lạp Kim','Dương Liễu Mộc',
+    'Tuyền Trung Thủy','Ốc Thượng Thổ','Tích Lịch Hỏa','Tùng Bách Mộc','Trường Lưu Thủy',
+    'Sa Trung Kim','Sơn Hạ Hỏa','Bình Địa Mộc','Bích Thượng Thổ','Kim Bạch Kim',
+    'Phú Đăng Hỏa','Thiên Hà Thủy','Đại Trạch Thổ','Thoa Xuyến Kim','Tang Đố Mộc',
+    'Đại Khê Thủy','Sa Trung Thổ','Thiên Thượng Hỏa','Thạch Lựu Mộc','Đại Hải Thủy'
+  ];
+  function getNapAm(canName, chiName) {
+    const ci = CAN.indexOf(canName);
+    const zi = CHI.indexOf(chiName);
+    if (ci < 0 || zi < 0) return '';
+    // solve idx % 10 == ci && idx % 12 == zi
+    const idx = ((6 * ci - 5 * zi) % 60 + 60) % 60;
+    return NAP_AM_30[Math.floor(idx / 2)] || '';
+  }
+
+  // Vòng 12 Trường Sinh (chuẩn Dương thuận, Âm nghịch theo Can ngày)
+  const TS_12 = ['Trường Sinh','Mộc Dục','Quan Đới','Lâm Quan','Đế Vượng','Suy','Bệnh','Tử','Mộ','Tuyệt','Thai','Dưỡng'];
+  const TS_START = { 'Giáp':[11,1], 'Ất':[6,-1], 'Bính':[2,1], 'Đinh':[9,-1], 'Mậu':[2,1], 'Kỷ':[9,-1], 'Canh':[5,1], 'Tân':[0,-1], 'Nhâm':[8,1], 'Quý':[3,-1] };
+  function getTruongSinh(dayCanName, chiName) {
+    const cfg = TS_START[dayCanName];
+    const zi = CHI.indexOf(chiName);
+    if (!cfg || zi < 0) return '';
+    const [start, dir] = cfg;
+    const step = ((zi - start) * dir % 12 + 12) % 12;
+    return TS_12[step];
+  }
+
+    const dayCanName = bt.pillars[2].canName;
+    const pillarCards = bt.pillars.map(p => {
+      const napAm = getNapAm(p.canName, p.chiName);
+      const ts = getTruongSinh(dayCanName, p.chiName);
+      return `
       <div class="bt-pillar ${p.isDay ? 'is-day' : ''}">
         <div class="bt-pl-top">${p.label}</div>
         <div class="bt-pl-god">${p.tenGod}</div>
@@ -735,8 +770,10 @@
         <div class="bt-pl-hid">
           ${p.hidden.map(h => `<span>${h.name} <em>(${h.short})</em></span>`).join('')}
         </div>
+        <div style="font-size:.69rem;color:#7a6a55;margin-top:6px;padding-top:5px;border-top:1px dashed #e3d7bd;line-height:1.35">${napAm}<br><b style="color:#55483a">${ts}</b></div>
         <div class="bt-pl-sub">${p.sub}</div>
-      </div>`).join('');
+      </div>`;
+    }).join('');
 
     const elBars = EL_LIST.map(e => `
       <div class="bt-el-row">
@@ -823,6 +860,22 @@
           <p>${bt.liuNien.note}</p>
         </div>
         <div class="bt-dy-grid">${dyCards}</div>
+        <div style="margin-top:18px;background:#fbf8f2;border:1px solid #dfd2b6;border-radius:4px;padding:12px 14px">
+          <div style="font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:#7a6a55;font-weight:700;margin-bottom:8px">Lưu niên 10 năm lân cận</div>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(84px,1fr));gap:6px">
+            ${Array.from({length:10}, (_,k) => {
+              const yr = bt.liuNien.year - 1 + k;
+              const ci = ((yr - 4) % 10 + 10) % 10;
+              const zi = ((yr - 4) % 12 + 12) % 12;
+              const isCur = yr === bt.liuNien.year;
+              return `<div style="text-align:center;padding:7px 4px;border-radius:3px;border:1px solid ${isCur ? '#913524' : '#e3d7bd'};background:${isCur ? '#f7ece6' : '#f5efe2'};font-size:.78rem;line-height:1.3">
+                <div style="font-size:.66rem;color:${isCur ? '#913524' : '#7a6a55'};font-weight:${isCur ? '700' : '500'}">${yr}</div>
+                <div style="font-weight:700;color:#2d2219">${CAN[ci]} ${CHI[zi]}</div>
+                <div style="font-size:.64rem;color:#7a6a55">${yr - bt.solarYear}t</div>
+              </div>`;
+            }).join('')}
+          </div>
+        </div>
       </div>
 
             <div class="sec">

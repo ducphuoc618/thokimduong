@@ -4,6 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Luận Giải Lá Số — Thổ Kim Đường</title>
+<meta property="og:type" content="website">
+<meta property="og:title" content="Thổ Kim Đường — Biết mình sớm, bớt chênh vênh">
+<meta property="og:description" content="Mở miễn phí trọn bộ Tử Vi, Bát Tự, 50 hình mẫu cổ phục và 50 quẻ xăm gốc. Giản lược, đời thường, không mê tín.">
+<meta property="og:image" content="https://ducphuoc618.github.io/thokimduong/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://ducphuoc618.github.io/thokimduong/og-image.jpg">
 <link rel="icon" type="image/png" sizes="64x64" href="favicon.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -475,6 +481,7 @@ header{position:sticky;top:0;z-index:40;background:rgba(242,237,224,.94);backdro
           <button type="button" data-v="Bát Tự">Bát Tự</button>
           <button type="button" data-v="Hai Hệ">Hai Hệ</button>
         </div>
+        <p id="sysHint" style="margin:6px 0 0;font-size:.81rem;color:#6f614d;line-height:1.45"><b>Tử Vi:</b> Bản đồ 12 cung đời sống — nhìn rõ mảng nào thuận, mảng nào hay vướng.</p>
 
         <label class="lbl" for="fName">Bạn muốn được gọi là</label>
         <input class="field" id="fName" type="text" placeholder="Ví dụ: Minh Anh (không cần đủ họ tên)" oninput="syncBook()">
@@ -665,7 +672,7 @@ header{position:sticky;top:0;z-index:40;background:rgba(242,237,224,.94);backdro
 </div>
 
 <script src="tkd-engine-23.js?v=6"></script>
-<script src="tkd-battu.js?v=5"></script>
+<script src="tkd-battu.js?v=6"></script>
 <script>
 const PORTRAITS = {"tu-vi": "portraits/tu-vi.jpg", "thien-phu": "portraits/thien-phu.jpg", "thien-co": "portraits/thien-co.jpg", "thai-duong": "portraits/thai-duong.jpg", "vu-khuc": "portraits/vu-khuc.jpg", "liem-trinh": "portraits/liem-trinh.jpg", "thien-dong": "portraits/thien-dong.jpg", "thai-am": "portraits/thai-am.jpg", "tham-lang": "portraits/tham-lang.jpg", "cu-mon": "portraits/cu-mon.jpg", "thien-tuong": "portraits/thien-tuong.jpg", "thien-luong": "portraits/thien-luong.jpg", "that-sat": "portraits/that-sat.jpg", "pha-quan": "portraits/pha-quan.jpg", "vo-chinh-dieu": "portraits/vo-chinh-dieu.jpg", "giap": "portraits/giap.jpg", "dinh": "portraits/dinh.jpg", "tan": "portraits/tan.jpg"};
 const CHI = ['Tý','Sửu','Dần','Mão','Thìn','Tỵ','Ngọ','Mùi','Thân','Dậu','Tuất','Hợi'];
@@ -767,6 +774,15 @@ document.querySelectorAll('#sexSeg button').forEach(b=>b.onclick=()=>{
   b.classList.add('on'); state.sex = b.dataset.v;
 });
 
+
+function titleCaseVi(str){
+  return String(str||'').trim().replace(/\s+/g,' ').split(' ').map(w=>w ? w.charAt(0).toUpperCase() + w.slice(1) : '').join(' ');
+}
+const SYS_HINTS = {
+  'Tử Vi': '<b>Tử Vi:</b> Bản đồ 12 cung đời sống — nhìn rõ mảng nào thuận, mảng nào hay vướng.',
+  'Bát Tự': '<b>Bát Tự:</b> Báo cáo năng lượng & thời tiết 5 hành — biết dư gì, thiếu gì và nhịp vận.',
+  'Hai Hệ': '<b>Hai Hệ:</b> Đặt Tử Vi & Bát Tự cạnh nhau + khung đối chiếu chéo để nhìn đủ cả hai góc.'
+};
 function syncBook(){
   const nm = document.getElementById('fName').value.trim() || 'Tên của bạn';
   const s = `Hệ ${state.sys} · ${state.sys==='Bát Tự'?'Tứ Trụ':'12 Cung'}`;
@@ -1259,7 +1275,7 @@ document.getElementById('topicModal').addEventListener('click',e=>{if(e.target.i
 
       const st = (typeof state !== 'undefined' && state) ? state : {};
       const dateTag = String(st.day || 14).padStart(2,'0') + String(st.month || 3).padStart(2,'0') + String(st.year || 1990);
-      const fname = 'ThoKimDuong-' + slugifyVi(st.name || 'la-so') + '-' + dateTag + '-' + slugifyVi(st.sys || 'tu-vi') + '.pdf';
+      const fname = 'ThoKimDuong-' + slugifyVi(titleCaseVi(st.name || '') || 'la-so') + '-' + dateTag + '-' + slugifyVi(st.sys || 'tu-vi') + '.pdf';
 
       const blob = pdf.output('blob');
       const url = URL.createObjectURL(blob);
@@ -1295,5 +1311,5 @@ document.getElementById('topicModal').addEventListener('click',e=>{if(e.target.i
   };
 })();
 </script>
-<script src="tkd-footer.js?v=6" defer></script>
+<script src="tkd-footer.js?v=7" defer></script>
 </body></html>

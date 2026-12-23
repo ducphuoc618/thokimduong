@@ -93,7 +93,7 @@
       '<div class="tkd-foot-col">' +
         '<h4>Chân dung &amp; So sánh</h4>' +
         '<ul>' +
-          '<li><a href="chan-dung.html">Chân Dung Các (50 chân dung)</a></li>' +
+          '<li><a href="chan-dung.html">50 Hình Mẫu Cổ Phục</a></li>' +
           '<li><a href="bo-25-chan-dung.html">Thư viện cặp Nam – Nữ</a></li>' +
           '<li><a href="so-sanh.html">So sánh 2 nhân vật</a></li>' +
         '</ul>' +
