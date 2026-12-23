@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Chân Dung Các · 50 Chân Dung Cổ Phục — Thổ Kim Đường</title>
-<meta name="description" content="Trọn bộ 25 nhân vật (50 bức chân dung Nam & Nữ): 15 chính tinh Tử Vi và 10 Nhật Chủ Bát Tự — một ngày ở triều, cổ thư và ứng dụng đời sống.">
+<title>Phòng Tranh 50 Hình Mẫu (25 Cặp Nam – Nữ) — Thổ Kim Đường</title>
+<meta name="description" content="25 cặp hình mẫu Nam & Nữ (15 chính tinh Tử Vi và 10 Thiên Can Bát Tự): tính cách, điểm mạnh, chỗ dễ lệch và gợi ý rèn mình mỗi ngày.">
 <link rel="icon" href="luc-ma.svg" type="image/svg+xml">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="tkd-footer.css">
@@ -188,7 +188,7 @@ nav a:hover{color:var(--gold-lt)}
 </head>
 <body>
 <header><div class="navwrap">
-  <a class="brand" href="index.html"><span class="brand-mark">圖</span>Thổ Kim Đường · 50 Chân Dung</a>
+  <a class="brand" href="index.html"><span class="brand-mark">圖</span>Thổ Kim Đường · 50 Hình Mẫu</a>
   <nav>
     <a href="index.html">Trang chủ</a>
     <a href="luan-giai.html">Luận giải</a>
@@ -200,7 +200,7 @@ nav a:hover{color:var(--gold-lt)}
 
 <main class="layout">
   <aside class="sidebar">
-    <h2 class="sb-title">Năm mươi chân dung <span id="sbCount">25 cặp</span></h2>
+    <h2 class="sb-title">Bộ sưu tập hình mẫu <span id="sbCount">25 cặp</span></h2>
     <div class="ftabs">
       <button type="button" class="fbtn active" data-f="all" onclick="setFilter('all')">Tất cả</button>
       <button type="button" class="fbtn" data-f="tuvi" onclick="setFilter('tuvi')">Tử Vi</button>
@@ -289,7 +289,7 @@ function renderBrightness(x) {
     const lv = x.brightness[p] || 'B';
     return `<div class="pcell"><b>${p}</b><span class="lv lv-${lv}">${lbl[lv] || lv}</span></div>`;
   }).join('');
-  return `<h3 class="sub-h">Độ sáng 12 cung</h3><div class="pal-grid">${cells}</div>`;
+  return `<h3 class="sub-h">Sáng – tối qua 12 cung</h3><div class="pal-grid">${cells}</div>`;
 }
 
 function renderStage() {
@@ -340,30 +340,30 @@ function renderStage() {
     </section>
 
     <section class="chap" id="sec-2">
-      <div class="chap-head"><span class="chap-num">II</span><h2 class="chap-title">Ở triều đình</h2><span class="chap-line"></span></div>
+      <div class="chap-head"><span class="chap-num">II</span><h2 class="chap-title">Vai trò &amp; cách ứng xử</h2><span class="chap-line"></span></div>
       <div class="vai-xua"><b>Vai xưa</b><p>${x.courtRole}</p></div>
-      <h3 class="sub-h">Một ngày ở triều</h3>
+      <h3 class="sub-h">Nhịp sống một ngày</h3>
       <div class="timeline">${timeline}</div>
 
-      <h3 class="sub-h">Đứng cạnh ai</h3>
+      <h3 class="sub-h">Hợp đi cùng ai</h3>
       ${peersHTML ? `<div class="rel-row"><h4>${x.cat === 'tuvi' ? 'Sao đi cặp / Đồng minh' : 'Nguồn nuôi & Đồng hành'}</h4><div class="chips">${peersHTML}</div></div>` : ''}
       ${rivalsHTML ? `<div class="rel-row"><h4>Người rèn giũa</h4><small>Vừa kiềm chế vừa rèn giũa bản lĩnh</small><div class="chips">${rivalsHTML}</div></div>` : ''}
       ${combinesHTML ? `<div class="rel-row"><h4>Cặp can hợp</h4><small>Nhật chủ ${x.name} hợp ${x.pairLabel}</small><div class="chips">${combinesHTML}</div></div>` : ''}
 
-      <h3 class="sub-h">Thái bình và biến loạn</h3>
+      <h3 class="sub-h">Khi thuận lợi &amp; khi sóng gió</h3>
       <div class="dual">
         <div class="dcard"><b>Thái bình</b><p>${x.peace}</p></div>
         <div class="dcard"><b>Biến loạn</b><p>${x.chaos}</p></div>
       </div>
 
-      <h3 class="sub-h">Cái giá của chức vị</h3>
+      <h3 class="sub-h">Mặt trái phải đánh đổi</h3>
       <div class="cost-box">${x.cost}</div>
-      <h3 class="sub-h">Điểm yếu khi chịu áp lực</h3>
+      <h3 class="sub-h">Chỗ dễ lệch khi căng thẳng</h3>
       <div class="ecard bad"><b>Cần giữ tỉnh táo</b><p>${x.blindspot}</p></div>
     </section>
 
     <section class="chap" id="sec-3">
-      <div class="chap-head"><span class="chap-num">III</span><h2 class="chap-title">Gốc trong cổ thư</h2><span class="chap-line"></span></div>
+      <div class="chap-head"><span class="chap-num">III</span><h2 class="chap-title">Sách xưa ghi gì</h2><span class="chap-line"></span></div>
       <div class="scroll-wrap">
         <div class="roller"></div>
         <div class="scroll-paper">
@@ -380,7 +380,7 @@ function renderStage() {
     </section>
 
     <section class="chap" id="sec-4">
-      <div class="chap-head"><span class="chap-num">IV</span><h2 class="chap-title">Đời sống hiện đại</h2><span class="chap-line"></span></div>
+      <div class="chap-head"><span class="chap-num">IV</span><h2 class="chap-title">Đưa vào đời sống hôm nay</h2><span class="chap-line"></span></div>
       <div class="tri">
         <div class="lcard"><b>Sự nghiệp</b><p>${x.life.career}</p></div>
         <div class="lcard"><b>Tiền bạc</b><p>${x.life.money}</p></div>
@@ -397,7 +397,7 @@ function renderStage() {
     </section>
 
     <section class="chap" id="sec-5" style="border-bottom:none">
-      <div class="chap-head"><span class="chap-num">V</span><h2 class="chap-title">Con đường trưởng thành</h2><span class="chap-line"></span></div>
+      <div class="chap-head"><span class="chap-num">V</span><h2 class="chap-title">Hướng rèn mình</h2><span class="chap-line"></span></div>
       <ul class="glist">${(x.growth || []).map(g => `<li>${g}</li>`).join('')}</ul>
     </section>
   `;
