@@ -1,5 +1,5 @@
 'use strict';
-const CACHE = 'thokimduong-v64';
+const CACHE = 'thokimduong-v65';
 const CORE = [
   './',
   'index.html',
