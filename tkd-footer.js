@@ -28,7 +28,7 @@
     '.tkd-donate-fab{position:fixed;right:18px;bottom:18px;z-index:880;display:inline-flex;align-items:center;gap:7px;cursor:pointer;background:#2d2219;color:#f5ebd6;border:1.5px solid #c9a966;padding:10px 16px;border-radius:999px;font-family:"Inter",system-ui,sans-serif;font-size:13px;font-weight:600;box-shadow:0 8px 24px rgba(31,24,18,.28);transition:all .18s ease}',
     '.tkd-donate-fab:hover{background:#913524;color:#fff;transform:translateY(-2px)}',
     '.tkd-donate-fab svg{flex-shrink:0;color:#e6cb8e}',
-    '@media (max-width:520px){.tkd-donate-fab{right:12px;bottom:12px;padding:9px 13px;font-size:12.5px}}',
+    '@media (max-width:520px){.tkd-donate-fab{right:12px;bottom:calc(14px + env(safe-area-inset-bottom,0px));padding:9px 13px;font-size:12.5px}}',
 
     /* Donate Modal */
     '.tkd-donate-modal{position:fixed;inset:0;z-index:990;background:rgba(31,24,18,.68);backdrop-filter:blur(3px);display:none;align-items:center;justify-content:center;padding:16px;box-sizing:border-box;font-family:"Inter",system-ui,-apple-system,sans-serif}',

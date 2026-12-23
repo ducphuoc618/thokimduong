@@ -444,6 +444,10 @@ header{position:sticky;top:0;z-index:40;background:rgba(242,237,224,.94);backdro
 .pdf-tcard-body p{margin:0 0 6px}
 .pdf-tcard-action{margin-top:8px;background:#f2ead8;border-radius:3px;padding:8px 10px;font-size:12px;color:#2d2219;line-height:1.5}
 .pdf-tcard-action b{color:#913524;text-transform:uppercase;font-size:10px;letter-spacing:.08em;display:block;margin-bottom:2px}
+
+@media(max-width:640px){
+  input,select,textarea{font-size:16px!important}
+}
 </style>
 <link rel="stylesheet" href="tkd-footer.css">
 </head>
@@ -502,10 +506,7 @@ header{position:sticky;top:0;z-index:40;background:rgba(242,237,224,.94);backdro
         <span class="lbl">Giờ sinh</span>
         <div class="hour-row">
           <select class="field" id="fHour"></select>
-          <select class="field" id="fMin">
-            <option value="00">00 phút</option><option value="15">15 phút</option>
-            <option value="30">30 phút</option><option value="45">45 phút</option>
-          </select>
+          <select class="field" id="fMin"><option value="0" selected>00 phút</option><option value="1">01 phút</option><option value="2">02 phút</option><option value="3">03 phút</option><option value="4">04 phút</option><option value="5">05 phút</option><option value="6">06 phút</option><option value="7">07 phút</option><option value="8">08 phút</option><option value="9">09 phút</option><option value="10">10 phút</option><option value="11">11 phút</option><option value="12">12 phút</option><option value="13">13 phút</option><option value="14">14 phút</option><option value="15">15 phút</option><option value="16">16 phút</option><option value="17">17 phút</option><option value="18">18 phút</option><option value="19">19 phút</option><option value="20">20 phút</option><option value="21">21 phút</option><option value="22">22 phút</option><option value="23">23 phút</option><option value="24">24 phút</option><option value="25">25 phút</option><option value="26">26 phút</option><option value="27">27 phút</option><option value="28">28 phút</option><option value="29">29 phút</option><option value="30">30 phút</option><option value="31">31 phút</option><option value="32">32 phút</option><option value="33">33 phút</option><option value="34">34 phút</option><option value="35">35 phút</option><option value="36">36 phút</option><option value="37">37 phút</option><option value="38">38 phút</option><option value="39">39 phút</option><option value="40">40 phút</option><option value="41">41 phút</option><option value="42">42 phút</option><option value="43">43 phút</option><option value="44">44 phút</option><option value="45">45 phút</option><option value="46">46 phút</option><option value="47">47 phút</option><option value="48">48 phút</option><option value="49">49 phút</option><option value="50">50 phút</option><option value="51">51 phút</option><option value="52">52 phút</option><option value="53">53 phút</option><option value="54">54 phút</option><option value="55">55 phút</option><option value="56">56 phút</option><option value="57">57 phút</option><option value="58">58 phút</option><option value="59">59 phút</option></select>
         </div>
         <p class="hint">Ghi giờ sinh thật; nếu sinh từ 23:00–23:59 hệ thống tự tính sang giờ Tý. Không nhớ chính xác vẫn có thể chọn khung giờ gần nhất để xem trước.</p>
 
@@ -1311,5 +1312,5 @@ document.getElementById('topicModal').addEventListener('click',e=>{if(e.target.i
   };
 })();
 </script>
-<script src="tkd-footer.js?v=7" defer></script>
+<script src="tkd-footer.js?v=8" defer></script>
 </body></html>
