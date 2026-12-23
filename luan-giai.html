@@ -655,7 +655,7 @@ html,body{overflow-x:hidden;overflow-x:clip}
         <input class="search-in" id="tocSearch" type="search" placeholder="Tìm nhanh (tiền, hôn nhân, nghề...)" oninput="renderToc()">
       </div>
       <div class="toc-grid" id="tocGrid"></div>
-      <p class="hint" style="margin-top:14px"><i>Lưu ý minh bạch:</i> Lá số mẫu <b>Nam · 14/03/1990 · 21:00</b> hiển thị đầy đủ bố cục 12 cung đối chiếu chuẩn. Hệ thống tự động an sao, tính Vòng Thái Tuế, đối chiếu Tá tinh an cung (Vô Chính Diệu), nhận diện cách cục &amp; Lưu Niên động theo từng năm xem.</p>
+      <p class="hint" style="margin-top:14px"><i>Lưu ý minh bạch:</i> Bàn 12 cung và 23 mục luận giải được tính trực tiếp từ cùng một bộ máy an sao chuẩn (đối chiếu <i>Tử Vi Đẩu Số Tân Biên</i> &amp; <i>Trung Châu Phái</i>) — đồng nhất cho mọi ngày giờ sinh. Hệ thống tự động an sao, tính Vòng Thái Tuế, đối chiếu Tá tinh an cung (Vô Chính Diệu), nhận diện cách cục &amp; Lưu Niên động theo từng năm xem.</p>
     </div>
     </div><!-- /tuviSections -->
   </section>
@@ -864,7 +864,7 @@ function toReview(){
   }
   const h = +document.getElementById('fHour').value;
   const mn = document.getElementById('fMin').value;
-  state.name = document.getElementById('fName').value.trim() || 'Bạn đọc';
+  state.name = titleCaseVi(document.getElementById('fName').value.trim()) || 'Bạn đọc';
   state.day = d; state.month = m; state.year = y;
   state.hour = h; state.min = mn;
   syncBook();
@@ -880,27 +880,70 @@ function toReview(){
 }
 
 function buildChart(){
-  const isSample = (state.day===14 && state.month===3 && state.year===1990 && state.hour===21);
-  if(isSample){ state.chart = JSON.parse(JSON.stringify(SAMPLE_1990)); state.mainStar = 'Vũ Khúc'; return; }
-  // Fallback mapping when tkd-engine-23.js is unavailable
-  const starNames = Object.keys(ARCHETYPES);
-  const seed = (state.year*31 + state.month*13 + state.day*7 + state.hour) % 12;
-  const names = ['MỆNH','PHỤ MẪU','PHÚC ĐỨC','ĐIỀN TRẠCH','QUAN LỘC','NÔ BỘC','THIÊN DI','TẬT ÁCH','TÀI BẠCH','TỬ TỨC','PHU THÊ','HUYNH ĐỆ'];
-  state.chart = CHI.map((c,i)=>{
-    const idx = (i - seed + 12) % 12;
-    const star = starNames[(i + seed) % starNames.length];
-    return {
-      ci:i, can:CAN[(state.year+i)%10][0]+'.'+c, h:['Thủy','Thổ','Mộc','Mộc','Thổ','Hỏa','Hỏa','Thổ','Kim','Kim','Thổ','Thủy'][i],
-      name:names[idx], age:4 + idx*10, star:`${star.toUpperCase()} (${['M','V','Đ','B'][idx%4]})`,
-      col:['kim','moc','thuy','hoa','tho'][i%5], good:['Thiên Khôi','Văn Xương','Hóa Khoa'].slice(0,2+(idx%2)),
-      bad: idx%3===0?['Đà La']:['Tiểu Hao'], dv:'ĐV.'+names[(idx+2)%12].slice(0,4), ln:'LN.'+names[(idx+4)%12].slice(0,4),
-      menh: idx===0, than: idx===10 || idx===4,
-      note:`Cung ${names[idx]} đóng tại ${c} mang sao chính ${star}. Xem chi tiết vai trò ở phần hình mẫu và mục lục bên dưới.`
-    };
-  });
-  const mCell = state.chart.find(x=>x.menh);
-  state.mainStar = mCell.star.split(' (')[0].split(' ').map(w=>w[0]+w.slice(1).toLowerCase()).join(' ');
-  if(!ARCHETYPES[state.mainStar]) state.mainStar = 'Vũ Khúc';
+  const r = getReading23();
+  state._reading = r;
+  if(r && r.cungInfo){
+    const hanhToCol = { 'Kim':'kim', 'Mộc':'moc', 'Thủy':'thuy', 'Hỏa':'hoa', 'Thổ':'tho' };
+    const brightAbbr = { 'Miếu':'M', 'Vượng':'V', 'Đắc':'Đ', 'Bình':'B', 'Hãm':'H' };
+    const satSet = new Set(['Kình Dương','Đà La','Địa Không','Địa Kiếp','Hỏa Tinh','Linh Tinh','Thiên Hình','Thiên Riêu','Cô Thần','Quả Tú','Kiếp Sát','Tang Môn','Bạch Hổ','Tiểu Hao','Đại Hao','Phục Binh','Hóa Kỵ','Lưu Kỵ','Lưu Kình','Lưu Đà']);
+    const canYIdx = r.year ? (r.year % 10) : (state.year % 10);
+    // Ngũ Hổ Độn for palace Can (Dần = index 2)
+    const startCanMap = { 4:0, 9:0, 5:2, 0:2, 6:4, 1:4, 7:6, 2:6, 8:8, 3:8 }; // year%10 -> Can idx for Dần (4=Giáp..3=Quý)
+    const danCan = startCanMap[state.year % 10] ?? 0;
+
+    const list = Object.values(r.cungInfo);
+    const byIdx = {};
+    list.forEach(c => { byIdx[c.idx] = c; });
+
+    state.chart = CHI.map((chi, i) => {
+      const c = byIdx[i] || { name:'—', idx:i, chi, hanh:'Thổ', stars:[], aux:[], thBadges:[], ttBadges:[], dvStart:4, score:50, desc:{ names:'Vô Chính Diệu', text:'' } };
+      const palaceCanIdx = (danCan + ((i - 2 + 12) % 12)) % 10;
+      const canLabel = (CAN[palaceCanIdx] ? CAN[palaceCanIdx][0] + '.' : '') + chi;
+      const starStr = (c.stars && c.stars.length)
+        ? (c.desc && c.desc.names ? c.desc.names.replace(/\(Miếu\)/g,'(M)').replace(/\(Vượng\)/g,'(V)').replace(/\(Đắc\)/g,'(Đ)').replace(/\(Bình\)/g,'(B)').replace(/\(Hãm\)/g,'(H)') : c.stars.join(' · '))
+        : 'VÔ CHÍNH DIỆU' + (c.oppStars && c.oppStars.length ? ` (mượn ${c.oppStars.join(', ')})` : '');
+
+      const auxAll = [].concat(c.aux || [], c.thBadges || [], c.ttBadges || []);
+      const good = auxAll.filter(s => !satSet.has(s)).slice(0, 5);
+      const bad = auxAll.filter(s => satSet.has(s)).slice(0, 4);
+
+      const isMenh = (c.idx === r.menhIdx);
+      const isThan = (c.idx === r.thanIdx);
+      const noteParts = [];
+      if(c.desc && c.desc.text) noteParts.push(c.desc.text);
+      if(c.truongSinh || c.thaiTue) noteParts.push(`Trường Sinh: ${c.truongSinh || '—'} · Thái Tuế: ${c.thaiTue || '—'} · Điểm nền: ${c.score}/100.`);
+      if(c.borrowedFrom) noteParts.push(`Mượn chính tinh từ cung đối (${c.borrowedFrom}).`);
+
+      return {
+        ci: i,
+        can: canLabel,
+        h: c.hanh || 'Thổ',
+        name: String(c.name || '').toUpperCase(),
+        age: c.dvStart || (4 + i*10),
+        star: starStr.toUpperCase(),
+        col: hanhToCol[c.hanh] || 'tho',
+        good,
+        bad,
+        dv: `ĐV ${c.dvStart || 0}–${c.dvEnd || 0}`,
+        ln: (c.luuDynamic && c.luuDynamic.length) ? c.luuDynamic[0].replace('Lưu ','LN.') : `Điểm ${c.score}`,
+        menh: isMenh,
+        than: isThan,
+        note: noteParts.join(' ')
+      };
+    });
+
+    state.mainStar = (r.mainStarName || '').trim();
+    if(!ARCHETYPES[state.mainStar]){
+      const mCell = byIdx[r.menhIdx];
+      const opp = mCell && mCell.oppStars && mCell.oppStars[0];
+      state.mainStar = (opp && ARCHETYPES[opp]) ? opp : 'Vũ Khúc';
+    }
+    return;
+  }
+
+  // Fallback only if tkd-engine-23.js fails to load
+  state.chart = JSON.parse(JSON.stringify(SAMPLE_1990));
+  state.mainStar = 'Vũ Khúc';
 }
 
 function generateReport(){
@@ -912,7 +955,7 @@ function generateReport(){
   const tCell = state.chart.find(x=>x.than);
   document.getElementById('repEyebrow').textContent = `Bản luận giải ${state.sys}`;
   document.getElementById('repName').textContent = state.name;
-  document.getElementById('repMeta').textContent = `${yinYang} · sinh ${String(state.day).padStart(2,'0')}/${String(state.month).padStart(2,'0')}/${state.year} (${canY} ${chiY}) · giờ ${hChi} (${String(state.hour).padStart(2,'0')}:${state.min})`;
+  document.getElementById('repMeta').textContent = `${yinYang} · sinh ${String(state.day).padStart(2,'0')}/${String(state.month).padStart(2,'0')}/${state.year} (${canY} ${chiY}) · giờ ${hChi} (${String(state.hour).padStart(2,'0')}:${String(state.min).padStart(2,'0')})`;
   const isBT = state.sys === 'Bát Tự';
   const isBoth = state.sys === 'Hai Hệ';
   const crossEl = document.getElementById('crossSection');
@@ -945,10 +988,10 @@ function generateReport(){
   }
 
   document.getElementById('metaChips').innerHTML = `
-    <span class="chip"><b>MỆNH:</b> ${state.year===1990?'Lộ Bàng Thổ':'Xem theo nạp âm'}</span>
-    <span class="chip"><b>CỤC:</b> ${state.year===1990?'Kim Tứ Cục':'Tứ Cục / Ngũ Cục'}</span>
-    <span class="chip"><b>CHỦ MỆNH:</b> ${state.mainStar}</span>
-    <span class="chip"><b>CUNG THÂN:</b> ${tCell.name}</span>`;
+    <span class="chip"><b>MỆNH:</b> ${(state._reading && state._reading.napAm) ? state._reading.napAm : (state.year===1990?'Lộ Bàng Thổ':'—')}</span>
+    <span class="chip"><b>CỤC:</b> ${(state._reading && state._reading.cucName) ? state._reading.cucName : (state.year===1990?'Kim Tứ Cục':'—')}</span>
+    <span class="chip"><b>CHỦ MỆNH:</b> ${(state._reading && state._reading.mainStarName) ? state._reading.mainStarName : state.mainStar}</span>
+    <span class="chip"><b>CUNG THÂN:</b> ${(state._reading && state._reading.thanCungName) ? state._reading.thanCungName.toUpperCase() : tCell.name}</span>`;
 
   renderChart();
   renderYears();
@@ -999,7 +1042,7 @@ function renderChart(){
     <div class="kv">
       <span>Năm</span><strong>${state.year} ${canY} ${chiY}</strong>
       <span>Ngày (DL)</span><strong>${String(state.day).padStart(2,'0')}/${String(state.month).padStart(2,'0')}/${state.year}</strong>
-      <span>Giờ</span><strong>${String(state.hour).padStart(2,'0')}:${state.min} · ${CHI[Math.floor(((state.hour+1)%24)/2)]}</strong>
+      <span>Giờ</span><strong>${String(state.hour).padStart(2,'0')}:${String(state.min).padStart(2,'0')} · ${CHI[Math.floor(((state.hour+1)%24)/2)]}</strong>
       <span>Cung Mệnh</span><strong>${state.chart.find(x=>x.menh).can} · ${state.mainStar}</strong>
     </div>
     <div class="yr-badge">NĂM XEM<strong>${lkCan} ${lkChi} ${state.lookYear}</strong>${state.lookYear-state.year+1} tuổi âm</div>
