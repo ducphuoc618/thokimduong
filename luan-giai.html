@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Luận Giải Lá Số — Thổ Kim Đường</title>
 <meta property="og:type" content="website">
 <meta property="og:title" content="Thổ Kim Đường — Biết mình sớm, bớt chênh vênh">
@@ -186,6 +186,10 @@ header{position:sticky;top:0;z-index:40;background:rgba(242,237,224,.94);backdro
 .mbox h3{margin:6px 0 12px;font-family:"Cormorant Garamond",Georgia,serif;font-size:1.75rem;color:var(--ink)}
 .mblock{padding:10px 14px;background:#f5efe2;border-left:3px solid var(--bronze);margin-bottom:10px;font-size:.88rem}
 .mblock > b{display:block;font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--terra);margin-bottom:3px}
+.mnav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:14px 0 6px;padding-top:12px;border-top:1px solid var(--hair)}
+.mnav button{padding:9px 12px;background:#faf4e8;color:var(--espresso);border:1px solid var(--gold-m);border-radius:6px;font-size:.8rem;font-weight:600;cursor:pointer;min-height:40px}
+.mnav button:disabled{opacity:.4;cursor:not-allowed}
+.mnav span{font-size:.78rem;color:var(--muted);font-weight:600}
 .mclose{margin-top:10px;padding:9px 18px;background:var(--espresso);color:var(--gold);border:0;cursor:pointer;font-size:.8rem;font-weight:600}
 
 .grid12-scroll{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
@@ -448,6 +452,21 @@ header{position:sticky;top:0;z-index:40;background:rgba(242,237,224,.94);backdro
 @media(max-width:640px){
   input,select,textarea{font-size:16px!important}
 }
+
+.tkd-founder-card{background:linear-gradient(155deg,#8f2f21 0%,#5f1f16 100%);color:#fbf8f2;border-radius:8px;overflow:hidden;border:1px solid rgba(201,169,102,.35);box-shadow:0 14px 36px rgba(45,34,25,.16);max-width:440px;margin:0 auto;width:100%}
+.tkd-fc-photo{width:100%;aspect-ratio:4/3.6;overflow:hidden;background:#722519}
+.tkd-fc-photo img{width:100%;height:100%;object-fit:cover;object-position:center 18%;display:block}
+.tkd-fc-body{padding:22px 22px 24px}
+.tkd-fc-k{font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;color:#e8c982;font-weight:700;margin-bottom:8px}
+.tkd-fc-body h3{font-family:'Cormorant Garamond',Georgia,serif;font-size:1.75rem;line-height:1.18;margin:0 0 12px;color:#fff8ea}
+.tkd-fc-body p{font-size:.9rem;line-height:1.6;color:#f3e7cf;margin:0 0 10px}
+.tkd-fc-body p.tkd-fc-sub{font-size:.86rem;color:#ead9b8;margin-bottom:16px}
+.tkd-fc-actions{display:flex;flex-wrap:wrap;gap:10px}
+.tkd-fc-btn{display:inline-flex;align-items:center;justify-content:center;padding:10px 16px;border-radius:999px;background:#fbf8f2;color:#7a2619;font-size:.84rem;font-weight:700;text-decoration:none;border:1px solid #fbf8f2;cursor:pointer;transition:.15s}
+.tkd-fc-btn.ghost{background:transparent;color:#fbf8f2;border-color:rgba(251,248,242,.55)}
+.tkd-fc-btn:hover{opacity:.92}
+
+html,body{overflow-x:hidden;overflow-x:clip}
 </style>
 <link rel="stylesheet" href="tkd-footer.css">
 </head>
@@ -485,7 +504,6 @@ header{position:sticky;top:0;z-index:40;background:rgba(242,237,224,.94);backdro
           <button type="button" data-v="Bát Tự">Bát Tự</button>
           <button type="button" data-v="Hai Hệ">Hai Hệ</button>
         </div>
-        <p id="sysHint" style="margin:6px 0 0;font-size:.81rem;color:#6f614d;line-height:1.45"><b>Tử Vi:</b> Bản đồ 12 cung đời sống — nhìn rõ mảng nào thuận, mảng nào hay vướng.</p>
 
         <label class="lbl" for="fName">Bạn muốn được gọi là</label>
         <input class="field" id="fName" type="text" placeholder="Ví dụ: Minh Anh (không cần đủ họ tên)" oninput="syncBook()">
@@ -498,9 +516,9 @@ header{position:sticky;top:0;z-index:40;background:rgba(242,237,224,.94);backdro
 
         <span class="lbl">Ngày sinh (dương lịch)</span>
         <div class="date-row">
-          <input class="field" id="fDay" type="number" min="1" max="31" placeholder="14">
-          <input class="field" id="fMonth" type="number" min="1" max="12" placeholder="03">
-          <input class="field" id="fYear" type="number" min="1920" max="2026" placeholder="1990">
+          <input class="field" id="fDay" type="number" inputmode="numeric" min="1" max="31" autocomplete="off" placeholder="14">
+          <input class="field" id="fMonth" type="number" inputmode="numeric" min="1" max="12" autocomplete="off" placeholder="03">
+          <input class="field" id="fYear" type="number" inputmode="numeric" min="1920" max="2026" autocomplete="off" placeholder="1990">
         </div>
 
         <span class="lbl">Giờ sinh</span>
@@ -511,33 +529,23 @@ header{position:sticky;top:0;z-index:40;background:rgba(242,237,224,.94);backdro
         <p class="hint">Ghi giờ sinh thật; nếu sinh từ 23:00–23:59 hệ thống tự tính sang giờ Tý. Không nhớ chính xác vẫn có thể chọn khung giờ gần nhất để xem trước.</p>
 
         <button type="button" class="preset" onclick="loadSample()">Dùng lá số mẫu (Nam · 14/03/1990 · 21:00)</button>
-        <button type="button" class="cta" onclick="toReview()">Xem lại một lượt →</button>
+        <div id="fErr" role="alert" style="display:none;margin:10px 0 8px;padding:10px 12px;border:1px solid #b5543e;background:#fdf2ef;color:#7a2315;font-size:13px;line-height:1.45;border-radius:6px"></div>
+      <button type="button" class="cta" onclick="toReview()">Xem lại một lượt →</button>
       </div>
 
-      <div class="book-wrap">
-        <div class="cover">
-          <div class="cover-top">Thổ Kim Đường</div>
-          <div class="cover-emblem">圖</div>
-          <div class="cover-title">Sổ Tay<br><em>Đọc Mình</em></div>
-          <div class="cover-name" id="bookName">Tên của bạn</div>
-          <div class="cover-sys" id="bookSys">Hệ Tử Vi · 12 Cung</div>
+      <div class="tkd-founder-card">
+        <div class="tkd-fc-photo"><img src="phuoc-story.jpg?v=2" alt="Nguyễn Võ Đức Phước — Người dựng Thổ Kim Đường" loading="lazy"></div>
+        <div class="tkd-fc-body">
+          <div class="tkd-fc-k">Nguyễn Võ Đức Phước · Thổ Kim Đường</div>
+          <h3>Miễn phí hoàn toàn,<br>không lợi nhuận</h3>
+          <p>Sau nhiều lần thấy mọi người phải trả phí chỉ để mở vài dòng luận giải cơ bản — lại thêm hoang mang vì lời phán mập mờ, mê tín — mình dựng Thổ Kim Đường để mở trọn bộ Tử Vi, Bát Tự, 50 hình mẫu cổ phục và 50 quẻ xăm gốc miễn phí.</p>
+          <p class="tkd-fc-sub">Viết gọn bằng tiếng Việt đời thường, để bạn hiểu mình hơn và <b>tu tâm dưỡng tính</b> — không thu phí, không lưu ngày giờ sinh.</p>
+          <div class="tkd-fc-actions">
+            <a href="index.html#cau-chuyen" class="tkd-fc-btn">Đọc thêm câu chuyện</a>
+            <button type="button" class="tkd-fc-btn ghost" onclick="if(window.openTKDDonate)openTKDDonate()">Gửi duyên trà ☕</button>
+          </div>
         </div>
-        <p class="book-cap">Bản luận giải cá nhân hóa, gom gọn điểm mạnh, điểm dễ vấp và gợi ý hành động rõ ràng.</p>
       </div>
-    </div>
-  
-    <div class="five-wrap">
-      <div class="five-kicker">Triết lý Thổ Kim Đường · Đủ dùng, không rườm rà</div>
-      <h3>Không cần 100+ mục rối rắm — chỉ cần 5 ý là đủ xài cả đời</h3>
-      <p class="five-lead">Nhiều nơi xé lá số thành hàng trăm mục nhỏ kèm từ ngữ khó hiểu rồi làm mờ để thu phí mở khóa. Với người bình thường không chuyên học thuật, bạn không cần đọc ngợp như vậy — chỉ cần nắm chắc đúng 5 ý này là đủ hiểu mình để sống chủ động và bớt lo âu:</p>
-      <div class="five-grid">
-        <div class="five-item"><span class="five-num">1</span><b>Mình là ai</b><span>Nhật chủ (hoặc chính tinh thủ mệnh) và nền năng lượng đang dư hay thiếu.</span></div>
-        <div class="five-item"><span class="five-num">2</span><b>Thế mạnh &amp; chỗ dễ vấp</b><span>Cách cục cốt lõi: khi nào phát huy tốt, khi nào dễ nóng vội hay chững nhịp.</span></div>
-        <div class="five-item"><span class="five-num">3</span><b>Nên bồi gì, bớt gì</b><span>Dụng / Hỷ / Kỵ thần — biết hướng cân bằng công việc, nếp sống và tiền bạc.</span></div>
-        <div class="five-item"><span class="five-num">4</span><b>Các lực kéo trong lá số</b><span>Hợp, xung, hóa giải giữa các trụ (hay các cung) để không hiểu sai từng mảnh lẻ.</span></div>
-        <div class="five-item"><span class="five-num">5</span><b>Hiện tại nên làm gì</b><span>Đại vận đang đi và năm hiện tại — giữ nhịp, mở rộng hay tập trung rèn mình.</span></div>
-      </div>
-      <p class="five-note">Đọc 3–5 phút là hiểu rõ gốc rễ, mở miễn phí hoàn toàn — không khóa tường phí, không phán số phận cố định hay gieo mê tín.</p>
     </div>
   </section>
 
@@ -667,6 +675,11 @@ header{position:sticky;top:0;z-index:40;background:rgba(242,237,224,.94);backdro
       <div class="mblock"><b>Căn cứ trên lá số</b><span id="mBasis"></span></div>
       <div class="mblock"><b>Diễn giải đời thường</b><span id="mMeaning"></span></div>
       <div class="mblock"><b>Gợi ý hành động</b><span id="mAction"></span></div>
+      <div class="mnav">
+        <button type="button" id="mPrevBtn" onclick="stepTopic(-1)">← Mục trước</button>
+        <span id="mCount">1 / 23</span>
+        <button type="button" id="mNextBtn" onclick="stepTopic(1)">Mục tiếp →</button>
+      </div>
       <button type="button" class="mclose" onclick="document.getElementById('topicModal').classList.remove('open')">Đóng</button>
     </div>
   </div>
@@ -785,13 +798,15 @@ const SYS_HINTS = {
   'Hai Hệ': '<b>Hai Hệ:</b> Đặt Tử Vi & Bát Tự cạnh nhau + khung đối chiếu chéo để nhìn đủ cả hai góc.'
 };
 function syncBook(){
-  const nm = document.getElementById('fName').value.trim() || 'Tên của bạn';
+  const nmEl = document.getElementById('fName');
+  const nm = (nmEl ? nmEl.value.trim() : '') || 'Tên của bạn';
   const s = `Hệ ${state.sys} · ${state.sys==='Bát Tự'?'Tứ Trụ':'12 Cung'}`;
-  ['bookName','bookName2'].forEach(id=>document.getElementById(id).textContent = nm);
-  ['bookSys','bookSys2'].forEach(id=>document.getElementById(id).textContent = s);
+  ['bookName','bookName2'].forEach(id=>{ const el = document.getElementById(id); if(el) el.textContent = nm; });
+  ['bookSys','bookSys2'].forEach(id=>{ const el = document.getElementById(id); if(el) el.textContent = s; });
 }
 
 function loadSample(){
+  if(typeof clearFormErr==='function') clearFormErr();
   document.getElementById('fName').value = 'Nguyễn Đức Phước';
   document.getElementById('fDay').value = '14';
   document.getElementById('fMonth').value = '3';
@@ -813,14 +828,44 @@ function goStep(n){
   window.scrollTo({top:0,behavior:'smooth'});
 }
 
+function showFormErr(msg, focusId){
+  const box = document.getElementById('fErr');
+  if(box){ box.textContent = msg; box.style.display = 'block'; box.scrollIntoView({behavior:'smooth', block:'nearest'}); }
+  const el = focusId ? document.getElementById(focusId) : null;
+  if(el){ el.focus(); }
+}
+function clearFormErr(){
+  const box = document.getElementById('fErr');
+  if(box){ box.style.display = 'none'; box.textContent = ''; }
+}
+['fDay','fMonth','fYear'].forEach(id=>{
+  const el = document.getElementById(id);
+  if(el) el.addEventListener('input', clearFormErr);
+});
+
 function toReview(){
-  const d = +document.getElementById('fDay').value || 14;
-  const m = +document.getElementById('fMonth').value || 3;
-  const y = +document.getElementById('fYear').value || 1990;
+  clearFormErr();
+  const dRaw = document.getElementById('fDay').value.trim();
+  const mRaw = document.getElementById('fMonth').value.trim();
+  const yRaw = document.getElementById('fYear').value.trim();
+  const d = Number(dRaw), m = Number(mRaw), y = Number(yRaw);
+  if(!dRaw || !Number.isInteger(d) || d < 1 || d > 31){
+    return showFormErr('Vui lòng nhập ngày sinh dương lịch hợp lệ (1–31).', 'fDay');
+  }
+  if(!mRaw || !Number.isInteger(m) || m < 1 || m > 12){
+    return showFormErr('Vui lòng nhập tháng sinh dương lịch hợp lệ (1–12).', 'fMonth');
+  }
+  if(!yRaw || !Number.isInteger(y) || y < 1920 || y > 2026){
+    return showFormErr('Vui lòng nhập năm sinh trong khoảng 1920–2026.', 'fYear');
+  }
+  const dtCheck = new Date(y, m - 1, d);
+  if(dtCheck.getFullYear() !== y || dtCheck.getMonth() !== (m - 1) || dtCheck.getDate() !== d){
+    return showFormErr(`Ngày ${d}/${m}/${y} không tồn tại trong lịch dương. Bạn kiểm tra lại giúp nhé.`, 'fDay');
+  }
   const h = +document.getElementById('fHour').value;
   const mn = document.getElementById('fMin').value;
   state.name = document.getElementById('fName').value.trim() || 'Bạn đọc';
-  state.day = Math.min(31,Math.max(1,d)); state.month = Math.min(12,Math.max(1,m)); state.year = Math.min(2026,Math.max(1920,y));
+  state.day = d; state.month = m; state.year = y;
   state.hour = h; state.min = mn;
   syncBook();
   const ci = CHI[Math.floor(((h+1)%24)/2)];
@@ -1020,9 +1065,27 @@ function getReading23(){
   } catch(e) { return null; }
 }
 
+let _curTopicNum = 1;
+function stepTopic(delta){
+  if(!Array.isArray(TOPICS) || !TOPICS.length) return;
+  const idx = TOPICS.findIndex(x=>x[1]===_curTopicNum);
+  const nextIdx = idx + delta;
+  if(nextIdx < 0 || nextIdx >= TOPICS.length) return;
+  openTopic(TOPICS[nextIdx][1]);
+}
 function openTopic(num){
   const t = TOPICS.find(x=>x[1]===num);
   if(!t) return;
+  _curTopicNum = num;
+  const _idx = TOPICS.findIndex(x=>x[1]===num);
+  const _pBtn = document.getElementById('mPrevBtn');
+  const _nBtn = document.getElementById('mNextBtn');
+  const _cLbl = document.getElementById('mCount');
+  if(_pBtn) _pBtn.disabled = _idx <= 0;
+  if(_nBtn) _nBtn.disabled = _idx < 0 || _idx >= TOPICS.length - 1;
+  if(_cLbl) _cLbl.textContent = `${_idx + 1} / ${TOPICS.length}`;
+  const _mbox = document.querySelector('#topicModal .mbox');
+  if(_mbox) _mbox.scrollTop = 0;
   const pName = (PARTS.find(p=>p.id===t[0])||{}).title || '';
   const r = getReading23();
   const sec = r && r.sections ? r.sections.find(s=>s.num===num) : null;

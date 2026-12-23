@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Phòng Tranh 50 Cổ Phục Việt (25 Cặp) — Thổ Kim Đường</title>
 <meta property="og:type" content="website">
 <meta property="og:title" content="Thổ Kim Đường — Biết mình sớm, bớt chênh vênh">
@@ -55,6 +55,8 @@ main{padding:28px 20px 64px}
 @media(max-width:640px){.mpair{grid-template-columns:1fr}}
 
 .brand-logo{width:34px;height:34px;border-radius:50%;object-fit:cover;display:inline-block;vertical-align:middle;margin-right:8px;flex-shrink:0}
+
+html,body{overflow-x:hidden;overflow-x:clip}
 </style>
 <link rel="stylesheet" href="tkd-footer.css">
 </head>
@@ -78,8 +80,8 @@ main{padding:28px 20px 64px}
 <main class="wrap"><div class="grid" id="grid"></div></main>
 <div class="modal" id="modal"><div class="mbox">
   <div class="mpair">
-    <figure><img id="mmale" alt=""><figcaption>Bản Nam</figcaption></figure>
-    <figure><img id="mfemale" alt=""><figcaption>Bản Nữ</figcaption></figure>
+    <figure><img id="mmale" alt="" decoding="async"><figcaption>Bản Nam</figcaption></figure>
+    <figure><img id="mfemale" alt="" loading="lazy" decoding="async"><figcaption>Bản Nữ</figcaption></figure>
   </div>
   <div class="mfoot"><div><div class="name" id="mname"></div><div class="role" id="mrole"></div></div><button class="close" id="mclose">Đóng</button></div>
 </div></div>
@@ -92,9 +94,9 @@ function render(f){
   list.forEach(x=>{
     const el=document.createElement("div");el.className="card";
     let visual="";
-    if(f==="male") visual=`<img class="single-img" src="${x.male}" alt="${x.name} (Nam)"><div class="glabel"><span>Bản Nam</span><span>${x.elem}</span></div>`;
-    else if(f==="female") visual=`<img class="single-img" src="${x.female}" alt="${x.name} (Nữ)"><div class="glabel"><span>Bản Nữ</span><span>${x.elem}</span></div>`;
-    else visual=`<div class="pair"><img src="${x.male}" alt="${x.name} (Nam)"><img src="${x.female}" alt="${x.name} (Nữ)"></div><div class="glabel"><span>Nam</span><span>Nữ</span></div>`;
+    if(f==="male") visual=`<img class="single-img" src="${x.male}" alt="${x.name} (Nam)" loading="lazy" decoding="async"><div class="glabel"><span>Bản Nam</span><span>${x.elem}</span></div>`;
+    else if(f==="female") visual=`<img class="single-img" src="${x.female}" alt="${x.name} (Nữ)" loading="lazy" decoding="async"><div class="glabel"><span>Bản Nữ</span><span>${x.elem}</span></div>`;
+    else visual=`<div class="pair"><img src="${x.male}" alt="${x.name} (Nam)" loading="lazy" decoding="async"><img src="${x.female}" alt="${x.name} (Nữ)" loading="lazy" decoding="async"></div><div class="glabel"><span>Nam</span><span>Nữ</span></div>`;
     el.innerHTML=`${visual}<div class="meta"><span class="badge ${x.cat==="battu"?"battu":""}">${x.cat==="tuvi"?"Tử Vi":"Bát Tự"} · ${x.elem}</span><div class="name">${x.name}</div><div class="role">${x.role}</div></div>`;
     el.onclick=()=>{document.getElementById("mmale").src=x.male;document.getElementById("mfemale").src=x.female;document.getElementById("mname").textContent=x.name;document.getElementById("mrole").textContent=`${x.role} · Ngũ hành: ${x.elem}`;modal.classList.add("open");};
     grid.appendChild(el);

@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://ducphuoc618.github.io/thokimduong/sitemap.xml

@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Đặt 2 Hình Mẫu Cạnh Nhau (Tử Vi &amp; Bát Tự) — Thổ Kim Đường</title>
 <meta property="og:type" content="website">
 <meta property="og:title" content="Thổ Kim Đường — Biết mình sớm, bớt chênh vênh">
@@ -101,7 +101,7 @@ body{overflow-x:hidden}
 </head>
 <body>
 <header><div class="navwrap">
-  <a class="brand" href="index.html"><img class="brand-logo" src="logo-luc-ma-moi.png" alt="Logo Lục Mã Thổ Kim Đường">Thổ Kim Đường</a>
+  <a class="brand" href="index.html"><img class="brand-logo" src="logo-luc-ma-moi.png" alt="Logo Lục Mã Thổ Kim Đường" decoding="async">Thổ Kim Đường</a>
   <nav>
     <a href="index.html">Trang chủ</a>
     <a href="chan-dung.html">50 Hình mẫu</a>
@@ -261,7 +261,7 @@ function render() {
   document.getElementById('output').innerHTML = warn + `
     <div class="stage-top">
       <div class="pcard">
-        <div class="pimg"><img src="${a.maleImg}" alt="${a.name}"></div>
+        <div class="pimg"><img src="${a.maleImg}" alt="${a.name}" loading="lazy" decoding="async"></div>
         <h3>${a.name} · ${a.role}</h3>
         <small>${a.cat==='tuvi'?'Tử Vi':'Bát Tự'} · ${a.element}</small>
       </div>
@@ -271,7 +271,7 @@ function render() {
         <div class="vsub">${vsub}</div>
       </div>
       <div class="pcard">
-        <div class="pimg"><img src="${b.maleImg}" alt="${b.name}"></div>
+        <div class="pimg"><img src="${b.maleImg}" alt="${b.name}" loading="lazy" decoding="async"></div>
         <h3>${b.name} · ${b.role}</h3>
         <small>${b.cat==='tuvi'?'Tử Vi':'Bát Tự'} · ${b.element}</small>
       </div>

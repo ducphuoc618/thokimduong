@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Phòng Tranh 50 Hình Mẫu (25 Cặp Nam – Nữ) — Thổ Kim Đường</title>
 <meta property="og:type" content="website">
 <meta property="og:title" content="Thổ Kim Đường — Biết mình sớm, bớt chênh vênh">
@@ -204,11 +204,13 @@ nav a:hover{color:var(--gold-lt)}
 }
 
 .brand-logo{width:34px;height:34px;border-radius:50%;object-fit:cover;display:inline-block;vertical-align:middle;margin-right:8px;flex-shrink:0}
+
+html,body{overflow-x:hidden;overflow-x:clip}
 </style>
 </head>
 <body>
 <header><div class="navwrap">
-  <a class="brand" href="index.html"><img class="brand-logo" src="logo-luc-ma-moi.png" alt="Logo Lục Mã Thổ Kim Đường">Thổ Kim Đường · 50 Hình Mẫu</a>
+  <a class="brand" href="index.html"><img class="brand-logo" src="logo-luc-ma-moi.png" alt="Logo Lục Mã Thổ Kim Đường" decoding="async">Thổ Kim Đường · 50 Hình Mẫu</a>
   <nav>
     <a href="index.html">Trang chủ</a>
     <a href="luan-giai.html">Luận giải</a>
@@ -274,8 +276,8 @@ function renderSidebar() {
   grid.innerHTML = list.map(x => `
     <button type="button" class="scard ${x.id === activeId ? 'active' : ''}" onclick="selectItem('${x.id}')">
       <div class="spair">
-        <img src="${x.maleImg}" alt="${x.name} Nam">
-        <img src="${x.femaleImg}" alt="${x.name} Nữ">
+        <img src="${x.maleImg}" alt="${x.name} Nam" loading="lazy" decoding="async">
+        <img src="${x.femaleImg}" alt="${x.name} Nữ" loading="lazy" decoding="async">
       </div>
       <div class="smeta">
         <b>${x.name}</b>
@@ -289,7 +291,7 @@ function chipHTML(id) {
   const x = byId(id);
   if (!x) return '';
   return `<button type="button" class="chip" onclick="selectItem('${x.id}')">
-    <div class="cimg"><img src="${x.maleImg}" alt="${x.name}"></div>
+    <div class="cimg"><img src="${x.maleImg}" alt="${x.name}" loading="lazy" decoding="async"></div>
     <b>${x.role}</b>
     <span>${x.name}</span>
   </button>`;
@@ -334,8 +336,8 @@ function renderStage() {
   document.getElementById('stage').innerHTML = `
     <div class="hero-stage">
       <div class="tilt-pair">
-        <div class="tilt-frame left"><img src="${x.maleImg}" alt="${x.name} (Nam)"></div>
-        <div class="tilt-frame right"><img src="${x.femaleImg}" alt="${x.name} (Nữ)"></div>
+        <div class="tilt-frame left"><img src="${x.maleImg}" alt="${x.name} (Nam)" loading="lazy" decoding="async"></div>
+        <div class="tilt-frame right"><img src="${x.femaleImg}" alt="${x.name} (Nữ)" loading="lazy" decoding="async"></div>
       </div>
       <div>
         <div class="hero-kicker">${kicker}</div>

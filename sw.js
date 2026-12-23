@@ -1,5 +1,5 @@
 'use strict';
-const CACHE = 'thokimduong-v75';
+const CACHE = 'thokimduong-v77';
 const CORE = [
   './',
   'index.html',
@@ -16,7 +16,8 @@ const CORE = [
   'logo-luc-ma-moi.png',
   'favicon.png',
   'tra-cuu.html',
-  'og-image.jpg'
+  'og-image.jpg',
+  '404.html'
 ];
 
 self.addEventListener('install', e => {

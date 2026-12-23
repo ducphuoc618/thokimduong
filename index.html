@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Thổ Kim Đường — Hiểu mình qua cổ học, sống chủ động mỗi ngày</title>
 <meta property="og:type" content="website">
 <meta property="og:title" content="Thổ Kim Đường — Biết mình sớm, bớt chênh vênh">
@@ -186,7 +186,7 @@ nav a:hover{color:var(--terra)}
 </head>
 <body>
 <header><div class="navwrap">
-  <a class="brand" href="#"><img class="brand-logo" src="logo-luc-ma-moi.png" alt="Logo Lục Mã Thổ Kim Đường">Thổ Kim Đường</a>
+  <a class="brand" href="#"><img class="brand-logo" src="logo-luc-ma-moi.png" alt="Logo Lục Mã Thổ Kim Đường" decoding="async">Thổ Kim Đường</a>
   <nav>
     <a href="luan-giai.html">Luận giải</a>
     <a href="chan-dung.html">50 Hình mẫu</a>
@@ -213,7 +213,7 @@ nav a:hover{color:var(--terra)}
           </g>
         </svg>
         <div class="book">
-          <div class="page-l"><img src="portraits/tan.jpg" alt="Giám Định Quan"><span>Giám Định Quan</span></div>
+          <div class="page-l"><img src="portraits/tan.jpg" alt="Giám Định Quan" loading="lazy" decoding="async"><span>Giám Định Quan</span></div>
           <div class="page-r">
             <div class="eyebrow">Tủ sách tự soi</div>
             <h3>Sổ Tay<br><em>Đọc Mình</em></h3>
@@ -250,7 +250,7 @@ nav a:hover{color:var(--terra)}
       </div>
     </div>
     <div class="story-photo">
-      <img src="phuoc-story.jpg?v=2" alt="Nguyễn Võ Đức Phước — người dựng Thổ Kim Đường">
+      <img src="phuoc-story.jpg?v=2" alt="Nguyễn Võ Đức Phước — người dựng Thổ Kim Đường" loading="lazy" decoding="async">
     </div>
   </div>
 </section>
@@ -258,15 +258,15 @@ nav a:hover{color:var(--terra)}
   <div class="band-head"><h2>Chọn điều bạn <em>muốn soi hôm nay</em></h2></div>
   <div class="cards">
     <a class="acard" href="luan-giai.html">
-      <div class="acard-img"><img src="portraits/tu-vi.jpg" alt="Luận giải Tử Vi"></div>
+      <div class="acard-img"><img src="portraits/tu-vi.jpg" alt="Luận giải Tử Vi" loading="lazy" decoding="async"></div>
       <div class="acard-body"><div><h3>Đọc lá số của mình</h3><p>Lập nhanh lá số Tử Vi &amp; Bát Tự ngay trên máy, mở trọn 5 chặng luận giải và tải PDF A4 miễn phí.</p></div><span class="arr">→</span></div>
     </a>
     <a class="acard" href="chan-dung.html">
-      <div class="acard-img"><img src="portraits/thai-am.jpg" alt="50 Hình Mẫu Cổ Phục"></div>
+      <div class="acard-img"><img src="portraits/thai-am.jpg" alt="50 Hình Mẫu Cổ Phục" loading="lazy" decoding="async"></div>
       <div class="acard-body"><div><h3>50 Hình Mẫu Cổ Phục</h3><p>Ngắm 25 cặp chân dung Nam – Nữ ứng với chính tinh và Thiên Can, xem thế mạnh và điểm dễ vấp.</p></div><span class="arr">→</span></div>
     </a>
     <a class="acard" href="xin-xam.html">
-      <div class="acard-img"><img src="assets/card-xin-xam.jpg" alt="Xin xăm Đức Thánh Trần"></div>
+      <div class="acard-img"><img src="assets/card-xin-xam.jpg" alt="Xin xăm Đức Thánh Trần" loading="lazy" decoding="async"></div>
       <div class="acard-body"><div><h3>50 Quẻ Xăm Đức Thánh Trần</h3><p>Rút một quẻ tĩnh tâm khi đang phân vân việc lớn, kèm lời giải đời thường và ảnh sách gốc đối chiếu.</p></div><span class="arr">→</span></div>
     </a>
   </div>
@@ -295,7 +295,7 @@ nav a:hover{color:var(--terra)}
 <div class="modal" id="modal">
   <div class="mbox">
     <div class="mleft">
-      <img id="mimg" alt="">
+      <img id="mimg" alt="" loading="lazy" decoding="async">
       <div class="mtag" id="mtag"></div>
     </div>
     <div class="mright">
@@ -393,7 +393,7 @@ function renderGallery(){
       b.className = "tile";
       b.title = `${it.n} — ${it.r} (${gLabel}, bấm để đọc luận giải)`;
       const catLbl = (it.c || "").split("·")[0].trim() || "Tử Vi";
-      b.innerHTML = `<img src="${imgSrcOf(it.s, g)}" alt="${it.n} (${gLabel})"><div class="tile-cap"><div class="tile-kicker">${catLbl} · ${gLabel}</div><div class="tile-role">${it.r}</div><div class="tile-q">${it.q}</div></div>`;
+      b.innerHTML = `<img src="${imgSrcOf(it.s, g)}" alt="${it.n} (${gLabel})" loading="lazy" decoding="async"><div class="tile-cap"><div class="tile-kicker">${catLbl} · ${gLabel}</div><div class="tile-role">${it.r}</div><div class="tile-q">${it.q}</div></div>`;
       b.onclick = () => openModal(it, g);
       track.appendChild(b);
     });
