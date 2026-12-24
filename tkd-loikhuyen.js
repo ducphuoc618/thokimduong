@@ -216,7 +216,7 @@
     const knots = [jobWeak ? 'đường công việc hay đứt quãng, dây dưa' : lv(job.c) === 2 ? 'công việc có lối lên nhưng đòi bạn gánh nhiều' : 'công việc đi được mà chậm lên',
       `bạn lại có tật ${low(me.k.f).replace(/\.$/, '')}`,
       leaky ? 'người quen rút của bạn cả tiền lẫn sức' : lv(mo.c) === 0 ? 'tiền vào không đều' : lv(sp.c) === 0 ? 'chuyện trong nhà làm bạn hao tâm' : ''].filter(Boolean);
-    const road = `Sống bằng đúng cái người ta tin ở bạn: ${jobs.slice(0, 3).join(', ')}. Tiền của bạn đến ${mo.k.m}. ${lv(mo.c) === 0 || risky ? 'Làm nhỏ, thu tiền ngay, không vay để làm.' : 'Làm sâu nguồn đó trước khi mở nguồn khác.'}`;
+    const road = old ? `Đừng mở cuộc làm ăn lớn nữa. Đi bằng cái đã có: nghề, kinh nghiệm, người quen cũ. Dạy lại, cố vấn, làm vừa sức, và giữ cho chắc khoản dưỡng già.` : `Sống bằng đúng cái người ta tin ở bạn: ${jobs.slice(0, 3).join(', ')}. Tiền của bạn đến ${mo.k.m}. ${lv(mo.c) === 0 || risky ? 'Làm nhỏ, thu tiền ngay, không vay để làm.' : 'Làm sâu nguồn đó trước khi mở nguồn khác.'}`;
     const firstAct = leaky ? 'Ghi ra ai đang nợ bạn tiền hoặc công, hẹn từng người một ngày.' : risky || lv(mo.c) === 0 ? 'Ghi hết thu chi và nợ của ba tháng gần nhất ra một tờ giấy.' : 'Ghi ra năm người từng tìm bạn nhờ việc và trả công đàng hoàng. Nhắn hỏi thăm từng người.';
     const sec = [];
     const add = (title, ...cards) => sec.push({ title, cards: cards.filter(Boolean) });
@@ -230,7 +230,7 @@
       P('Tuần này làm đúng một việc', firstAct));
 
     // ---- lời phán chung ----
-    const areas = [['Công việc', job], ['Tiền bạc', mo], ['Đôi lứa', sp], ['Nhà cửa', ho], ['Cha mẹ', pa], ['Người quanh mình', no], ['Đi xa', go], ['Con cái, người dưới', kid], ['Trong lòng', ph]];
+    const areas = [[old ? 'Việc đang làm' : 'Công việc', job], ['Tiền bạc', mo], ['Đôi lứa', sp], ['Nhà cửa', ho], [old ? 'Giấy tờ, chuyện trong nhà' : 'Cha mẹ', pa], ['Người quanh mình', no], ['Đi xa', go], ['Con cái, người dưới', kid], ['Trong lòng', ph]];
     const group = k => areas.filter(a => lv(a[1].c) === k).map(a => a[0].toLowerCase()).join(', ') || 'không có mục nào nổi bật';
     const fate = lv(me.c) === 2 ? (late ? 'Số có nền tốt nhưng mở chậm' : 'Số có nền, tự đi được xa') : lv(me.c) === 1 ? 'Số tự gỡ' : 'Số đi lên từ khó';
     const past = cur ? decades.filter(d => d.from < cur.from && d.to >= 15) : [];
@@ -266,7 +266,7 @@
       !old && P('Mất việc, hoặc việc đang lung lay', 'Đừng đợi tìm được chỗ ưng ý mới làm. Nhận một việc đủ sống trước, song song gọi lại khách và đồng nghiệp cũ: người đã biết mình dễ giúp hơn hồ sơ gửi đại trà.'),
       `<h4>Đang nợ, thiếu tiền</h4>` + UL(['Ghi hết nợ: nợ ai, bao nhiêu, lãi bao nhiêu, hạn nào.', 'Trả khoản lãi cao nhất trước. Không vay mới để gỡ, không chơi may rủi.', 'Xin giãn trước hạn, đừng tránh mặt.']),
       P('Buồn chuyện người thương', 'Đừng quyết trong tuần đang giận. Viết ra ba điều mình chịu được và một điều không. Nói đúng điều đó, rồi cho ba tháng và nhìn việc người kia làm.'),
-      P('Không biết mình muốn gì', `Đừng ngồi nghĩ tiếp. Trong một tháng thử ba việc nhỏ quanh: ${jobs.slice(0, 3).join(', ')}. Việc nào làm xong còn muốn làm lại là hướng.`),
+      P('Không biết mình muốn gì', `Đừng ngồi nghĩ tiếp. Trong một tháng thử ba việc nhỏ ${old ? 'vừa sức mà trước giờ muốn làm' : `quanh: ${jobs.slice(0, 3).join(', ')}`}. Việc nào làm xong còn muốn làm lại là hướng.`),
       P('Mệt, không còn sức', 'Bớt một gánh trước khi thêm việc. Nếu buồn kéo dài, mất ngủ, không thiết gì thì đi gặp bác sĩ hoặc người làm tâm lý; đó không phải chuyện số.'));
 
     add('Tình cảm và gia đình',
@@ -274,7 +274,7 @@
       P('Nếu đang có đôi', 'Nói trước khi mệt quá: một việc cụ thể, một thời điểm, không kèm trách. Cãi mà nóng thì nghỉ hai mươi phút.'),
       P('Nếu đang một mình', `${sp.k.lv} Chọn người làm bạn bình tĩnh, đừng chọn người cần bạn cứu.`),
       P('Khi nào nên dừng', 'Một mình bạn sửa mãi mà người kia không đổi gì sau ba tháng đã nói rõ. Có đánh đập, đe dọa thì tìm người giúp ngay.'),
-      P('Cha mẹ', `${pa.verdict} ${pa.k.pa}`),
+      old ? P('Nếp nhà, giấy tờ', 'Sổ đỏ, tiền để dành, ai được gì: ghi rõ ra giấy lúc còn khỏe, con cháu đỡ lục đục. Cha mẹ còn thì dành giờ cho các cụ.') : P('Cha mẹ', `${pa.verdict} ${pa.k.pa}`),
       P('Con cái, người dưới', `${kid.verdict}`),
       P('Bạn bè', `${no.verdict} ${no.k.fr} ${no.extra}`));
 
@@ -306,7 +306,7 @@
   }
 
   function longHtml(sec) {
-    return sec.map((s, i) => `<div class="lg-sec${i ? '' : ' lg-first'}"><h3>${s.title}</h3>${s.cards.map(c => `<div class="lg-card">${c}</div>`).join('')}</div>`).join('');
+    return sec.map((s, i) => `<div class="lg-sec${i ? '' : ' lg-first'}">${s.cards.map((c, j) => `<div class="lg-card">${j ? '' : `<h3>${s.title}</h3>`}${c}</div>`).join('')}</div>`).join('');
   }
 
   function child(r, age) {

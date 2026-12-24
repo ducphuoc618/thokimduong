@@ -500,6 +500,7 @@ html,body{overflow-x:hidden;overflow-x:clip}
 .pdf-capture-mode .lk-box .lk-lead{margin:2px 0 4px}
 .note23{font-size:.82rem;line-height:1.5;margin:8px auto 0;max-width:60ch;color:#9a6a1f}
 .note23:empty{display:none}
+#note23{margin:8px auto 0!important;text-align:center}
 @media print{.pdf-omit,#palaceDetail,#tocGrid{display:none!important}.pdf-tcard,.bt-card,.lk-box{break-inside:avoid}}
 </style>
 <link rel="stylesheet" href="tkd-footer.css">
@@ -725,7 +726,7 @@ html,body{overflow-x:hidden;overflow-x:clip}
 </div>
 
 <script src="tkd-engine-23.js?v=17"></script>
-<script src="tkd-loikhuyen.js?v=3"></script>
+<script src="tkd-loikhuyen.js?v=4"></script>
 <script src="tkd-battu.js?v=14"></script>
 <script>
 const PORTRAITS = {"tu-vi": "portraits/tu-vi.jpg", "thien-phu": "portraits/thien-phu.jpg", "thien-co": "portraits/thien-co.jpg", "thai-duong": "portraits/thai-duong.jpg", "vu-khuc": "portraits/vu-khuc.jpg", "liem-trinh": "portraits/liem-trinh.jpg", "thien-dong": "portraits/thien-dong.jpg", "thai-am": "portraits/thai-am.jpg", "tham-lang": "portraits/tham-lang.jpg", "cu-mon": "portraits/cu-mon.jpg", "thien-tuong": "portraits/thien-tuong.jpg", "thien-luong": "portraits/thien-luong.jpg", "that-sat": "portraits/that-sat.jpg", "pha-quan": "portraits/pha-quan.jpg", "vo-chinh-dieu": "portraits/vo-chinh-dieu.jpg", "giap": "portraits/giap.jpg", "dinh": "portraits/dinh.jpg", "tan": "portraits/tan.jpg"};
@@ -1405,7 +1406,8 @@ document.getElementById('topicModal').addEventListener('click',e=>{if(e.target.i
 
       const clone = step3.cloneNode(true);
       const lgClone = clone.querySelector('#loiGiai');
-      const lgParts = lgClone ? Array.from(lgClone.children) : [];
+      // Bát Tự không kèm Lời giải Tử Vi (khối này chỉ bị ẩn trên web, vẫn còn trong trang)
+      const lgParts = lgClone && state.sys !== 'Bát Tự' ? Array.from(lgClone.children) : [];
       if (lgClone) lgClone.remove();
       clone.id = 'step3PdfClone';
       clone.classList.add('pdf-capture-mode');
