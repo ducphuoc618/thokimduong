@@ -143,7 +143,6 @@ header{position:sticky;top:0;z-index:40;background:rgba(242,237,224,.94);backdro
 .arch-img img{display:block;width:100%;height:auto}
 .chk{display:flex;align-items:center;gap:8px;margin:8px 0;font-size:.9rem;cursor:pointer}
 .chk input{width:18px;height:18px}
-#noHour:empty{display:none}
 .yr-card{border:1px solid var(--hair);background:#fbf7ee;padding:10px 12px;margin:10px 0;text-align:left}
 .yr-head{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .yr-areas{display:flex;flex-wrap:wrap;gap:4px 16px;margin:6px 0;font-size:.88rem}
@@ -572,7 +571,6 @@ html,body{overflow-x:hidden;overflow-x:clip}
         </div>
 
         <span class="lbl">Giờ sinh</span>
-        <label class="chk"><input type="checkbox" id="fNoHour"> Tôi không nhớ giờ sinh</label>
         <div class="hour-row">
           <select class="field" id="fHour"></select>
           <select class="field" id="fMin"><option value="0" selected>00 phút</option><option value="1">01 phút</option><option value="2">02 phút</option><option value="3">03 phút</option><option value="4">04 phút</option><option value="5">05 phút</option><option value="6">06 phút</option><option value="7">07 phút</option><option value="8">08 phút</option><option value="9">09 phút</option><option value="10">10 phút</option><option value="11">11 phút</option><option value="12">12 phút</option><option value="13">13 phút</option><option value="14">14 phút</option><option value="15">15 phút</option><option value="16">16 phút</option><option value="17">17 phút</option><option value="18">18 phút</option><option value="19">19 phút</option><option value="20">20 phút</option><option value="21">21 phút</option><option value="22">22 phút</option><option value="23">23 phút</option><option value="24">24 phút</option><option value="25">25 phút</option><option value="26">26 phút</option><option value="27">27 phút</option><option value="28">28 phút</option><option value="29">29 phút</option><option value="30">30 phút</option><option value="31">31 phút</option><option value="32">32 phút</option><option value="33">33 phút</option><option value="34">34 phút</option><option value="35">35 phút</option><option value="36">36 phút</option><option value="37">37 phút</option><option value="38">38 phút</option><option value="39">39 phút</option><option value="40">40 phút</option><option value="41">41 phút</option><option value="42">42 phút</option><option value="43">43 phút</option><option value="44">44 phút</option><option value="45">45 phút</option><option value="46">46 phút</option><option value="47">47 phút</option><option value="48">48 phút</option><option value="49">49 phút</option><option value="50">50 phút</option><option value="51">51 phút</option><option value="52">52 phút</option><option value="53">53 phút</option><option value="54">54 phút</option><option value="55">55 phút</option><option value="56">56 phút</option><option value="57">57 phút</option><option value="58">58 phút</option><option value="59">59 phút</option></select>
@@ -629,7 +627,6 @@ html,body{overflow-x:hidden;overflow-x:clip}
       <div class="eyebrow" id="repEyebrow">Bản luận giải Tử Vi</div>
       <h1 id="repName"></h1>
       <p id="repMeta"></p>
-      <p id="noHour" class="note23"></p>
       <div class="rep-pill" id="repPill">Cung Mệnh Canh Thìn · Vũ Khúc (Miếu)</div>
       <div class="pdf-bar">
         <button type="button" class="pdf-btn primary" id="pdfMainBtn" onclick="downloadPDF()">
@@ -808,7 +805,7 @@ const TOPICS = [
 ];
 
 const NAM = window.TKDNam.years();
-const state = { sys:'Tử Vi', sex:'Nam', name:'', day:1, month:1, year:2000, hour:12, min:'00', cal:'duong', noHour:false, lookYear:NAM.tuVi, viewYear:NAM.batTu, part:'ALL', chart:[], mainStar:'Vũ Khúc' };
+const state = { sys:'Tử Vi', sex:'Nam', name:'', day:1, month:1, year:2000, hour:12, min:'00', cal:'duong', lookYear:NAM.tuVi, viewYear:NAM.batTu, part:'ALL', chart:[], mainStar:'Vũ Khúc' };
 
 // Populate hours
 const hSel = document.getElementById('fHour');
@@ -878,9 +875,6 @@ document.querySelectorAll('#calSeg button').forEach(b=>b.onclick=()=>{
   b.classList.add('on'); state.cal = b.dataset.v; clearFormErr();
   document.getElementById('leapRow').style.display = state.cal === 'am' ? 'flex' : 'none';
 });
-document.getElementById('fNoHour').onchange = e => {
-  ['fHour','fMin'].forEach(id => document.getElementById(id).disabled = e.target.checked);
-};
 const NOTE_23H = 'Sinh từ 23h đến 24h: các phái tính ngày khác nhau. Web đang giữ đúng ngày bạn nhập (riêng Bát Tự lấy can giờ theo ngày hôm sau).';
 
 function toReview(){
@@ -910,9 +904,8 @@ function toReview(){
   if(dtCheck.getFullYear() !== y || dtCheck.getMonth() !== (m - 1) || dtCheck.getDate() !== d){
     return showFormErr(`Ngày ${d}/${m}/${y} không tồn tại trong lịch dương. Bạn kiểm tra lại giúp nhé.`, 'fDay');
   }
-  state.noHour = document.getElementById('fNoHour').checked;
-  const h = state.noHour ? 12 : +document.getElementById('fHour').value;
-  const mn = state.noHour ? '00' : document.getElementById('fMin').value;
+  const h = +document.getElementById('fHour').value;
+  const mn = document.getElementById('fMin').value;
   state.name = titleCaseVi(document.getElementById('fName').value.trim()) || 'Bạn đọc';
   state.day = d; state.month = m; state.year = y;
   state.hour = h; state.min = mn;
@@ -925,7 +918,7 @@ function toReview(){
     <div class="rev-row"><span>Giới tính</span><strong>${state.sex}</strong></div>
     ${am ? `<div class="rev-row"><span>Ngày bạn nhập</span><strong>${amText}</strong></div>` : ''}
     <div class="rev-row"><span>Ngày sinh (dương lịch)</span><strong>${String(state.day).padStart(2,'0')}/${String(state.month).padStart(2,'0')}/${state.year} (${canY} ${chiY})</strong></div>
-    <div class="rev-row"><span>Giờ sinh</span><strong>${state.noHour ? 'Chưa rõ (tạm lấy 12:00)' : `${String(h).padStart(2,'0')}:${String(mn).padStart(2,'0')} · giờ ${ci}`}</strong></div>`
+    <div class="rev-row"><span>Giờ sinh</span><strong>${String(h).padStart(2,'0')}:${String(mn).padStart(2,'0')} · giờ ${ci}</strong></div>`
     + (h === 23 ? `<p class="note23">${NOTE_23H}</p>` : '');
   goStep(2);
 }
@@ -1038,7 +1031,6 @@ function generateReport(){
   renderLoiGiai();
   const shown = isBT ? state.viewYear : state.lookYear;
   document.getElementById('yrNote').textContent = `Đang xem: ${shown} · ${CAN[shown%10]} ${CHI[(shown+8)%12]}`;
-  document.getElementById('noHour').textContent = state.noHour ? 'Chưa rõ giờ sinh: web tạm lấy 12 giờ trưa. Cung Mệnh, các sao và trụ giờ có thể sai, chỉ đọc để tham khảo.' : '';
 
   const arch = ARCHETYPES[state.mainStar] || ARCHETYPES['Vũ Khúc'];
   {
