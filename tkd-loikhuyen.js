@@ -194,7 +194,7 @@
       20: item(join(go.verdict, go.k.tr, go.extra), [lv(go.c) === 2 ? 'Có cơ hội đổi chỗ, mở thị trường mới thì đi.' : 'Thử một chuyến ngắn hoặc một kênh mới trước.', ...go.acts], '', go),
       21: item(join(`Mười năm này (${r.dvStart}–${r.dvEnd} tuổi):`, ['là chặng phải giữ sức, giữ tiền.', 'đi đều thì có kết quả, chưa phải lúc đánh lớn.', 'là chặng thuận, việc lớn nên làm trong quãng này.'][dvLv], `Trọng tâm rơi vào chuyện ${low(r.dvCungName)}.`, dv.extra), [dvLv === 2 ? 'Đặt một mục tiêu lớn 3 năm và bắt đầu ngay năm nay.' : dvLv === 1 ? 'Đặt một mục tiêu 3 năm, mỗi quý xem lại.' : 'Ưu tiên trả nợ, học nghề, dưỡng sức.', ...dv.acts], '', dv),
       22: monthItem(r, opts),
-      23: item('Ba việc cho 90 ngày tới, xong việc này mới qua việc kia.', [`30 ngày đầu (nghề): ${low(job.k.a)}`, `30 ngày kế (tiền): ${low(mo.k.ma)}`, `30 ngày cuối (sức): ${low(he.k.s)}`], '', job, mo, he)
+      23: item('Ba việc cho 90 ngày tới, xong việc này mới qua việc kia.', [...(risky || lv(mo.c) === 0 || mo.has('Hóa Kỵ') ? [`30 ngày đầu (tiền): ${low(mo.k.ma)}`, `30 ngày kế (nghề): ${low(job.k.a)}`] : [`30 ngày đầu (nghề): ${low(job.k.a)}`, `30 ngày kế (tiền): ${low(mo.k.ma)}`]), `30 ngày cuối (sức): ${low(he.k.s)}`], '', job, mo, he)
     };
   }
 
@@ -289,12 +289,14 @@
 
     // ---- lời phán chung ----
     const areas = [[old ? 'Việc đang làm' : 'Công việc', job], ['Tiền bạc', mo], ['Đôi lứa', sp], ['Nhà cửa', ho], [old ? 'Giấy tờ, chuyện trong nhà' : 'Cha mẹ', pa], ['Người quanh mình', no], ['Đi xa', go], ['Con cái, người dưới', kid], ['Trong lòng', ph]];
-    const group = k => areas.filter(a => lv(a[1].c) === k).map(a => a[0].toLowerCase()).join(', ') || 'không có mục nào nổi bật';
+    // mục mạnh mà có sao cản thì ghi rõ, để bảng không đá với lời bên dưới
+    const shaky = x => ['Triệt', 'Đà La', 'Hóa Kỵ', 'Địa Không', 'Địa Kiếp'].some(s => x.has(s));
+    const group = k => areas.filter(a => lv(a[1].c) === k).map(a => a[0].toLowerCase() + (k === 2 && shaky(a[1]) ? ' (có chỗ kẹt)' : '')).join(', ') || 'không có mục nào nổi bật';
     const fate = lv(me.c) === 2 ? (late ? 'Số có nền tốt nhưng mở chậm' : 'Số có nền, tự đi được xa') : lv(me.c) === 1 ? 'Số tự gỡ' : 'Số đi lên từ khó';
     const past = cur ? decades.filter(d => d.from < cur.from && d.to >= 15) : [];
     add('Lời phán chung',
       BOX(fate, `${lv(me.c) === 0 ? 'Đường đầu không được lót sẵn, nhưng không phải số bỏ đi.' : 'Không phải số ngồi chờ người cho.'} Cái nuôi được bạn là ${low(traits(r, me.main).edge)}. Cái hại bạn: ${low(me.k.f).replace(/\.$/, '')}${leaky ? ', và cả nể' : ''}.`),
-      TB([['<b>Mạnh</b>', cap(group(2)) + (jobWeak && lv(job.c) === 2 ? ' (riêng công việc: mạnh nhưng hay đứt quãng)' : '')], ['<b>Vừa</b>', cap(group(1))], ['<b>Yếu</b>', cap(group(0))]]),
+      TB([['<b>Mạnh</b>', cap(group(2))], ['<b>Vừa</b>', cap(group(1))], ['<b>Yếu</b>', cap(group(0))]]),
       past.length && `<h4>Nhìn lại đường đã đi</h4><p>Đọc và tự đối chiếu. Đoạn nào sai với đời bạn thì đừng tin lời khuyên dựa trên đoạn đó.</p>` + TB(past.map(d => [`<b>${d.from}–${d.to} tuổi âm</b><br>${years(d)}`, cap(DOM[d.n][[3, 2, 1][d.lv]]) + '.'])));
 
     const vcd = !(C['Mệnh'].stars || []).filter(x => K[x]).length;

@@ -512,7 +512,7 @@ html,body{overflow-x:hidden;overflow-x:clip}
 .note23{font-size:.82rem;line-height:1.5;margin:8px auto 0;max-width:60ch;color:#9a6a1f}
 .note23:empty{display:none}
 #note23{margin:8px auto 0!important;text-align:center}
-@media print{.pdf-omit,#palaceDetail,#tocGrid{display:none!important}.pdf-tcard,.bt-card,.lk-box{break-inside:avoid}}
+@media print{.pdf-omit,#palaceDetail,#tocGrid,footer{display:none!important}.pdf-tcard,.bt-card,.lk-box,.lg-box,.yr-card{break-inside:avoid}h4{break-after:avoid}}
 </style>
 <link rel="stylesheet" href="tkd-footer.css">
 </head>
@@ -642,7 +642,7 @@ html,body{overflow-x:hidden;overflow-x:clip}
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
           <span>Tải PDF (PC &amp; Mobile)</span>
         </button>
-        <button type="button" class="pdf-btn ghost" onclick="printFallback()">In nhanh</button>
+        <button type="button" class="pdf-btn ghost" onclick="printFallback()">In / Lưu PDF chữ rõ</button>
       </div>
     </div>
 
@@ -747,9 +747,9 @@ html,body{overflow-x:hidden;overflow-x:clip}
 </div>
 
 <script src="tkd-nam.js?v=1"></script>
-<script src="tkd-engine-23.js?v=18"></script>
-<script src="tkd-loikhuyen.js?v=8"></script>
-<script src="tkd-battu.js?v=16"></script>
+<script src="tkd-engine-23.js?v=19"></script>
+<script src="tkd-loikhuyen.js?v=10"></script>
+<script src="tkd-battu.js?v=18"></script>
 <script>
 const PORTRAITS = {"tu-vi": "portraits/tu-vi.jpg", "thien-phu": "portraits/thien-phu.jpg", "thien-co": "portraits/thien-co.jpg", "thai-duong": "portraits/thai-duong.jpg", "vu-khuc": "portraits/vu-khuc.jpg", "liem-trinh": "portraits/liem-trinh.jpg", "thien-dong": "portraits/thien-dong.jpg", "thai-am": "portraits/thai-am.jpg", "tham-lang": "portraits/tham-lang.jpg", "cu-mon": "portraits/cu-mon.jpg", "thien-tuong": "portraits/thien-tuong.jpg", "thien-luong": "portraits/thien-luong.jpg", "that-sat": "portraits/that-sat.jpg", "pha-quan": "portraits/pha-quan.jpg", "vo-chinh-dieu": "portraits/vo-chinh-dieu.jpg", "giap": "portraits/giap.jpg", "dinh": "portraits/dinh.jpg", "tan": "portraits/tan.jpg"};
 const CHI = ['Tý','Sửu','Dần','Mão','Thìn','Tỵ','Ngọ','Mùi','Thân','Dậu','Tuất','Hợi'];
@@ -1323,6 +1323,10 @@ document.getElementById('topicModal').addEventListener('click',e=>{if(e.target.i
     }
   }
 
+  // bản in mở sẵn phần "Vì sao chấm vậy", in xong đóng lại
+  let printOpened = [];
+  window.addEventListener('beforeprint', () => { printOpened = [...document.querySelectorAll('.yr-card details:not([open])')]; printOpened.forEach(d => d.open = true); });
+  window.addEventListener('afterprint', () => printOpened.forEach(d => d.open = false));
   window.printFallback = function(){
     if(isInAppBrowser()){
       showToast('Trình duyệt trong app chặn hộp thoại in. Hãy mở bằng Safari / Chrome rồi bấm Tải PDF.', true, 4800);
@@ -1332,7 +1336,7 @@ document.getElementById('topicModal').addEventListener('click',e=>{if(e.target.i
     catch(e){ showToast('Thiết bị không hỗ trợ in trực tiếp. Hãy dùng nút Tải PDF.', true, 4000); }
   };
 
-  const PDF_KEEP = '.lg-card,.rep-banner,.sec-head,.lk-box,.bt-card,.bt-pillars,.bt-dm-note,.bt-cross,.bt-dy-grid,.bt-source-note,.chart-shell,.arch-grid,.kpis,.rare,.pdf-tcard,.pdf-part-head';
+  const PDF_KEEP = '.lg-card,.rep-banner,.sec-head,.lk-box,.bt-card,.yr-card,.bt-pillars,.bt-dm-note,.bt-cross,.bt-dy-grid,.bt-source-note,.chart-shell,.arch-grid,.kpis,.rare,.pdf-tcard,.pdf-part-head';
 
   // Đo vị trí các khối không được cắt ngang (đơn vị px của canvas)
   function keepRanges(root, scale){

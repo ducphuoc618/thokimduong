@@ -327,6 +327,10 @@
   const CHI_TAM_HOP = [['Thân','Tý','Thìn','Thủy'], ['Hợi','Mão','Mùi','Mộc'], ['Dần','Ngọ','Tuất','Hỏa'], ['Tỵ','Dậu','Sửu','Kim']];
   const CHI_TU_HINH = ['Thìn','Ngọ','Dậu','Hợi'];
 
+  // điều kiện hóa: lệnh tháng cùng hành hoặc sinh ra hành hóa; với địa chi thì thêm trường hợp hành đó lộ can
+  const SINH_RA = { Mộc: 'Hỏa', Hỏa: 'Thổ', Thổ: 'Kim', Kim: 'Thủy', Thủy: 'Mộc' };
+  const lenhDo = (monthChi, el) => { const m = CHI_EL[CHI.indexOf(monthChi)]; return m === el || SINH_RA[m] === el; };
+
   function detectRelations(pillars) {
     const cans = pillars.map(p => p.canName);
     const chis = pillars.map(p => p.chiName);
@@ -337,7 +341,7 @@
       for (let j = i + 1; j < 4; j++) {
         for (const [a, b, el, virtue] of CAN_HOP) {
           if ((cans[i] === a && cans[j] === b) || (cans[i] === b && cans[j] === a)) {
-            out.push({ type: 'Thiên Can Ngũ Hợp', tone: 'good', text: `${cans[i]} (${names[i]}) hợp ${cans[j]} (${names[j]}) — hợp ${virtue}, hướng ${el}` });
+            out.push({ type: 'Thiên Can Ngũ Hợp', tone: 'good', text: `${cans[i]} (${names[i]}) hợp ${cans[j]} (${names[j]}) — hợp ${virtue}, hướng ${el}${j - i === 1 && lenhDo(chis[1], el) ? ' (đủ điều kiện hóa: đứng liền nhau, được lệnh tháng)' : ' (hợp mà chưa hóa)'}` });
           }
         }
         for (const [a, b] of CAN_XUNG) {
@@ -347,7 +351,7 @@
         }
         for (const [a, b, el] of CHI_LUC_HOP) {
           if ((chis[i] === a && chis[j] === b) || (chis[i] === b && chis[j] === a)) {
-            out.push({ type: 'Địa Chi Lục Hợp', tone: 'good', text: `${chis[i]} (${names[i]}) hợp ${chis[j]} (${names[j]}) → hướng ${el} (có thể giảm xung)` });
+            out.push({ type: 'Địa Chi Lục Hợp', tone: 'good', text: `${chis[i]} (${names[i]}) hợp ${chis[j]} (${names[j]}) → hướng ${el}${el.split('/').some(e => lenhDo(chis[1], e) || cans.some(c => CAN_EL[CAN.indexOf(c)] === e)) ? '' : ', chưa đủ điều kiện hóa'} (có thể giảm xung)` });
           }
         }
         for (const [a, b] of CHI_LUC_XUNG) {
@@ -516,6 +520,18 @@
       status = 'Phá cách — Tài sinh Sát';
       tone = 'warn';
       detail = `${patternName} gặp <b>Thất Sát</b> lộ can: của cải lại nuôi áp lực, thiếu <b>Thực Thần</b> chế. Theo Tử Bình Chân Thuyên đây là chỗ phá cách, cần vận hoặc nền nếp đỡ lại.`;
+    } else if (patternName === 'Thực Thần cách' && gSet.has('Thất Sát') && (gSet.has('Chính Tài') || gSet.has('Thiên Tài'))) {
+      status = 'Phá cách — Tài nuôi Sát';
+      tone = 'warn';
+      detail = `${patternName} sinh ra Tài nhưng lại lộ <b>Thất Sát</b>: của làm ra quay sang nuôi áp lực. Cần vận đỡ lại.`;
+    } else if (patternName === 'Thương Quan cách' && gSet.has('Thất Sát') && (gSet.has('Chính Tài') || gSet.has('Thiên Tài'))) {
+      status = 'Phá cách — Sinh Tài đới Sát';
+      tone = 'warn';
+      detail = `${patternName} sinh Tài mà kèm <b>Thất Sát</b> lộ can: càng làm ra càng thêm gánh. Cần vận đỡ lại.`;
+    } else if (patternName === 'Chính Quan cách' && gSet.has('Thất Sát')) {
+      status = 'Đới kỵ — Quan Sát lẫn lộn';
+      tone = 'warn';
+      detail = `${patternName} lộ thêm <b>Thất Sát</b>: hai thứ quyền lực chen nhau, dễ phân tâm, nhiều chủ. Nên chọn một hướng và giữ.`;
     } else if (foundWant.length && !foundBad.length) {
       status = 'Thành cách thanh thuần';
       tone = 'good';
@@ -813,8 +829,10 @@
     if (cuc.length) {
       for (const [kind, g] of cuc) {
         const el = g[3];
-        total += el === ky ? -3 : el === dung ? 2 : el === hy ? 1 : 0;
-        why.push(`${chi} của năm ghép với ${g.slice(0, 3).filter(x => x !== chi).join(', ')} thành ${kind.toLowerCase()} cục ${el}${role(el) ? `, là ${role(el)}` : ''}.`);
+        // cục được lệnh tháng hoặc hành lộ can thì tính đủ lực, không thì một nửa
+        const full = lenhDo(natal[1], el) || bt.pillars.map(p => p.canName).concat(can, dvCan || []).some(c => CAN_EL[CAN.indexOf(c)] === el);
+        total += (el === ky ? -3 : el === dung ? 2 : el === hy ? 1 : 0) * (full ? 1 : 0.5);
+        why.push(`${chi} của năm ghép với ${g.slice(0, 3).filter(x => x !== chi).join(', ')} thành ${kind.toLowerCase()} cục ${el}${role(el) ? `, là ${role(el)}` : ''}${full ? '' : ', nhưng chưa đủ điều kiện hóa nên chỉ tính một nửa'}.`);
       }
     } else { total += w(CHI_EL[zi]) * 0.75; note(CHI_EL[zi], `Chi ${chi}`); }
     if (dv) {
@@ -827,6 +845,9 @@
     const names = a => a.map(i => PILLAR[i]).join(', ');
     if (xung.length) { total -= Math.min(1.5, 0.5 * xung.length); why.push(`${chi} xung chi trụ ${names(xung)}.`); }
     if (hai.some(i => i === 1 || i === 2)) { total -= 0.5; why.push(`${chi} hại chi trụ ${names(hai)}.`); }
+    // hình (tam hình, tương hình, tự hình) với chi tháng, chi ngày
+    const hinh = [1, 2].filter(i => !xung.includes(i) && (inPairs(CHI_TUONG_HINH, natal[i], chi) || (natal[i] === chi && CHI_TU_HINH.includes(chi))));
+    if (hinh.length) { total -= 0.5; why.push(`${chi} hình chi trụ ${names(hinh)}: dễ rắc rối, tự làm khó mình.`); }
     const hasDung = i => bt.pillars[i].hidden.some(h => h.el === dung);
     const dungHit = xung.some(hasDung);
     if (dungHit) { total -= 1; why.push(`Chi bị xung đang chứa ${dung} (Dụng thần).`); }

@@ -64,7 +64,7 @@
   // Kho 14 Chính Tinh + Vô Chính Diệu (giàu sắc thái, không lặp)
   const STARS = {
     'Tử Vi': {
-      slug: 'tu-vi', role: 'Đế Vương', hanh: 'Thổ', group: 'Bắc Đẩu',
+      slug: 'tu-vi', role: 'Đế Vương', hanh: 'Thổ', group: 'Nam Bắc Đẩu',
       core: 'Cốt cách dẫn dắt, trọng thể diện và có thiên hướng muốn nắm quyền quyết định tổng thể thay vì làm việc vụn vặt.',
       bright: 'Khi sáng sủa (Miếu/Vượng), bạn có uy tín tự nhiên, dễ quy tụ người giỏi và biết điều phối nguồn lực đúng lúc.',
       dim: 'Khi đứng thế yếu, sự tự tôn dễ hóa thành bảo thủ hoặc ôm đồm một mình, khó giao việc vì sợ người khác làm chưa tới.',
