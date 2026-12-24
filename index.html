@@ -356,7 +356,7 @@ const savedG = localStorage.getItem("tkd_gender");
 let currentGender = (savedG === "nam" || savedG === "nu" || savedG === "all") ? savedG : "all";
 
 function imgSrcOf(slug, g){
-  return g === "nu" ? `${slug}.jpg` : `portraits/${slug}.jpg`;
+  return g === "nu" ? `portraits/female/${slug}.jpg` : `portraits/${slug}.jpg`;
 }
 
 function buildTiles(mode){

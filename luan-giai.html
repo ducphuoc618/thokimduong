@@ -141,6 +141,7 @@ header{position:sticky;top:0;z-index:40;background:rgba(242,237,224,.94);backdro
 .arch-grid{display:grid;grid-template-columns:minmax(220px,300px) 1fr;gap:32px;align-items:start;background:var(--card);border:1px solid var(--hair);padding:clamp(22px,4vw,34px)}
 .arch-img{border:2px solid #c9a966;background:#f3ead7;overflow:hidden;box-shadow:0 12px 28px rgba(43,35,28,.12)}
 .arch-img img{display:block;width:100%;height:auto}
+.bt-portrait{display:block;width:min(240px,100%);height:auto;margin:0 auto 10px;border:2px solid #c9a966}
 .arch-copy .k{font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:var(--bronze);font-weight:700}
 .arch-copy h3{margin:4px 0 6px;font-family:"Cormorant Garamond",Georgia,serif;font-size:2.3rem;font-weight:500}
 .arch-copy .quote{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-size:1.25rem;color:var(--bronze);margin:0 0 14px}
@@ -1017,6 +1018,7 @@ function generateReport(){
   if ((isBT || isBoth) && window.TKDBatTu) {
     const bt = window.TKDBatTu.computeBatTu({ year: state.year, month: state.month, day: state.day, hour: state.hour, min: parseInt(state.min, 10) || 0, sex: state.sex, viewYear: state.viewYear || 2026 });
     btEl.innerHTML = window.TKDBatTu.renderBatTuHTML(bt, state.name);
+    addBtPortrait(btEl, bt);
     if (isBT) {
       document.getElementById('repPill').textContent = `Nhật Chủ ${bt.dayMaster.name} · ${bt.patternName} · Dụng thần ${bt.dungThanEl}`;
     } else {
@@ -1052,11 +1054,10 @@ function generateReport(){
     const imgEl = document.getElementById('archImg');
     const baseSrc = PORTRAITS[arch.img] || '';
     const isFemale = state.sex === 'Nữ';
-    // Chưa có bộ ảnh nữ thật: khách nữ không hiện ảnh (không dùng ảnh nam thay)
-    imgEl.closest('.arch-grid').classList.toggle('no-img', isFemale);
-    imgEl.onerror = null;
-    if (isFemale) { imgEl.removeAttribute('src'); delete imgEl.dataset.fallback; }
-    else { imgEl.dataset.fallback = baseSrc; imgEl.src = baseSrc; }
+    const src = isFemale ? baseSrc.replace('portraits/', 'portraits/female/') : baseSrc;
+    imgEl.closest('.arch-grid').classList.remove('no-img');
+    imgEl.onerror = () => imgEl.closest('.arch-grid').classList.add('no-img');
+    imgEl.dataset.fallback = src; imgEl.src = src;
   }
   document.getElementById('archTitle').textContent = arch.title;
   document.getElementById('archQuote').textContent = `"${arch.quote}"`;
@@ -1154,6 +1155,7 @@ function renderYears(){
         if (btEl) {
           const bt = window.TKDBatTu.computeBatTu({ year: state.year, month: state.month, day: state.day, hour: state.hour, min: parseInt(state.min, 10) || 0, sex: state.sex, viewYear: y });
           btEl.innerHTML = window.TKDBatTu.renderBatTuHTML(bt, state.name);
+          addBtPortrait(btEl, bt);
         }
       }
     };
@@ -1178,6 +1180,18 @@ function renderToc(){
   document.getElementById('tocGrid').innerHTML = list.length ? list.map(([part,num,title,star,basis,meaning,action])=>
     `<button class="titem" onclick="openTopic(${num})"><span class="tnum">${num}</span><span class="ttxt">${title}${star?'<span class="tstar">★</span>':''}</span></button>`
   ).join('') : `<p style="color:var(--muted);padding:16px 0">Không tìm thấy mục nào khớp từ khoá.</p>`;
+}
+
+function addBtPortrait(btEl, bt){
+  if(state.sex !== 'Nữ' || !bt || !bt.dayMaster) return;
+  const slug = {'Giáp':'giap','Ất':'at','Bính':'binh','Đinh':'dinh','Mậu':'mau','Kỷ':'ky','Canh':'canh','Tân':'tan','Nhâm':'nham','Quý':'quy'}[bt.dayMaster.name.split(' ')[0]];
+  const note = btEl.querySelector('.bt-dm-note');
+  if(!slug || !note) return;
+  const img = document.createElement('img');
+  img.className = 'bt-portrait'; img.alt = 'Chân dung Nhật Chủ ' + bt.dayMaster.name;
+  img.onerror = () => img.remove();
+  img.src = `portraits/female/${slug}.jpg`;
+  note.prepend(img);
 }
 
 function getReading23(){
