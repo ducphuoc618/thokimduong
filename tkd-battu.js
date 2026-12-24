@@ -655,27 +655,35 @@
       kyThanEl = KHAC_BY[dungThanEl];
     }
 
-    // Chốt Cách cục từ Nguyệt lệnh (ưu tiên bản khí thấu can; nếu không lấy bản khí nguyệt lệnh)
+    // Chốt Cách cục từ Nguyệt lệnh theo Tử Bình Chân Thuyên
     const monthHidden = TANG_CAN[monthChi];
     let patCan = monthHidden[0][0]; // mặc định lấy bản khí Nguyệt lệnh
     const exposedCans = [yearCan, monthCan, hourCan];
-    // Theo Tử Bình Chân Thuyên: ưu tiên bản khí Nguyệt lệnh; nếu bản khí cùng hành Ấn/Quan/Tài thì giữ Ấn/Quan/Tài kể cả khi trung/dư khí Kiếp/Tỷ lộ can
+    const isTuMo = [1, 4, 7, 10].includes(monthChi); // Sửu, Thìn, Mùi, Tuất (Tử Bình ch.16)
     const mainGod = getTenGod(dayCan, monthHidden[0][0]);
     const isCoreMain = ['Chính Quan','Thất Sát','Chính Ấn','Thiên Ấn','Chính Tài','Thiên Tài','Thực Thần','Thương Quan'].includes(mainGod);
-    if (!isCoreMain) {
+    if (isTuMo) {
+      // Tháng Tứ Mộ (Thìn Tuất Sửu Mùi): can nào trong tàng can thấu ra thì lấy can đó (ch.16)
+      for (const [hc] of monthHidden) {
+        if (exposedCans.includes(hc)) { patCan = hc; break; }
+      }
+    } else if (!isCoreMain) {
       for (const [hc] of monthHidden) {
         if (exposedCans.includes(hc)) { patCan = hc; break; }
       }
     } else if (exposedCans.includes(monthHidden[0][0])) {
       patCan = monthHidden[0][0];
     } else {
-      // Nếu bản khí không lộ nhưng Thiên Ấn/Chính Ấn cùng nhóm lộ trên can thì ưu tiên
-      const sameElExposed = exposedCans.find(ec => CAN_EL[ec] === CAN_EL[monthHidden[0][0]]);
-      patCan = (sameElExposed !== undefined) ? sameElExposed : monthHidden[0][0];
+      // Giữ bản khí nếu không có can thấu khác
+      patCan = monthHidden[0][0];
     }
     const patGod = getTenGod(dayCan, patCan);
     let patternName = patGod + ' cách';
-    if (patGod === 'Tỷ Kiên') patternName = 'Kiến Lộc cách';
+    // A5: Chỉ gọi Kiến Lộc cách khi chi tháng đúng là đất Lộc của Nhật chủ (Tử Bình ch.45)
+    const LOC_BY_CAN = [2, 3, 5, 6, 5, 6, 8, 9, 11, 0]; // Giáp Dần, Ất Mão, Bính/Mậu Tỵ, Đinh/Kỷ Ngọ, Canh Thân, Tân Dậu, Nhâm Hợi, Quý Tý
+    if (patGod === 'Tỷ Kiên') {
+      patternName = (monthChi === LOC_BY_CAN[dayCan]) ? 'Kiến Lộc cách' : 'Nguyệt Kiếp cách';
+    }
     const isYangRen = (dayCan === 0 && monthChi === 3) || (dayCan === 2 && monthChi === 6) ||
                       (dayCan === 4 && monthChi === 6) || (dayCan === 6 && monthChi === 9) ||
                       (dayCan === 8 && monthChi === 0);
@@ -952,7 +960,7 @@
       </div>
 
       <div class="bt-source-note">
-        <b>Nguồn sách gốc đã đối chiếu:</b> <b>Tử Bình Chân Thuyên Bình Chú</b> (Thẩm Hiếu Chiêm / Từ Nhạc Ngô — cách cục, thành bại cứu ứng, hình xung hội hợp), <b>Bát Tự Dụng Thần Đề Yếu</b> (đủ 120 trường hợp 10 Thiên Can × 12 tháng sinh) &amp; <b>Trích Thiên Tủy</b> (Nhậm Thiết Tiều bình chú — khí thế vượng/tướng/hưu/tù/tử, trung hòa, thiên can tương xung, tiền/hậu bán tam hợp, Thiên Đức &amp; Lộc Thần). <i>Thổ Kim Đường mở miễn phí toàn bộ để bạn hiểu mình và tu tâm dưỡng tính — không cổ xúy mê tín.</i>
+      <b>Nguồn tham khảo:</b> Tử Vi theo Tử Vi Đẩu Số Tân Biên (riêng cách tính tháng nhuận theo Trung Châu). Bát Tự theo Tử Bình Chân Thuyên. Xin xăm theo sách Linh Xăm. Các mục Khí thế, Thần sát, Điều hầu chỉ để tham khảo thêm. Lời khuyên là gợi ý chiêm nghiệm, không phải trích từ sách, không thay cho bác sĩ, luật sư hay chuyên gia tài chính.
       </div>`;
   }
 
