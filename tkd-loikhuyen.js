@@ -188,7 +188,7 @@
     const why = `Cung ${name}: ` + (own.length ? (c.desc && c.desc.names) || own.join(', ') : `không có chính tinh, mượn ${opp.join(', ')} ở cung đối`)
       + (top.length ? '; có ' + top.map(m => m[0]).join(', ') : '') + '.';
     return { c, main, k, k2, has: n => have.includes(n), verdict: VERDICT[domain][lv(c)],
-      extra: top.map(m => m[1]).join(' '), acts: top.filter(m => !['Tuần', 'Triệt'].includes(m[0]) || domain === 'self' || domain === 'work').map(m => m[2]).filter(Boolean), why };
+      extra: top.length ? top.map((m, i) => /^(Riêng )?(Chuyện|chuyện)/.test(m[1]) ? m[1] : (i ? '' : ({ money: 'Về tiền: ', love: 'Trong đôi lứa: ', work: 'Trong công việc: ' }[domain] || '')) + (i || !['money', 'love', 'work'].includes(domain) ? m[1] : m[1].charAt(0).toLowerCase() + m[1].slice(1))).join(' ') : '', acts: top.filter(m => !['Tuần', 'Triệt'].includes(m[0]) || domain === 'self' || domain === 'work').map(m => m[2]).filter(Boolean), why };
   }
   const low = s => s.charAt(0).toLowerCase() + s.slice(1);
   const join = (...a) => a.filter(Boolean).join(' ');
@@ -382,6 +382,7 @@
       P('Tật dễ làm hỏng việc', job.k.f),
       !old && P('Làm thuê hay làm chủ', age >= 50 ? MID_WORK : own ? 'Bạn làm chủ được. Vẫn nên chạy thử song song, có khách trả tiền thật rồi mới tách.' : risky ? 'Chưa nên bỏ hết để ra riêng bằng vốn lớn. Giữ nguồn đang có, mở một việc nhỏ bên ngoài.' : 'Lúc này làm thuê lợi hơn: lấy nghề, lấy khách, rồi mới tính riêng.'),
       old ? P('Ở tuổi này', 'Làm vừa sức, sống bằng kinh nghiệm: chỉ dạy, cố vấn. Không dốc tiền dưỡng già vào việc mới.')
+        : age >= 50 ? `<h4>Lộ trình sáu tháng</h4>` + TB([['<b>Tháng 1–2</b>', 'Ghi ra việc đang làm, khoản đang có, khoản đang nợ hoặc đang cho mượn.'], ['<b>Tháng 3–4</b>', 'Gọi lại mối quen cũ. Bỏ bớt một việc tốn sức mà không ra gì.'], ['<b>Tháng 5–6</b>', 'Đếm lại tiền và sức. Giữ cái đang ra kết quả, không dốc vốn vào việc mới.']])
         : `<h4>Lộ trình sáu tháng</h4>` + TB([['<b>Tháng 1–2</b>', `Chọn một việc trong nhóm: ${jobs.slice(0, 2).join(', ')}. Viết được trong ba dòng: giúp ai, việc gì, giá hoặc lương bao nhiêu.`], ['<b>Tháng 3–4</b>', 'Có ba người trả tiền thật, hoặc ba nơi hẹn gặp.'], ['<b>Tháng 5–6</b>', 'Đếm: thu bao nhiêu, tốn bao nhiêu công, ai quay lại. Được thì làm tiếp; không thì sửa, chưa đổ thêm vốn.']]));
 
     add('Tiền bạc',
@@ -430,7 +431,7 @@
       cur && decades.some(d => d.from > cur.from && d.from <= 75) && `<h4>Các chặng sau</h4>` + TB(decades.filter(d => d.from > cur.from && d.from <= Math.max(75, cur.from + 10)).map(d => [`<b>${d.from}–${d.to}</b><br>${years(d)}`, `${cap(DOM[d.n][[3, 2, 1][d.lv]])}. ${DECADE_DO[d.n]}`])));
 
     add('90 ngày tới',
-      TB([['<b>Tuần 1</b>', firstAct], ['<b>Tuần 2</b>', 'Nhắn hỏi thăm những người từng giúp mình. Chưa xin, chưa bán gì.'], ['<b>Tuần 3–4</b>', old ? 'Chọn một việc vừa sức để làm đều.' : `Viết một việc mình làm được (${jobs[0]}) trong ba dòng, định giá.`], ['<b>Tuần 5–8</b>', old ? 'Làm đều việc đã chọn, giữ giờ giấc.' : 'Mời ba người dùng và trả tiền. Ghi lại ai từ chối, vì sao.'], ['<b>Tuần 9–10</b>', 'Sửa theo điều nghe được. Bỏ một việc đang làm không công.'], ['<b>Tuần 11–13</b>', 'Đếm lại tiền và sức. Việc nào ra kết quả thì làm tiếp ba tháng nữa; chưa ra thì sửa một chỗ rồi thử lại.']]),
+      TB([['<b>Tuần 1</b>', firstAct], ['<b>Tuần 2</b>', 'Nhắn hỏi thăm những người từng giúp mình. Chưa xin, chưa bán gì.'], ['<b>Tuần 3–4</b>', age >= 50 ? 'Chọn một việc vừa sức để làm đều.' : `Viết một việc mình làm được (${jobs[0]}) trong ba dòng, định giá.`], ['<b>Tuần 5–8</b>', age >= 50 ? 'Làm đều việc đã chọn, giữ giờ giấc.' : 'Mời ba người dùng và trả tiền. Ghi lại ai từ chối, vì sao.'], ['<b>Tuần 9–10</b>', 'Sửa theo điều nghe được. Bỏ một việc đang làm không công.'], ['<b>Tuần 11–13</b>', 'Đếm lại tiền và sức. Việc nào ra kết quả thì làm tiếp ba tháng nữa; chưa ra thì sửa một chỗ rồi thử lại.']]),
       BOX('Lời gửi bạn', `${late ? 'Bạn không chậm vì kém. Đường của bạn mở muộn.' : 'Bạn có sẵn cái để đi tiếp.'} Làm một bước nhỏ rồi mới thấy bước kế. Lúc nào nghi mình, mở lại trang đầu và làm đúng một việc trong đó.`),
       P('Giữ sức', `${he.k.s} ${ph.k.wr ? 'Bí thì nói với một người tin được, đừng gồng.' : ''} Khó chịu trong người thì đi khám; lá số không chẩn đoán bệnh.`) +
       `<p class="lg-why">Cơ sở trên lá số (ai rành thì xem): ${[me, job, mo, sp, no].map(x => x.why).join(' ')} Đây là gợi ý để bạn có hướng thử, không phải điều chắc chắn xảy ra.</p>`);
