@@ -352,7 +352,7 @@ header{position:sticky;top:0;z-index:40;background:rgba(242,237,224,.94);backdro
   font-weight: 700 !important;
 }
 
-/* === BÁT TỰ TỬ BÌNH & HAI HỆ CROSS-CHECK === */
+/* === BÁT TỰ TỬ BÌNH === */
 .el-kim{color:var(--kim)}.el-moc{color:var(--moc)}.el-thuy{color:var(--thuy)}.el-hoa{color:var(--hoa)}.el-tho{color:var(--tho)}
 .bg-kim{background:var(--kim)}.bg-moc{background:var(--moc)}.bg-thuy{background:var(--thuy)}.bg-hoa{background:var(--hoa)}.bg-tho{background:var(--tho)}
 
@@ -538,7 +538,6 @@ html,body{overflow-x:hidden;overflow-x:clip}
         <div class="seg c3" id="sysSeg">
           <button type="button" class="on" data-v="Tử Vi">Tử Vi</button>
           <button type="button" data-v="Bát Tự">Bát Tự</button>
-          <button type="button" data-v="Hai Hệ">Hai Hệ</button>
         </div>
 
         <label class="lbl" for="fName">Bạn muốn được gọi là</label>
@@ -625,7 +624,6 @@ html,body{overflow-x:hidden;overflow-x:clip}
       </div>
     </div>
 
-    <div id="crossSection" style="display:none"></div>
     <div id="battuSection" style="display:none"></div>
     <div id="tuviSections">
     <div id="loiGiai" class="lg-wrap"></div>
@@ -836,8 +834,7 @@ function titleCaseVi(str){
 }
 const SYS_HINTS = {
   'Tử Vi': '<b>Tử Vi:</b> Bản đồ 12 cung đời sống — nhìn rõ mảng nào thuận, mảng nào hay vướng.',
-  'Bát Tự': '<b>Bát Tự:</b> Báo cáo năng lượng & thời tiết 5 hành — biết dư gì, thiếu gì và nhịp vận.',
-  'Hai Hệ': '<b>Hai Hệ:</b> Đặt Tử Vi & Bát Tự cạnh nhau + khung đối chiếu chéo để nhìn đủ cả hai góc.'
+  'Bát Tự': '<b>Bát Tự:</b> Báo cáo năng lượng & thời tiết 5 hành — biết dư gì, thiếu gì và nhịp vận.'
 };
 function syncBook(){
   const nmEl = document.getElementById('fName');
@@ -1008,33 +1005,15 @@ function generateReport(){
   if(!n23){ n23 = document.createElement('p'); n23.id = 'note23'; n23.className = 'note23'; document.getElementById('repMeta').after(n23); }
   n23.textContent = Number(state.hour) === 23 ? NOTE_23H : '';
   const isBT = state.sys === 'Bát Tự';
-  const isBoth = state.sys === 'Hai Hệ';
-  const crossEl = document.getElementById('crossSection');
   const btEl = document.getElementById('battuSection');
   const tvEl = document.getElementById('tuviSections');
   tvEl.style.display = isBT ? 'none' : 'block';
-  btEl.style.display = (isBT || isBoth) ? 'block' : 'none';
-  crossEl.style.display = isBoth ? 'block' : 'none';
-  if ((isBT || isBoth) && window.TKDBatTu) {
+  btEl.style.display = isBT ? 'block' : 'none';
+  if (isBT && window.TKDBatTu) {
     const bt = window.TKDBatTu.computeBatTu({ year: state.year, month: state.month, day: state.day, hour: state.hour, min: parseInt(state.min, 10) || 0, sex: state.sex, viewYear: state.viewYear || 2026 });
     btEl.innerHTML = window.TKDBatTu.renderBatTuHTML(bt, state.name);
     addBtPortrait(btEl, bt);
-    if (isBT) {
-      document.getElementById('repPill').textContent = `Nhật Chủ ${bt.dayMaster.name} · ${bt.patternName} · Dụng thần ${bt.dungThanEl}`;
-    } else {
-      let mSc = 64, qSc = 69;
-      if (window.TKDEngine23 && typeof window.TKDEngine23.analyzeChart === 'function') {
-        try {
-          const az = window.TKDEngine23.analyzeChart(state);
-          if (az && az.byName) {
-            if (az.byName['Mệnh']) mSc = az.byName['Mệnh'].score;
-            if (az.byName['Quan Lộc']) qSc = az.byName['Quan Lộc'].score;
-          }
-        } catch(e){}
-      }
-      crossEl.innerHTML = window.TKDBatTu.renderCrossCheckHTML(bt, state.mainStar, tCell.name, { menh: mSc, quan: qSc });
-      document.getElementById('repPill').textContent = `Mệnh ${state.mainStar} × Nhật Chủ ${bt.dayMaster.name} · Dụng thần ${bt.dungThanEl}`;
-    }
+    document.getElementById('repPill').textContent = `Nhật Chủ ${bt.dayMaster.name} · ${bt.patternName} · Dụng thần ${bt.dungThanEl}`;
   } else {
     document.getElementById('repPill').textContent = `Cung Mệnh ${mCell.can} · ${mCell.star}`;
   }
@@ -1150,7 +1129,7 @@ function renderYears(){
       state.viewYear = y;
       document.getElementById('yrNote').textContent = `Đang xem: ${y} · ${CAN[y%10]} ${CHI[(y+8)%12]}`;
       renderChart(); renderYears();
-      if ((state.sys === 'Bát Tự' || state.sys === 'Hai Hệ') && window.TKDBatTu) {
+      if (state.sys === 'Bát Tự' && window.TKDBatTu) {
         const btEl = document.getElementById('battuSection');
         if (btEl) {
           const bt = window.TKDBatTu.computeBatTu({ year: state.year, month: state.month, day: state.day, hour: state.hour, min: parseInt(state.min, 10) || 0, sex: state.sex, viewYear: y });
