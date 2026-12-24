@@ -53,7 +53,7 @@
   // Sao đi kèm: [câu phán, việc làm]. Thứ tự = mức ưu tiên.
   const MOD = [
     ['Hóa Kỵ','Đây là chỗ vướng lặp lại: dễ hiểu lầm, tiếc nuối, làm đi làm lại.','Nói và ghi cho rõ ngay từ đầu, đừng để hiểu ngầm.'],
-    ['Hóa Lộc','Chỗ này có lộc, cơ hội tự tới.','Cơ hội tới thì nhận, nhưng giữ lại một phần.'],
+    ['Hóa Lộc','Riêng chuyện này có lộc, cơ hội dễ tới.','Cơ hội tới thì nhận, nhưng giữ lại một phần.'],
     ['Địa Không','Dễ hụt: tính một đằng ra một nẻo.','Đừng đặt hết vào một chỗ.'],
     ['Địa Kiếp','Dễ mất mát bất ngờ.','Luôn chừa đường lui và khoản dự phòng.'],
     ['Kình Dương','Dễ va chạm, tranh giành; nóng là hỏng.','Nóng thì để qua đêm rồi mới trả lời.'],
@@ -62,8 +62,8 @@
     ['Linh Tinh','Bực mà giữ trong lòng, âm ỉ rồi mới bùng.','Khó chịu thì nói sớm, nói nhỏ.'],
     ['Hóa Quyền','Bạn muốn nắm quyền quyết ở đây; làm được việc nhưng dễ lấn người.','Hỏi ý người liên quan trước khi quyết.'],
     ['Hóa Khoa','Hay có người hiểu biết gỡ rối giùm.','Vướng thì tìm người rành hỏi sớm.'],
-    ['Triệt','Hay đứt quãng giữa chừng, phải làm lại.','Chia thành chặng ngắn, xong chặng nào chắc chặng đó.'],
-    ['Tuần','Đầu chậm, về sau mới mở.','Đừng nản khi mấy lần đầu chưa được.'],
+    ['Triệt','Chuyện này hay đứt quãng giữa chừng, phải làm lại.','Chia thành chặng ngắn, xong chặng nào chắc chặng đó.'],
+    ['Tuần','Chuyện này đầu chậm, về sau mới mở.','Đừng nản khi mấy lần đầu chưa được.'],
     ['Lộc Tồn','Có của để giữ, giữ chặt thì còn.','Khoản tích lũy không đụng tới.'],
     ['Thiên Mã','Phải đi, phải chạy mới ra việc.','Chủ động đi gặp, đừng ngồi chờ.'],
     ['Thiên Khôi','Hay gặp người trên đỡ đúng lúc.',''],['Thiên Việt','Hay gặp người trên đỡ đúng lúc.',''],
@@ -104,11 +104,69 @@
     'Thái Dương+Cự Môn': ['ăn nói có sức, dám nói điều người khác ngại', 'làm truyền thông, bán hàng, dạy học', 'nói thẳng chỗ đông người'],
     'Thái Dương+Thiên Lương': ['rộng lượng, trọng lẽ phải, hay che chở', 'làm giáo dục, công việc cộng đồng, chuyên môn có uy tín', 'ôm chuyện thiên hạ, bỏ quỹ riêng']
   };
+  // cùng hai sao nhưng ở cung Tài Bạch và Phu Thê thì nói chuyện tiền, chuyện đôi lứa
+  const PAIR_MONEY = {
+    'Tử Vi+Thiên Phủ': ['kiếm được và giữ được, nhưng chi nhiều cho thể diện', 'tách quỹ giữ riêng, không đụng', 'mua sắm, đãi đằng cho xứng vai'],
+    'Tử Vi+Tham Lang': ['kiếm nhờ quan hệ, vào nhanh ra cũng nhanh', 'đặt trần chi cho tiệc tùng, giao tế', 'vung tay khi đang vui'],
+    'Tử Vi+Thiên Tướng': ['hợp thu nhập đều từ chức trách rõ ràng', 'thỏa rõ tiền công trước khi nhận việc', 'gánh việc khó mà không tính tiền'],
+    'Tử Vi+Thất Sát': ['dám đánh lớn, được thì lớn mà hụt cũng đau', 'định trước mức lỗ tối đa rồi dừng đúng mức', 'dồn hết vào một vụ'],
+    'Tử Vi+Phá Quân': ['tiền lên xuống theo từng lần làm lại', 'giữ riêng sáu tháng tiền sống trước khi đổi hướng', 'bỏ nguồn đang ra tiền vì chán'],
+    'Liêm Trinh+Thiên Phủ': ['biết xoay mà cũng biết giữ', 'ghi sổ đều, để tiền dư sinh lời chỗ chắc', 'tính quá kỹ rồi lỡ dịp'],
+    'Liêm Trinh+Tham Lang': ['tiền đến theo đợt, dễ mất theo cảm xúc', 'có tiền là cất một phần ngay', 'may rủi, đầu cơ, tiêu khi đang hứng'],
+    'Liêm Trinh+Thiên Tướng': ['hợp tiền lương, phí dịch vụ, khoản có giấy tờ', 'mọi khoản vay mượn đều viết ra', 'đứng tên, bảo lãnh giùm người khác'],
+    'Liêm Trinh+Thất Sát': ['kiếm bằng sức và độ lì, cực mà có', 'để dành ngay lúc đang khỏe việc', 'liều vốn khi đang bực'],
+    'Liêm Trinh+Phá Quân': ['tiền vào ra mạnh, ít khi đứng yên', 'khóa một phần vào chỗ khó rút', 'đi đường tắt, lời nhanh không giấy tờ'],
+    'Vũ Khúc+Thiên Phủ': ['rất có khiếu làm ra và giữ tiền', 'chia rõ chi, dự phòng, đầu tư', 'so đo từng đồng làm sứt tình thân'],
+    'Vũ Khúc+Tham Lang': ['thường khá muộn mà bền', 'tích vốn và nghề trước, mở rộng sau', 'ham giàu nhanh'],
+    'Vũ Khúc+Thiên Tướng': ['giữ chữ tín nên được giao giữ tiền', 'tách tiền mình với tiền người', 'cho mượn vì cả nể'],
+    'Vũ Khúc+Thất Sát': ['quyết nhanh, được mất đều mạnh', 'mỗi lần thắng thì cất một nửa', 'dốc hết vốn một lần'],
+    'Vũ Khúc+Phá Quân': ['dám chi dám làm, khó giữ của', 'tự động trích để dành ngay khi nhận tiền', 'vay để mở khi chưa có khách'],
+    'Thiên Đồng+Thái Âm': ['tiền đến từ sự tỉ mỉ, người quen giúp, chậm mà đều', 'gom đều hằng tháng thành tài sản', 'nể nang không dám đòi'],
+    'Thiên Đồng+Cự Môn': ['dễ mất vì hiểu lầm, hứa miệng', 'thỏa thuận bằng chữ', 'giận dỗi rồi bỏ luôn khoản của mình'],
+    'Thiên Đồng+Thiên Lương': ['ít lo thiếu nhưng khó dư nếu thong thả', 'đặt một mức để dành cố định', 'giúp người quá tay'],
+    'Thiên Cơ+Thái Âm': ['kiếm bằng đầu óc, nguồn hay đổi', 'giữ một nguồn chính rồi mới thử nguồn phụ', 'đổi kế hoạch tiền theo tâm trạng'],
+    'Thiên Cơ+Cự Môn': ['kiếm bằng phân tích và lời nói', 'ra giá rõ cho lời tư vấn', 'tranh cãi làm mất khách'],
+    'Thiên Cơ+Thiên Lương': ['kiếm nhờ mưu tính và uy tín', 'bán kinh nghiệm thành gói có giá', 'góp ý không công mãi'],
+    'Thái Dương+Thái Âm': ['lúc rộng tay lúc thắt chặt', 'quyết chuyện tiền sau một đêm', 'sáng chi hào phóng, tối lại tiếc'],
+    'Thái Dương+Cự Môn': ['kiếm bằng tiếng nói và quan hệ', 'làm xong là gửi hóa đơn, nhắc nợ đúng hẹn', 'trả giùm, nói mạnh rồi mất mối'],
+    'Thái Dương+Thiên Lương': ['rộng rãi, tiền hay đi vào việc chung', 'để quỹ giúp người riêng, hết thì thôi', 'đem tiền nhà đi lo chuyện thiên hạ']
+  };
+  const PAIR_LOVE = {
+    'Tử Vi+Thiên Phủ': ['người kia có bản lĩnh, biết vun nhà nhưng cũng muốn cầm quyền', 'chia rõ ai quyết việc gì', 'hơn thua thể diện trong nhà'],
+    'Tử Vi+Tham Lang': ['chuyện tình nhiều sức hút, dễ có người chen vào', 'giữ ranh giới rõ với người ngoài', 'để tiệc tùng thay giờ cho nhau'],
+    'Tử Vi+Thiên Tướng': ['cần người đàng hoàng, giữ lời', 'nói bức bối ra sớm, lúc còn nhỏ', 'im lặng chịu rồi chống ngầm'],
+    'Tử Vi+Thất Sát': ['hai cái tôi đều mạnh, thương mà dễ đụng', 'mỗi người có một khoảng tự quyết', 'ép người kia theo ý mình'],
+    'Tử Vi+Phá Quân': ['tình cảm nhiều đổi thay', 'đi chậm trước khi gắn bó, bàn kỹ chuyện lớn', 'đòi làm lại từ đầu mỗi khi chán'],
+    'Liêm Trinh+Thiên Phủ': ['người kia chừng mực, lo xa', 'nói điều mình ghi nhận, đừng chỉ tính việc', 'kiểm soát tiền và giờ giấc của nhau'],
+    'Liêm Trinh+Tham Lang': ['yêu nhanh, ghen mạnh, dễ rắc rối', 'minh bạch giờ giấc và bạn bè khác phái', 'thử lòng nhau'],
+    'Liêm Trinh+Thiên Tướng': ['trọng nghĩa, cần người cư xử rõ ràng', 'thỏa trước việc nhà và tiền bạc', 'cả nể chuyện hai bên họ rồi bỏ bên nhau'],
+    'Liêm Trinh+Thất Sát': ['đường tình gắt, thường nên muộn mới yên', 'chờ hiểu nhau qua một lần khó rồi hãy cưới', 'nói lời cạn khi đang nóng'],
+    'Liêm Trinh+Phá Quân': ['dễ có lúc đứt rồi nối', 'đặt vài điều không bên nào được phạm', 'lấy chia tay ra dọa'],
+    'Vũ Khúc+Thiên Phủ': ['người kia thực tế, giỏi lo', 'dành giờ không nói chuyện tiền', 'lấy tiền đo tình'],
+    'Vũ Khúc+Tham Lang': ['thường hợp cưới muộn, chín rồi mới bền', 'nói rõ điều mình cần từ đầu', 'vội gắn bó lúc còn trẻ'],
+    'Vũ Khúc+Thiên Tướng': ['chung thủy mà ít lời ngọt', 'nói lời cảm ơn thành tiếng', 'cứng giọng với người nhà'],
+    'Vũ Khúc+Thất Sát': ['thẳng và nóng, dễ xa cách', 'cãi thì nghỉ hai mươi phút rồi nói tiếp', 'quyết chuyện hai người một mình'],
+    'Vũ Khúc+Phá Quân': ['dễ lệch nhau vì tiền và tính quyết nhanh', 'có quỹ chung và quỹ riêng rõ ràng', 'giấu chi tiêu, giấu nợ'],
+    'Thiên Đồng+Thái Âm': ['êm, tình cảm, biết chăm nhau', 'vẫn nói thẳng chuyện khó', 'cười cho qua rồi tủi một mình'],
+    'Thiên Đồng+Cự Môn': ['hay hiểu lầm, nghĩ một đằng nói một nẻo', 'hỏi lại trước khi giận', 'nói bóng gió'],
+    'Thiên Đồng+Thiên Lương': ['hiền hòa, người kia biết che chở', 'cùng lên kế hoạch cho việc chung', 'để mặc việc khó cho một người'],
+    'Thiên Cơ+Thái Âm': ['nhiều cảm xúc, dễ đổi ý', 'hẹn giờ nói chuyện khi cả hai bình tĩnh', 'đoán bụng nhau'],
+    'Thiên Cơ+Cự Môn': ['hợp nói chuyện mà cũng hay cãi lý', 'cãi để hiểu, xong thì dừng', 'bắt bẻ từng câu'],
+    'Thiên Cơ+Thiên Lương': ['người kia chín chắn, hay góp ý', 'nghe nhau như bạn', 'dạy đời người thương'],
+    'Thái Dương+Thái Âm': ['lúc nồng lúc lạnh', 'giữ một buổi mỗi tuần cho hai người', 'để tâm trạng quyết thay'],
+    'Thái Dương+Cự Môn': ['nói nhiều, thẳng, dễ va', 'góp ý riêng, không nói trước người ngoài', 'cãi để thắng'],
+    'Thái Dương+Thiên Lương': ['biết lo cho nhau và cho người', 'đặt nhà mình lên trước việc ngoài', 'ôm việc thiên hạ, bỏ người nhà']
+  };
   const pairOf = (C, name) => {
     const c = C[name] || {}, own = (c.stars || []).filter(x => K[x]), list = own.length ? own : (c.oppStars || []).filter(x => K[x]);
     if (list.length < 2) return null;
-    const p = PAIRS[list[0] + '+' + list[1]] || PAIRS[list[1] + '+' + list[0]];
-    return p ? { names: list[0] + ' – ' + list[1], borrowed: !own.length, is: p[0], do: p[1], no: p[2] } : null;
+    const table = name === 'Tài Bạch' ? PAIR_MONEY : name === 'Phu Thê' ? PAIR_LOVE : PAIRS;
+    const p = table[list[0] + '+' + list[1]] || table[list[1] + '+' + list[0]];
+    if (!p || name === 'Tật Ách') return null;
+    const ham = !!own.length && /\(Hãm\)/.test((c.desc && c.desc.names) || '');
+    const text = ham ? `Ở cung này có sao đang hãm (yếu thế), nên mặt dở dễ lộ trước: dễ ${p[2]}. Chịu rèn thì mới được mặt hay. Nên ${p[1]}.`
+      : `${name === 'Tài Bạch' ? 'Chuyện tiền của bạn: ' : name === 'Phu Thê' ? 'Trong đôi lứa: ' : 'Hai sao này đi với nhau thì bạn '}${p[0]}. Nên ${p[1]}. Tránh ${p[2]}.`;
+    return { names: list[0] + ' – ' + list[1], borrowed: !own.length, text };
   };
 
   function info(C, name, domain) {
@@ -121,6 +179,8 @@
     const fits = x => domain === 'health' ? false
       : ['Đào Hoa', 'Hồng Loan'].includes(x) ? (domain === 'love' || domain === 'self')
       : ['Thiên Hình', 'Văn Xương', 'Văn Khúc', 'Thiên Mã'].includes(x) ? ['self', 'work', 'money', 'travel'].includes(domain)
+      : ['Cô Thần', 'Quả Tú'].includes(x) ? ['self', 'love', 'friends'].includes(domain)
+      : x === 'Hóa Lộc' ? !['love', 'kids'].includes(domain)
       : x === 'Lộc Tồn' ? ['money', 'home'].includes(domain) : true;
     const mods = MOD.filter(m => have.includes(m[0]) && fits(m[0]));
     const seen = new Set(), top = [];
@@ -176,7 +236,7 @@
       5: item(join(ph.verdict, `Gốc của nỗi lo: ${ph.k.wr}.`, ph.extra), ['Viết chuyện đang canh cánh ra giấy, ghi rõ làm tới đâu là đủ.', ...ph.acts], '', ph),
       6: item(`Dồn sức vào đúng một hướng: ${job.k.w.split(', ').slice(0, 2).join(' hoặc ')}. Tiền của bạn đi theo hướng ${mo.k.m.split(':')[0].replace(/^từ /, '')}.`, ['Chọn một việc chính cho 12 tháng tới, ghi ra con số phải đạt.', job.k.a], '', job, mo),
       7: item(join(job.verdict, old ? `Giai đoạn này hợp truyền nghề, cố vấn trong mảng: ${job.k.w}.` : `Nghề hợp: ${job.k.w}.`, job.k2 && more(job.k.w, job.k2.w) && `Cũng hợp: ${more(job.k.w, job.k2.w)}.`, job.extra), [old ? 'Làm vừa sức, giờ giấc đều.' : 'Chấm việc đang làm: có dùng đúng sở trường và có lên tay không.', ...job.acts], `Đừng để tật này phá việc: ${low(job.k.f)}`, job),
-      8: item(old ? 'Nên giữ việc nhẹ, chắc. Muốn làm riêng thì làm nhỏ.' : own ? 'Bạn làm chủ được. Vẫn nên chạy thử song song rồi mới tách.' : risky ? 'Chưa nên ra riêng bằng vốn lớn: lá số có chỗ dễ hụt tiền. Đi làm, làm thêm nhỏ bên ngoài là đường chắc.' : 'Lúc này làm thuê lợi hơn: lấy nghề, lấy khách, rồi mới tính riêng.',
+      8: item(old ? 'Nên giữ việc nhẹ, chắc. Muốn làm riêng thì làm nhỏ.' : r.ageAm >= 50 ? 'Ở tuổi này đừng làm lại từ đầu: dùng nghề và mối quen đã có. Muốn làm riêng thì thử nhỏ, không đụng tiền dưỡng già.' : own ? 'Bạn làm chủ được. Vẫn nên chạy thử song song rồi mới tách.' : risky ? 'Chưa nên ra riêng bằng vốn lớn: lá số có chỗ dễ hụt tiền. Đi làm, làm thêm nhỏ bên ngoài là đường chắc.' : 'Lúc này làm thuê lợi hơn: lấy nghề, lấy khách, rồi mới tính riêng.',
         old ? ['Giữ riêng khoản dưỡng già, không đụng tới.'] : ['Để dành đủ 6 tháng tiền sống trước khi nghỉ việc.', own ? 'Có khách trả tiền thật rồi mới tách.' : 'Thử việc riêng 6 tháng vào buổi tối, đo lãi thật.'], '', job, mo),
       9: item(join(mo.verdict, `Tiền tới ${mo.k.m}.`, mo.k2 && `Thêm một nguồn: ${mo.k2.m}.`, mo.extra), [mo.k.ma, ...mo.acts], '', mo),
       10: item(join(`Tiền của bạn dễ mất vì ${mo.k.l}.`, mo.has('Hóa Kỵ') || mo.has('Địa Không') || mo.has('Địa Kiếp') ? 'Lá số báo rõ chuyện hụt tiền, đừng xem thường.' : '', no.has('Hóa Kỵ') ? 'Chỗ rò lớn là người quen: bạn bè, người làm cùng, người nhờ vả.' : ''),
@@ -226,6 +286,7 @@
   const P = (h, p) => `<h4>${h}</h4><p>${p}</p>`;
   const UL = a => `<ul>${a.filter(Boolean).map(x => `<li>${x}</li>`).join('')}</ul>`;
   const TB = rows => `<table>${rows.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</table>`;
+  const MID_WORK = 'Ở tuổi này đừng làm lại từ đầu: dùng nghề và mối quen đã có. Muốn làm riêng thì thử nhỏ, không đụng tiền dưỡng già.';
   const BOX = (h, p) => `<div class="lg-box"><b>${h}</b><p>${p}</p></div>`;
 
   // nghề của sao thứ hai: bỏ mục đã có ở sao thứ nhất
@@ -276,7 +337,7 @@
       const pair = pairOf(C, { work: 'Quan Lộc', money: 'Tài Bạch', love: 'Phu Thê', health: 'Tật Ách' }[opts.focus]);
       add(`Chuyện bạn đang hỏi: ${label}`,
         P('Trả lời thẳng', `${inf.verdict}${row ? ` Riêng năm ${row.year}: ${'★'.repeat(row[key].stars)}${'☆'.repeat(5 - row[key].stars)}, ${row[key].stars >= 4 ? 'thuận để làm' : row[key].stars === 3 ? 'làm chắc từng bước' : 'nên giữ, chưa nên đánh lớn'}.` : ''} ${inf.extra}`),
-        pair && P('Bạn hay xử chuyện này thế nào', `Bạn ${pair.is}. Nên ${pair.do}. Tránh ${pair.no}.`),
+        pair && P('Bạn hay xử chuyện này thế nào', pair.text),
         `<h4>Làm ngay</h4>` + UL([...new Set([...inf.acts, ...steps])].slice(0, 3)));
     }
     add('Lời giải cho bạn',
@@ -291,12 +352,13 @@
     const areas = [[old ? 'Việc đang làm' : 'Công việc', job], ['Tiền bạc', mo], ['Đôi lứa', sp], ['Nhà cửa', ho], [old ? 'Giấy tờ, chuyện trong nhà' : 'Cha mẹ', pa], ['Người quanh mình', no], ['Đi xa', go], ['Con cái, người dưới', kid], ['Trong lòng', ph]];
     // mục mạnh mà có sao cản thì ghi rõ, để bảng không đá với lời bên dưới
     const shaky = x => ['Triệt', 'Đà La', 'Hóa Kỵ', 'Địa Không', 'Địa Kiếp'].some(s => x.has(s));
-    const group = k => areas.filter(a => lv(a[1].c) === k).map(a => a[0].toLowerCase() + (k === 2 && shaky(a[1]) ? ' (có chỗ kẹt)' : '')).join(', ') || 'không có mục nào nổi bật';
+    const group = k => areas.filter(a => lv(a[1].c) === k).map(a => a[0].toLowerCase() + (k === 2 && shaky(a[1]) ? ' (có chỗ kẹt)' : '')).join(', ') || ['không có mục nào yếu', '—', 'chưa có mục nào trội hẳn'][k];
     const fate = lv(me.c) === 2 ? (late ? 'Số có nền tốt nhưng mở chậm' : 'Số có nền, tự đi được xa') : lv(me.c) === 1 ? 'Số tự gỡ' : 'Số đi lên từ khó';
     const past = cur ? decades.filter(d => d.from < cur.from && d.to >= 15) : [];
     add('Lời phán chung',
       BOX(fate, `${lv(me.c) === 0 ? 'Đường đầu không được lót sẵn, nhưng không phải số bỏ đi.' : 'Không phải số ngồi chờ người cho.'} Cái nuôi được bạn là ${low(traits(r, me.main).edge)}. Cái hại bạn: ${low(me.k.f).replace(/\.$/, '')}${leaky ? ', và cả nể' : ''}.`),
       TB([['<b>Mạnh</b>', cap(group(2))], ['<b>Vừa</b>', cap(group(1))], ['<b>Yếu</b>', cap(group(0))]]),
+      '<p>Bảng này là nền cả đời. Phần “Mấy năm sau” chấm riêng từng năm, nên một mục yếu vẫn có năm dễ thở.</p>',
       past.length && `<h4>Nhìn lại đường đã đi</h4><p>Đọc và tự đối chiếu. Đoạn nào sai với đời bạn thì đừng tin lời khuyên dựa trên đoạn đó.</p>` + TB(past.map(d => [`<b>${d.from}–${d.to} tuổi âm</b><br>${years(d)}`, cap(DOM[d.n][[3, 2, 1][d.lv]]) + '.'])));
 
     const vcd = !(C['Mệnh'].stars || []).filter(x => K[x]).length;
@@ -305,12 +367,12 @@
     if (vcd || pairs.length) add(vcd ? 'Mệnh không có chính tinh' : 'Hai sao đi cùng nhau',
       vcd && P('Nghĩa là gì với bạn', 'Cung Mệnh của bạn không có sao chính nào, nên đọc bằng sao mượn ở cung đối diện. Bạn đổi theo môi trường rất nhanh: ở gần người giỏi thì lên nhanh, ở chỗ xô bồ thì dễ mất mình.'),
       vcd && P('Việc cần làm', 'Chọn người để học và chỗ để ở trước khi chọn việc. Viết ra ba điều mình không chịu làm và giữ lấy.'),
-      ...pairs.map(([label, p]) => P(`${label}: ${p.names}${p.borrowed ? ' (mượn cung đối)' : ''}`, `Hai sao này đi với nhau thì bạn ${p.is}. Nên ${p.do}. Tránh ${p.no}.`)));
+      ...pairs.map(([label, p]) => P(`${label}: ${p.names}${p.borrowed ? ' (mượn cung đối)' : ''}`, p.text)));
     add('Con người bạn',
       P('Cái hơn người', `${cap(traits(r, me.main).edge)}. ${me.k2 ? 'Thêm nữa: ' + low(me.k2.n) : ''} ${me.has('Hóa Quyền') ? 'Bạn có chất cầm quyền quyết: giao cho bạn thì việc chạy.' : ''}`),
       P('Cái làm bạn tự khổ', `${me.k.f} Gốc của nó: ${me.k.wr}.`),
       P('Cách gỡ', me.k.a),
-      late && P('Đời bạn đi kiểu gì', 'Đầu chậm, về sau mới mở. Mấy lần đầu chưa được không có nghĩa là không được. Cái làm bạn thua là bỏ ngang rồi tính lại từ đầu.'),
+      late && P('Đời bạn đi kiểu gì', age >= 50 ? 'Đường mở muộn: phần tốt nằm ở nửa sau, đừng tính là đã lỡ. Giữ cái đang làm được, đừng bỏ ngang.' : 'Đầu chậm, về sau mới mở. Mấy lần đầu chưa được không có nghĩa là không được. Cái làm bạn thua là bỏ ngang rồi tính lại từ đầu.'),
       `<h4>Cách quyết một việc khi đang rối</h4>` + UL(['Viết ra đúng một câu: tôi đang phải chọn giữa cái gì và cái gì.', 'Ghi mức xấu nhất của mỗi bên. Bên nào xấu nhất mà bạn vẫn chịu được thì chọn được.', 'Đặt ngày chốt, xa nhất bảy ngày. Tới ngày thì chọn, không mở lại.']));
 
     const own = !old && lv(job.c) === 2 && !risky;
@@ -318,7 +380,7 @@
       P('Chuyện của đường nghề bạn', `${job.verdict} ${jobWeak ? (lv(job.c) === 2 ? 'Thế nghề mạnh nhưng có chỗ kẹt: dễ gián đoạn, việc dễ bị kéo dài. Phải tự đặt hạn và giữ nhịp thì thế mạnh mới ra kết quả.' : 'Đang làm dễ gián đoạn, đang tính dễ bị kéo dài. Đừng lấy đó đo giá trị mình.') : ''} ${job.extra}`),
       P('Hợp', cap(job.k.w) + (job.k2 && more(job.k.w, job.k2.w) ? '; ' + more(job.k.w, job.k2.w) : '') + '.'),
       P('Tật dễ làm hỏng việc', job.k.f),
-      !old && P('Làm thuê hay làm chủ', own ? 'Bạn làm chủ được. Vẫn nên chạy thử song song, có khách trả tiền thật rồi mới tách.' : risky ? 'Chưa nên bỏ hết để ra riêng bằng vốn lớn. Giữ nguồn đang có, mở một việc nhỏ bên ngoài.' : 'Lúc này làm thuê lợi hơn: lấy nghề, lấy khách, rồi mới tính riêng.'),
+      !old && P('Làm thuê hay làm chủ', age >= 50 ? MID_WORK : own ? 'Bạn làm chủ được. Vẫn nên chạy thử song song, có khách trả tiền thật rồi mới tách.' : risky ? 'Chưa nên bỏ hết để ra riêng bằng vốn lớn. Giữ nguồn đang có, mở một việc nhỏ bên ngoài.' : 'Lúc này làm thuê lợi hơn: lấy nghề, lấy khách, rồi mới tính riêng.'),
       old ? P('Ở tuổi này', 'Làm vừa sức, sống bằng kinh nghiệm: chỉ dạy, cố vấn. Không dốc tiền dưỡng già vào việc mới.')
         : `<h4>Lộ trình sáu tháng</h4>` + TB([['<b>Tháng 1–2</b>', `Chọn một việc trong nhóm: ${jobs.slice(0, 2).join(', ')}. Viết được trong ba dòng: giúp ai, việc gì, giá hoặc lương bao nhiêu.`], ['<b>Tháng 3–4</b>', 'Có ba người trả tiền thật, hoặc ba nơi hẹn gặp.'], ['<b>Tháng 5–6</b>', 'Đếm: thu bao nhiêu, tốn bao nhiêu công, ai quay lại. Được thì làm tiếp; không thì sửa, chưa đổ thêm vốn.']]));
 

@@ -341,7 +341,7 @@
       for (let j = i + 1; j < 4; j++) {
         for (const [a, b, el, virtue] of CAN_HOP) {
           if ((cans[i] === a && cans[j] === b) || (cans[i] === b && cans[j] === a)) {
-            out.push({ type: 'Thiên Can Ngũ Hợp', tone: 'good', text: `${cans[i]} (${names[i]}) hợp ${cans[j]} (${names[j]}) — hợp ${virtue}, hướng ${el}${j - i === 1 && lenhDo(chis[1], el) ? ' (đủ điều kiện hóa: đứng liền nhau, được lệnh tháng)' : ' (hợp mà chưa hóa)'}` });
+            out.push({ type: 'Thiên Can Ngũ Hợp', tone: 'good', text: `${cans[i]} (${names[i]}) hợp ${cans[j]} (${names[j]}) — hợp ${virtue}, hướng ${el}${i === 2 || j === 2 ? ' (hợp với Nhật Chủ: thường không hóa, hiểu là gắn bó và ràng buộc)' : j - i === 1 && lenhDo(chis[1], el) ? ' (đủ điều kiện hóa: đứng liền nhau, được lệnh tháng)' : ' (hợp mà chưa hóa)'}` });
           }
         }
         for (const [a, b] of CAN_XUNG) {
@@ -379,13 +379,16 @@
     for (const [a, b, c, el] of CHI_TAM_HOP) {
       const matched = [a, b, c].filter(x => chiSet.has(x));
       if (matched.length === 3) {
-        out.push({ type: 'Tam Hợp Cục', tone: 'good', text: `${a}–${b}–${c} hợp trọn cục ${el}` });
+        out.push({ type: 'Tam Hợp Cục', tone: 'good', el, text: `${a}–${b}–${c} hợp trọn cục ${el}` });
       } else if (matched.length === 2 && matched.includes(b)) {
         const isFront = matched.includes(a);
         const label = isFront ? 'Tiền Bán Tam Hợp' : 'Hậu Bán Tam Hợp';
         const strengthNote = isFront ? 'lực khá mạnh' : 'lực vừa phải';
         out.push({ type: label, tone: 'good', text: `${matched.join('–')} ${label.toLowerCase()} hướng ${el} (${strengthNote})` });
       }
+    }
+    for (const [a, b, c, el] of TAM_HOI) {
+      if ([a, b, c].every(x => chiSet.has(x))) out.push({ type: 'Tam Hội Cục', tone: 'mid', el, text: `${a}–${b}–${c} hội đủ một phương, khí ${el} rất mạnh` });
     }
     return out;
   }
@@ -513,10 +516,16 @@
     const foundBad = r.bad.filter(x => gSet.has(x));
     const foundRescue = r.rescue.filter(x => gSet.has(x));
 
+    const quanThuong = gSet.has('Thương Quan') && gSet.has('Chính Quan') && !gSet.has('Chính Ấn') && !gSet.has('Thiên Ấn');
     let status = 'Cần vận bổ trợ';
     let tone = 'mid';
     let detail = `Trên Thiên Can chưa thấy đủ Tướng thần (${r.want.slice(0,2).join(' / ')}) hỗ trợ trực tiếp cho ${patternName}.`;
-    if (/Tài cách/.test(patternName) && gSet.has('Thất Sát') && !gSet.has('Thực Thần')) {
+    if (quanThuong) {
+      const coAn = /Ấn cách/.test(patternName);
+      status = coAn ? 'Trong bại có cứu ứng' : 'Đới kỵ — Thương Quan gặp Quan';
+      tone = coAn ? 'mid' : 'warn';
+      detail = `<b>Thương Quan</b> và <b>Chính Quan</b> cùng lộ can, hai thứ vốn khắc nhau: dễ va chạm với cấp trên, luật lệ.${coAn ? ' Nhờ Ấn ở lệnh tháng kìm Thương Quan nên đỡ được phần nào.' : ' Cần vận có Ấn đỡ.'}`;
+    } else if (/Tài cách/.test(patternName) && gSet.has('Thất Sát') && !gSet.has('Thực Thần')) {
       status = 'Phá cách — Tài sinh Sát';
       tone = 'warn';
       detail = `${patternName} gặp <b>Thất Sát</b> lộ can: của cải lại nuôi áp lực, thiếu <b>Thực Thần</b> chế. Theo Tử Bình Chân Thuyên đây là chỗ phá cách, cần vận hoặc nền nếp đỡ lại.`;
@@ -780,6 +789,17 @@
     }
     const exposedGods = [pillars[0].tenGod, pillars[1].tenGod, pillars[3].tenGod];
     const tuongThan = checkTuongThan(patternName, exposedGods);
+    // cục đủ ba chi ngay trong tứ trụ: nói rõ lợi hay hại, không để lá ghi "thanh thuần" khi kỵ thần thành cục
+    for (const x of relations.filter(x => /Cục/.test(x.type) && x.el)) {
+      const vai = x.el === dungThanEl ? 'Dụng thần, có lợi' : x.el === hyThanEl ? 'Hỷ thần, có lợi' : x.el === kyThanEl ? 'Kỵ thần, bất lợi' : '';
+      if (!vai) continue;
+      x.text += ` (${x.el} là ${vai})`;
+      if (x.el === kyThanEl) {
+        x.tone = 'warn';
+        if (tuongThan.tone === 'good') { tuongThan.status = 'Thành cách nhưng vướng kỵ thần'; tuongThan.tone = 'mid'; }
+        tuongThan.detail += ` Trong tứ trụ lại có cục <b>${x.el}</b> là Kỵ thần, nên không được coi là trọn vẹn.`;
+      }
+    }
     const ttt = analyzeTrichThienTuy(pillars, dayCan, monthChi, elScore);
     const thanSat = detectThanSat(pillars, dayCan, monthChi);
 
@@ -816,7 +836,7 @@
     const role = el => el === dung ? 'Dụng thần' : el === hy ? 'Hỷ thần' : el === ky ? 'Kỵ thần' : '';
     const w = el => el === dung ? 1.5 : el === hy ? 1 : el === ky ? -1.5 : 0;
     const why = [];
-    const note = (el, label) => { if (role(el)) why.push(`${label} thuộc ${el}, là ${role(el)}.`); };
+    const note = (el, label) => { why.push(role(el) ? `${label} thuộc ${el}, là ${role(el)}.` : `${label} thuộc ${el}, không phải dụng thần hay kỵ thần.`); };
     const natal = bt.pillars.map(p => p.chiName);
     const dv = (bt.daYun || []).find(d => year >= d.yearFrom && year <= d.yearTo);
     const [dvCan, dvChi] = dv ? dv.name.split(' ') : [];
@@ -825,7 +845,7 @@
     // chi của năm làm trọn cục (đủ ba chi) thì tính theo hành của cục
     const have = new Set(natal.concat(dvChi || []));
     const cuc = CHI_TAM_HOP.map(g => ['Tam hợp', g]).concat(TAM_HOI.map(g => ['Tam hội', g]))
-      .filter(([, g]) => g.slice(0, 3).includes(chi) && g.slice(0, 3).every(x => x === chi || have.has(x)));
+      .filter(([, g]) => g.slice(0, 3).includes(chi) && g.slice(0, 3).every(x => x === chi || have.has(x)) && !g.slice(0, 3).every(x => natal.includes(x)));
     if (cuc.length) {
       for (const [kind, g] of cuc) {
         const el = g[3];
@@ -848,6 +868,7 @@
     // hình (tam hình, tương hình, tự hình) với chi tháng, chi ngày
     const hinh = [1, 2].filter(i => !xung.includes(i) && (inPairs(CHI_TUONG_HINH, natal[i], chi) || (natal[i] === chi && CHI_TU_HINH.includes(chi))));
     if (hinh.length) { total -= 0.5; why.push(`${chi} hình chi trụ ${names(hinh)}: dễ rắc rối, tự làm khó mình.`); }
+    if (hop.length) why.push(`${chi} hợp chi trụ ${names(hop)}.`);
     const hasDung = i => bt.pillars[i].hidden.some(h => h.el === dung);
     const dungHit = xung.some(hasDung);
     if (dungHit) { total -= 1; why.push(`Chi bị xung đang chứa ${dung} (Dụng thần).`); }
@@ -858,7 +879,7 @@
     if (['Chính Quan', 'Chính Ấn', 'Thiên Ấn'].includes(god)) { work += 0.5; ww.push(`Năm ${god}: hợp học, thi, nhận vai trò.`); }
     if (god === 'Thất Sát' && weak) { work -= 0.5; ww.push('Năm Thất Sát, sức mỏng: áp lực công việc tăng.'); }
     if (xung.includes(1)) { work -= 1; ww.push('Trụ tháng (đường nghề) bị xung: dễ đổi việc, đổi chỗ.'); }
-    if (/Tài$/.test(god)) { money += weak ? -0.5 : 1; mw.push(weak ? `Năm ${god}: thấy tiền mà sức mỏng, dễ ôm quá tay.` : `Năm ${god}: có cửa kiếm tiền.`); }
+    if (god === 'Chính Tài' || god === 'Thiên Tài') { money += weak ? -0.5 : 1; mw.push(weak ? `Năm ${god}: thấy tiền mà sức mỏng, dễ ôm quá tay.` : `Năm ${god}: có cửa kiếm tiền.`); }
     if (god === 'Tỷ Kiên' || god === 'Kiếp Tài') { money -= 1; mw.push(`Năm ${god}: tiền chung dễ hao, chớ cho mượn hay hùn miệng.`); }
     if (/Thực Thần|Thương Quan/.test(god) && strong) { money += 0.5; mw.push(`Năm ${god}: tay nghề ra tiền.`); }
     if (xung.includes(2)) { love -= 1.5; lw.push('Cung vợ chồng (chi ngày) bị xung.'); }
@@ -907,9 +928,9 @@
     'Thiên Ấn cách':['Hợp nghiên cứu, tay nghề riêng, việc nghĩ độc lập.','Làm sâu một ngách ít người làm được.'],
     'Thực Thần cách':['Hợp làm sản phẩm, dịch vụ, sáng tạo đều tay.','Ra sản phẩm theo lịch, đừng đợi hứng.'],
     'Thương Quan cách':['Hợp việc cần sáng kiến và ăn nói; ghét khuôn cứng.','Góp ý thì chọn lời, chọn lúc.'],
-    'Kiến Lộc cách':['Hợp tự lực, làm nghề bằng tay mình.','Kiếm được thì giữ lại, đừng chi hết cho anh em bạn bè.'],
-    'Dương Nhẫn cách':['Hợp việc cần gan và dứt khoát.','Không quyết lúc đang nóng.'],
-    'Nguyệt Kiếp cách':['Hợp làm nhóm, hợp tác.','Phần góp và phần chia phải viết ra.']
+    'Kiến Lộc cách':['Hợp tự lực, làm nghề bằng tay mình: tay nghề, dịch vụ, việc được tự quyết.','Kiếm được thì giữ lại, đừng chi hết cho anh em bạn bè.'],
+    'Dương Nhẫn cách':['Hợp việc cần gan và dứt khoát: kỹ thuật, điều hành hiện trường, thị trường cạnh tranh.','Không quyết lúc đang nóng.'],
+    'Nguyệt Kiếp cách':['Hợp việc làm ra bằng sức mình, có cạnh tranh: bán hàng, dịch vụ, tay nghề. Làm chung được nếu sổ sách rõ.','Hùn với ai thì phần góp, phần chia và người quyết phải viết ra trước.']
   };
   const BT_GOD = { 'Tỷ Kiên':['bạn bè, người ngang hàng','tự lập, cạnh tranh ngang sức'], 'Kiếp Tài':['người ngoài chen vào, chuyện tiền với bạn bè','dễ tốn tiền vì người khác'], 'Thực Thần':['sản phẩm, sự thong dong','làm ra thành quả, được thảnh thơi'], 'Thương Quan':['sáng kiến và lời nói','bứt ra khỏi khuôn, dễ va chạm'], 'Chính Tài':['tiền làm đều, việc gia đình','thu nhập chắc, lo vun vén'], 'Thiên Tài':['cơ hội làm ăn, quan hệ rộng','tiền ngoài, cơ hội bất ngờ'], 'Chính Quan':['chức trách, danh phận','thăng tiến, nhận trách nhiệm, chuyện chính thức'], 'Thất Sát':['áp lực và thử thách','nhiều sức ép nhưng bật lên được'], 'Chính Ấn':['người đỡ đầu, học hành','được giúp, hợp học và thi'], 'Thiên Ấn':['học nghề riêng, suy tư','đổi cách nghĩ, hợp nghiên cứu'] };
   const BT_HABIT = {
@@ -929,6 +950,7 @@
     const tai = cnt('Chính Tài') + cnt('Thiên Tài'), kiep = cnt('Tỷ Kiên') + cnt('Kiếp Tài');
     const money = tai === 0 ? 'Tiền không tự tìm đến: bạn kiếm bằng tay nghề và phải tập giữ.'
       : tai >= 3 ? (weak ? 'Thấy nhiều đường tiền nhưng sức ôm không hết; ôm nhiều là mệt và hụt.' : 'Bạn có nhiều đường tiền và đủ sức nắm.')
+      : weak ? 'Có cửa kiếm tiền nhưng sức còn mỏng: làm nhỏ, ăn chắc, đừng ôm vốn lớn.'
       : (cnt('Thiên Tài') > cnt('Chính Tài') ? 'Bạn có duyên với tiền làm ăn, buôn bán hơn là lương đứng yên.' : 'Tiền của bạn đến từ việc làm đều, tích dần thì khá.');
     const moneyDo = [kiep >= 2 ? 'Tiền chung với bạn bè, anh em phải ghi giấy; bạn dễ mất ở đây.' : 'Trích để dành ngay khi có thu nhập.', weak ? 'Làm ít món mà chắc.' : 'Tính trước lúc nào chốt lời, lúc nào dừng.'];
     const dc = (bt.pillars[2].hidden[0] || {}).tenGod;
@@ -944,13 +966,14 @@
     const g = BT_GOD[ln.tenGod] || ['việc trong năm', 'nhịp bình thường'];
     const age = ln.year - bt.solarYear;
     const dv = (bt.daYun || []).find(d => ln.year >= d.yearFrom && ln.year <= d.yearTo);
+    const warns = sc.areas.flatMap(a => a.why.filter(t => /bị xung|bị hại|dễ hao|ôm quá tay|áp lực/.test(t)));
     const items = [
       box('Con người bạn', `${self[0]} Chỗ dở: ${self[1]}. ${strong ? 'Bạn dư sức, không có việc đáng làm thì sinh nóng nảy.' : weak ? 'Sức bạn mỏng so với việc phải gánh: đừng nhận quá tay.' : 'Sức khá cân, giữ nhịp đều là đi xa.'}${dungClashed ? ` Chỗ dựa chính của lá là ${bt.dungThanEl} lại đang bị xung, nên lúc mệt khó tự hồi sức.` : ''}`, [strong ? 'Đặt một mục tiêu đủ khó để trút sức vào.' : weak ? 'Tìm người đỡ, học thêm trước khi mở rộng.' : 'Giữ nhịp đều, tránh đổi hướng đột ngột.'], `ngày ${bt.pillars[2].canName} ${bt.pillars[2].chiName}, ${s}.`),
       box('Công việc', workLead, [work[1]], `${bt.patternName}.`),
       box('Tiền bạc', money, moneyDo, `Tài tinh ${tai}, Tỷ Kiếp ${kiep} trong tứ trụ.`),
       box('Tình cảm', `${LOVE[dc] || ''}${clash ? ' Cung vợ chồng bị xung: dễ có giai đoạn lục đục, xa cách, phải chủ động giữ.' : ''}`, [clash ? 'Chuyện lớn trong nhà bàn lúc bình tĩnh, hẹn giờ mà nói.' : 'Nói ra điều mình ghi nhận ở người kia.'], `cung phối ngẫu (chi ngày) tàng ${dc}${clash ? ', gặp Lục Xung' : ''}.`),
       box('Giữ sức', `Người bạn dư ${strongest}, thiếu ${weakest}.`, [`Hành nên bồi cho lá này là ${bt.dungThanEl}: ${BT_HABIT[bt.dungThanEl] || 'giữ giờ giấc đều'}.`, 'Khám tổng quát mỗi năm; khó chịu trong người thì đi bác sĩ.'], `${strongest} ${elPct[strongest]}%, ${weakest} ${elPct[weakest]}%; dụng thần ${bt.dungThanEl}.`),
-      box(`Năm ${ln.year} (${ln.name}) · ${STARS(sc.stars)}`, `${ln.year > nowY ? `Năm ${nowY} sắp hết nên xem ${ln.year}. ` : ''}Năm ${ln.year} xoay quanh ${g[0]}: ${g[1]}. ${sc.verdict}`, [sc.stars >= 4 ? 'Chọn một việc lớn và khởi động trong nửa đầu năm.' : 'Giữ khoản dự phòng, làm chắc việc đang có.'], `năm ${ln.name} là ${ln.tenGod}${dv ? `, đang trong đại vận ${dv.name}` : ''}; tuổi ${age}.`)
+      box(`Năm ${ln.year} (${ln.name}) · ${STARS(sc.stars)}`, `${ln.year > nowY ? `Năm ${nowY} sắp hết nên xem ${ln.year}. ` : ''}Năm ${ln.year} xoay quanh ${g[0]}${sc.stars >= 4 && !warns.length ? `: ${g[1]}` : ''}. ${sc.verdict}${warns.length ? ` Phải để ý: ${warns.join(' ')}` : ''}`, [sc.stars >= 4 ? 'Chọn một việc lớn và khởi động trong nửa đầu năm.' : 'Giữ khoản dự phòng, làm chắc việc đang có.'], `năm ${ln.name} là ${ln.tenGod}${dv ? `, đang trong đại vận ${dv.name}` : ''}; tuổi ${age}.`)
     ];
     const F = { work: ['Công việc', 0], money: ['Tiền bạc', 1], love: ['Tình cảm', 2], health: ['Sức khỏe', 3] }[bt.focus];
     if (F) {
@@ -1029,11 +1052,12 @@
       </div>`).join('');
 
     const currentAge = bt.liuNien.year - bt.solarYear + 1;
+    const thisYear = new Date().getFullYear();
     const dyCards = bt.daYun.map(d => {
       const isNow = bt.liuNien.year >= d.yearFrom && bt.liuNien.year <= d.yearTo;
       return `
         <div class="bt-dy-card ${isNow ? 'is-now' : ''} tone-${d.tone}">
-          <div class="bt-dy-age">${d.ageFrom}–${d.ageTo} tuổi${isNow ? ' · <b>HIỆN TẠI</b>' : ''}</div>
+          <div class="bt-dy-age">${d.ageFrom}–${d.ageTo} tuổi${thisYear >= d.yearFrom && thisYear <= d.yearTo ? ' · <b>HIỆN TẠI</b>' : isNow ? ' · <b>NĂM ĐANG XEM</b>' : ''}</div>
           <div class="bt-dy-name">${d.name}</div>
           <div class="bt-dy-meta">${d.tenGod} · ${d.canEl}/${d.chiEl}</div>
           <div class="bt-dy-yr">${d.yearFrom}–${d.yearTo}</div>

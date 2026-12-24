@@ -712,7 +712,7 @@ html,body{overflow-x:hidden;overflow-x:clip}
         <input class="search-in" id="tocSearch" type="search" placeholder="Tìm nhanh (tiền, hôn nhân, nghề...)" oninput="renderToc()">
       </div>
       <div class="toc-grid" id="tocGrid"></div>
-      <p class="hint src-note" style="margin-top:14px"><i>Nguồn tham khảo:</i> Tử Vi theo Tử Vi Đẩu Số Tân Biên (riêng cách tính tháng nhuận theo Trung Châu). Bát Tự theo Tử Bình Chân Thuyên. Xin xăm theo sách Linh Xăm. Các mục Khí thế, Thần sát, Điều hầu chỉ để tham khảo thêm. Lời khuyên là gợi ý chiêm nghiệm, không phải trích từ sách, không thay cho bác sĩ, luật sư hay chuyên gia tài chính.</p>
+      <p class="hint src-note" style="margin-top:14px"><i>Nguồn tham khảo:</i> Tử Vi theo Tử Vi Đẩu Số Tân Biên (riêng cách tính tháng nhuận theo Trung Châu). Bát Tự: cách cục theo Tử Bình Chân Thuyên; dụng thần tính theo thân vượng nhược và điều hầu (Cùng Thông Bảo Giám), khác nghĩa “dụng thần” trong Tử Bình Chân Thuyên. Xin xăm theo sách Linh Xăm. Các mục Khí thế, Thần sát, Điều hầu chỉ để tham khảo thêm. Lời khuyên là gợi ý chiêm nghiệm, không phải trích từ sách, không thay cho bác sĩ, luật sư hay chuyên gia tài chính.</p>
     </div>
     </div><!-- /tuviSections -->
   </section>
@@ -748,8 +748,8 @@ html,body{overflow-x:hidden;overflow-x:clip}
 
 <script src="tkd-nam.js?v=1"></script>
 <script src="tkd-engine-23.js?v=19"></script>
-<script src="tkd-loikhuyen.js?v=10"></script>
-<script src="tkd-battu.js?v=18"></script>
+<script src="tkd-loikhuyen.js?v=11"></script>
+<script src="tkd-battu.js?v=19"></script>
 <script>
 const PORTRAITS = {"tu-vi": "portraits/tu-vi.jpg", "thien-phu": "portraits/thien-phu.jpg", "thien-co": "portraits/thien-co.jpg", "thai-duong": "portraits/thai-duong.jpg", "vu-khuc": "portraits/vu-khuc.jpg", "liem-trinh": "portraits/liem-trinh.jpg", "thien-dong": "portraits/thien-dong.jpg", "thai-am": "portraits/thai-am.jpg", "tham-lang": "portraits/tham-lang.jpg", "cu-mon": "portraits/cu-mon.jpg", "thien-tuong": "portraits/thien-tuong.jpg", "thien-luong": "portraits/thien-luong.jpg", "that-sat": "portraits/that-sat.jpg", "pha-quan": "portraits/pha-quan.jpg", "vo-chinh-dieu": "portraits/vo-chinh-dieu.jpg", "giap": "portraits/giap.jpg", "dinh": "portraits/dinh.jpg", "tan": "portraits/tan.jpg"};
 const CHI = ['Tý','Sửu','Dần','Mão','Thìn','Tỵ','Ngọ','Mùi','Thân','Dậu','Tuất','Hợi'];
@@ -1081,7 +1081,7 @@ function generateReport(){
     <div class="kpi"><strong>${ageNow} tuổi</strong><span>Tuổi âm năm ${(state._reading && state._reading.targetYear) || state.lookYear}</span></div>`;
 
   document.getElementById('rareGrid').innerHTML = `
-    <div class="rcard"><div class="big">${state.mainStar}</div><h4>Trục tính cách gốc</h4><p>Sao thủ Mệnh quyết định cách bạn nhìn nhận vấn đề và phản xạ đầu tiên khi đứng trước lựa chọn lớn.</p><small>Mệnh an tại ${mCell.can}</small></div>
+    <div class="rcard"><div class="big">${state.mainStar}</div><h4>Trục tính cách gốc</h4><p>${state.mainStar === 'Vô Chính Diệu' ? 'Cung Mệnh không có chính tinh, nên tính cách đọc theo sao mượn ở cung đối và theo môi trường bạn sống.' : 'Sao thủ Mệnh quyết định cách bạn nhìn nhận vấn đề và phản xạ đầu tiên khi đứng trước lựa chọn lớn.'}</p><small>Mệnh an tại ${mCell.can}</small></div>
     <div class="rcard"><div class="big">1 / 6</div><h4>Thân cư ${tCell.name}</h4><p>Cung Thân chỉ rơi vào 1 trong 6 cung (Mệnh, Phúc, Quan, Di, Tài, Phu Thê). Nửa sau cuộc đời bạn dồn lực mạnh nhất vào trục <b>${tCell.name}</b>.</p><small>Quy tắc an Thân cổ điển</small></div>`;
 
   renderTabs();
@@ -1336,7 +1336,7 @@ document.getElementById('topicModal').addEventListener('click',e=>{if(e.target.i
     catch(e){ showToast('Thiết bị không hỗ trợ in trực tiếp. Hãy dùng nút Tải PDF.', true, 4000); }
   };
 
-  const PDF_KEEP = '.lg-card,.rep-banner,.sec-head,.lk-box,.bt-card,.yr-card,.bt-pillars,.bt-dm-note,.bt-cross,.bt-dy-grid,.bt-source-note,.chart-shell,.arch-grid,.kpis,.rare,.pdf-tcard,.pdf-part-head';
+  const PDF_KEEP = '.lg-card,.rep-banner,.sec-head,.lk-box,.bt-card,.yr-card,.bt-pillars,.bt-dm-note,.bt-cross,.bt-dy-grid,.bt-source-note,.chart-shell,.arch-grid,.kpis,.rare,.pdf-tcard,.pdf-part-head,.lg-card h3,.lg-card h4';
 
   // Đo vị trí các khối không được cắt ngang (đơn vị px của canvas)
   function keepRanges(root, scale){
@@ -1348,6 +1348,12 @@ document.getElementById('topicModal').addEventListener('click',e=>{if(e.target.i
       let bottom = r.bottom;
       // tiêu đề đi cùng khối đầu tiên bên dưới, không để tiêu đề nằm lẻ cuối trang
       if(el.matches('.sec-head,.pdf-part-head') && el.nextElementSibling) bottom = el.nextElementSibling.getBoundingClientRect().bottom;
+      if(el.matches('.lg-card h3,.lg-card h4,.lk-box>b')){
+        let n = el.nextElementSibling;
+        if(n && n.matches('p') && n.nextElementSibling) n = n.nextElementSibling;
+        if(n) bottom = (n.querySelector('.yr-card') || n).getBoundingClientRect().bottom;
+      }
+      if(el.matches('.lg-card .lg-box') && el.parentElement === el.closest('.lg-card') && el.nextElementSibling && /Giữ sức/.test(el.nextElementSibling.textContent)) bottom = el.parentElement.getBoundingClientRect().bottom;
       out.push([(r.top - top) * scale, (bottom - top) * scale]);
     });
     return out;
@@ -1418,6 +1424,12 @@ document.getElementById('topicModal').addEventListener('click',e=>{if(e.target.i
       cloneWrap.style.pointerEvents = 'none';
 
       const clone = step3.cloneNode(true);
+      clone.querySelectorAll('.yr-card details').forEach(d => {
+        const box = document.createElement('div'), sum = d.querySelector('summary');
+        const head = document.createElement('p'); head.className = 'yr-note'; head.textContent = sum ? sum.textContent : '';
+        if (sum) sum.remove();
+        box.append(head, ...d.childNodes); d.replaceWith(box);
+      });
       const lgClone = clone.querySelector('#loiGiai');
       // Bát Tự không kèm Lời giải Tử Vi (khối này chỉ bị ẩn trên web, vẫn còn trong trang)
       const lgParts = lgClone && state.sys !== 'Bát Tự' ? Array.from(lgClone.children) : [];
