@@ -469,7 +469,15 @@ header{position:sticky;top:0;z-index:40;background:rgba(242,237,224,.94);backdro
 html,body{overflow-x:hidden;overflow-x:clip}
 
 /* Lời khuyên đời thường */
+.lg-wrap{max-width:820px;margin:0 auto 28px}.lg-wrap:empty{display:none}.lg-sec{text-transform:none;font-weight:400;letter-spacing:normal}
+.lg-sec{background:var(--card);border:1px solid var(--hair);padding:18px clamp(16px,4vw,30px);margin-bottom:14px}
+.lg-sec.lg-first{border-top:4px solid #7a2e20}.lg-sec h3{margin:0 0 6px;color:#7a2e20;font-size:1.45rem}
+.lg-sec h4{margin:14px 0 2px;color:#7a2e20;font-size:1rem}.lg-sec p{margin:2px 0 6px;line-height:1.7}.lg-sec ul{margin:4px 0;padding-left:20px;line-height:1.7}
+.lg-sec table{width:100%;border-collapse:collapse;margin:6px 0}.lg-sec td{border:1px solid var(--hair);padding:6px 8px;vertical-align:top;line-height:1.55}
+.lg-box{background:#f5eee0;color:#2b231c;border-left:4px solid #7a2e20;padding:10px 14px;margin:12px 0}.lg-why{font-size:.8rem;opacity:.65;font-style:italic}
 .lk-lead{margin:4px 0 8px;font-size:1.02rem;line-height:1.65;font-weight:500}
+.lk-why{margin:8px 0 0;font-size:.78rem;line-height:1.5;opacity:.65;font-style:italic}
+.arch-grid.no-img{grid-template-columns:1fr}.arch-grid.no-img .arch-img{display:none}
 .lk-h{font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:#2e6b46;margin-top:8px}
 .lk-h2{color:#913524}
 .lk-do{margin:4px 0;padding-left:20px}.lk-do li{margin:4px 0;line-height:1.6}
@@ -618,6 +626,7 @@ html,body{overflow-x:hidden;overflow-x:clip}
     <div id="crossSection" style="display:none"></div>
     <div id="battuSection" style="display:none"></div>
     <div id="tuviSections">
+    <div id="loiGiai" class="lg-wrap"></div>
     <!-- 12 PALACES -->
     <div class="sec">
       <div class="sec-head">
@@ -681,7 +690,7 @@ html,body{overflow-x:hidden;overflow-x:clip}
         <input class="search-in" id="tocSearch" type="search" placeholder="Tìm nhanh (tiền, hôn nhân, nghề...)" oninput="renderToc()">
       </div>
       <div class="toc-grid" id="tocGrid"></div>
-      <p class="hint" style="margin-top:14px"><i>Nguồn tham khảo:</i> Tử Vi theo Tử Vi Đẩu Số Tân Biên (riêng cách tính tháng nhuận theo Trung Châu). Bát Tự theo Tử Bình Chân Thuyên. Xin xăm theo sách Linh Xăm. Các mục Khí thế, Thần sát, Điều hầu chỉ để tham khảo thêm. Lời khuyên là gợi ý chiêm nghiệm, không phải trích từ sách, không thay cho bác sĩ, luật sư hay chuyên gia tài chính.</p>
+      <p class="hint src-note" style="margin-top:14px"><i>Nguồn tham khảo:</i> Tử Vi theo Tử Vi Đẩu Số Tân Biên (riêng cách tính tháng nhuận theo Trung Châu). Bát Tự theo Tử Bình Chân Thuyên. Xin xăm theo sách Linh Xăm. Các mục Khí thế, Thần sát, Điều hầu chỉ để tham khảo thêm. Lời khuyên là gợi ý chiêm nghiệm, không phải trích từ sách, không thay cho bác sĩ, luật sư hay chuyên gia tài chính.</p>
     </div>
     </div><!-- /tuviSections -->
   </section>
@@ -715,9 +724,9 @@ html,body{overflow-x:hidden;overflow-x:clip}
   </div>
 </div>
 
-<script src="tkd-engine-23.js?v=16"></script>
-<script src="tkd-loikhuyen.js?v=2"></script>
-<script src="tkd-battu.js?v=13"></script>
+<script src="tkd-engine-23.js?v=17"></script>
+<script src="tkd-loikhuyen.js?v=3"></script>
+<script src="tkd-battu.js?v=14"></script>
 <script>
 const PORTRAITS = {"tu-vi": "portraits/tu-vi.jpg", "thien-phu": "portraits/thien-phu.jpg", "thien-co": "portraits/thien-co.jpg", "thai-duong": "portraits/thai-duong.jpg", "vu-khuc": "portraits/vu-khuc.jpg", "liem-trinh": "portraits/liem-trinh.jpg", "thien-dong": "portraits/thien-dong.jpg", "thai-am": "portraits/thai-am.jpg", "tham-lang": "portraits/tham-lang.jpg", "cu-mon": "portraits/cu-mon.jpg", "thien-tuong": "portraits/thien-tuong.jpg", "thien-luong": "portraits/thien-luong.jpg", "that-sat": "portraits/that-sat.jpg", "pha-quan": "portraits/pha-quan.jpg", "vo-chinh-dieu": "portraits/vo-chinh-dieu.jpg", "giap": "portraits/giap.jpg", "dinh": "portraits/dinh.jpg", "tan": "portraits/tan.jpg"};
 const CHI = ['Tý','Sửu','Dần','Mão','Thìn','Tỵ','Ngọ','Mùi','Thân','Dậu','Tuất','Hợi'];
@@ -1035,20 +1044,18 @@ function generateReport(){
 
   renderChart();
   renderYears();
+  renderLoiGiai();
 
   const arch = ARCHETYPES[state.mainStar] || ARCHETYPES['Vũ Khúc'];
   {
     const imgEl = document.getElementById('archImg');
     const baseSrc = PORTRAITS[arch.img] || '';
     const isFemale = state.sex === 'Nữ';
-    imgEl.dataset.fallback = baseSrc;
-    // B2: Tạm dùng bộ ảnh gốc trong portraits/ vì portraits/female/ chưa có ảnh thật (tránh ô trắng PDF)
-    if (false && isFemale && baseSrc.startsWith('portraits/')) {
-      imgEl.src = baseSrc;
-    } else {
-      imgEl.onerror = null;
-      imgEl.src = baseSrc;
-    }
+    // Chưa có bộ ảnh nữ thật: khách nữ không hiện ảnh (không dùng ảnh nam thay)
+    imgEl.closest('.arch-grid').classList.toggle('no-img', isFemale);
+    imgEl.onerror = null;
+    if (isFemale) { imgEl.removeAttribute('src'); delete imgEl.dataset.fallback; }
+    else { imgEl.dataset.fallback = baseSrc; imgEl.src = baseSrc; }
   }
   document.getElementById('archTitle').textContent = arch.title;
   document.getElementById('archQuote').textContent = `"${arch.quote}"`;
@@ -1123,6 +1130,12 @@ function showPalace(ci){
   document.getElementById('palaceDetail').innerHTML = `<h4>${p.name} · ${p.can} (${p.star})</h4><p style="margin:0;color:#4a3f35">${p.note}</p>`;
 }
 
+function renderLoiGiai(){
+  const box=document.getElementById('loiGiai'); if(!box) return;
+  const rd=getReading23();
+  const lk=window.TKDLoiKhuyen&&rd?window.TKDLoiKhuyen.build(rd):null;
+  box.innerHTML=(lk&&lk.long)||'';
+}
 function renderYears(){
   const bar = document.getElementById('yearsBar');
   bar.innerHTML = '';
@@ -1310,7 +1323,7 @@ document.getElementById('topicModal').addEventListener('click',e=>{if(e.target.i
     catch(e){ showToast('Thiết bị không hỗ trợ in trực tiếp. Hãy dùng nút Tải PDF.', true, 4000); }
   };
 
-  const PDF_KEEP = '.rep-banner,.sec-head,.lk-box,.bt-card,.bt-pillars,.bt-dm-note,.bt-cross,.bt-dy-grid,.bt-source-note,.chart-shell,.arch-grid,.kpis,.rare,.pdf-tcard,.pdf-part-head';
+  const PDF_KEEP = '.lg-card,.rep-banner,.sec-head,.lk-box,.bt-card,.bt-pillars,.bt-dm-note,.bt-cross,.bt-dy-grid,.bt-source-note,.chart-shell,.arch-grid,.kpis,.rare,.pdf-tcard,.pdf-part-head';
 
   // Đo vị trí các khối không được cắt ngang (đơn vị px của canvas)
   function keepRanges(root, scale){
@@ -1391,6 +1404,9 @@ document.getElementById('topicModal').addEventListener('click',e=>{if(e.target.i
       cloneWrap.style.pointerEvents = 'none';
 
       const clone = step3.cloneNode(true);
+      const lgClone = clone.querySelector('#loiGiai');
+      const lgParts = lgClone ? Array.from(lgClone.children) : [];
+      if (lgClone) lgClone.remove();
       clone.id = 'step3PdfClone';
       clone.classList.add('pdf-capture-mode');
 
@@ -1440,11 +1456,27 @@ document.getElementById('topicModal').addEventListener('click',e=>{if(e.target.i
       const pos = { y: 0 };
       pdf.setFillColor(242, 237, 224);
       pdf.rect(0, 0, pageW, pageH, 'F');
-      placeCanvas(pdf, canvas, keepRanges(clone, canvas.width / clone.getBoundingClientRect().width), pos, box);
+      const mainKeeps = keepRanges(clone, canvas.width / clone.getBoundingClientRect().width);
+      // Lời giải đứng đầu file; lá số và phần chuyên môn để sau
+      const srcNote = step3.querySelector('.src-note');
+      if (srcNote && lgParts.length) lgParts[lgParts.length - 1].insertAdjacentHTML('beforeend', `<div class="lg-card" style="font-size:.8rem">${srcNote.innerHTML}</div>`);
+      for (const sec of lgParts) {
+        const lgBox = document.createElement('div');
+        lgBox.className = 'pdf-part-sheet';
+        lgBox.appendChild(sec);
+        cloneWrap.innerHTML = '';
+        cloneWrap.appendChild(lgBox);
+        await new Promise(r => requestAnimationFrame(()=>requestAnimationFrame(r)));
+        const lc = await window.html2canvas(lgBox, { scale: 1.5, useCORS: true, allowTaint: false, backgroundColor: '#f2ede0', windowWidth: 900, logging: false });
+        placeCanvas(pdf, lc, keepRanges(lgBox, lc.width / lgBox.getBoundingClientRect().width), pos, box);
+        pos.y = Math.min(contentH, pos.y + 2);
+      }
+      if (lgParts.length) { pdf.addPage(); pdf.setFillColor(242, 237, 224); pdf.rect(0, 0, pageW, pageH, 'F'); pos.y = 0; }
+      placeCanvas(pdf, canvas, mainKeeps, pos, box);
 
       // Append all 23 expanded Tử Vi topic readings (grouped by Part I-V so mobile canvas stays safe)
       const stPre = (typeof state !== 'undefined' && state) ? state : {};
-      if (stPre.sys !== 'Bát Tự' && typeof PARTS !== 'undefined' && typeof TOPICS !== 'undefined') {
+      if (!lgParts.length && stPre.sys !== 'Bát Tự' && typeof PARTS !== 'undefined' && typeof TOPICS !== 'undefined') {
         const r23 = (typeof getReading23 === 'function') ? getReading23() : null;
         if (r23 && Array.isArray(r23.sections) && r23.sections.length) {
           for (const part of PARTS) {
@@ -1463,6 +1495,8 @@ document.getElementById('topicModal').addEventListener('click',e=>{if(e.target.i
                 + `<div class="pdf-tcard-body" style="text-transform:none;font-weight:400;color:#2b231c">${bodyHtml}</div>`
                 + `</div>`;
             }
+            const src = step3.querySelector('.src-note');
+            if (src && part === PARTS[PARTS.length - 1]) inner += `<div class="pdf-tcard bt-source-note" style="font-size:.8rem">${src.innerHTML}</div>`;
             pBox.innerHTML = inner;
             cloneWrap.innerHTML = '';
             cloneWrap.appendChild(pBox);

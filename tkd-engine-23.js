@@ -1648,7 +1648,7 @@
     });
 
     return {
-      name, gender, calendar: isLunar ? 'lunar' : 'solar',
+      input: { ...input }, name, gender, calendar: isLunar ? 'lunar' : 'solar',
       lunar, canChiYear, canChiTarget, targetYear,
       napAm: napAmName, banMenhHanh, cucNapAm, cucName: cuc.name, cucVal: cuc.val,
       isThuan, menhIdx, thanIdx, thanCungName,

@@ -769,35 +769,70 @@
   const MINOR_NOTE = 'Gợi ý cho cha mẹ: cho con ngủ đủ, học đều, vận động mỗi ngày, khen nỗ lực và không so sánh với bạn khác.';
 
   // Lời khuyên đời thường cho Bát Tự (đặt trên phần chuyên môn)
+  /* ===== Lời khuyên Bát Tự theo từng lá ===== */
+  const BT_SELF = {
+    'Giáp':['Bạn như cây lớn: thẳng, có chí, muốn đứng đầu.','khó uốn mình, gãy chứ không chịu cong'],
+    'Ất':['Bạn như cây leo: mềm, khéo thích nghi, biết nương đúng chỗ.','hay dựa và đổi theo người'],
+    'Bính':['Bạn như mặt trời: nhiệt, sáng, kéo được người theo.','hăng lên rồi mau nguội, hay ôm đồm'],
+    'Đinh':['Bạn như ngọn đèn: ấm, tinh ý, bền trong việc tỉ mỉ.','nghĩ nhiều, dễ chạnh lòng'],
+    'Mậu':['Bạn như núi: vững, giữ lời, người ta tìm tới để dựa.','chậm đổi, cố chấp'],
+    'Kỷ':['Bạn như đất vườn: biết chăm, biết gom, chu đáo.','hay lo, ôm chuyện người khác'],
+    'Canh':['Bạn như thép: dứt khoát, trọng công bằng, làm là ra việc.','nói thẳng làm người ta đau'],
+    'Tân':['Bạn như vàng ngọc: tinh, kỹ, cầu toàn.','dễ tự ái, khắt khe'],
+    'Nhâm':['Bạn như sông lớn: rộng, nhanh, ưa tự do.','phóng khoáng quá thành thiếu điểm dừng'],
+    'Quý':['Bạn như mưa phùn: nhẹ, thấm, hiểu người và kiên nhẫn.','giữ trong lòng, khó nói thẳng']
+  };
   const BT_WORK = {
-    'Chính Quan cách': 'Hợp nơi có quy củ, đường thăng tiến rõ và cần người giữ chữ tín.',
-    'Thất Sát cách': 'Hợp việc nhiều thử thách, cần quyết nhanh. Nhớ đặt giới hạn để không quá sức.',
-    'Chính Tài cách': 'Hợp việc làm đều, thu nhập chắc, quản lý tiền và sổ sách cẩn thận.',
-    'Thiên Tài cách': 'Hợp buôn bán, mở quan hệ, tìm cơ hội mới. Nhớ chốt giới hạn rủi ro.',
-    'Chính Ấn cách': 'Hợp học sâu, chuyên môn, giảng dạy, tư vấn.',
-    'Thiên Ấn cách': 'Hợp nghiên cứu, tay nghề riêng, việc cần suy nghĩ độc lập.',
-    'Thực Thần cách': 'Hợp làm ra sản phẩm, dịch vụ, việc được sáng tạo thong thả mà đều.',
-    'Thương Quan cách': 'Hợp việc cần sáng kiến và ăn nói. Góp ý thì chọn lời, chọn lúc.',
-    'Kiến Lộc cách': 'Hợp tự lực, làm nghề bằng chính tay mình. Tiền kiếm ra nhớ giữ lại.',
-    'Dương Nhẫn cách': 'Hợp việc cần gan và dứt khoát. Tránh quyết lúc đang nóng.',
-    'Nguyệt Kiếp cách': 'Hợp làm việc nhóm, nhưng tiền bạc và phần góp phải rõ ràng.'
+    'Chính Quan cách':['Hợp nơi có quy củ, đường thăng tiến rõ, cần người giữ chữ tín.','Nhắm một vị trí cụ thể và học đúng thứ vị trí đó đòi.'],
+    'Thất Sát cách':['Hợp việc nhiều thử thách, phải quyết nhanh: điều hành, thị trường, kỹ thuật khó.','Đặt giới hạn giờ làm và mức rủi ro.'],
+    'Chính Tài cách':['Hợp việc làm đều, thu nhập chắc, quản tiền, sổ sách.','Tích lũy đều hằng tháng hơn là săn món lớn.'],
+    'Thiên Tài cách':['Hợp buôn bán, mở quan hệ, bắt cơ hội.','Chốt trước mức lỗ tối đa cho mỗi vụ.'],
+    'Chính Ấn cách':['Hợp học sâu, chuyên môn, giảng dạy, tư vấn.','Lấy một chứng chỉ hay chuyên môn làm vốn.'],
+    'Thiên Ấn cách':['Hợp nghiên cứu, tay nghề riêng, việc nghĩ độc lập.','Làm sâu một ngách ít người làm được.'],
+    'Thực Thần cách':['Hợp làm sản phẩm, dịch vụ, sáng tạo đều tay.','Ra sản phẩm theo lịch, đừng đợi hứng.'],
+    'Thương Quan cách':['Hợp việc cần sáng kiến và ăn nói; ghét khuôn cứng.','Góp ý thì chọn lời, chọn lúc.'],
+    'Kiến Lộc cách':['Hợp tự lực, làm nghề bằng tay mình.','Kiếm được thì giữ lại, đừng chi hết cho anh em bạn bè.'],
+    'Dương Nhẫn cách':['Hợp việc cần gan và dứt khoát.','Không quyết lúc đang nóng.'],
+    'Nguyệt Kiếp cách':['Hợp làm nhóm, hợp tác.','Phần góp và phần chia phải viết ra.']
   };
+  const BT_GOD = { 'Tỷ Kiên':['bạn bè, người ngang hàng','tự lập, cạnh tranh ngang sức'], 'Kiếp Tài':['người ngoài chen vào, chuyện tiền với bạn bè','dễ tốn tiền vì người khác'], 'Thực Thần':['sản phẩm, sự thong dong','làm ra thành quả, được thảnh thơi'], 'Thương Quan':['sáng kiến và lời nói','bứt ra khỏi khuôn, dễ va chạm'], 'Chính Tài':['tiền làm đều, việc gia đình','thu nhập chắc, lo vun vén'], 'Thiên Tài':['cơ hội làm ăn, quan hệ rộng','tiền ngoài, cơ hội bất ngờ'], 'Chính Quan':['chức trách, danh phận','thăng tiến, nhận trách nhiệm, chuyện chính thức'], 'Thất Sát':['áp lực và thử thách','nhiều sức ép nhưng bật lên được'], 'Chính Ấn':['người đỡ đầu, học hành','được giúp, hợp học và thi'], 'Thiên Ấn':['học nghề riêng, suy tư','đổi cách nghĩ, hợp nghiên cứu'] };
   const BT_HABIT = {
-    'Mộc': 'Đọc và học đều, đi bộ nơi nhiều cây xanh.',
-    'Hỏa': 'Ra nắng sớm, vận động, gặp gỡ người tích cực.',
-    'Thổ': 'Giữ giờ giấc ổn định, làm xong việc này mới sang việc khác.',
-    'Kim': 'Dọn gọn chỗ làm, đặt quy tắc rõ và làm cho dứt điểm.',
-    'Thủy': 'Ngủ đủ, uống đủ nước, mỗi ngày có một lúc yên tĩnh.'
-  };
+    'Mộc':'đi bộ nơi nhiều cây, đọc và học đều', 'Hỏa':'ra nắng sớm, vận động cho ấm người, gặp người tích cực',
+    'Thổ':'ăn ngủ đúng giờ, làm xong việc này mới sang việc khác', 'Kim':'dọn gọn chỗ ở, chỗ làm, đặt quy tắc rõ', 'Thủy':'ngủ đủ, uống đủ nước, mỗi ngày có lúc yên tĩnh' };
+
   function loiKhuyenBatTu(bt) {
-    const box = (lead, todo, avoid) => `<div class="sec"><div class="mblock lk-box"><b>Lời khuyên cho bạn</b><p class="lk-lead">${lead}</p><div class="lk-h">Nên làm</div><ul class="lk-do">${todo.map(x => `<li>${x}</li>`).join('')}</ul><div class="lk-h lk-h2">Nên tránh</div><p class="lk-avoid">${avoid}</p></div></div>`;
-    if (isMinor(bt)) return box('Đây là gợi ý cho cha mẹ. Lá số không quyết định tương lai của con.', ['Cho con ngủ đủ, học đều, vận động mỗi ngày.', 'Khen nỗ lực, để con thử nhiều thứ.'], 'Đừng dán nhãn hay so con với bạn khác.');
-    const s = bt.strengthLabel;
-    const lead = s === 'Thân Vượng' ? 'Bạn khá nhiều sức. Nên dồn sức vào việc làm ra kết quả, đừng để sức thừa thành nóng vội.'
-      : s === 'Thân Nhược' ? 'Bạn nên giữ sức. Nhận việc vừa tay, tìm người đỡ, bồi nền trước khi mở rộng.'
-      : 'Sức của bạn khá cân bằng. Giữ nhịp đều là đi được xa.';
-    return box(lead, [BT_WORK[bt.patternName] || 'Chọn việc đúng sở trường và làm cho sâu.', BT_HABIT[bt.dungThanEl] || 'Giữ giờ giấc đều.'],
-      'Đừng quyết chuyện lớn về tiền bạc hay tình cảm lúc đang mệt hoặc đang giận.');
+    const box = (title, lead, todo, why) => `<div class="mblock lk-box"><b>${title}</b><p class="lk-lead">${lead}</p><div class="lk-h">Nên làm</div><ul class="lk-do">${todo.map(x => `<li>${x}</li>`).join('')}</ul>${why ? `<p class="lk-why">Vì sao nói vậy: ${why}</p>` : ''}</div>`;
+    const wrap = html => `<div class="sec">${html}</div>`;
+    if (isMinor(bt)) return wrap(box('Lời khuyên cho cha mẹ', 'Lá số không quyết định tương lai của con.', ['Cho con ngủ đủ, học đều, vận động mỗi ngày.', 'Khen nỗ lực, để con thử nhiều thứ.']));
+    const self = BT_SELF[bt.pillars[2].canName] || BT_SELF['Mậu'];
+    const s = bt.strengthLabel, strong = s === 'Thân Vượng', weak = s === 'Thân Nhược';
+    const work = BT_WORK[bt.patternName] || ['Chọn việc đúng sở trường và làm cho sâu.', 'Giữ một hướng ít nhất ba năm.'];
+    const gods = [];
+    bt.pillars.forEach((p, i) => { if (i !== 2) gods.push(p.tenGod); p.hidden.forEach(h => gods.push(h.tenGod)); });
+    const cnt = g => gods.filter(x => x === g).length;
+    const tai = cnt('Chính Tài') + cnt('Thiên Tài'), kiep = cnt('Tỷ Kiên') + cnt('Kiếp Tài');
+    const money = tai === 0 ? 'Tiền không tự tìm đến: bạn kiếm bằng tay nghề và phải tập giữ.'
+      : tai >= 3 ? (weak ? 'Thấy nhiều đường tiền nhưng sức ôm không hết; ôm nhiều là mệt và hụt.' : 'Bạn có nhiều đường tiền và đủ sức nắm.')
+      : (cnt('Thiên Tài') > cnt('Chính Tài') ? 'Bạn có duyên với tiền làm ăn, buôn bán hơn là lương đứng yên.' : 'Tiền của bạn đến từ việc làm đều, tích dần thì khá.');
+    const moneyDo = [kiep >= 2 ? 'Tiền chung với bạn bè, anh em phải ghi giấy; bạn dễ mất ở đây.' : 'Trích để dành ngay khi có thu nhập.', weak ? 'Làm ít món mà chắc.' : 'Tính trước lúc nào chốt lời, lúc nào dừng.'];
+    const dc = (bt.pillars[2].hidden[0] || {}).tenGod;
+    const clash = (bt.relations || []).some(x => /Xung/.test(x.type) && /\(Ngày\)/.test(x.text));
+    const LOVE = { 'Tỷ Kiên':'Người đi cạnh bạn thường ngang cơ, cá tính; hai cái tôi dễ đụng.', 'Kiếp Tài':'Chuyện tiền dễ thành chuyện cãi trong nhà.', 'Thực Thần':'Bạn hợp người hiền, biết hưởng cuộc sống; nhà dễ ấm.', 'Thương Quan':'Bạn hay soi và nói thẳng với người thân nhất.', 'Chính Tài':'Bạn hợp người thực tế, biết lo toan.', 'Thiên Tài':'Bạn hợp người quảng giao; phải rõ ranh giới.', 'Chính Quan':'Bạn hợp người đàng hoàng, có trách nhiệm.', 'Thất Sát':'Bạn dễ bị hút bởi người mạnh, gắt; vui thì vui mà căng thì căng.', 'Chính Ấn':'Người đi cạnh hay che chở bạn.', 'Thiên Ấn':'Người đi cạnh sâu sắc nhưng kín, phải hỏi mới nói.' };
+    const elPct = bt.elPct || {}, weakest = bt.weakestEl, strongest = bt.strongestEl;
+    const now = new Date().getFullYear(), late = new Date().getMonth() >= 10 && bt.liuNien.year === now;
+    const ln = late ? computeBatTu(Object.assign({}, bt.input, { viewYear: now + 1 })).liuNien : bt.liuNien;
+    const g = BT_GOD[ln.tenGod] || ['việc trong năm', 'nhịp bình thường'];
+    const age = ln.year - bt.solarYear;
+    const dv = (bt.daYun || []).find(d => ln.year >= d.yearFrom && ln.year <= d.yearTo);
+    const items = [
+      box('Con người bạn', `${self[0]} Chỗ dở: ${self[1]}. ${strong ? 'Bạn dư sức, không có việc đáng làm thì sinh nóng nảy.' : weak ? 'Sức bạn mỏng so với việc phải gánh: đừng nhận quá tay.' : 'Sức khá cân, giữ nhịp đều là đi xa.'}`, [strong ? 'Đặt một mục tiêu đủ khó để trút sức vào.' : weak ? 'Tìm người đỡ, học thêm trước khi mở rộng.' : 'Giữ nhịp đều, tránh đổi hướng đột ngột.'], `ngày ${bt.pillars[2].canName} ${bt.pillars[2].chiName}, ${s}.`),
+      box('Công việc', work[0], [work[1]], `${bt.patternName}.`),
+      box('Tiền bạc', money, moneyDo, `Tài tinh ${tai}, Tỷ Kiếp ${kiep} trong tứ trụ.`),
+      box('Tình cảm', `${LOVE[dc] || ''}${clash ? ' Cung vợ chồng bị xung: dễ có giai đoạn lục đục, xa cách, phải chủ động giữ.' : ''}`, [clash ? 'Chuyện lớn trong nhà bàn lúc bình tĩnh, hẹn giờ mà nói.' : 'Nói ra điều mình ghi nhận ở người kia.'], `cung phối ngẫu (chi ngày) tàng ${dc}${clash ? ', gặp Lục Xung' : ''}.`),
+      box('Giữ sức', `Người bạn dư ${strongest}, thiếu ${weakest}.`, [`Hành nên bồi cho lá này là ${bt.dungThanEl}: ${BT_HABIT[bt.dungThanEl] || 'giữ giờ giấc đều'}.`, 'Khám tổng quát mỗi năm; khó chịu trong người thì đi bác sĩ.'], `${strongest} ${elPct[strongest]}%, ${weakest} ${elPct[weakest]}%; dụng thần ${bt.dungThanEl}.`),
+      box(`Năm ${ln.year} (${ln.name})`, `${late ? `Năm ${now} sắp hết. ` : ''}Năm ${ln.year} xoay quanh ${g[0]}: ${g[1]}. ${ln.isGood ? 'Đây là năm thuận, việc đã chuẩn bị thì làm.' : 'Đây là năm nên chắc tay, chưa nên đánh lớn.'}`, [ln.isGood ? 'Chọn một việc lớn và khởi động trong nửa đầu năm.' : 'Giữ khoản dự phòng, làm chắc việc đang có.'], `năm ${ln.name} là ${ln.tenGod}${dv ? `, đang trong đại vận ${dv.name}` : ''}; tuổi ${age}.`)
+    ];
+    return wrap(items.join(''));
   }
 
   function renderBatTuHTML(bt, userName) {
