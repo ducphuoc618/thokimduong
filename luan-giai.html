@@ -478,6 +478,21 @@ html,body{overflow-x:hidden;overflow-x:clip}
 .lk-tech{margin:14px 0}
 .lk-tech>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:8px;padding:0 12px;border:1px dashed var(--hair);border-radius:4px;font-size:.85rem;color:var(--muted)}
 .lk-tech>summary::before{content:"▸"}.lk-tech[open]>summary::before{content:"▾"}
+
+/* PDF: gọn phần đầu để bàn lá số nằm cùng trang 1 */
+.pdf-capture-mode .rep-banner{padding:14px 18px!important;margin-bottom:8px!important}
+.pdf-capture-mode .rep-banner h1{margin:4px 0!important;font-size:2rem!important}
+.pdf-capture-mode .rep-banner p{margin:2px 0!important}
+.pdf-capture-mode .sec{margin-top:8px!important}
+.pdf-capture-mode .sec-head{margin-bottom:6px!important}
+.pdf-capture-mode .sec-head .eyebrow{display:none}
+.pdf-capture-mode .sec-head h2{margin:0!important;font-size:1.5rem!important}
+.pdf-capture-mode .sec-head p{margin:2px 0 0!important}
+.pdf-capture-mode .chart-shell{padding:12px!important}
+.pdf-capture-mode .lk-box .lk-lead{margin:2px 0 4px}
+.note23{font-size:.82rem;line-height:1.5;margin:8px auto 0;max-width:60ch;color:#9a6a1f}
+.note23:empty{display:none}
+@media print{.pdf-omit,#palaceDetail,#tocGrid{display:none!important}.pdf-tcard,.bt-card,.lk-box{break-inside:avoid}}
 </style>
 <link rel="stylesheet" href="tkd-footer.css">
 </head>
@@ -701,8 +716,8 @@ html,body{overflow-x:hidden;overflow-x:clip}
 </div>
 
 <script src="tkd-engine-23.js?v=16"></script>
-<script src="tkd-loikhuyen.js?v=1"></script>
-<script src="tkd-battu.js?v=12"></script>
+<script src="tkd-loikhuyen.js?v=2"></script>
+<script src="tkd-battu.js?v=13"></script>
 <script>
 const PORTRAITS = {"tu-vi": "portraits/tu-vi.jpg", "thien-phu": "portraits/thien-phu.jpg", "thien-co": "portraits/thien-co.jpg", "thai-duong": "portraits/thai-duong.jpg", "vu-khuc": "portraits/vu-khuc.jpg", "liem-trinh": "portraits/liem-trinh.jpg", "thien-dong": "portraits/thien-dong.jpg", "thai-am": "portraits/thai-am.jpg", "tham-lang": "portraits/tham-lang.jpg", "cu-mon": "portraits/cu-mon.jpg", "thien-tuong": "portraits/thien-tuong.jpg", "thien-luong": "portraits/thien-luong.jpg", "that-sat": "portraits/that-sat.jpg", "pha-quan": "portraits/pha-quan.jpg", "vo-chinh-dieu": "portraits/vo-chinh-dieu.jpg", "giap": "portraits/giap.jpg", "dinh": "portraits/dinh.jpg", "tan": "portraits/tan.jpg"};
 const CHI = ['Tý','Sửu','Dần','Mão','Thìn','Tỵ','Ngọ','Mùi','Thân','Dậu','Tuất','Hợi'];
@@ -828,7 +843,7 @@ function loadSample(){
   document.getElementById('fMonth').value = '3';
   document.getElementById('fYear').value = '1990';
   document.getElementById('fHour').value = '21';
-  document.getElementById('fMin').value = '00';
+  document.getElementById('fMin').value = '0';
   document.querySelectorAll('#sexSeg button').forEach(b=>b.classList.toggle('on', b.dataset.v==='Nam'));
   state.sex='Nam'; syncBook();
 }
@@ -858,6 +873,8 @@ function clearFormErr(){
   const el = document.getElementById(id);
   if(el) el.addEventListener('input', clearFormErr);
 });
+
+const NOTE_23H = 'Sinh từ 23h đến 24h: các phái tính ngày khác nhau. Web đang giữ đúng ngày bạn nhập (riêng Bát Tự lấy can giờ theo ngày hôm sau).';
 
 function toReview(){
   clearFormErr();
@@ -891,7 +908,8 @@ function toReview(){
     <div class="rev-row"><span>Tên gọi</span><strong>${state.name}</strong></div>
     <div class="rev-row"><span>Giới tính</span><strong>${state.sex}</strong></div>
     <div class="rev-row"><span>Ngày sinh (dương lịch)</span><strong>${String(state.day).padStart(2,'0')}/${String(state.month).padStart(2,'0')}/${state.year} (${canY} ${chiY})</strong></div>
-    <div class="rev-row"><span>Giờ sinh</span><strong>${String(h).padStart(2,'0')}:${mn} · giờ ${ci}</strong></div>`;
+    <div class="rev-row"><span>Giờ sinh</span><strong>${String(h).padStart(2,'0')}:${String(mn).padStart(2,'0')} · giờ ${ci}</strong></div>`
+    + (h === 23 ? `<p class="note23">${NOTE_23H}</p>` : '');
   goStep(2);
 }
 
@@ -975,6 +993,9 @@ function generateReport(){
   document.getElementById('repEyebrow').textContent = `Bản luận giải ${state.sys}`;
   document.getElementById('repName').textContent = state.name;
   document.getElementById('repMeta').textContent = `${yinYang} · sinh ${String(state.day).padStart(2,'0')}/${String(state.month).padStart(2,'0')}/${state.year} (${canY} ${chiY}) · giờ ${hChi} (${String(state.hour).padStart(2,'0')}:${String(state.min).padStart(2,'0')})`;
+  let n23 = document.getElementById('note23');
+  if(!n23){ n23 = document.createElement('p'); n23.id = 'note23'; n23.className = 'note23'; document.getElementById('repMeta').after(n23); }
+  n23.textContent = Number(state.hour) === 23 ? NOTE_23H : '';
   const isBT = state.sys === 'Bát Tự';
   const isBoth = state.sys === 'Hai Hệ';
   const crossEl = document.getElementById('crossSection');
@@ -1289,6 +1310,56 @@ document.getElementById('topicModal').addEventListener('click',e=>{if(e.target.i
     catch(e){ showToast('Thiết bị không hỗ trợ in trực tiếp. Hãy dùng nút Tải PDF.', true, 4000); }
   };
 
+  const PDF_KEEP = '.rep-banner,.sec-head,.lk-box,.bt-card,.bt-pillars,.bt-dm-note,.bt-cross,.bt-dy-grid,.bt-source-note,.chart-shell,.arch-grid,.kpis,.rare,.pdf-tcard,.pdf-part-head';
+
+  // Đo vị trí các khối không được cắt ngang (đơn vị px của canvas)
+  function keepRanges(root, scale){
+    const top = root.getBoundingClientRect().top;
+    const out = [];
+    root.querySelectorAll(PDF_KEEP).forEach(el=>{
+      const r = el.getBoundingClientRect();
+      if(!r.height) return;
+      let bottom = r.bottom;
+      // tiêu đề đi cùng khối đầu tiên bên dưới, không để tiêu đề nằm lẻ cuối trang
+      if(el.matches('.sec-head,.pdf-part-head') && el.nextElementSibling) bottom = el.nextElementSibling.getBoundingClientRect().bottom;
+      out.push([(r.top - top) * scale, (bottom - top) * scale]);
+    });
+    return out;
+  }
+
+  // Xếp canvas vào PDF, chỉ ngắt ở khe giữa các khối
+  function placeCanvas(pdf, canvas, keeps, pos, box){
+    const pxPerMm = canvas.width / box.w;
+    const pagePx = box.h * pxPerMm;
+    const newPage = ()=>{ pdf.addPage(); pdf.setFillColor(242,237,224); pdf.rect(0,0,box.w+box.m*2,box.h+box.m*2,'F'); pos.y = 0; };
+    let y = 0;
+    while(canvas.height - y > 24){
+      let cut = Math.min(canvas.height, y + Math.floor((box.h - pos.y) * pxPerMm));
+      if(cut < canvas.height){
+        let moved = true;
+        while(moved){
+          moved = false;
+          for(const [t,b] of keeps){
+            if(t >= y && t < cut - 1 && b > cut + 1 && b - t <= pagePx){ cut = Math.floor(t); moved = true; }
+          }
+        }
+      }
+      if(cut - y < 24){
+        if(pos.y > 0){ newPage(); continue; }
+        cut = Math.min(canvas.height, y + Math.floor(pagePx));
+      }
+      const part = document.createElement('canvas');
+      part.width = canvas.width; part.height = cut - y;
+      const ctx = part.getContext('2d');
+      ctx.fillStyle = '#f2ede0'; ctx.fillRect(0,0,part.width,part.height);
+      ctx.drawImage(canvas, 0, y, canvas.width, part.height, 0, 0, canvas.width, part.height);
+      const h = part.height / pxPerMm;
+      pdf.addImage(part.toDataURL('image/jpeg', 0.90), 'JPEG', box.m, box.m + pos.y, box.w, h, undefined, 'FAST');
+      pos.y += h; y = cut;
+      if(canvas.height - y > 24) newPage();
+    }
+  }
+
   let running = false;
   window.downloadPDF = async function(){
     if(running) return;
@@ -1333,6 +1404,16 @@ document.getElementById('topicModal').addEventListener('click',e=>{if(e.target.i
         }
       });
 
+      // Bản in giấy: bỏ câu hướng dẫn bấm/kéo/lọc và mục lục của web
+      const toc = clone.querySelector('#tocGrid');
+      if(toc && toc.closest('.sec')) toc.closest('.sec').remove();
+      clone.querySelectorAll('#palaceDetail,.grid12-hint,.slider-bar,.pdf-bar,.toc-bar,#grid12').forEach(el=>{
+        if(el.id !== 'grid12') el.remove();
+      });
+      const g12 = clone.querySelector('#grid12');
+      const g12Sec = g12 && g12.closest('.sec');
+      if(g12Sec) g12Sec.querySelectorAll('.sec-head p').forEach(p=>p.remove());
+
       cloneWrap.appendChild(clone);
       document.body.appendChild(cloneWrap);
 
@@ -1355,32 +1436,11 @@ document.getElementById('topicModal').addEventListener('click',e=>{if(e.target.i
       const contentW = pageW - margin * 2;
       const contentH = pageH - margin * 2;
 
-      const pxPerMm = canvas.width / contentW;
-      const slicePxH = Math.floor(contentH * pxPerMm);
-
-      let yPx = 0;
-      let pageIndex = 0;
-      while(yPx < canvas.height){
-        const curSliceH = Math.min(slicePxH, canvas.height - yPx);
-        const pageCanvas = document.createElement('canvas');
-        pageCanvas.width = canvas.width;
-        pageCanvas.height = curSliceH;
-        const pctx = pageCanvas.getContext('2d');
-        pctx.fillStyle = '#f2ede0';
-        pctx.fillRect(0, 0, pageCanvas.width, pageCanvas.height);
-        pctx.drawImage(canvas, 0, yPx, canvas.width, curSliceH, 0, 0, canvas.width, curSliceH);
-
-        const imgData = pageCanvas.toDataURL('image/jpeg', 0.90);
-        const drawH = curSliceH / pxPerMm;
-
-        if(pageIndex > 0) pdf.addPage();
-        pdf.setFillColor(242, 237, 224);
-        pdf.rect(0, 0, pageW, pageH, 'F');
-        pdf.addImage(imgData, 'JPEG', margin, margin, contentW, drawH, undefined, 'FAST');
-
-        yPx += curSliceH;
-        pageIndex++;
-      }
+      const box = { w: contentW, h: contentH, m: margin };
+      const pos = { y: 0 };
+      pdf.setFillColor(242, 237, 224);
+      pdf.rect(0, 0, pageW, pageH, 'F');
+      placeCanvas(pdf, canvas, keepRanges(clone, canvas.width / clone.getBoundingClientRect().width), pos, box);
 
       // Append all 23 expanded Tử Vi topic readings (grouped by Part I-V so mobile canvas stays safe)
       const stPre = (typeof state !== 'undefined' && state) ? state : {};
@@ -1424,24 +1484,8 @@ document.getElementById('topicModal').addEventListener('click',e=>{if(e.target.i
               windowWidth: 900,
               logging: false
             });
-            const pPxPerMm = pc.width / contentW;
-            const pSliceH = Math.floor(contentH * pPxPerMm);
-            let py = 0;
-            while (py < pc.height) {
-              const ch = Math.min(pSliceH, pc.height - py);
-              const sliceC = document.createElement('canvas');
-              sliceC.width = pc.width;
-              sliceC.height = ch;
-              const sctx = sliceC.getContext('2d');
-              sctx.fillStyle = '#f2ede0';
-              sctx.fillRect(0, 0, sliceC.width, sliceC.height);
-              sctx.drawImage(pc, 0, py, pc.width, ch, 0, 0, pc.width, ch);
-              pdf.addPage();
-              pdf.setFillColor(242, 237, 224);
-              pdf.rect(0, 0, pageW, pageH, 'F');
-              pdf.addImage(sliceC.toDataURL('image/jpeg', 0.88), 'JPEG', margin, margin, contentW, ch / pPxPerMm, undefined, 'FAST');
-              py += ch;
-            }
+            pos.y = Math.min(contentH, pos.y + 4);
+            placeCanvas(pdf, pc, keepRanges(pBox, pc.width / pBox.getBoundingClientRect().width), pos, box);
           }
         }
       }

@@ -768,6 +768,38 @@
   function isMinor(bt) { return new Date().getFullYear() - bt.solarYear < 18; }
   const MINOR_NOTE = 'Gợi ý cho cha mẹ: cho con ngủ đủ, học đều, vận động mỗi ngày, khen nỗ lực và không so sánh với bạn khác.';
 
+  // Lời khuyên đời thường cho Bát Tự (đặt trên phần chuyên môn)
+  const BT_WORK = {
+    'Chính Quan cách': 'Hợp nơi có quy củ, đường thăng tiến rõ và cần người giữ chữ tín.',
+    'Thất Sát cách': 'Hợp việc nhiều thử thách, cần quyết nhanh. Nhớ đặt giới hạn để không quá sức.',
+    'Chính Tài cách': 'Hợp việc làm đều, thu nhập chắc, quản lý tiền và sổ sách cẩn thận.',
+    'Thiên Tài cách': 'Hợp buôn bán, mở quan hệ, tìm cơ hội mới. Nhớ chốt giới hạn rủi ro.',
+    'Chính Ấn cách': 'Hợp học sâu, chuyên môn, giảng dạy, tư vấn.',
+    'Thiên Ấn cách': 'Hợp nghiên cứu, tay nghề riêng, việc cần suy nghĩ độc lập.',
+    'Thực Thần cách': 'Hợp làm ra sản phẩm, dịch vụ, việc được sáng tạo thong thả mà đều.',
+    'Thương Quan cách': 'Hợp việc cần sáng kiến và ăn nói. Góp ý thì chọn lời, chọn lúc.',
+    'Kiến Lộc cách': 'Hợp tự lực, làm nghề bằng chính tay mình. Tiền kiếm ra nhớ giữ lại.',
+    'Dương Nhẫn cách': 'Hợp việc cần gan và dứt khoát. Tránh quyết lúc đang nóng.',
+    'Nguyệt Kiếp cách': 'Hợp làm việc nhóm, nhưng tiền bạc và phần góp phải rõ ràng.'
+  };
+  const BT_HABIT = {
+    'Mộc': 'Đọc và học đều, đi bộ nơi nhiều cây xanh.',
+    'Hỏa': 'Ra nắng sớm, vận động, gặp gỡ người tích cực.',
+    'Thổ': 'Giữ giờ giấc ổn định, làm xong việc này mới sang việc khác.',
+    'Kim': 'Dọn gọn chỗ làm, đặt quy tắc rõ và làm cho dứt điểm.',
+    'Thủy': 'Ngủ đủ, uống đủ nước, mỗi ngày có một lúc yên tĩnh.'
+  };
+  function loiKhuyenBatTu(bt) {
+    const box = (lead, todo, avoid) => `<div class="sec"><div class="mblock lk-box"><b>Lời khuyên cho bạn</b><p class="lk-lead">${lead}</p><div class="lk-h">Nên làm</div><ul class="lk-do">${todo.map(x => `<li>${x}</li>`).join('')}</ul><div class="lk-h lk-h2">Nên tránh</div><p class="lk-avoid">${avoid}</p></div></div>`;
+    if (isMinor(bt)) return box('Đây là gợi ý cho cha mẹ. Lá số không quyết định tương lai của con.', ['Cho con ngủ đủ, học đều, vận động mỗi ngày.', 'Khen nỗ lực, để con thử nhiều thứ.'], 'Đừng dán nhãn hay so con với bạn khác.');
+    const s = bt.strengthLabel;
+    const lead = s === 'Thân Vượng' ? 'Bạn khá nhiều sức. Nên dồn sức vào việc làm ra kết quả, đừng để sức thừa thành nóng vội.'
+      : s === 'Thân Nhược' ? 'Bạn nên giữ sức. Nhận việc vừa tay, tìm người đỡ, bồi nền trước khi mở rộng.'
+      : 'Sức của bạn khá cân bằng. Giữ nhịp đều là đi được xa.';
+    return box(lead, [BT_WORK[bt.patternName] || 'Chọn việc đúng sở trường và làm cho sâu.', BT_HABIT[bt.dungThanEl] || 'Giữ giờ giấc đều.'],
+      'Đừng quyết chuyện lớn về tiền bạc hay tình cảm lúc đang mệt hoặc đang giận.');
+  }
+
   function renderBatTuHTML(bt, userName) {
     if (isMinor(bt)) {
       bt = Object.assign({}, bt, {
@@ -847,6 +879,7 @@
     }).join('');
 
     return `
+      ${loiKhuyenBatTu(bt)}
       <div class="sec">
         <div class="sec-head">
           <div class="eyebrow">Bản đồ gốc · Chuẩn Tiết khí ${bt.tietName}</div>

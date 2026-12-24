@@ -25,7 +25,8 @@
     const nowRow = (r.matrixRows || []).find(x => x.year === r.targetYear) || {};
     const goodHome = (r.matrixRows || []).filter(x => x.year >= r.targetYear && x.home.cls === 'sig-hi' || x.year >= r.targetYear && x.home.cls === 'sig-good').slice(0, 3).map(x => x.year);
     const mon = [...(r.months || [])];
-    const best = r.bestMonths || mon.slice(0, 3), hard = r.hardMonths || mon.slice(-2);
+    const byM = a => [...a].sort((x, y) => x.m - y.m);
+    const best = byM(r.bestMonths || mon.slice(0, 3)), hard = byM(r.hardMonths || mon.slice(-2));
     return {
       1: { lead: pick(C['Mệnh'], 'Nền của bạn khá vững. Việc cần làm là chọn đúng một hướng rồi đi cho tới.', 'Bạn đi được xa nếu giữ nhịp đều, đừng trông vào may rủi.', 'Đường đầu có thể chậm. Đừng so mình với người khác, cứ bồi nền từng bước.'),
            do: [`Dựa vào điểm mạnh: ${me.edge}.`, 'Mỗi 3 tháng chỉ đặt một mục tiêu chính.'], avoid: 'Đừng đổi hướng chỉ vì một lúc nản.' },
@@ -59,7 +60,7 @@
             do: ['Đặt một mục tiêu 3 năm.', 'Mỗi đầu quý xem lại một lần.'], avoid: 'Đừng nản chỉ vì một năm không thuận.' },
       22: { lead: `Năm ${r.targetYear}: tháng nên đẩy việc là ${ms(best)} (âm lịch). Tháng nên chậm lại là ${ms(hard)}.`,
             do: [`Xếp việc quan trọng vào ${ms(best)}.`, `${cap(ms(hard))}: rà soát giấy tờ, nghỉ ngơi.`], avoid: 'Đừng dồn hết vốn vào một lần.' },
-      23: { lead: 'Ba việc cho 90 ngày tới, làm xong việc này mới sang việc kia.', do: [`Tháng 1: chọn một việc chính dùng điểm mạnh (${q.edge}).`, 'Tháng 2: bịt một chỗ rò tiền hoặc rò thời gian.', 'Tháng 3: giữ một thói quen ngủ, vận động đều.'], avoid: 'Đừng lập danh sách 15 việc.' }
+      23: { lead: 'Ba việc cho 90 ngày tới, làm xong việc này mới sang việc kia.', do: [`30 ngày đầu: chọn một việc chính dùng điểm mạnh (${q.edge}).`, '30 ngày kế: bịt một chỗ rò tiền hoặc rò thời gian.', '30 ngày cuối: giữ một thói quen ngủ, vận động đều.'], avoid: 'Đừng lập danh sách 15 việc.' }
     };
   }
 
