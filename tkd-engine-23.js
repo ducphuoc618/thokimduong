@@ -72,7 +72,7 @@
       money: 'Tiền đến từ vị thế, uy tín và khả năng đứng mũi chịu sào hơn là từ đầu cơ chớp nhoáng.',
       love: 'Trong tình cảm, bạn cần người đủ chín chắn để tôn trọng không gian làm chủ của mình và dám nói thẳng khi cần.',
       health: 'Chú ý căng thẳng do gánh trách nhiệm, hệ tiêu hóa và giấc ngủ khi ôm nhiều việc cùng lúc.',
-      brightness: ['Bình', 'Đắc', 'Vượng', 'Bình', 'Đắc', 'Vượng', 'Miếu', 'Miếu', 'Vượng', 'Đắc', 'Đắc', 'Bình']
+      brightness: ['Bình', 'Đắc', 'Miếu', 'Bình', 'Vượng', 'Miếu', 'Miếu', 'Đắc', 'Miếu', 'Bình', 'Vượng', 'Bình']
     },
     'Thiên Cơ': {
       slug: 'thien-co', role: 'Quân Sư', hanh: 'Mộc', group: 'Nam Đẩu',
@@ -83,7 +83,7 @@
       money: 'Tài lộc đến từ chất xám, giải pháp và các mô hình dịch vụ xoay vòng nhanh.',
       love: 'Cần một người bạn đời đồng điệu về tư duy, trò chuyện sâu sắc thay vì chỉ chăm lo hình thức.',
       health: 'Chú ý hệ thần kinh, cổ vai gáy, thiếu ngủ do đầu óc hay chạy không ngừng.',
-      brightness: ['Miếu', 'Hãm', 'Vượng', 'Vượng', 'Miếu', 'Bình', 'Miếu', 'Hãm', 'Đắc', 'Vượng', 'Miếu', 'Bình']
+      brightness: ['Đắc', 'Đắc', 'Hãm', 'Miếu', 'Miếu', 'Vượng', 'Đắc', 'Đắc', 'Vượng', 'Miếu', 'Miếu', 'Hãm']
     },
     'Thái Dương': {
       slug: 'thai-duong', role: 'Minh Chủ', hanh: 'Hỏa', group: 'Nam Đẩu',
@@ -94,7 +94,7 @@
       money: 'Tiền bạc đi theo danh tiếng — càng minh bạch, giữ chữ tín thì dòng tiền càng rộng mở.',
       love: 'Dễ đóng vai người che chở; cần học cách nói ra nhu cầu yếu mềm của chính mình để không bị kiệt sức.',
       health: 'Chú ý mắt, huyết áp, tim mạch và thói quen làm việc quá sức.',
-      brightness: ['Hãm', 'Hãm', 'Vượng', 'Vượng', 'Vượng', 'Miếu', 'Miếu', 'Đắc', 'Đắc', 'Bình', 'Hãm', 'Hãm']
+      brightness: ['Hãm', 'Đắc', 'Vượng', 'Vượng', 'Vượng', 'Miếu', 'Miếu', 'Đắc', 'Hãm', 'Hãm', 'Hãm', 'Hãm']
     },
     'Vũ Khúc': {
       slug: 'vu-khuc', role: 'Quan Chấp Cán', hanh: 'Kim', group: 'Bắc Đẩu',
@@ -105,7 +105,7 @@
       money: 'Càng lớn tuổi càng giữ được tiền tốt nhờ kỷ luật chi tiêu và tư duy tích lũy dài hạn.',
       love: 'Ít nói lời hoa mỹ nhưng sống có trách nhiệm; đôi khi cần mềm lại một nhịp để người thương cảm nhận được sự ấm áp.',
       health: 'Chú ý hô hấp, xương khớp và tình trạng gồng cứng do áp lực tài chính/công việc.',
-      brightness: ['Vượng', 'Miếu', 'Đắc', 'Bình', 'Miếu', 'Bình', 'Vượng', 'Miếu', 'Đắc', 'Bình', 'Miếu', 'Bình']
+      brightness: ['Vượng', 'Miếu', 'Vượng', 'Đắc', 'Miếu', 'Hãm', 'Vượng', 'Miếu', 'Vượng', 'Đắc', 'Miếu', 'Hãm']
     },
     'Thiên Đồng': {
       slug: 'thien-dong', role: 'Phúc Vương', hanh: 'Thủy', group: 'Nam Đẩu',
@@ -116,7 +116,7 @@
       money: 'Tài lộc đến đều và bền hơn khi môi trường làm việc thoải mái, có niềm vui và cộng sự hợp tính.',
       love: 'Tình cảm cần sự nâng niu, nhẹ nhàng; rất dễ mềm lòng nên cần ranh giới rõ ràng.',
       health: 'Chú ý tiêu hóa, nội tiết, cân bằng đường huyết và thói quen ăn ngủ theo cảm xúc.',
-      brightness: ['Vượng', 'Hãm', 'Bình', 'Miếu', 'Bình', 'Miếu', 'Hãm', 'Hãm', 'Vượng', 'Hãm', 'Bình', 'Miếu']
+      brightness: ['Vượng', 'Hãm', 'Miếu', 'Đắc', 'Hãm', 'Đắc', 'Hãm', 'Hãm', 'Miếu', 'Hãm', 'Hãm', 'Đắc']
     },
     'Liêm Trinh': {
       slug: 'liem-trinh', role: 'Quan Giữ Pháp', hanh: 'Hỏa', group: 'Bắc Đẩu',
@@ -127,7 +127,7 @@
       money: 'Tiền bạc ổn định khi đi đúng luật chơi, hợp tác có hợp đồng rõ ràng và minh bạch quyền lợi.',
       love: 'Yêu sâu và chung thủy nhưng khá nhạy với sự phản bội hoặc thiếu tôn trọng.',
       health: 'Chú ý nóng trong, tim mạch, huyết áp và căng thẳng nội tâm khi nén giận lâu ngày.',
-      brightness: ['Bình', 'Đắc', 'Miếu', 'Hãm', 'Vượng', 'Hãm', 'Bình', 'Đắc', 'Miếu', 'Hãm', 'Vượng', 'Hãm']
+      brightness: ['Vượng', 'Đắc', 'Vượng', 'Hãm', 'Miếu', 'Hãm', 'Vượng', 'Đắc', 'Vượng', 'Hãm', 'Miếu', 'Hãm']
     },
     'Thiên Phủ': {
       slug: 'thien-phu', role: 'Thủ Khố Đại Thần', hanh: 'Thổ', group: 'Nam Đẩu',
@@ -138,7 +138,7 @@
       money: 'Giỏi giữ tiền hơn mạo hiểm; tài sản lớn lên đều đặn qua từng chu kỳ 3–5 năm.',
       love: 'Đề cao sự ổn định, tin cậy và nếp sống gia đình hài hòa.',
       health: 'Chú ý dạ dày, tiêu hóa và thói quen ít vận động khi làm việc văn phòng kéo dài.',
-      brightness: ['Miếu', 'Miếu', 'Miếu', 'Bình', 'Vượng', 'Đắc', 'Vượng', 'Miếu', 'Đắc', 'Bình', 'Miếu', 'Đắc']
+      brightness: ['Miếu', 'Bình', 'Miếu', 'Bình', 'Vượng', 'Đắc', 'Miếu', 'Đắc', 'Miếu', 'Bình', 'Vượng', 'Đắc']
     },
     'Thái Âm': {
       slug: 'thai-am', role: 'Nguyệt Chủ', hanh: 'Thủy', group: 'Bắc Đẩu',
@@ -149,7 +149,7 @@
       money: 'Tiền bạc rất hợp kiểu tích góp từng lớp, đầu tư đất đai/nhà cửa hoặc tài sản tạo dòng tiền ổn định.',
       love: 'Cần sự lắng nghe chân thành và cảm giác an toàn cảm xúc hơn là những cử chỉ phô trương.',
       health: 'Chú ý giấc ngủ, thị lực, nội tiết và tâm trạng dễ chùng xuống khi thiếu nghỉ ngơi.',
-      brightness: ['Miếu', 'Miếu', 'Hãm', 'Hãm', 'Hãm', 'Hãm', 'Bình', 'Đắc', 'Đắc', 'Vượng', 'Miếu', 'Miếu']
+      brightness: ['Vượng', 'Đắc', 'Hãm', 'Hãm', 'Hãm', 'Hãm', 'Hãm', 'Đắc', 'Vượng', 'Miếu', 'Miếu', 'Miếu']
     },
     'Tham Lang': {
       slug: 'tham-lang', role: 'Lãng Tử Kỳ Tài', hanh: 'Thủy', group: 'Bắc Đẩu',
@@ -171,7 +171,7 @@
       money: 'Tiền bạc đi cùng chuyên môn sâu, khả năng thuyết phục và uy tín lời nói.',
       love: 'Cần học cách góp ý nhẹ nhàng hơn; tránh tranh luận thắng thua với người mình thương.',
       health: 'Chú ý cổ họng, tiêu hóa và căng thẳng do suy nghĩ phân tích liên tục.',
-      brightness: ['Vượng', 'Hãm', 'Miếu', 'Miếu', 'Bình', 'Bình', 'Vượng', 'Hãm', 'Đắc', 'Miếu', 'Bình', 'Vượng']
+      brightness: ['Vượng', 'Hãm', 'Vượng', 'Miếu', 'Hãm', 'Hãm', 'Vượng', 'Hãm', 'Đắc', 'Miếu', 'Hãm', 'Đắc']
     },
     'Thiên Tướng': {
       slug: 'thien-tuong', role: 'Tể Tướng', hanh: 'Thủy', group: 'Nam Đẩu',
@@ -182,7 +182,7 @@
       money: 'Tài lộc bền khi làm cùng đối tác uy tín, có hệ thống rõ ràng và tránh đứng tên vay mượn hộ.',
       love: 'Tận tâm, chu đáo; cần học cách nói "không" đúng lúc để mối quan hệ luôn cân bằng.',
       health: 'Chú ý vùng đầu mặt, tiêu hóa và thói quen nhịn căng thẳng để giữ hòa khí.',
-      brightness: ['Miếu', 'Đắc', 'Miếu', 'Hãm', 'Đắc', 'Bình', 'Miếu', 'Đắc', 'Miếu', 'Hãm', 'Đắc', 'Bình']
+      brightness: ['Vượng', 'Đắc', 'Miếu', 'Hãm', 'Vượng', 'Đắc', 'Vượng', 'Đắc', 'Miếu', 'Hãm', 'Vượng', 'Đắc']
     },
     'Thiên Lương': {
       slug: 'thien-luong', role: 'Thái Phó', hanh: 'Mộc', group: 'Nam Đẩu',
@@ -193,7 +193,7 @@
       money: 'Không hợp đánh quả lớn; tài lộc tích lũy bền nhờ uy tín chuyên môn và tính minh bạch.',
       love: 'Chung thủy, biết chăm lo; cần tránh đóng vai "người thầy" quá nhiều trong chuyện tình cảm.',
       health: 'Chú ý dạ dày, xương khớp và cần vận động nhẹ ngoài trời đều đặn.',
-      brightness: ['Miếu', 'Vượng', 'Miếu', 'Miếu', 'Vượng', 'Hãm', 'Miếu', 'Vượng', 'Đắc', 'Hãm', 'Miếu', 'Hãm']
+      brightness: ['Vượng', 'Đắc', 'Vượng', 'Vượng', 'Miếu', 'Hãm', 'Miếu', 'Đắc', 'Vượng', 'Hãm', 'Miếu', 'Hãm']
     },
     'Thất Sát': {
       slug: 'that-sat', role: 'Đại Tướng Quân', hanh: 'Kim', group: 'Nam Đẩu',
@@ -204,7 +204,7 @@
       money: 'Tiền bạc thường có nhịp lên xuống rõ; giàu bền khi biết chốt lời và lập quỹ dự phòng kỷ luật.',
       love: 'Yêu mãnh liệt nhưng ghét sự trói buộc vô lý; cần người bạn đời thẳng thắn và bản lĩnh.',
       health: 'Chú ý va chạm, hô hấp, căng thẳng thần kinh và học cách thả lỏng thật sự.',
-      brightness: ['Vượng', 'Đắc', 'Miếu', 'Bình', 'Bình', 'Bình', 'Vượng', 'Đắc', 'Miếu', 'Bình', 'Bình', 'Bình']
+      brightness: ['Miếu', 'Đắc', 'Miếu', 'Hãm', 'Hãm', 'Vượng', 'Miếu', 'Đắc', 'Miếu', 'Hãm', 'Hãm', 'Vượng']
     },
     'Phá Quân': {
       slug: 'pha-quan', role: 'Tiên Phong Phá Trận', hanh: 'Thủy', group: 'Bắc Đẩu',
@@ -982,8 +982,10 @@
     const isDuong = (canYear % 2 === 0);
     const isThuan = (isDuong && gender === 'nam') || (!isDuong && gender === 'nu');
 
-    const menhIdx = (2 + (lunar.month - 1) - hourChi + 24) % 12;
-    const thanIdx = (2 + (lunar.month - 1) + hourChi) % 12;
+    // Quy tắc tháng nhuận (Tử Vi Đẩu Số Tân Biên): ngày 1–15 tính tháng chính, ngày 16–30 tính sang tháng kế
+    const effMonth = (lunar.leap && lunar.day > 15) ? (lunar.month === 12 ? 1 : lunar.month + 1) : lunar.month;
+    const menhIdx = (2 + (effMonth - 1) - hourChi + 24) % 12;
+    const thanIdx = (2 + (effMonth - 1) + hourChi) % 12;
 
     const canDan = ((canYear % 5) * 2 + 2) % 10;
     const offsetFromDan = (menhIdx - 2 + 12) % 12;
@@ -1130,11 +1132,17 @@
     const tB = blade(tai.desc.main);
     const pB = blade(phu.desc.main);
 
-    const cucRel = relHanh(cucHanh, banMenhHanh);
-    const cucRelText = cucRel === 'sinh_to_dest' ? 'Cục sinh Mệnh (thuận đà phát triển)'
-      : cucRel === 'same' ? 'Cục hòa Mệnh (tự chủ nhịp sống)'
-      : cucRel === 'dest_to_src' ? 'Mệnh sinh Cục (bỏ sức trước, thu quả sau)'
-      : cucRel === 'khac_to_dest' ? 'Cục khắc Mệnh (nhiều lực ép buộc phải rèn bản lĩnh)'
+    const _sinhMap = { 'Mộc': 'Hỏa', 'Hỏa': 'Thổ', 'Thổ': 'Kim', 'Kim': 'Thủy', 'Thủy': 'Mộc' };
+    const _khacMap = { 'Mộc': 'Thổ', 'Thổ': 'Thủy', 'Thủy': 'Hỏa', 'Hỏa': 'Kim', 'Kim': 'Mộc' };
+    const cucRel = (cucHanh === banMenhHanh) ? 'same'
+      : (_sinhMap[cucHanh] === banMenhHanh) ? 'sinh_to_dest'
+      : (_sinhMap[banMenhHanh] === cucHanh) ? 'dest_to_src'
+      : (_khacMap[cucHanh] === banMenhHanh) ? 'khac_to_dest'
+      : 'dest_khac_src';
+    const cucRelText = (cucHanh === banMenhHanh) ? 'Mệnh Cục đồng hành (tự chủ nhịp sống, ít lệch pha)'
+      : (_sinhMap[cucHanh] === banMenhHanh) ? 'Cục sinh Mệnh (thuận đà phát triển, gặp môi trường nâng đỡ)'
+      : (_sinhMap[banMenhHanh] === cucHanh) ? 'Mệnh sinh Cục (bỏ sức trước, thu quả sau)'
+      : (_khacMap[cucHanh] === banMenhHanh) ? 'Cục khắc Mệnh (nhiều lực ép buộc phải rèn bản lĩnh)'
       : 'Mệnh khắc Cục (tự tạo luật chơi, hay ngược dòng)';
 
     // Tuổi âm & Đại vận hiện tại
@@ -1377,7 +1385,7 @@
         body: buildFiveBeats({
           hook: `Mua đúng nhịp thì tài sản nuôi lại mình; mua sai nhịp thì mình phải gồng nuôi tài sản.`,
           verdict: `Cung Điền Trạch (${dien.desc.names} tại ${dien.chi}). ${dien.score >= 62 ? 'Nền tích sản đẹp — giữ dài hạn cực có lợi.' : 'Nên ưu tiên pháp lý sạch và an cư từng bước, tránh lướt sóng vay đòn bẩy quá căng.'}`,
-          deep: `Điền Trạch mang khí Trường Sinh <b>${dien.truongSinh}</b>${ttText(dien)}, hội <b>${auxText(dien)}</b>. Nhìn vào <b>ma trận 8 năm phía trên</b>, những năm cột <i>Nhà đất</i> sáng (<i>Bứt phá / Thuận</i>) là cửa xuống tiền giữ nền đẹp nhất; những năm <i>Thận trọng / Tránh vội</i> chỉ nên gom tiền mặt và rà pháp lý.`,
+          deep: `Điền Trạch mang khí Trường Sinh <b>${dien.truongSinh}</b>${ttText(dien)}, hội <b>${auxText(dien)}</b>. Đối chiếu theo chu kỳ các năm gần đây, những năm cột <i>Nhà đất</i> sáng (<i>Bứt phá / Thuận</i>) là cửa xuống tiền giữ nền đẹp nhất; những năm <i>Thận trọng / Tránh vội</i> chỉ nên gom tiền mặt và rà pháp lý.`,
           twist: `Cái ít ai thấy là lá số này giữ tài sản càng lâu càng nở giá — bán non vì nóng ruột thường là tiếc nuối lớn nhất.`,
           warn: `Cấm ký giấy tờ nhà đất khi còn mập mờ ranh giới, đồng sở hữu miệng hoặc gánh lãi vay vượt 35% thu nhập ổn định hàng tháng.`,
           one: `An cư và tích sản theo nhịp ma trận 8 năm, lấy pháp lý sạch làm điều kiện tiên quyết.`
@@ -1551,7 +1559,14 @@
       // Gỡ mọi con số /100 tự đặt còn sót trong câu
       s = s.replace(/\s*\(\d{1,3}\/100(?:,\s*[^)]*)?\)/g, '');
       s = s.replace(/điểm nền (?:cung [^\s]+ )?đạt \d{1,3}\/100/gi, 'nền cung tương đối ổn định');
-      s = s.replace(/\d{1,3}\/100/g, 'mức tham khảo');
+      s = s.replace(/Cung Nô Bộc\)/g, 'Cung Nô Bộc');
+      s = s.replace(/\b(Mệnh|Phúc Đức|Quan|Tài|Phụ Mẫu|Điền Trạch|Phu Thê|Thiên Di|Tật Ách|Nô Bộc|Tử Tức|Huynh Đệ)\s*\(\d{1,3}\)/g, '$1');
+      s = s.replace(/,\s*\d{1,3}\/100/g, '');
+      s = s.replace(/\s+\d{1,3}\/100/g, '');
+      s = s.replace(/\d{1,3}\/100/g, '');
+      if (ageAm < 18) {
+        s = s.replace(/đời sống hôn nhân|chuyện vợ chồng|bạn đời|cưới vội/gi, 'tình cảm gia đình và bạn bè đồng trang lứa');
+      }
       if (isYoung) {
         s = s.replace(/chuyên môn thật sâu rồi tách làm chủ\/điều phối nhóm riêng/g, 'học sâu một kỹ năng cốt lõi và tích lũy kinh nghiệm thực tế trước khi nghĩ tới làm riêng');
         s = s.replace(/chia cổ phần hoặc giao quyền tài chính chỉ dựa trên "chơi thân lâu năm"/g, 'hợp tác làm ăn hoặc cho bạn bè vay tiền chỉ vì cả nể');
@@ -1583,7 +1598,32 @@
       : isMature
         ? `Ở tuổi ${ageAm}, trọng tâm nên đặt vào giữ nhịp bền vững, cân bằng sức khỏe, gia đạo và truyền kinh nghiệm — đây là góc nhìn chiêm nghiệm truyền thống để bạn tham khảo.`
         : `Ở tuổi ${ageAm}, trọng tâm nên đặt vào phát triển sự nghiệp, tích lũy tài chính kỷ luật và xây dựng mối quan hệ bền lâu — đây là góc nhìn chiêm nghiệm truyền thống để bạn tham khảo.`;
+    const menhObj = cungInfo['Mệnh'];
+    const phuObj = cungInfo['Phu Thê'];
+    const dualNote = (obj, label) => {
+      if (!obj || !obj.stars) return '';
+      const notes = [];
+      if (obj.stars.length >= 2) {
+        notes.push(`${label} có <b>song tinh đồng cung (${obj.desc.names})</b> — cần đọc kết hợp cả hai sao, không tách riêng một sao.`);
+      }
+      if (obj.desc && obj.desc.bright === 'Hãm') {
+        notes.push(`${label} có sao ở thế <b>Hãm</b> — năng lượng dễ chậm hoặc nhiều thử thách hơn bình thường, nên đi chắc thay vì kỳ vọng thuận lợi ngay.`);
+      }
+      if (obj.ttBadges && obj.ttBadges.length) {
+        notes.push(`${label} gặp <b>${obj.ttBadges.join('/')}</b> — nhịp phát triển giai đoạn đầu thường chậm lại rồi mới ổn định.`);
+      }
+      return notes.join(' ');
+    };
+    const menhDual = dualNote(menhObj, 'Cung Mệnh');
+    const phuDual = dualNote(phuObj, 'Cung Phu Thê');
+
     sections.forEach(sec => {
+      if ((sec.num === 1 || sec.num === 2) && menhDual) {
+        sec.body = (sec.body || '') + `<p style="margin-top:6px"><i>Lưu ý song tinh &amp; độ sáng:</i> ${menhDual}</p>`;
+      }
+      if (sec.num === 14 && phuDual) {
+        sec.body = (sec.body || '') + `<p style="margin-top:6px"><i>Lưu ý song tinh &amp; độ sáng:</i> ${phuDual}</p>`;
+      }
       ['hook', 'verdict', 'body', 'twist', 'warning', 'oneLine', 'action'].forEach(k => {
         if (sec[k]) sec[k] = ageRewrite(sec[k]);
       });

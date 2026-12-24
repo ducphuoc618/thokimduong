@@ -322,6 +322,8 @@
   const CAN_XUNG = [['Giáp','Canh'], ['Ất','Tân'], ['Bính','Nhâm'], ['Đinh','Quý']];
   const CHI_LUC_HOP = [['Tý','Sửu','Thổ'], ['Dần','Hợi','Mộc'], ['Mão','Tuất','Hỏa'], ['Thìn','Dậu','Kim'], ['Tỵ','Thân','Thủy'], ['Ngọ','Mùi','Thổ/Hỏa']];
   const CHI_LUC_XUNG = [['Tý','Ngọ'], ['Sửu','Mùi'], ['Dần','Thân'], ['Mão','Dậu'], ['Thìn','Tuất'], ['Tỵ','Hợi']];
+  const CHI_TUONG_HAI = [['Tý','Mùi'], ['Sửu','Ngọ'], ['Dần','Tỵ'], ['Mão','Thìn'], ['Thân','Hợi'], ['Dậu','Tuất']];
+  const CHI_TUONG_HINH = [['Dần','Tỵ'], ['Tỵ','Thân'], ['Dần','Thân'], ['Sửu','Tuất'], ['Tuất','Mùi'], ['Sửu','Mùi'], ['Tý','Mão']];
   const CHI_TAM_HOP = [['Thân','Tý','Thìn','Thủy'], ['Hợi','Mão','Mùi','Mộc'], ['Dần','Ngọ','Tuất','Hỏa'], ['Tỵ','Dậu','Sửu','Kim']];
   const CHI_TU_HINH = ['Thìn','Ngọ','Dậu','Hợi'];
 
@@ -351,6 +353,16 @@
         for (const [a, b] of CHI_LUC_XUNG) {
           if ((chis[i] === a && chis[j] === b) || (chis[i] === b && chis[j] === a)) {
             out.push({ type: 'Địa Chi Lục Xung', tone: 'warn', text: `${chis[i]} (${names[i]}) xung ${chis[j]} (${names[j]}) → biến động, đổi hướng linh hoạt` });
+          }
+        }
+        for (const [a, b] of CHI_TUONG_HINH) {
+          if ((chis[i] === a && chis[j] === b) || (chis[i] === b && chis[j] === a)) {
+            out.push({ type: 'Địa Chi Tương Hình', tone: 'warn', text: `${chis[i]} (${names[i]}) hình ${chis[j]} (${names[j]}) → dễ căng thẳng nội tâm, va chạm quy tắc hoặc tự tạo áp lực` });
+          }
+        }
+        for (const [a, b] of CHI_TUONG_HAI) {
+          if ((chis[i] === a && chis[j] === b) || (chis[i] === b && chis[j] === a)) {
+            out.push({ type: 'Địa Chi Tương Hại', tone: 'warn', text: `${chis[i]} (${names[i]}) hại ${chis[j]} (${names[j]}) → dễ hiểu lầm hoặc cản trở ngầm, nên trao đổi rõ ràng` });
           }
         }
         if (chis[i] === chis[j] && CHI_TU_HINH.includes(chis[i])) {
@@ -645,10 +657,21 @@
 
     // Chốt Cách cục từ Nguyệt lệnh (ưu tiên bản khí thấu can; nếu không lấy bản khí nguyệt lệnh)
     const monthHidden = TANG_CAN[monthChi];
-    let patCan = monthHidden[0][0];
+    let patCan = monthHidden[0][0]; // mặc định lấy bản khí Nguyệt lệnh
     const exposedCans = [yearCan, monthCan, hourCan];
-    for (const [hc] of monthHidden) {
-      if (exposedCans.includes(hc)) { patCan = hc; break; }
+    // Theo Tử Bình Chân Thuyên: ưu tiên bản khí Nguyệt lệnh; nếu bản khí cùng hành Ấn/Quan/Tài thì giữ Ấn/Quan/Tài kể cả khi trung/dư khí Kiếp/Tỷ lộ can
+    const mainGod = getTenGod(dayCan, monthHidden[0][0]);
+    const isCoreMain = ['Chính Quan','Thất Sát','Chính Ấn','Thiên Ấn','Chính Tài','Thiên Tài','Thực Thần','Thương Quan'].includes(mainGod);
+    if (!isCoreMain) {
+      for (const [hc] of monthHidden) {
+        if (exposedCans.includes(hc)) { patCan = hc; break; }
+      }
+    } else if (exposedCans.includes(monthHidden[0][0])) {
+      patCan = monthHidden[0][0];
+    } else {
+      // Nếu bản khí không lộ nhưng Thiên Ấn/Chính Ấn cùng nhóm lộ trên can thì ưu tiên
+      const sameElExposed = exposedCans.find(ec => CAN_EL[ec] === CAN_EL[monthHidden[0][0]]);
+      patCan = (sameElExposed !== undefined) ? sameElExposed : monthHidden[0][0];
     }
     const patGod = getTenGod(dayCan, patCan);
     let patternName = patGod + ' cách';
@@ -696,10 +719,17 @@
     const lnGood = (CAN_EL[lnCan] === dungThanEl || CAN_EL[lnCan] === hyThanEl || CHI_EL[lnChi] === dungThanEl);
     const lnNote = lnGood
       ? `Năm ${CAN[lnCan]} ${CHI[lnChi]} mang hành tương trợ Dụng/Hỷ thần (${dungThanEl} / ${hyThanEl}) — nhịp vận khá thuận để đẩy việc chính, nhưng vẫn nên giữ cân bằng sức bền.`
-      : `Năm ${CAN[lnCan]} ${CHI[lnChi]} tác động mạnh lên trụ ${lnGod} (không trùng Dụng thần ${dungThanEl}) — hợp đi chắc, kiểm soát chi phí và giữ thể lực hơn là bung sức quá đà.`;
+      : (CAN_EL[lnCan] === kyThanEl && CHI_EL[lnChi] === kyThanEl)
+        ? `Cần đặc biệt lưu ý: năm ${CAN[lnCan]} ${CHI[lnChi]} mang cả Thiên Can lẫn Địa Chi thuộc hành ${kyThanEl} — trùng Kỵ thần của lá số. Nên giữ nhịp chậm, tránh quyết định nóng vội, quản chặt chi tiêu và ưu tiên nghỉ ngơi cân bằng.`
+        : (CAN_EL[lnCan] === kyThanEl || CHI_EL[lnChi] === kyThanEl)
+          ? `Năm ${CAN[lnCan]} ${CHI[lnChi]} có hành ${kyThanEl} trùng Kỵ thần (trụ ${lnGod}) — hợp đi chắc, kiểm soát cảm xúc và chi phí hơn là bung sức quá đà.`
+          : `Năm ${CAN[lnCan]} ${CHI[lnChi]} tác động mạnh lên trụ ${lnGod} (không trùng Dụng thần ${dungThanEl}) — hợp đi chắc, kiểm soát chi phí và giữ thể lực hơn là bung sức quá đà.`;
 
     // Đếm các hành thiếu (0%) hoặc mạnh nhất
     const sortedEls = EL_LIST.slice().sort((a, b) => elPct[b] - elPct[a]);
+    if (hyThanEl === kyThanEl || hyThanEl === dungThanEl) {
+      hyThanEl = EL_LIST.find(e => e !== dungThanEl && e !== kyThanEl) || hyThanEl;
+    }
     const strongestEl = sortedEls[0];
     const weakestEl = sortedEls[sortedEls.length - 1];
 
@@ -842,7 +872,7 @@
           <div class="bt-card">
             <div class="bt-card-k">Phân bổ Ngũ hành (có trọng số Tàng Can)</div>
             <h3>Mạnh nhất: ${bt.strongestEl} · Mỏng nhất: ${bt.weakestEl}</h3>
-            <div class="bt-el-list">${elBars}</div>
+            <div class="bt-el-list">${elBars}</div>${bt.elPct[bt.dungThanEl] === 0 ? `<p style="margin:10px 0 0;padding:8px 10px;background:#fdf2ef;border-left:3px solid #913524;font-size:12.5px;line-height:1.45;color:#5d1f14"><b>Điểm đáng chú ý nhất:</b> Dụng thần <b>${bt.dungThanEl}</b> đang <b>0%</b> trong 4 trụ gốc — nên chủ động bồi đắp qua môi trường, thói quen sinh hoạt và chọn năm vận có ${bt.dungThanEl} trợ lực.</p>` : ''}
           </div>
           <div class="bt-card">
             <div class="bt-card-k">Cán cân năng lượng · ${bt.strengthLabel}</div>

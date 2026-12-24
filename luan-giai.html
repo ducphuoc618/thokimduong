@@ -685,8 +685,8 @@ html,body{overflow-x:hidden;overflow-x:clip}
   </div>
 </div>
 
-<script src="tkd-engine-23.js?v=7"></script>
-<script src="tkd-battu.js?v=7"></script>
+<script src="tkd-engine-23.js?v=11"></script>
+<script src="tkd-battu.js?v=9"></script>
 <script>
 const PORTRAITS = {"tu-vi": "portraits/tu-vi.jpg", "thien-phu": "portraits/thien-phu.jpg", "thien-co": "portraits/thien-co.jpg", "thai-duong": "portraits/thai-duong.jpg", "vu-khuc": "portraits/vu-khuc.jpg", "liem-trinh": "portraits/liem-trinh.jpg", "thien-dong": "portraits/thien-dong.jpg", "thai-am": "portraits/thai-am.jpg", "tham-lang": "portraits/tham-lang.jpg", "cu-mon": "portraits/cu-mon.jpg", "thien-tuong": "portraits/thien-tuong.jpg", "thien-luong": "portraits/thien-luong.jpg", "that-sat": "portraits/that-sat.jpg", "pha-quan": "portraits/pha-quan.jpg", "vo-chinh-dieu": "portraits/vo-chinh-dieu.jpg", "giap": "portraits/giap.jpg", "dinh": "portraits/dinh.jpg", "tan": "portraits/tan.jpg"};
 const CHI = ['Tý','Sửu','Dần','Mão','Thìn','Tỵ','Ngọ','Mùi','Thân','Dậu','Tuất','Hợi'];
@@ -888,9 +888,10 @@ function buildChart(){
     const satSet = new Set(['Kình Dương','Đà La','Địa Không','Địa Kiếp','Hỏa Tinh','Linh Tinh','Thiên Hình','Thiên Riêu','Cô Thần','Quả Tú','Kiếp Sát','Tang Môn','Bạch Hổ','Tiểu Hao','Đại Hao','Phục Binh','Hóa Kỵ','Lưu Kỵ','Lưu Kình','Lưu Đà']);
     const canYIdx = r.year ? (r.year % 10) : (state.year % 10);
     // Ngũ Hổ Độn for palace Can (Dần = index 2)
-    const startCanMap = { 4:2, 9:2, 5:4, 0:4, 6:6, 1:6, 7:8, 2:8, 8:0, 3:0 }; // Ngũ Hổ Độn chuẩn
+    const CAN_STD = ['Giáp','Ất','Bính','Đinh','Mậu','Kỷ','Canh','Tân','Nhâm','Quý'];
     const lunarY = (r.lunar && r.lunar.year) ? r.lunar.year : state.year;
-    const danCan = startCanMap[lunarY % 10] ?? 0;
+    const canYIdxStd = ((lunarY - 4) % 10 + 10) % 10;
+    const danCan = ((canYIdxStd % 5) * 2 + 2) % 10; // Giáp Kỷ->Bính(2), Ất Canh->Mậu(4), Bính Tân->Canh(6), Đinh Nhâm->Nhâm(8), Mậu Quý->Giáp(0)
 
     const list = Object.values(r.cungInfo);
     const byIdx = {};
@@ -899,7 +900,7 @@ function buildChart(){
     state.chart = CHI.map((chi, i) => {
       const c = byIdx[i] || { name:'—', idx:i, chi, hanh:'Thổ', stars:[], aux:[], thBadges:[], ttBadges:[], dvStart:4, score:50, desc:{ names:'Vô Chính Diệu', text:'' } };
       const palaceCanIdx = (danCan + ((i - 2 + 12) % 12)) % 10;
-      const canLabel = (CAN[palaceCanIdx] ? CAN[palaceCanIdx][0] + '.' : '') + chi;
+      const canLabel = CAN_STD[palaceCanIdx][0] + '.' + chi;
       const starStr = (c.stars && c.stars.length)
         ? (c.desc && c.desc.names ? c.desc.names.replace(/\(Miếu\)/g,'(M)').replace(/\(Vượng\)/g,'(V)').replace(/\(Đắc\)/g,'(Đ)').replace(/\(Bình\)/g,'(B)').replace(/\(Hãm\)/g,'(H)') : c.stars.join(' · '))
         : 'VÔ CHÍNH DIỆU' + (c.oppStars && c.oppStars.length ? ` (mượn ${c.oppStars.join(', ')})` : '');
@@ -999,7 +1000,18 @@ function generateReport(){
   renderYears();
 
   const arch = ARCHETYPES[state.mainStar] || ARCHETYPES['Vũ Khúc'];
-  document.getElementById('archImg').src = PORTRAITS[arch.img];
+  {
+    const imgEl = document.getElementById('archImg');
+    const baseSrc = PORTRAITS[arch.img] || '';
+    const isFemale = state.sex === 'Nữ';
+    if (isFemale && baseSrc.startsWith('portraits/') && !baseSrc.includes('/female/')) {
+      imgEl.onerror = function(){ this.onerror = null; this.src = baseSrc; };
+      imgEl.src = baseSrc.replace('portraits/', 'portraits/female/');
+    } else {
+      imgEl.onerror = null;
+      imgEl.src = baseSrc;
+    }
+  }
   document.getElementById('archTitle').textContent = arch.title;
   document.getElementById('archQuote').textContent = `"${arch.quote}"`;
   document.getElementById('archDesc').textContent = arch.desc;
@@ -1011,7 +1023,7 @@ function generateReport(){
   document.getElementById('kpiStrip').innerHTML = `
     <div class="kpi"><strong>${state.mainStar}</strong><span>Chính tinh thủ Mệnh</span></div>
     <div class="kpi"><strong>${tCell.name}</strong><span>Cung Thân (hậu vận)</span></div>
-    <div class="kpi"><strong>${state.year===1990?'4 lượng':'Cân lượng'}</strong><span>Nền mệnh gốc</span></div>
+    <div class="kpi"><strong>${(state._reading && state._reading.cucName) ? state._reading.cucName.split(' ')[0] + ' ' + state._reading.cucName.split(' ')[1] : '—'}</strong><span>Ngũ hành Cục</span></div>
     <div class="kpi"><strong>${ageNow} tuổi</strong><span>Tuổi âm năm 2026</span></div>`;
 
   document.getElementById('rareGrid').innerHTML = `
@@ -1353,8 +1365,9 @@ document.getElementById('topicModal').addEventListener('click',e=>{if(e.target.i
               const actionTxt = (sec && sec.action) ? sec.action : (t[6] || '');
               inner += `<div class="pdf-tcard">`
                 + `<div class="pdf-tcard-head"><div class="pdf-tcard-title">${t[1]}. ${t[2]}</div><span class="pdf-tcard-tag">${tag}</span></div>`
-                + `<div class="pdf-tcard-body">${bodyHtml}</div>`
-                + (actionTxt ? `<div class="pdf-tcard-action"><b>Gợi ý hành động</b>${actionTxt}</div>` : '')
+                + ((sec && sec.visual) ? `<div class="pdf-tcard-visual" style="margin:6px 0 8px">${sec.visual}</div>` : '')
+                + `<div class="pdf-tcard-body" style="text-transform:none;font-weight:400;color:#2b231c">${bodyHtml}</div>`
+                + (actionTxt ? `<div class="pdf-tcard-action" style="text-transform:none;font-weight:400;color:#2b231c"><b style="text-transform:uppercase;color:#913524;display:block;margin-bottom:3px">Gợi ý hành động</b>${actionTxt}</div>` : '')
                 + `</div>`;
             }
             pBox.innerHTML = inner;
