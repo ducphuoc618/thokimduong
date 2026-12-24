@@ -61,6 +61,7 @@ html,body{overflow-x:hidden;overflow-x:clip}
     <a href="bo-25-chan-dung.html">Bộ 25 chân dung</a>
   </nav>
 </header>
+<script src="tkd-engine-23.js?v=7"></script>
 <script>
 document.addEventListener('DOMContentLoaded',function(){
   var b=document.getElementById('tkdBurger'),d=document.getElementById('tkdDrawer');
@@ -139,8 +140,19 @@ function renderResult(dateStr, hourIdx, userName) {
   const jd = julianDay(y, m, d);
   const stemIdx = ((jd + 9) % 10 + 10) % 10;
   const stem = bySlug(STEMS[stemIdx]);
-  const starIdx = ((jd + hourIdx * 3 + y) % 15 + 15) % 15;
-  const star = bySlug(TUVI_ORDER[starIdx]);
+  let star = bySlug('vo-chinh-dieu');
+  if (window.TKD23 && typeof window.TKD23.buildReading === 'function') {
+    try {
+      const r23 = window.TKD23.buildReading({ name: userName || 'Bạn', calendar: 'solar', day: d, month: m, year: y, hour: hourIdx, gender: 'nam', targetYear: new Date().getFullYear() });
+      const norm = s => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').trim().replace(/\s+/g, '-');
+      let slug = norm(r23.mainStarName || '');
+      let found = ARCH.find(x => x.slug === slug);
+      if (!found && r23.cungInfo && r23.cungInfo['Mệnh'] && r23.cungInfo['Mệnh'].oppStars && r23.cungInfo['Mệnh'].oppStars[0]) {
+        found = ARCH.find(x => x.slug === norm(r23.cungInfo['Mệnh'].oppStars[0]));
+      }
+      if (found) star = found;
+    } catch(e) {}
+  }
   currentMain = stem; currentUser = userName || '';
 
   document.getElementById('resultBox').style.display = 'block';

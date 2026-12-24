@@ -553,9 +553,10 @@
     const dayCan = ((jdn + 9) % 10 + 10) % 10;
     const dayChi = ((jdn + 1) % 12 + 12) % 12;
 
-    // Trụ Giờ (Ngũ Thử Độn)
+    // Trụ Giờ (Ngũ Thử Độn) — Dạ Tý 23:00–23:59 dùng Can của ngày hôm sau theo phép Tử Bình chuẩn
     const hourChi = Math.floor(((hour + 1) % 24) / 2);
-    const hourCanStart = [0, 2, 4, 6, 8][dayCan % 5];
+    const hourDayCan = (hour === 23) ? (dayCan + 1) % 10 : dayCan;
+    const hourCanStart = [0, 2, 4, 6, 8][hourDayCan % 5];
     const hourCan = (hourCanStart + hourChi) % 10;
 
     const rawPillars = [

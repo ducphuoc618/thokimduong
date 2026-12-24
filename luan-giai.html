@@ -686,7 +686,7 @@ html,body{overflow-x:hidden;overflow-x:clip}
 </div>
 
 <script src="tkd-engine-23.js?v=7"></script>
-<script src="tkd-battu.js?v=6"></script>
+<script src="tkd-battu.js?v=7"></script>
 <script>
 const PORTRAITS = {"tu-vi": "portraits/tu-vi.jpg", "thien-phu": "portraits/thien-phu.jpg", "thien-co": "portraits/thien-co.jpg", "thai-duong": "portraits/thai-duong.jpg", "vu-khuc": "portraits/vu-khuc.jpg", "liem-trinh": "portraits/liem-trinh.jpg", "thien-dong": "portraits/thien-dong.jpg", "thai-am": "portraits/thai-am.jpg", "tham-lang": "portraits/tham-lang.jpg", "cu-mon": "portraits/cu-mon.jpg", "thien-tuong": "portraits/thien-tuong.jpg", "thien-luong": "portraits/thien-luong.jpg", "that-sat": "portraits/that-sat.jpg", "pha-quan": "portraits/pha-quan.jpg", "vo-chinh-dieu": "portraits/vo-chinh-dieu.jpg", "giap": "portraits/giap.jpg", "dinh": "portraits/dinh.jpg", "tan": "portraits/tan.jpg"};
 const CHI = ['Tý','Sửu','Dần','Mão','Thìn','Tỵ','Ngọ','Mùi','Thân','Dậu','Tuất','Hợi'];
@@ -889,7 +889,8 @@ function buildChart(){
     const canYIdx = r.year ? (r.year % 10) : (state.year % 10);
     // Ngũ Hổ Độn for palace Can (Dần = index 2)
     const startCanMap = { 4:2, 9:2, 5:4, 0:4, 6:6, 1:6, 7:8, 2:8, 8:0, 3:0 }; // Ngũ Hổ Độn chuẩn
-    const danCan = startCanMap[state.year % 10] ?? 0;
+    const lunarY = (r.lunar && r.lunar.year) ? r.lunar.year : state.year;
+    const danCan = startCanMap[lunarY % 10] ?? 0;
 
     const list = Object.values(r.cungInfo);
     const byIdx = {};
@@ -948,8 +949,9 @@ function buildChart(){
 
 function generateReport(){
   buildChart();
-  const canY = CAN[state.year%10], chiY = CHI[(state.year+8)%12];
-  const yinYang = (state.year%2===0?'Dương ':'Âm ') + state.sex;
+  const lunarY = (state._reading && state._reading.lunar && state._reading.lunar.year) ? state._reading.lunar.year : state.year;
+  const canY = CAN[lunarY%10], chiY = CHI[(lunarY+8)%12];
+  const yinYang = (lunarY%2===0?'Dương ':'Âm ') + state.sex;
   const hChi = CHI[Math.floor(((state.hour+1)%24)/2)];
   const mCell = state.chart.find(x=>x.menh);
   const tCell = state.chart.find(x=>x.than);
@@ -1023,8 +1025,9 @@ function generateReport(){
 
 function renderChart(){
   const g = document.getElementById('grid12');
+  const lunarY = (state._reading && state._reading.lunar && state._reading.lunar.year) ? state._reading.lunar.year : state.year;
   const luuChi = (state.lookYear + 8) % 12;
-  const canY = CAN[state.year%10], chiY = CHI[(state.year+8)%12];
+  const canY = CAN[lunarY%10], chiY = CHI[(lunarY+8)%12];
   const lkCan = CAN[state.lookYear%10], lkChi = CHI[luuChi];
   const cells = state.chart.map(p=>{
     const [r,c] = RING_POS[p.ci];
@@ -1040,12 +1043,12 @@ function renderChart(){
   const center = `<div class="center-box">
     <h3>Thổ Kim Đường</h3><div class="sub">Thiên Bàn · ${state.sex} · ${state.year}</div>
     <div class="kv">
-      <span>Năm</span><strong>${state.year} ${canY} ${chiY}</strong>
+      <span>Năm</span><strong>${lunarY} ${canY} ${chiY}</strong>
       <span>Ngày (DL)</span><strong>${String(state.day).padStart(2,'0')}/${String(state.month).padStart(2,'0')}/${state.year}</strong>
       <span>Giờ</span><strong>${String(state.hour).padStart(2,'0')}:${String(state.min).padStart(2,'0')} · ${CHI[Math.floor(((state.hour+1)%24)/2)]}</strong>
       <span>Cung Mệnh</span><strong>${state.chart.find(x=>x.menh).can} · ${state.mainStar}</strong>
     </div>
-    <div class="yr-badge">NĂM XEM<strong>${lkCan} ${lkChi} ${state.lookYear}</strong>${state.lookYear-state.year+1} tuổi âm</div>
+    <div class="yr-badge">NĂM XEM<strong>${lkCan} ${lkChi} ${state.lookYear}</strong>${state.lookYear-lunarY+1} tuổi âm</div>
   </div>`;
   g.innerHTML = cells + center;
 }
@@ -1065,8 +1068,16 @@ function renderYears(){
     b.textContent = y;
     b.onclick = ()=>{
       state.lookYear = y;
+      state.viewYear = y;
       document.getElementById('yrNote').textContent = `Đang xem: ${y} · ${CAN[y%10]} ${CHI[(y+8)%12]}`;
       renderChart(); renderYears();
+      if ((state.sys === 'Bát Tự' || state.sys === 'Hai Hệ') && window.TKDBatTu) {
+        const btEl = document.getElementById('battuSection');
+        if (btEl) {
+          const bt = window.TKDBatTu.computeBatTu({ year: state.year, month: state.month, day: state.day, hour: state.hour, min: parseInt(state.min, 10) || 0, sex: state.sex, viewYear: y });
+          btEl.innerHTML = window.TKDBatTu.renderBatTuHTML(bt, state.name);
+        }
+      }
     };
     bar.appendChild(b);
   }
