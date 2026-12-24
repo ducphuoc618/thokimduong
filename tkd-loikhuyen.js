@@ -77,6 +77,40 @@
     ['Thiên Riêu','Dễ tin lời ngọt.','Nghe hay quá thì kiểm lại.']
   ];
 
+  // Hai chính tinh đồng cung: [hai sao đi với nhau thành người thế nào, nên, tránh]
+  const PAIRS = {
+    'Tử Vi+Thiên Phủ': ['vừa muốn dẫn đầu vừa giữ của giỏi, hợp làm người quản cả việc lẫn tiền', 'nhận việc có quyền quyết và có ngân sách rõ', 'giữ thể diện mà không chịu nhờ ai'],
+    'Tử Vi+Tham Lang': ['có tham vọng và có duyên giao tiếp, được lòng người nhưng dễ ham vui', 'đặt một đích lớn rồi buộc mọi mối quan hệ phục vụ đích đó', 'để tiệc tùng, cái mới lạ kéo đi'],
+    'Tử Vi+Thiên Tướng': ['đĩnh đạc, trọng phép tắc, hay đứng ra gánh việc khó nhưng trong lòng dễ bức bối', 'làm nơi có quy củ, được giao trách nhiệm rõ', 'chống đối ngầm khi không phục người trên'],
+    'Tử Vi+Thất Sát': ['quyết và dám làm, hợp mở đường và cầm quân', 'nhận việc khó có quyền tự quyết', 'quyết một mình rồi ép người khác theo'],
+    'Tử Vi+Phá Quân': ['thích làm lại theo ý mình, dám bỏ cái cũ để dựng cái mới', 'làm dự án mới, có đích và hạn rõ', 'đập bỏ vì chán hoặc vì không phục'],
+    'Liêm Trinh+Thiên Phủ': ['chặt chẽ, biết giữ mà cũng biết xoay', 'làm việc quản trị, tài chính, có chuẩn mực', 'tính quá kỹ rồi lỡ việc'],
+    'Liêm Trinh+Tham Lang': ['mạnh cảm xúc, giỏi giao thiệp, lên nhanh mà vấp cũng nhanh', 'làm nghề gặp người, có kỷ luật tiền và giờ giấc', 'rượu chè, may rủi, tình cảm lẫn với công việc'],
+    'Liêm Trinh+Thiên Tướng': ['nguyên tắc mà mềm mỏng, hợp đứng giữa phân xử', 'làm pháp chế, hành chính, giữ chuẩn', 'cả nể rồi ký thay, bảo lãnh thay'],
+    'Liêm Trinh+Thất Sát': ['lì và chịu được việc nặng, càng khó càng làm', 'chọn nghề cần kỷ luật, rèn một kỹ năng thật sâu', 'liều khi đang bực'],
+    'Liêm Trinh+Phá Quân': ['bứt phá, không chịu khuôn, đời nhiều lần đổi hướng', 'có nghề trong tay trước khi đổi', 'đi đường tắt, bỏ qua luật'],
+    'Vũ Khúc+Thiên Phủ': ['rất giỏi giữ và làm ra tiền, chắc tay', 'làm tài chính, kinh doanh, quản tài sản', 'so đo từng đồng làm mất tình người'],
+    'Vũ Khúc+Tham Lang': ['vừa thực tế vừa ham làm ăn, thường khá muộn mà bền', 'học một nghề chắc trước, ngoài ba mươi mới mở rộng', 'muốn giàu nhanh lúc trẻ'],
+    'Vũ Khúc+Thiên Tướng': ['thẳng, giữ chữ tín, làm việc đâu ra đó', 'làm vận hành, kỹ thuật, quản lý tiền cho tổ chức', 'cứng lời với người thân'],
+    'Vũ Khúc+Thất Sát': ['quyết rất nhanh, chịu đánh lớn', 'làm việc cạnh tranh nhưng đặt trước mức lỗ tối đa', 'dốc hết vốn một lần'],
+    'Vũ Khúc+Phá Quân': ['dám chi dám làm, tiền vào ra mạnh', 'kiếm bằng tay nghề, tách quỹ giữ riêng', 'vay để mở khi chưa có khách'],
+    'Thiên Đồng+Thái Âm': ['dịu dàng, tinh tế, được người giúp, hợp việc êm', 'làm việc chăm người, sáng tạo, rèn tính đúng hạn', 'mơ nhiều làm ít'],
+    'Thiên Đồng+Cự Môn': ['nghĩ nhiều, dễ tủi và dễ bị hiểu lầm', 'viết ra rồi nói rõ, chọn nghề dùng lời có chuẩn bị', 'nói bóng gió, giữ trong lòng'],
+    'Thiên Đồng+Thiên Lương': ['hiền, thích giúp và hay được giúp', 'làm giáo dục, y tế, tư vấn', 'thong dong quá tới lúc gấp mới làm'],
+    'Thiên Cơ+Thái Âm': ['nhạy, khéo tính toán, hay đổi chỗ đổi việc', 'làm việc đầu óc, lập kế hoạch giấy trắng mực đen', 'đổi ý theo tâm trạng'],
+    'Thiên Cơ+Cự Môn': ['lý luận sắc, học sâu, hay tranh cãi', 'làm nghiên cứu, phân tích, giảng dạy', 'bắt bẻ người trong nhà'],
+    'Thiên Cơ+Thiên Lương': ['nhiều mưu mà có lòng, là người góp ý giỏi', 'làm cố vấn, lập kế hoạch, phòng rủi ro', 'bàn hay mà không tự tay làm'],
+    'Thái Dương+Thái Âm': ['lúc hăng lúc lặng, hai mặt cứng mềm thay nhau', 'chia rõ việc ban ngày và giờ nghỉ, chốt việc khi đầu óc yên', 'sáng quyết tối đổi'],
+    'Thái Dương+Cự Môn': ['ăn nói có sức, dám nói điều người khác ngại', 'làm truyền thông, bán hàng, dạy học', 'nói thẳng chỗ đông người'],
+    'Thái Dương+Thiên Lương': ['rộng lượng, trọng lẽ phải, hay che chở', 'làm giáo dục, công việc cộng đồng, chuyên môn có uy tín', 'ôm chuyện thiên hạ, bỏ quỹ riêng']
+  };
+  const pairOf = (C, name) => {
+    const c = C[name] || {}, own = (c.stars || []).filter(x => K[x]), list = own.length ? own : (c.oppStars || []).filter(x => K[x]);
+    if (list.length < 2) return null;
+    const p = PAIRS[list[0] + '+' + list[1]] || PAIRS[list[1] + '+' + list[0]];
+    return p ? { names: list[0] + ' – ' + list[1], borrowed: !own.length, is: p[0], do: p[1], no: p[2] } : null;
+  };
+
   function info(C, name, domain) {
     const c = C[name] || {};
     const own = (c.stars || []).filter(x => K[x]), opp = (c.oppStars || []).filter(x => K[x]);
@@ -230,6 +264,21 @@
     const sec = [];
     const add = (title, ...cards) => sec.push({ title, cards: cards.filter(Boolean) });
 
+    // Khách chọn chuyện đang bận tâm thì trả lời chuyện đó trước
+    const F = {
+      work: ['công việc', job, 'work', ['Viết ra việc đang kẹt nhất và một người có thể gỡ, nhắn họ trong tuần này.', 'Đặt hạn cho một việc dang dở, làm xong rồi mới tính việc mới.']],
+      money: ['tiền bạc', mo, 'money', ['Ghi hết thu, chi, nợ ra một tờ giấy.', 'Chưa vay thêm, chưa hùn vốn cho tới khi biết mỗi tháng còn dư bao nhiêu.']],
+      love: ['tình cảm', sp, 'love', ['Chọn một chuyện đang vướng và nói đúng chuyện đó, lúc cả hai đã nguội.', 'Cho mình một mốc ba tháng để nhìn việc người kia làm, không chỉ nghe lời.']],
+      health: ['sức khỏe', he, null, ['Đi khám nếu có chỗ khó chịu kéo dài; lá số không chẩn đoán bệnh.', 'Giữ giờ ngủ cố định trong hai tuần.']]
+    }[opts.focus];
+    if (F) {
+      const [label, inf, key, steps] = F, row = key && (r.matrixRows || []).find(x => x.year === r.targetYear);
+      const pair = pairOf(C, { work: 'Quan Lộc', money: 'Tài Bạch', love: 'Phu Thê', health: 'Tật Ách' }[opts.focus]);
+      add(`Chuyện bạn đang hỏi: ${label}`,
+        P('Trả lời thẳng', `${inf.verdict}${row ? ` Riêng năm ${row.year}: ${'★'.repeat(row[key].stars)}${'☆'.repeat(5 - row[key].stars)}, ${row[key].stars >= 4 ? 'thuận để làm' : row[key].stars === 3 ? 'làm chắc từng bước' : 'nên giữ, chưa nên đánh lớn'}.` : ''} ${inf.extra}`),
+        pair && P('Bạn hay xử chuyện này thế nào', `Bạn ${pair.is}. Nên ${pair.do}. Tránh ${pair.no}.`),
+        `<h4>Làm ngay</h4>` + UL([...new Set([...inf.acts, ...steps])].slice(0, 3)));
+    }
     add('Lời giải cho bạn',
       P('Bạn là ai', `${me.k.n}${me.k2 ? ' ' + me.k2.n : ''} ${me.verdict}`),
       where && P('Bạn đang ở đâu', nxt ? `${where} Chặng này hết trong năm ${born + cur.to - 1}; từ ${born + nxt.from - 1} bạn sang chặng ${nxt.from}–${nxt.to} tuổi âm.` : where),
@@ -248,6 +297,13 @@
       TB([['<b>Mạnh</b>', cap(group(2)) + (jobWeak && lv(job.c) === 2 ? ' (riêng công việc: mạnh nhưng hay đứt quãng)' : '')], ['<b>Vừa</b>', cap(group(1))], ['<b>Yếu</b>', cap(group(0))]]),
       past.length && `<h4>Nhìn lại đường đã đi</h4><p>Đọc và tự đối chiếu. Đoạn nào sai với đời bạn thì đừng tin lời khuyên dựa trên đoạn đó.</p>` + TB(past.map(d => [`<b>${d.from}–${d.to} tuổi âm</b><br>${years(d)}`, cap(DOM[d.n][[3, 2, 1][d.lv]]) + '.'])));
 
+    const vcd = !(C['Mệnh'].stars || []).filter(x => K[x]).length;
+    const pairs = [['Mệnh', 'Bản thân'], ['Quan Lộc', 'Công việc'], ['Tài Bạch', 'Tiền bạc'], ['Phu Thê', 'Đôi lứa']]
+      .map(([cung, label]) => [label, pairOf(C, cung)]).filter(x => x[1]);
+    if (vcd || pairs.length) add(vcd ? 'Mệnh không có chính tinh' : 'Hai sao đi cùng nhau',
+      vcd && P('Nghĩa là gì với bạn', 'Cung Mệnh của bạn không có sao chính nào, nên đọc bằng sao mượn ở cung đối diện. Bạn đổi theo môi trường rất nhanh: ở gần người giỏi thì lên nhanh, ở chỗ xô bồ thì dễ mất mình.'),
+      vcd && P('Việc cần làm', 'Chọn người để học và chỗ để ở trước khi chọn việc. Viết ra ba điều mình không chịu làm và giữ lấy.'),
+      ...pairs.map(([label, p]) => P(`${label}: ${p.names}${p.borrowed ? ' (mượn cung đối)' : ''}`, `Hai sao này đi với nhau thì bạn ${p.is}. Nên ${p.do}. Tránh ${p.no}.`)));
     add('Con người bạn',
       P('Cái hơn người', `${cap(traits(r, me.main).edge)}. ${me.k2 ? 'Thêm nữa: ' + low(me.k2.n) : ''} ${me.has('Hóa Quyền') ? 'Bạn có chất cầm quyền quyết: giao cho bạn thì việc chạy.' : ''}`),
       P('Cái làm bạn tự khổ', `${me.k.f} Gốc của nó: ${me.k.wr}.`),

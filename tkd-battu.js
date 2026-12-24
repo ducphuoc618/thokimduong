@@ -609,7 +609,11 @@
     });
     const totalEl = EL_LIST.reduce((s, e) => s + elScore[e], 0) || 1;
     const elPct = {};
-    EL_LIST.forEach(e => { elPct[e] = Math.round((elScore[e] / totalEl) * 100); });
+    // làm tròn theo phần dư lớn nhất để năm hành cộng đúng 100%
+    const exact = EL_LIST.map(e => [e, elScore[e] / totalEl * 100]);
+    exact.forEach(([e, v]) => { elPct[e] = Math.floor(v); });
+    const left = 100 - EL_LIST.reduce((s, e) => s + elPct[e], 0);
+    exact.slice().sort((a, b) => (b[1] % 1) - (a[1] % 1)).slice(0, left).forEach(([e]) => { elPct[e]++; });
 
     // Tính lực trợ thân (Tỷ/Kiếp + Ấn) vs lực tiết/hao/khắc (Thực/Thương + Tài + Quan/Sát)
     const dmEl = CAN_EL[dayCan];
@@ -779,6 +783,7 @@
       liuNien: { year: lnYear, name: `${CAN[lnCan]} ${CHI[lnChi]}`, canEl: CAN_EL[lnCan], chiEl: CHI_EL[lnChi], tenGod: lnGod, isGood: lnGood, note: lnNote }
     };
     const sc = scoreYear(result, lnYear);
+    result.focus = input.focus || '';
     Object.assign(result.liuNien, { isGood: sc.stars >= 4, stars: sc.stars,
       note: `Năm ${sc.name} (${'★'.repeat(sc.stars) + '☆'.repeat(5 - sc.stars)}): ${sc.verdict} Lý do xem ở mục Chấm sao từng năm.` });
     return result;
@@ -926,6 +931,13 @@
       box('Giữ sức', `Người bạn dư ${strongest}, thiếu ${weakest}.`, [`Hành nên bồi cho lá này là ${bt.dungThanEl}: ${BT_HABIT[bt.dungThanEl] || 'giữ giờ giấc đều'}.`, 'Khám tổng quát mỗi năm; khó chịu trong người thì đi bác sĩ.'], `${strongest} ${elPct[strongest]}%, ${weakest} ${elPct[weakest]}%; dụng thần ${bt.dungThanEl}.`),
       box(`Năm ${ln.year} (${ln.name}) · ${STARS(sc.stars)}`, `${ln.year > nowY ? `Năm ${nowY} sắp hết nên xem ${ln.year}. ` : ''}Năm ${ln.year} xoay quanh ${g[0]}: ${g[1]}. ${sc.verdict}`, [sc.stars >= 4 ? 'Chọn một việc lớn và khởi động trong nửa đầu năm.' : 'Giữ khoản dự phòng, làm chắc việc đang có.'], `năm ${ln.name} là ${ln.tenGod}${dv ? `, đang trong đại vận ${dv.name}` : ''}; tuổi ${age}.`)
     ];
+    const F = { work: ['Công việc', 0], money: ['Tiền bạc', 1], love: ['Tình cảm', 2], health: ['Sức khỏe', 3] }[bt.focus];
+    if (F) {
+      const a = sc.areas[F[1]];
+      items.unshift(box(`Chuyện bạn đang hỏi: ${F[0].toLowerCase()} · ${STARS(a.stars)}`,
+        `Năm ${ln.year}: ${a.stars >= 4 ? 'thuận để làm việc đã chuẩn bị.' : a.stars === 3 ? 'làm chắc từng bước, chưa dốc hết.' : 'nên giữ, chưa nên đánh lớn.'} ${a.why.join(' ')}`,
+        [['Đặt hạn cho một việc đang dang dở và làm cho xong.'], ['Ghi hết thu, chi, nợ ra giấy trước khi quyết chuyện tiền.'], ['Nói đúng một chuyện đang vướng, lúc cả hai đã nguội.'], ['Giữ giờ ngủ cố định; khó chịu kéo dài thì đi khám.']][F[1]]));
+    }
     return wrap(items.join('') + yearTable(bt, ln.year));
   }
 
