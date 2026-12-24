@@ -726,7 +726,7 @@ html,body{overflow-x:hidden;overflow-x:clip}
 </div>
 
 <script src="tkd-engine-23.js?v=17"></script>
-<script src="tkd-loikhuyen.js?v=4"></script>
+<script src="tkd-loikhuyen.js?v=5"></script>
 <script src="tkd-battu.js?v=14"></script>
 <script>
 const PORTRAITS = {"tu-vi": "portraits/tu-vi.jpg", "thien-phu": "portraits/thien-phu.jpg", "thien-co": "portraits/thien-co.jpg", "thai-duong": "portraits/thai-duong.jpg", "vu-khuc": "portraits/vu-khuc.jpg", "liem-trinh": "portraits/liem-trinh.jpg", "thien-dong": "portraits/thien-dong.jpg", "thai-am": "portraits/thai-am.jpg", "tham-lang": "portraits/tham-lang.jpg", "cu-mon": "portraits/cu-mon.jpg", "thien-tuong": "portraits/thien-tuong.jpg", "thien-luong": "portraits/thien-luong.jpg", "that-sat": "portraits/that-sat.jpg", "pha-quan": "portraits/pha-quan.jpg", "vo-chinh-dieu": "portraits/vo-chinh-dieu.jpg", "giap": "portraits/giap.jpg", "dinh": "portraits/dinh.jpg", "tan": "portraits/tan.jpg"};
@@ -1040,7 +1040,7 @@ function generateReport(){
   document.getElementById('metaChips').innerHTML = `
     <span class="chip"><b>MỆNH:</b> ${(state._reading && state._reading.napAm) ? state._reading.napAm : (state.year===1990?'Lộ Bàng Thổ':'—')}</span>
     <span class="chip"><b>CỤC:</b> ${(state._reading && state._reading.cucName) ? state._reading.cucName : (state.year===1990?'Kim Tứ Cục':'—')}</span>
-    <span class="chip"><b>CHỦ MỆNH:</b> ${(state._reading && state._reading.mainStarName) ? state._reading.mainStarName : state.mainStar}</span>
+    <span class="chip"><b>SAO THỦ MỆNH:</b> ${(state._reading && state._reading.mainStarName) ? state._reading.mainStarName : state.mainStar}</span>
     <span class="chip"><b>CUNG THÂN:</b> ${(state._reading && state._reading.thanCungName) ? state._reading.thanCungName.toUpperCase() : tCell.name}</span>`;
 
   renderChart();
@@ -1342,12 +1342,13 @@ document.getElementById('topicModal').addEventListener('click',e=>{if(e.target.i
   }
 
   // Xếp canvas vào PDF, chỉ ngắt ở khe giữa các khối
-  function placeCanvas(pdf, canvas, keeps, pos, box){
+  function placeCanvas(pdf, canvas, keeps, pos, box, end){
     const pxPerMm = canvas.width / box.w;
     const pagePx = box.h * pxPerMm;
     const newPage = ()=>{ pdf.addPage(); pdf.setFillColor(242,237,224); pdf.rect(0,0,box.w+box.m*2,box.h+box.m*2,'F'); pos.y = 0; };
     let y = 0;
-    while(canvas.height - y > 24){
+    // end = đáy nội dung cuối: chỉ còn lề thừa thì dừng, khỏi sinh trang trắng
+    while(canvas.height - y > 24 && !(end && y >= end - 2)){
       let cut = Math.min(canvas.height, y + Math.floor((box.h - pos.y) * pxPerMm));
       if(cut < canvas.height){
         let moved = true;
@@ -1370,7 +1371,7 @@ document.getElementById('topicModal').addEventListener('click',e=>{if(e.target.i
       const h = part.height / pxPerMm;
       pdf.addImage(part.toDataURL('image/jpeg', 0.90), 'JPEG', box.m, box.m + pos.y, box.w, h, undefined, 'FAST');
       pos.y += h; y = cut;
-      if(canvas.height - y > 24) newPage();
+      if(canvas.height - y > 24 && !(end && y >= end - 2)) newPage();
     }
   }
 
@@ -1470,7 +1471,8 @@ document.getElementById('topicModal').addEventListener('click',e=>{if(e.target.i
         cloneWrap.appendChild(lgBox);
         await new Promise(r => requestAnimationFrame(()=>requestAnimationFrame(r)));
         const lc = await window.html2canvas(lgBox, { scale: 1.5, useCORS: true, allowTaint: false, backgroundColor: '#f2ede0', windowWidth: 900, logging: false });
-        placeCanvas(pdf, lc, keepRanges(lgBox, lc.width / lgBox.getBoundingClientRect().width), pos, box);
+        const lgKeeps = keepRanges(lgBox, lc.width / lgBox.getBoundingClientRect().width);
+        placeCanvas(pdf, lc, lgKeeps, pos, box, Math.max(0, ...lgKeeps.map(k => k[1])));
         pos.y = Math.min(contentH, pos.y + 2);
       }
       if (lgParts.length) { pdf.addPage(); pdf.setFillColor(242, 237, 224); pdf.rect(0, 0, pageW, pageH, 'F'); pos.y = 0; }
