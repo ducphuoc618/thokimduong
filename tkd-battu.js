@@ -340,6 +340,8 @@
 
   function detectRelations(pillars) {
     const cans = pillars.map(p => p.canName);
+    // tranh hợp: một can bị hai can giống nhau cùng hợp thì không tính là hóa
+    const tranh = (a, b) => cans.filter(c => c === a).length > 1 || cans.filter(c => c === b).length > 1;
     const chis = pillars.map(p => p.chiName);
     const names = ['Năm','Tháng','Ngày','Giờ'];
     const out = [];
@@ -348,7 +350,7 @@
       for (let j = i + 1; j < 4; j++) {
         for (const [a, b, el, virtue] of CAN_HOP) {
           if ((cans[i] === a && cans[j] === b) || (cans[i] === b && cans[j] === a)) {
-            out.push({ type: 'Thiên Can Ngũ Hợp', tone: 'good', text: `${cans[i]} (${names[i]}) hợp ${cans[j]} (${names[j]}) — hợp ${virtue}, hướng ${el}${i === 2 || j === 2 ? ' (hợp với Nhật Chủ: thường không hóa, hiểu là gắn bó và ràng buộc)' : j - i === 1 && lenhDo(chis[1], el) ? ' (đủ điều kiện hóa: đứng liền nhau, được lệnh tháng)' : ' (hợp mà chưa hóa)'}` });
+            out.push({ type: 'Thiên Can Ngũ Hợp', tone: 'good', text: `${cans[i]} (${names[i]}) hợp ${cans[j]} (${names[j]}) — hợp ${virtue}, hướng ${el}${i === 2 || j === 2 ? ' (hợp với Nhật Chủ: thường không hóa, hiểu là gắn bó và ràng buộc)' : tranh(cans[i], cans[j]) ? ' (tranh hợp: hai can cùng giành một can, thường không hóa)' : j - i === 1 && lenhDo(chis[1], el) ? ' (đủ điều kiện hóa: đứng liền nhau, được lệnh tháng)' : ' (hợp mà chưa hóa)'}` });
           }
         }
         for (const [a, b] of CAN_XUNG) {
@@ -961,7 +963,7 @@
       : (cnt('Thiên Tài') > cnt('Chính Tài') ? 'Bạn có duyên với tiền làm ăn, buôn bán hơn là lương đứng yên.' : 'Tiền của bạn đến từ việc làm đều, tích dần thì khá.');
     const moneyDo = [kiep >= 2 ? 'Tiền chung với bạn bè, anh em phải ghi giấy; bạn dễ mất ở đây.' : 'Trích để dành ngay khi có thu nhập.', weak ? 'Làm ít món mà chắc.' : 'Tính trước lúc nào chốt lời, lúc nào dừng.'];
     const dc = (bt.pillars[2].hidden[0] || {}).tenGod;
-    const clash = (bt.relations || []).some(x => /Xung/.test(x.type) && /Ngày/.test(x.text));
+    const clash = (bt.relations || []).some(x => x.type === 'Địa Chi Lục Xung' && /Ngày/.test(x.text));
     const LOVE = { 'Tỷ Kiên':'Người đi cạnh bạn thường ngang cơ, cá tính; hai cái tôi dễ đụng.', 'Kiếp Tài':'Chuyện tiền dễ thành chuyện cãi trong nhà.', 'Thực Thần':'Bạn hợp người hiền, biết hưởng cuộc sống; nhà dễ ấm.', 'Thương Quan':'Bạn hay soi và nói thẳng với người thân nhất.', 'Chính Tài':'Bạn hợp người thực tế, biết lo toan.', 'Thiên Tài':'Bạn hợp người quảng giao; phải rõ ranh giới.', 'Chính Quan':'Bạn hợp người đàng hoàng, có trách nhiệm.', 'Thất Sát':'Bạn dễ bị hút bởi người mạnh, gắt; vui thì vui mà căng thì căng.', 'Chính Ấn':'Người đi cạnh hay che chở bạn.', 'Thiên Ấn':'Người đi cạnh sâu sắc nhưng kín, phải hỏi mới nói.' };
     const taiSat = /Phá cách/.test((bt.tuongThan || {}).status || '');
     const workLead = work[0] + (taiSat ? ' Nhưng tiền làm ra dễ kéo theo trách nhiệm và áp lực nặng hơn sức, đừng coi đường này là chắc ăn.' : '');
@@ -1199,7 +1201,7 @@
       </div>
 
       <div class="bt-source-note">
-      <b>Nguồn tham khảo:</b> Tử Vi theo Tử Vi Đẩu Số Tân Biên (riêng cách tính tháng nhuận theo Trung Châu). Bát Tự theo Tử Bình Chân Thuyên. Xin xăm theo sách Linh Xăm. Các mục Khí thế, Thần sát, Điều hầu chỉ để tham khảo thêm. Lời khuyên là gợi ý chiêm nghiệm, không phải trích từ sách, không thay cho bác sĩ, luật sư hay chuyên gia tài chính.
+      <b>Nguồn tham khảo:</b> Tử Vi theo Tử Vi Đẩu Số Tân Biên (riêng cách tính tháng nhuận theo Trung Châu). Bát Tự: cách cục theo Tử Bình Chân Thuyên; dụng thần tính theo thân vượng nhược và điều hầu (Cùng Thông Bảo Giám), khác nghĩa “dụng thần” trong Tử Bình Chân Thuyên. Xin xăm theo sách Linh Xăm. Các mục Khí thế, Thần sát, Điều hầu chỉ để tham khảo thêm. Lời khuyên là gợi ý chiêm nghiệm, không phải trích từ sách, không thay cho bác sĩ, luật sư hay chuyên gia tài chính.
       </div>`;
   }
 

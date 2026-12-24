@@ -373,12 +373,12 @@
       P('Cái làm bạn tự khổ', `${me.k.f} Gốc của nó: ${me.k.wr}.`),
       P('Cách gỡ', me.k.a),
       late && P('Đời bạn đi kiểu gì', age >= 50 ? 'Đường mở muộn: phần tốt nằm ở nửa sau, đừng tính là đã lỡ. Giữ cái đang làm được, đừng bỏ ngang.' : 'Đầu chậm, về sau mới mở. Mấy lần đầu chưa được không có nghĩa là không được. Cái làm bạn thua là bỏ ngang rồi tính lại từ đầu.'),
-      `<h4>Cách quyết một việc khi đang rối</h4>` + UL(['Viết ra đúng một câu: tôi đang phải chọn giữa cái gì và cái gì.', 'Ghi mức xấu nhất của mỗi bên. Bên nào xấu nhất mà bạn vẫn chịu được thì chọn được.', 'Đặt ngày chốt, xa nhất bảy ngày. Tới ngày thì chọn, không mở lại.']));
+      `<h4>Cách quyết một việc khi đang rối (lời khuyên chung)</h4>` + UL(['Viết ra đúng một câu: tôi đang phải chọn giữa cái gì và cái gì.', 'Ghi mức xấu nhất của mỗi bên. Bên nào xấu nhất mà bạn vẫn chịu được thì chọn được.', 'Đặt ngày chốt, xa nhất bảy ngày. Tới ngày thì chọn, không mở lại.']));
 
     const own = !old && lv(job.c) === 2 && !risky;
     add('Công việc',
       P('Chuyện của đường nghề bạn', `${job.verdict} ${jobWeak ? (lv(job.c) === 2 ? 'Thế nghề mạnh nhưng có chỗ kẹt: dễ gián đoạn, việc dễ bị kéo dài. Phải tự đặt hạn và giữ nhịp thì thế mạnh mới ra kết quả.' : 'Đang làm dễ gián đoạn, đang tính dễ bị kéo dài. Đừng lấy đó đo giá trị mình.') : ''} ${job.extra}`),
-      P('Hợp', cap(job.k.w) + (job.k2 && more(job.k.w, job.k2.w) ? '; ' + more(job.k.w, job.k2.w) : '') + '.'),
+      P('Hợp', cap(job.k.w) + (job.k2 && more(job.k.w, job.k2.w) ? '; ' + more(job.k.w, job.k2.w) : '') + '. Đây là gợi ý theo sao: chọn việc bạn có nghề hoặc chịu học. Nghề cần bằng, giấy phép (y tế, luật, tài chính) thì phải có đủ rồi mới hành nghề.'),
       P('Tật dễ làm hỏng việc', job.k.f),
       !old && P('Làm thuê hay làm chủ', age >= 50 ? MID_WORK : age <= 25 ? 'Giờ chưa cần chọn hẳn. Đi làm để lấy nghề và hiểu người, khi có tay nghề rồi mới tính riêng.' : own ? 'Bạn làm chủ được. Vẫn nên chạy thử song song, có khách trả tiền thật rồi mới tách.' : risky ? 'Chưa nên bỏ hết để ra riêng bằng vốn lớn. Giữ nguồn đang có, mở một việc nhỏ bên ngoài.' : 'Lúc này làm thuê lợi hơn: lấy nghề, lấy khách, rồi mới tính riêng.'),
       old ? P('Ở tuổi này', 'Làm vừa sức, sống bằng kinh nghiệm: chỉ dạy, cố vấn. Không dốc tiền dưỡng già vào việc mới.')
@@ -393,7 +393,7 @@
       `<h4>Chia tiền mỗi lần thu</h4>` + TB([['Để dành không đụng', 'trích trước, ngay ngày nhận'], ['Sinh hoạt', 'phần lớn, theo mức đang sống'], ['Giúp người', 'một mức cố định, hết thì thôi']]),
       P('Nhà cửa', `${ho.verdict} ${ho.k.h} Trả góp không quá một phần ba thu nhập.`));
 
-    add('Bạn đang kẹt chỗ nào?', '<p>Chọn đúng chuyện của mình, đọc đoạn đó trước.</p>',
+    add('Bạn đang kẹt chỗ nào?', '<p>Phần này là lời khuyên chung, lá số nào cũng dùng được. Chọn đúng chuyện của mình, đọc đoạn đó trước.</p>',
       !old && P('Mất việc, hoặc việc đang lung lay', 'Đừng đợi tìm được chỗ ưng ý mới làm. Nhận một việc đủ sống trước, song song gọi lại khách và đồng nghiệp cũ: người đã biết mình dễ giúp hơn hồ sơ gửi đại trà.'),
       `<h4>Đang nợ, thiếu tiền</h4>` + UL(['Ghi hết nợ: nợ ai, bao nhiêu, lãi bao nhiêu, hạn nào.', 'Trả khoản lãi cao nhất trước. Không vay mới để gỡ, không chơi may rủi.', 'Xin giãn trước hạn, đừng tránh mặt.']),
       P('Buồn chuyện người thương', 'Đừng quyết trong tuần đang giận. Viết ra ba điều mình chịu được và một điều không. Nói đúng điều đó, rồi cho ba tháng và nhìn việc người kia làm.'),
@@ -432,8 +432,8 @@
       cur && decades.some(d => d.from > cur.from && d.from <= 75) && `<h4>Các chặng sau</h4>` + TB(decades.filter(d => d.from > cur.from && d.from <= Math.max(75, cur.from + 10)).map(d => [`<b>${d.from}–${d.to}</b><br>${years(d)}`, `${cap(DOM[d.n][[3, 2, 1][d.lv]])}. ${DECADE_DO[d.n]}`])));
 
     add('90 ngày tới',
-      TB([['<b>Tuần 1</b>', firstAct], ['<b>Tuần 2</b>', 'Nhắn hỏi thăm những người từng giúp mình. Chưa xin, chưa bán gì.'], ['<b>Tuần 3–4</b>', age >= 50 ? 'Chọn một việc vừa sức để làm đều.' : age <= 25 ? `Tìm một người đang làm ${jobs[0]} để hỏi việc thật ra sao.` : `Viết một việc mình làm được (${jobs[0]}) trong ba dòng, định giá.`], ['<b>Tuần 5–8</b>', age >= 50 ? 'Làm đều việc đã chọn, giữ giờ giấc.' : age <= 25 ? 'Học và làm thử đều mỗi tuần, lưu lại sản phẩm đã làm.' : 'Mời ba người dùng và trả tiền. Ghi lại ai từ chối, vì sao.'], ['<b>Tuần 9–10</b>', 'Sửa theo điều nghe được. Bỏ một việc đang làm không công.'], ['<b>Tuần 11–13</b>', 'Đếm lại tiền và sức. Việc nào ra kết quả thì làm tiếp ba tháng nữa; chưa ra thì sửa một chỗ rồi thử lại.']]),
-      BOX('Lời gửi bạn', `${late ? 'Bạn không chậm vì kém. Đường của bạn mở muộn.' : 'Bạn có sẵn cái để đi tiếp.'} Làm một bước nhỏ rồi mới thấy bước kế. Lúc nào nghi mình, mở lại trang đầu và làm đúng một việc trong đó.`),
+      TB([['<b>Tuần 1</b>', firstAct], ['<b>Tuần 2</b>', 'Nhắn hỏi thăm những người từng giúp mình. Chưa xin, chưa bán gì.'], ['<b>Tuần 3–4</b>', age >= 50 ? 'Chọn một việc vừa sức để làm đều.' : age <= 25 ? `Tìm một người đang làm ${jobs[0]} để hỏi việc thật ra sao.` : `Viết một việc mình đã làm được và được phép làm trong ba dòng (ưu tiên hướng ${jobs[0]}), định giá.`], ['<b>Tuần 5–8</b>', age >= 50 ? 'Làm đều việc đã chọn, giữ giờ giấc.' : age <= 25 ? 'Học và làm thử đều mỗi tuần, lưu lại sản phẩm đã làm.' : 'Mời ba người dùng và trả tiền. Ghi lại ai từ chối, vì sao.'], ['<b>Tuần 9–10</b>', 'Sửa theo điều nghe được. Bỏ một việc đang làm không công.'], ['<b>Tuần 11–13</b>', 'Đếm lại tiền và sức. Việc nào ra kết quả thì làm tiếp ba tháng nữa; chưa ra thì sửa một chỗ rồi thử lại.']]),
+      BOX('Lời gửi bạn', `${late ? 'Bạn không chậm vì kém. Đường của bạn mở muộn.' : 'Bạn có sẵn cái để đi tiếp.'} Làm một bước nhỏ rồi mới thấy bước kế. Lúc nào nghi mình, mở lại trang đầu và làm đúng một việc trong đó.`) +
       P('Giữ sức', `${he.k.s} ${ph.k.wr ? 'Bí thì nói với một người tin được, đừng gồng.' : ''} Khó chịu trong người thì đi khám; lá số không chẩn đoán bệnh.`) +
       `<p class="lg-why">Cơ sở trên lá số (ai rành thì xem): ${[me, job, mo, sp, no].map(x => x.why).join(' ')} Đây là gợi ý để bạn có hướng thử, không phải điều chắc chắn xảy ra.</p>`);
     return sec;

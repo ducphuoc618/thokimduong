@@ -748,8 +748,8 @@ html,body{overflow-x:hidden;overflow-x:clip}
 
 <script src="tkd-nam.js?v=1"></script>
 <script src="tkd-engine-23.js?v=19"></script>
-<script src="tkd-loikhuyen.js?v=13"></script>
-<script src="tkd-battu.js?v=20"></script>
+<script src="tkd-loikhuyen.js?v=14"></script>
+<script src="tkd-battu.js?v=21"></script>
 <script>
 const PORTRAITS = {"tu-vi": "portraits/tu-vi.jpg", "thien-phu": "portraits/thien-phu.jpg", "thien-co": "portraits/thien-co.jpg", "thai-duong": "portraits/thai-duong.jpg", "vu-khuc": "portraits/vu-khuc.jpg", "liem-trinh": "portraits/liem-trinh.jpg", "thien-dong": "portraits/thien-dong.jpg", "thai-am": "portraits/thai-am.jpg", "tham-lang": "portraits/tham-lang.jpg", "cu-mon": "portraits/cu-mon.jpg", "thien-tuong": "portraits/thien-tuong.jpg", "thien-luong": "portraits/thien-luong.jpg", "that-sat": "portraits/that-sat.jpg", "pha-quan": "portraits/pha-quan.jpg", "vo-chinh-dieu": "portraits/vo-chinh-dieu.jpg", "giap": "portraits/giap.jpg", "dinh": "portraits/dinh.jpg", "tan": "portraits/tan.jpg"};
 const CHI = ['Tý','Sửu','Dần','Mão','Thìn','Tỵ','Ngọ','Mùi','Thân','Dậu','Tuất','Hợi'];
@@ -1345,7 +1345,9 @@ document.getElementById('topicModal').addEventListener('click',e=>{if(e.target.i
     root.querySelectorAll(PDF_KEEP).forEach(el=>{
       const r = el.getBoundingClientRect();
       if(!r.height) return;
-      let bottom = r.bottom;
+      let bottom = r.bottom, start = r.top;
+      // tiêu đề đầu mục kéo theo cả viền khung trên, khỏi lòi một mép khung trống
+      if(el.matches('.lg-card h3') && el === el.parentElement.firstElementChild && el.parentElement === el.parentElement.parentElement.firstElementChild) start = top;
       // tiêu đề đi cùng khối đầu tiên bên dưới, không để tiêu đề nằm lẻ cuối trang
       if(el.matches('.sec-head,.pdf-part-head') && el.nextElementSibling) bottom = el.nextElementSibling.getBoundingClientRect().bottom;
       if(el.matches('.lg-card h3,.lg-card h4,.lk-box>b')){
@@ -1354,7 +1356,7 @@ document.getElementById('topicModal').addEventListener('click',e=>{if(e.target.i
         if(n) bottom = (n.querySelector('.yr-card') || n).getBoundingClientRect().bottom;
       }
       if(el.matches('.lg-card .lg-box') && el.parentElement === el.closest('.lg-card') && el.nextElementSibling && /Giữ sức/.test(el.nextElementSibling.textContent)) bottom = el.parentElement.getBoundingClientRect().bottom;
-      out.push([(r.top - top) * scale, (bottom - top) * scale]);
+      out.push([(start - top) * scale, (bottom - top) * scale]);
     });
     return out;
   }
