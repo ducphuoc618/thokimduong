@@ -655,7 +655,7 @@ html,body{overflow-x:hidden;overflow-x:clip}
         <input class="search-in" id="tocSearch" type="search" placeholder="Tìm nhanh (tiền, hôn nhân, nghề...)" oninput="renderToc()">
       </div>
       <div class="toc-grid" id="tocGrid"></div>
-      <p class="hint" style="margin-top:14px"><i>Lưu ý minh bạch:</i> Bàn 12 cung và 23 mục luận giải được tính trực tiếp từ cùng một bộ máy an sao chuẩn (đối chiếu <i>Tử Vi Đẩu Số Tân Biên</i> &amp; <i>Trung Châu Phái</i>) — đồng nhất cho mọi ngày giờ sinh. Hệ thống tự động an sao, tính Vòng Thái Tuế, đối chiếu Tá tinh an cung (Vô Chính Diệu), nhận diện cách cục &amp; Lưu Niên động theo từng năm xem.</p>
+      <p class="hint" style="margin-top:14px"><i>Lưu ý minh bạch:</i> Bàn 12 cung và 23 mục luận giải được tính trực tiếp từ cùng một bộ máy an sao chuẩn (đối chiếu <i>Tử Vi Đẩu Số Tân Biên</i> &amp; <i>Trung Châu Phái</i>) — đồng nhất cho mọi ngày giờ sinh (Ngũ Hổ Độn &amp; Nạp âm cung Mệnh → Cục). Nội dung được trình bày như một hệ thống văn hóa và chiêm nghiệm truyền thống, không phải phương pháp dự báo tương lai đã được khoa học xác nhận. Hệ thống tự động an sao, tính Vòng Thái Tuế, đối chiếu Tá tinh an cung (Vô Chính Diệu), nhận diện cách cục &amp; Lưu Niên động theo từng năm xem.</p>
     </div>
     </div><!-- /tuviSections -->
   </section>
@@ -685,7 +685,7 @@ html,body{overflow-x:hidden;overflow-x:clip}
   </div>
 </div>
 
-<script src="tkd-engine-23.js?v=6"></script>
+<script src="tkd-engine-23.js?v=7"></script>
 <script src="tkd-battu.js?v=6"></script>
 <script>
 const PORTRAITS = {"tu-vi": "portraits/tu-vi.jpg", "thien-phu": "portraits/thien-phu.jpg", "thien-co": "portraits/thien-co.jpg", "thai-duong": "portraits/thai-duong.jpg", "vu-khuc": "portraits/vu-khuc.jpg", "liem-trinh": "portraits/liem-trinh.jpg", "thien-dong": "portraits/thien-dong.jpg", "thai-am": "portraits/thai-am.jpg", "tham-lang": "portraits/tham-lang.jpg", "cu-mon": "portraits/cu-mon.jpg", "thien-tuong": "portraits/thien-tuong.jpg", "thien-luong": "portraits/thien-luong.jpg", "that-sat": "portraits/that-sat.jpg", "pha-quan": "portraits/pha-quan.jpg", "vo-chinh-dieu": "portraits/vo-chinh-dieu.jpg", "giap": "portraits/giap.jpg", "dinh": "portraits/dinh.jpg", "tan": "portraits/tan.jpg"};
@@ -888,7 +888,7 @@ function buildChart(){
     const satSet = new Set(['Kình Dương','Đà La','Địa Không','Địa Kiếp','Hỏa Tinh','Linh Tinh','Thiên Hình','Thiên Riêu','Cô Thần','Quả Tú','Kiếp Sát','Tang Môn','Bạch Hổ','Tiểu Hao','Đại Hao','Phục Binh','Hóa Kỵ','Lưu Kỵ','Lưu Kình','Lưu Đà']);
     const canYIdx = r.year ? (r.year % 10) : (state.year % 10);
     // Ngũ Hổ Độn for palace Can (Dần = index 2)
-    const startCanMap = { 4:0, 9:0, 5:2, 0:2, 6:4, 1:4, 7:6, 2:6, 8:8, 3:8 }; // year%10 -> Can idx for Dần (4=Giáp..3=Quý)
+    const startCanMap = { 4:2, 9:2, 5:4, 0:4, 6:6, 1:6, 7:8, 2:8, 8:0, 3:0 }; // Ngũ Hổ Độn chuẩn
     const danCan = startCanMap[state.year % 10] ?? 0;
 
     const list = Object.values(r.cungInfo);
@@ -911,7 +911,7 @@ function buildChart(){
       const isThan = (c.idx === r.thanIdx);
       const noteParts = [];
       if(c.desc && c.desc.text) noteParts.push(c.desc.text);
-      if(c.truongSinh || c.thaiTue) noteParts.push(`Trường Sinh: ${c.truongSinh || '—'} · Thái Tuế: ${c.thaiTue || '—'} · Điểm nền: ${c.score}/100.`);
+      if(c.truongSinh || c.thaiTue) noteParts.push(`Trường Sinh: ${c.truongSinh || '—'} · Thái Tuế: ${c.thaiTue || '—'}.`);
       if(c.borrowedFrom) noteParts.push(`Mượn chính tinh từ cung đối (${c.borrowedFrom}).`);
 
       return {
@@ -925,7 +925,7 @@ function buildChart(){
         good,
         bad,
         dv: `ĐV ${c.dvStart || 0}–${c.dvEnd || 0}`,
-        ln: (c.luuDynamic && c.luuDynamic.length) ? c.luuDynamic[0].replace('Lưu ','LN.') : `Điểm ${c.score}`,
+        ln: (c.luuDynamic && c.luuDynamic.length) ? c.luuDynamic[0].replace('Lưu ','LN.') : (c.truongSinh || ''),
         menh: isMenh,
         than: isThan,
         note: noteParts.join(' ')
