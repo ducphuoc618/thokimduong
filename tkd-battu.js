@@ -71,9 +71,16 @@
     const C = (1.914602 - 0.004817 * T - 0.000014 * T * T) * Math.sin(Mrad)
             + (0.019993 - 0.000101 * T) * Math.sin(2 * Mrad)
             + 0.000289 * Math.sin(3 * Mrad);
-    let trueLong = (L0 + C) % 360;
-    if (trueLong < 0) trueLong += 360;
-    return trueLong;
+    // kinh độ biểu kiến: trừ quang sai, chương động, và bù chênh lệch giờ thiên văn (Delta T khoảng 69 giây)
+    const node = (125.04 - 1934.136 * T) * Math.PI / 180;
+    // nhiễu của Kim tinh, Mộc tinh, Mặt Trăng (Meeus, T tính từ năm 1900)
+    const U = T + 1, d2r = Math.PI / 180;
+    const P = 0.00134 * Math.cos((153.23 + 22518.7541 * U) * d2r) + 0.00154 * Math.cos((216.57 + 45037.5082 * U) * d2r)
+            + 0.00200 * Math.cos((312.69 + 32964.3577 * U) * d2r) + 0.00179 * Math.sin((350.74 + 445267.1142 * U - 0.00144 * U * U) * d2r)
+            + 0.00178 * Math.sin((231.19 + 20.20 * U) * d2r);
+    let lon = (L0 + C + P - 0.00569 - 0.00478 * Math.sin(node) + 69 / 86400 * 0.98565) % 360;
+    if (lon < 0) lon += 360;
+    return lon;
   }
 
   // Số ngày Julian integer cho Can Chi ngày (theo ngày lịch Dương)
