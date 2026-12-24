@@ -764,7 +764,20 @@
     };
   }
 
+  // Trẻ dưới 18 tuổi: bỏ lời gợi ý kiểu người lớn (việc làm, tiền bạc, hôn nhân)
+  function isMinor(bt) { return new Date().getFullYear() - bt.solarYear < 18; }
+  const MINOR_NOTE = 'Gợi ý cho cha mẹ: cho con ngủ đủ, học đều, vận động mỗi ngày, khen nỗ lực và không so sánh với bạn khác.';
+
   function renderBatTuHTML(bt, userName) {
+    if (isMinor(bt)) {
+      bt = Object.assign({}, bt, {
+        dayMaster: Object.assign({}, bt.dayMaster, { trait: 'Tính con còn đổi nhiều khi lớn. Hãy quan sát và khuyến khích hơn là kết luận sớm.' }),
+        pattern: Object.assign({}, bt.pattern, { summary: 'Phần này chỉ để tham khảo, không quyết định tương lai của con.', strength: 'Để ý việc con làm vui và làm tốt, rồi nuôi thêm.', watch: 'Đừng dán nhãn hay ép con theo mong muốn của người lớn.', tip: MINOR_NOTE }),
+        dieuHau: Object.assign({}, bt.dieuHau, { habit: 'Ngủ đúng giờ, ăn đều, chơi ngoài trời thường xuyên.' }),
+        ttt: bt.ttt && Object.assign({}, bt.ttt, { qiTrait: { label: 'Gợi ý', text: 'Cho con thử nhiều hoạt động trước khi chọn.' }, balanceAdvice: MINOR_NOTE, phaseMeaning: '' }),
+        liuNien: Object.assign({}, bt.liuNien, { note: 'Năm xem chỉ để tham khảo nhịp sinh hoạt của con.' })
+      });
+    }
     
   // Bảng 30 Nạp Âm Lục Thập Hoa Giáp (chuẩn cổ điển)
   const NAP_AM_30 = [
@@ -966,6 +979,7 @@
 
   // Soi chéo thực tế cho chế độ "Hai Hệ" (Tử Vi × Bát Tự)
   function renderCrossCheckHTML(bt, tuviMainStar, tuviThanPalace, tuviScores) {
+    if (isMinor(bt)) return `<div class="sec"><div class="bt-cross"><div class="bt-cross-k">Lời khuyên cho cha mẹ</div><p class="bt-p">${MINOR_NOTE}</p></div></div>`;
     const mScore = (tuviScores && tuviScores.menh) || 60;
     const qScore = (tuviScores && tuviScores.quan) || 60;
     const isStrongBT = bt.strengthPct >= 58;

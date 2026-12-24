@@ -1,5 +1,5 @@
 'use strict';
-const CACHE = 'thokimduong-v88';
+const CACHE = 'thokimduong-v89';
 const CORE = [
   './',
   'index.html',
@@ -11,6 +11,7 @@ const CORE = [
   'tkd-mobile-v59.css',
   'tkd-battu.js',
   'tkd-engine-23.js',
+  'tkd-loikhuyen.js',
   'qr-donate-bidv.jpg',
   'phuoc-story.jpg',
   'logo-luc-ma-moi.png',

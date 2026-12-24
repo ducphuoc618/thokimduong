@@ -467,6 +467,17 @@ header{position:sticky;top:0;z-index:40;background:rgba(242,237,224,.94);backdro
 .tkd-fc-btn:hover{opacity:.92}
 
 html,body{overflow-x:hidden;overflow-x:clip}
+
+/* Lời khuyên đời thường */
+.lk-lead{margin:4px 0 8px;font-size:1.02rem;line-height:1.65;font-weight:500}
+.lk-h{font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:#2e6b46;margin-top:8px}
+.lk-h2{color:#913524}
+.lk-do{margin:4px 0;padding-left:20px}.lk-do li{margin:4px 0;line-height:1.6}
+.lk-avoid{margin:4px 0;line-height:1.6}
+.lk-box{text-transform:none}
+.lk-tech{margin:14px 0}
+.lk-tech>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:8px;padding:0 12px;border:1px dashed var(--hair);border-radius:4px;font-size:.85rem;color:var(--muted)}
+.lk-tech>summary::before{content:"▸"}.lk-tech[open]>summary::before{content:"▾"}
 </style>
 <link rel="stylesheet" href="tkd-footer.css">
 </head>
@@ -671,10 +682,14 @@ html,body{overflow-x:hidden;overflow-x:clip}
       <button type="button" class="mclose-x" aria-label="Đóng" onclick="document.getElementById('topicModal').classList.remove('open')">✕ Đóng</button>
     </div>
     <div class="mbox-body">
-      <div id="mVisual"></div>
-      <div class="mblock"><b>Căn cứ trên lá số</b><span id="mBasis"></span></div>
-      <div class="mblock"><b>Diễn giải đời thường</b><span id="mMeaning"></span></div>
-      <div class="mblock"><b>Nên làm gì</b><span id="mAction"></span></div>
+      <div class="mblock lk-box"><b>Lời khuyên cho bạn</b><div id="mAdvice"></div></div>
+      <details class="lk-tech" id="mTech">
+        <summary>Xem cơ sở trên lá số (dành cho người rành tử vi)</summary>
+        <div id="mVisual"></div>
+        <div class="mblock"><b>Căn cứ trên lá số</b><span id="mBasis"></span></div>
+        <div class="mblock"><b>Diễn giải theo lá số</b><span id="mMeaning"></span></div>
+        <div class="mblock"><b>Gợi ý theo lá số</b><span id="mAction"></span></div>
+      </details>
       <div class="mnav">
         <button type="button" id="mPrevBtn" onclick="stepTopic(-1)">← Mục trước</button>
         <span id="mCount">1 / 23</span>
@@ -685,8 +700,9 @@ html,body{overflow-x:hidden;overflow-x:clip}
   </div>
 </div>
 
-<script src="tkd-engine-23.js?v=15"></script>
-<script src="tkd-battu.js?v=11"></script>
+<script src="tkd-engine-23.js?v=16"></script>
+<script src="tkd-loikhuyen.js?v=1"></script>
+<script src="tkd-battu.js?v=12"></script>
 <script>
 const PORTRAITS = {"tu-vi": "portraits/tu-vi.jpg", "thien-phu": "portraits/thien-phu.jpg", "thien-co": "portraits/thien-co.jpg", "thai-duong": "portraits/thai-duong.jpg", "vu-khuc": "portraits/vu-khuc.jpg", "liem-trinh": "portraits/liem-trinh.jpg", "thien-dong": "portraits/thien-dong.jpg", "thai-am": "portraits/thai-am.jpg", "tham-lang": "portraits/tham-lang.jpg", "cu-mon": "portraits/cu-mon.jpg", "thien-tuong": "portraits/thien-tuong.jpg", "thien-luong": "portraits/thien-luong.jpg", "that-sat": "portraits/that-sat.jpg", "pha-quan": "portraits/pha-quan.jpg", "vo-chinh-dieu": "portraits/vo-chinh-dieu.jpg", "giap": "portraits/giap.jpg", "dinh": "portraits/dinh.jpg", "tan": "portraits/tan.jpg"};
 const CHI = ['Tý','Sửu','Dần','Mão','Thìn','Tỵ','Ngọ','Mùi','Thân','Dậu','Tuất','Hợi'];
@@ -1019,13 +1035,19 @@ function generateReport(){
   document.getElementById('archGood').textContent = arch.good;
   document.getElementById('archWarn').textContent = arch.warn;
   document.getElementById('archTip').textContent = arch.tip;
+  if(isMinor()){
+    document.getElementById('archDesc').textContent = 'Hình mẫu vui để con làm quen. Tính con còn đổi nhiều khi lớn.';
+    document.getElementById('archGood').textContent = 'Để ý việc con thích và làm tốt.';
+    document.getElementById('archWarn').textContent = 'Đừng dán nhãn hay so sánh con.';
+    document.getElementById('archTip').textContent = 'Ngủ đủ, học đều, vận động mỗi ngày.';
+  }
 
-  const ageNow = 2026 - state.year + 1;
+  const ageNow = (state._reading && state._reading.ageAm) ? state._reading.ageAm : 2026 - state.year + 1;
   document.getElementById('kpiStrip').innerHTML = `
     <div class="kpi"><strong>${state.mainStar}</strong><span>Chính tinh thủ Mệnh</span></div>
     <div class="kpi"><strong>${tCell.name}</strong><span>Cung Thân (hậu vận)</span></div>
     <div class="kpi"><strong>${(state._reading && state._reading.cucName) ? state._reading.cucName.split(' ')[0] + ' ' + state._reading.cucName.split(' ')[1] : '—'}</strong><span>Ngũ hành Cục</span></div>
-    <div class="kpi"><strong>${ageNow} tuổi</strong><span>Tuổi âm năm 2026</span></div>`;
+    <div class="kpi"><strong>${ageNow} tuổi</strong><span>Tuổi âm năm ${(state._reading && state._reading.targetYear) || 2026}</span></div>`;
 
   document.getElementById('rareGrid').innerHTML = `
     <div class="rcard"><div class="big">${state.mainStar}</div><h4>Trục tính cách gốc</h4><p>Sao thủ Mệnh quyết định cách bạn nhìn nhận vấn đề và phản xạ đầu tiên khi đứng trước lựa chọn lớn.</p><small>Mệnh an tại ${mCell.can}</small></div>
@@ -1066,9 +1088,17 @@ function renderChart(){
   g.innerHTML = cells + center;
 }
 
+function isMinor(){
+  const ly = (state._reading && state._reading.lunar) ? state._reading.lunar.year : state.year;
+  return new Date().getFullYear() - ly < 18;
+}
 function showPalace(ci){
   const p = state.chart.find(x=>x.ci===ci);
   if(!p) return;
+  if(isMinor()){
+    document.getElementById('palaceDetail').innerHTML = `<h4>${p.name} · ${p.can}</h4><p style="margin:0;color:#4a3f35">Lá số trẻ em: không luận từng cung. Phụ huynh xem mục <b>Lời khuyên</b> trong mục lục bên dưới.</p>`;
+    return;
+  }
   document.getElementById('palaceDetail').innerHTML = `<h4>${p.name} · ${p.can} (${p.star})</h4><p style="margin:0;color:#4a3f35">${p.note}</p>`;
 }
 
@@ -1170,6 +1200,11 @@ function openTopic(num){
     mMeaning.textContent = t[5];
   }
   document.getElementById('mAction').textContent = (sec && sec.action) ? sec.action : t[6];
+  const lk = window.TKDLoiKhuyen ? window.TKDLoiKhuyen.build(r) : null;
+  const adv = lk && lk.sections[num];
+  const tech = document.getElementById('mTech');
+  document.getElementById('mAdvice').innerHTML = adv ? window.TKDLoiKhuyen.html(adv) : `<p class="lk-lead">${t[5]}</p><p>${t[6]}</p>`;
+  if(tech){ tech.open = false; tech.style.display = (lk && lk.isChild) ? 'none' : ''; }
   document.getElementById('topicModal').classList.add('open');
 }
 document.getElementById('topicModal').addEventListener('click',e=>{if(e.target.id==='topicModal')e.currentTarget.classList.remove('open');});
@@ -1359,16 +1394,13 @@ document.getElementById('topicModal').addEventListener('click',e=>{if(e.target.i
             const pBox = document.createElement('div');
             pBox.className = 'pdf-part-sheet';
             let inner = `<div class="pdf-part-head"><div class="pk">Phần ${part.id} · Chi tiết luận giải</div><h3>${part.title}</h3></div>`;
+            const lk = window.TKDLoiKhuyen ? window.TKDLoiKhuyen.build(r23) : null;
             for (const t of pTopics) {
-              const sec = r23.sections.find(s => s.num === t[1]);
-              const tag = (sec && sec.tag) ? sec.tag : (t[3] || '');
-              const bodyHtml = (sec && sec.body) ? sec.body : `<p>${t[5] || ''}</p>`;
-              const actionTxt = (sec && sec.action) ? sec.action : (t[6] || '');
+              const adv = lk && lk.sections[t[1]];
+              const bodyHtml = adv ? window.TKDLoiKhuyen.html(adv) : `<p>${t[5] || ''}</p>`;
               inner += `<div class="pdf-tcard">`
-                + `<div class="pdf-tcard-head"><div class="pdf-tcard-title">${t[1]}. ${t[2]}</div><span class="pdf-tcard-tag">${tag}</span></div>`
-                + ((sec && sec.visual) ? `<div class="pdf-tcard-visual" style="margin:6px 0 8px">${sec.visual}</div>` : '')
+                + `<div class="pdf-tcard-head"><div class="pdf-tcard-title">${t[1]}. ${t[2]}</div></div>`
                 + `<div class="pdf-tcard-body" style="text-transform:none;font-weight:400;color:#2b231c">${bodyHtml}</div>`
-                + (actionTxt ? `<div class="pdf-tcard-action" style="text-transform:none;font-weight:400;color:#2b231c"><b style="text-transform:uppercase;color:#913524;display:block;margin-bottom:3px">Nên làm gì</b>${actionTxt}</div>` : '')
                 + `</div>`;
             }
             pBox.innerHTML = inner;
@@ -1452,5 +1484,5 @@ document.getElementById('topicModal').addEventListener('click',e=>{if(e.target.i
   };
 })();
 </script>
-<script src="tkd-footer.js?v=8" defer></script>
+<script src="tkd-footer.js?v=9" defer></script>
 </body></html>

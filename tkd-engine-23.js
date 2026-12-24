@@ -947,9 +947,9 @@
     </div>`;
   }
 
-  function buildMonthChart(months, targetYear) {
-    const pos = months.filter(m => m.net > 0).sort((a,b) => b.net - a.net).slice(0, 3).map(m => 'T' + m.m);
-    const neg = months.filter(m => m.net < 0).sort((a,b) => a.net - b.net).slice(0, 2).map(m => 'T' + m.m);
+  function buildMonthChart(months, targetYear, best, hard) {
+    const pos = best.map(m => 'T' + m.m);
+    const neg = hard.map(m => 'T' + m.m);
     return `<div class="tkd-months-wrap">
       <div class="tkd-sub-head">Nhịp ròng 12 tháng Âm lịch năm ${targetYear} (theo Nguyệt Hạn &amp; Lưu Tứ Hóa)</div>
       <div class="tkd-months">
@@ -1132,7 +1132,7 @@
     const thanCung = cungInfo[thanCungName];
 
     const mainStarName = menh.desc.main;
-    const mainStarBright = menh.desc.bright;
+    const mainStarBright = mainStarName === 'Vô Chính Diệu' ? '' : menh.desc.bright;
     const isMenhBright = ['Miếu', 'Vượng', 'Đắc'].includes(mainStarBright);
     const blade = (s) => STAR_BLADE[s] || STAR_BLADE['Vô Chính Diệu'];
     const mB = blade(mainStarName);
@@ -1268,7 +1268,7 @@
         num: 1, tag: 'TỔNG CỤC',
         visual: buildAnatomyCard(menh, 'Giải phẫu cung Mệnh') + buildPatternChips(patterns),
         body: buildFiveBeats({
-          hook: `Mệnh ${mainStarName} ${mainStarBright} đặt vào ${cuc.name} — đây là lá số ${cucRel === 'sinh_to_dest' || cucRel === 'same' ? 'dễ tạo đà nhưng hay chủ quan ở chặng đầu' : 'ép rèn sớm nhưng càng có tuổi càng đầm lực'}.`,
+          hook: `Mệnh ${mainStarName}${mainStarBright ? ' ' + mainStarBright : ''} đặt vào ${cuc.name} — đây là lá số ${cucRel === 'sinh_to_dest' || cucRel === 'same' ? 'dễ tạo đà nhưng hay chủ quan ở chặng đầu' : 'ép rèn sớm nhưng càng có tuổi càng đầm lực'}.`,
           verdict: `Lá số của ${name} (${canChiYear}, ${napAmName}, ${cuc.name}) thuộc trục <b>${isMenhBright ? 'tự cầm lái' : 'xoay chuyển qua va chạm'}</b> · <b>${originType.label}</b> (${originType.note}). Điểm nền cung Mệnh (${scoreLabel(menh.score).text}). ${cucRelText}.`,
           deep: `Cung Mệnh đóng tại <b>${menh.chi} (${menh.hanh})</b>, <b>${amDuongText}</b>, đứng ở <b>${diaState}</b>. Chính tinh <b>${menh.desc.names}</b>${menh.borrowedFrom ? ' (mượn lực ' + menh.borrowedFrom + ')' : ''}${ttText(menh)}, Trường Sinh <b>${menh.truongSinh}</b>, vòng Thái Tuế <b>${menh.thaiTue}</b> (${menhThaiTueMeta.grp}: ${menhThaiTueMeta.note}). Đối chiếu <b>Phụ Mẫu + Điền Trạch</b> và <b>Mệnh – Phúc</b>: ${menhPhucText}`,
           twist: `Cái ít ai thấy là lá số này không thắng bằng may rủi ngắn hạn — nó thắng bằng <b>nhịp bền</b> của tam hợp Mệnh – Tài – Quan. Chừng nào 3 cung này đồng bộ mục tiêu, sức bật vượt xa người chỉ có một cung sáng lẻ loi.`,
@@ -1283,7 +1283,7 @@
         body: buildFiveBeats({
           hook: `Có những lúc cả phòng còn đang do dự, chính phần khí của ${mainStarName} lại giúp bạn chốt được trục.`,
           verdict: `Thế mạnh ăn tiền nhất của bạn là <b>${mB.edge}</b>. Đây không phải năng khiếu xã giao — đó là lợi thế cạnh tranh thật để người khác phải nể.`,
-          deep: `Nằm ở vị trí <b>${menh.chi}</b> với độ sáng <b>${mainStarBright}</b> cùng ${menh.catCount} cát tinh (${menh.aux.filter(s => CAT_TINH.includes(s)).join(', ') || 'lực tự thân là chính'}), năng lượng ${mainStarName} cho phép bạn xử lý áp lực ở tầng ${isMenhBright ? 'chủ động tạo kết quả' : 'thích nghi sâu rồi bật lại'}.`,
+          deep: `Nằm ở vị trí <b>${menh.chi}</b> ${mainStarBright ? 'với độ sáng <b>' + mainStarBright + '</b>' : 'không có chính tinh'} cùng ${menh.catCount} cát tinh (${menh.aux.filter(s => CAT_TINH.includes(s)).join(', ') || 'lực tự thân là chính'}), năng lượng ${mainStarName} cho phép bạn xử lý áp lực ở tầng ${isMenhBright ? 'chủ động tạo kết quả' : 'thích nghi sâu rồi bật lại'}.`,
           twist: `Cái ít ai thấy là khi bạn ngừng cố gắng giống kiểu người khác, sức hút của <b>${menh.desc.main}</b> mới bật hết công suất — vì lá số này hợp bản sắc sắc nét, không hợp tròn trịa vô hại.`,
           warn: `Đừng lấy ưu điểm làm thước đo áp lên mọi người xung quanh; không ai có cùng cấu trúc ${mainStarName} – ${thanCung.desc.main} như bạn.`,
           one: `Dùng đúng sở trường "${mB.edge}" cho việc sinh giá trị lớn nhất của bạn.`
@@ -1539,7 +1539,7 @@
       },
       {
         num: 22, tag: `LƯU NIÊN ${targetYear}`,
-        visual: buildAnatomyCard(luuCung, `Lưu Niên ${targetYear} (${canChiTarget}) · Cung ${luuNienName}`) + buildMonthChart(months, targetYear),
+        visual: buildAnatomyCard(luuCung, `Lưu Niên ${targetYear} (${canChiTarget}) · Cung ${luuNienName}`) + buildMonthChart(months, targetYear, bestMonths, hardMonths),
         body: buildFiveBeats({
           hook: `Năm ${targetYear} (${canChiTarget}) không đều một màu — biết tháng nào đẩy, tháng nào ghìm mới giữ được thắng lợi.`,
           verdict: `Lưu Niên Thái Tuế nhập cung <b>${luuNienName} (${luuCung.chi}, ${scoreLabel(luuCung.score).text})</b>. Cửa mở lớn nhất của năm nằm ở <b>${luuLoc.name} (Lưu Hóa Lộc)</b>; điểm nghẽn phải canh kỹ là <b>${luuKy.name} (Lưu Hóa Kỵ)</b>.`,
@@ -1656,13 +1656,13 @@
       dvCungName, dvStart: dvCung.dvStart, dvEnd: dvCung.dvEnd,
       luuNienName, tuanPair, trietPair,
       amDuongThuan, diaState, patterns, originType, heritageScore, luuHits,
-      tuHoaCards, matrixRows, months,
+      tuHoaCards, matrixRows, months, bestMonths, hardMonths,
       cungInfo, sections
     };
   }
 
   global.TKD23 = {
-    CAN, CHI, CUNG_NAMES, TU_HOA, STARS,
+    STAR_BLADE, CAN, CHI, CUNG_NAMES, TU_HOA, STARS,
     solarToLunar, buildReading,
     version: '4.0'
   };

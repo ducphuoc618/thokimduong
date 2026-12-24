@@ -8,6 +8,9 @@
   var BANK_NOTE = 'Ung ho Tho Kim Duong';
 
   var css = [
+    /* Điện thoại: nút đủ to để chạm, ô nhập không làm iPhone tự phóng to */
+    '@media (max-width:760px){header button,header nav a,.nbtn,.ybtn,.tab,.pdf-btn,select{min-height:42px}input:not([type=checkbox]):not([type=radio]),select{font-size:16px!important;min-height:42px}.ybtn{min-width:56px}}',
+    'body:has(#topicModal.open) .tkd-donate-fab{display:none}',
     '.tkd-foot{background:#1f1812;color:#e6dfd1;border-top:2px solid #c9a966;padding:42px 24px 24px;font-family:"Inter",system-ui,-apple-system,sans-serif;font-size:14px;line-height:1.6;margin-top:0;position:relative;z-index:2;width:100%;box-sizing:border-box}',
     '.tkd-foot *{box-sizing:border-box}',
     '.tkd-foot-inner{max-width:1160px;margin:0 auto;display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:32px;align-items:start}',
