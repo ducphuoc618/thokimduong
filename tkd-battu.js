@@ -512,7 +512,11 @@
     let status = 'Cần vận bổ trợ';
     let tone = 'mid';
     let detail = `Trên Thiên Can chưa thấy đủ Tướng thần (${r.want.slice(0,2).join(' / ')}) hỗ trợ trực tiếp cho ${patternName}.`;
-    if (foundWant.length && !foundBad.length) {
+    if (/Tài cách/.test(patternName) && gSet.has('Thất Sát') && !gSet.has('Thực Thần')) {
+      status = 'Phá cách — Tài sinh Sát';
+      tone = 'warn';
+      detail = `${patternName} gặp <b>Thất Sát</b> lộ can: của cải lại nuôi áp lực, thiếu <b>Thực Thần</b> chế. Theo Tử Bình Chân Thuyên đây là chỗ phá cách, cần vận hoặc nền nếp đỡ lại.`;
+    } else if (foundWant.length && !foundBad.length) {
       status = 'Thành cách thanh thuần';
       tone = 'good';
       detail = `Đã có Tướng thần <b>${foundWant.join(', ')}</b> lộ can trợ lực và chưa bị đới kỵ.`;
@@ -719,8 +723,8 @@
       });
     }
 
-    // Lưu niên 2026: Bính Ngọ
-    const lnYear = +(input.viewYear || 2026);
+    // Lưu niên của năm đang xem
+    const lnYear = +(input.viewYear || new Date().getFullYear());
     const lnCan = ((lnYear - 4) % 10 + 10) % 10;
     const lnChi = ((lnYear - 4) % 12 + 12) % 12;
     const lnGod = getTenGod(dayCan, lnCan);
@@ -741,13 +745,25 @@
     const strongestEl = sortedEls[0];
     const weakestEl = sortedEls[sortedEls.length - 1];
 
-    const relations = detectRelations(pillars);
+    const relations = [];
+    for (const x of detectRelations(pillars)) {
+      const key = x.type + '|' + x.text.replace(/\s*\([^)]*\)/g, '');
+      const same = relations.find(y => y.key === key);
+      if (!same) { relations.push(Object.assign({ key }, x)); continue; }
+      const more = (x.text.match(/\(([^)]*)\)/g) || []);
+      let i = 0;
+      same.text = same.text.replace('Hai chi ', 'Các chi ');
+      same.text = same.text.replace(/\(([^)]*)\)/g, (m, have) => {
+        const add = (more[i++] || '()').slice(1, -1).split(/[–,] ?/);
+        return `(${[...new Set(have.split(/[–,] ?/).concat(add))].filter(Boolean).join(', ')})`;
+      });
+    }
     const exposedGods = [pillars[0].tenGod, pillars[1].tenGod, pillars[3].tenGod];
     const tuongThan = checkTuongThan(patternName, exposedGods);
     const ttt = analyzeTrichThienTuy(pillars, dayCan, monthChi, elScore);
     const thanSat = detectThanSat(pillars, dayCan, monthChi);
 
-    return {
+    const result = {
       input: { year, month, day, hour, min, sex, viewYear: lnYear },
       relations, tuongThan, ttt, thanSat,
       solarYear, tietName, sunLong: +sLong.toFixed(2),
@@ -762,6 +778,80 @@
       isForward, startAge, daYun,
       liuNien: { year: lnYear, name: `${CAN[lnCan]} ${CHI[lnChi]}`, canEl: CAN_EL[lnCan], chiEl: CHI_EL[lnChi], tenGod: lnGod, isGood: lnGood, note: lnNote }
     };
+    const sc = scoreYear(result, lnYear);
+    Object.assign(result.liuNien, { isGood: sc.stars >= 4, stars: sc.stars,
+      note: `Năm ${sc.name} (${'★'.repeat(sc.stars) + '☆'.repeat(5 - sc.stars)}): ${sc.verdict} Lý do xem ở mục Chấm sao từng năm.` });
+    return result;
+  }
+
+  /* ===== Chấm một năm: Can Chi năm + đại vận + hợp, xung, hại với bốn trụ ===== */
+  const TAM_HOI = [['Dần','Mão','Thìn','Mộc'], ['Tỵ','Ngọ','Mùi','Hỏa'], ['Thân','Dậu','Tuất','Kim'], ['Hợi','Tý','Sửu','Thủy']];
+  const PILLAR = ['Năm', 'Tháng', 'Ngày', 'Giờ'];
+  const inPairs = (list, a, b) => list.some(p => (p[0] === a && p[1] === b) || (p[0] === b && p[1] === a));
+  function scoreYear(bt, year) {
+    const ci = ((year - 4) % 10 + 10) % 10, zi = ((year - 4) % 12 + 12) % 12;
+    const can = CAN[ci], chi = CHI[zi], god = getTenGod(bt.dayCan, ci);
+    const { dungThanEl: dung, hyThanEl: hy, kyThanEl: ky } = bt;
+    const role = el => el === dung ? 'Dụng thần' : el === hy ? 'Hỷ thần' : el === ky ? 'Kỵ thần' : '';
+    const w = el => el === dung ? 1.5 : el === hy ? 1 : el === ky ? -1.5 : 0;
+    const why = [];
+    const note = (el, label) => { if (role(el)) why.push(`${label} thuộc ${el}, là ${role(el)}.`); };
+    const natal = bt.pillars.map(p => p.chiName);
+    const dv = (bt.daYun || []).find(d => year >= d.yearFrom && year <= d.yearTo);
+    const [dvCan, dvChi] = dv ? dv.name.split(' ') : [];
+    let total = w(CAN_EL[ci]);
+    note(CAN_EL[ci], `Can ${can}`);
+    // chi của năm làm trọn cục (đủ ba chi) thì tính theo hành của cục
+    const have = new Set(natal.concat(dvChi || []));
+    const cuc = CHI_TAM_HOP.map(g => ['Tam hợp', g]).concat(TAM_HOI.map(g => ['Tam hội', g]))
+      .filter(([, g]) => g.slice(0, 3).includes(chi) && g.slice(0, 3).every(x => x === chi || have.has(x)));
+    if (cuc.length) {
+      for (const [kind, g] of cuc) {
+        const el = g[3];
+        total += el === ky ? -3 : el === dung ? 2 : el === hy ? 1 : 0;
+        why.push(`${chi} của năm ghép với ${g.slice(0, 3).filter(x => x !== chi).join(', ')} thành ${kind.toLowerCase()} cục ${el}${role(el) ? `, là ${role(el)}` : ''}.`);
+      }
+    } else { total += w(CHI_EL[zi]) * 0.75; note(CHI_EL[zi], `Chi ${chi}`); }
+    if (dv) {
+      const a = CAN_EL[CAN.indexOf(dvCan)], b = CHI_EL[CHI.indexOf(dvChi)];
+      total += (w(a) + w(b)) * 0.25;
+      why.push(`Đang trong đại vận ${dv.name}${role(a) || role(b) ? ` (${[role(a) && `${dvCan}: ${role(a)}`, role(b) && `${dvChi}: ${role(b)}`].filter(Boolean).join('; ')})` : ''}.`);
+    }
+    const at = list => natal.map((x, i) => inPairs(list, x, chi) ? i : -1).filter(i => i >= 0);
+    const xung = at(CHI_LUC_XUNG), hai = at(CHI_TUONG_HAI), hop = at(CHI_LUC_HOP);
+    const names = a => a.map(i => PILLAR[i]).join(', ');
+    if (xung.length) { total -= Math.min(1.5, 0.5 * xung.length); why.push(`${chi} xung chi trụ ${names(xung)}.`); }
+    if (hai.some(i => i === 1 || i === 2)) { total -= 0.5; why.push(`${chi} hại chi trụ ${names(hai)}.`); }
+    const hasDung = i => bt.pillars[i].hidden.some(h => h.el === dung);
+    const dungHit = xung.some(hasDung);
+    if (dungHit) { total -= 1; why.push(`Chi bị xung đang chứa ${dung} (Dụng thần).`); }
+
+    const weak = bt.strengthLabel === 'Thân Nhược', strong = bt.strengthLabel === 'Thân Vượng';
+    const area = (name, adj, extra) => ({ name, stars: Math.max(1, Math.min(5, Math.round(3 + total * 0.6 + adj))), why: extra });
+    let work = 0, money = 0, love = 0, health = 0; const ww = [], mw = [], lw = [], hw = [];
+    if (['Chính Quan', 'Chính Ấn', 'Thiên Ấn'].includes(god)) { work += 0.5; ww.push(`Năm ${god}: hợp học, thi, nhận vai trò.`); }
+    if (god === 'Thất Sát' && weak) { work -= 0.5; ww.push('Năm Thất Sát, sức mỏng: áp lực công việc tăng.'); }
+    if (xung.includes(1)) { work -= 1; ww.push('Trụ tháng (đường nghề) bị xung: dễ đổi việc, đổi chỗ.'); }
+    if (/Tài$/.test(god)) { money += weak ? -0.5 : 1; mw.push(weak ? `Năm ${god}: thấy tiền mà sức mỏng, dễ ôm quá tay.` : `Năm ${god}: có cửa kiếm tiền.`); }
+    if (god === 'Tỷ Kiên' || god === 'Kiếp Tài') { money -= 1; mw.push(`Năm ${god}: tiền chung dễ hao, chớ cho mượn hay hùn miệng.`); }
+    if (/Thực Thần|Thương Quan/.test(god) && strong) { money += 0.5; mw.push(`Năm ${god}: tay nghề ra tiền.`); }
+    if (xung.includes(2)) { love -= 1.5; lw.push('Cung vợ chồng (chi ngày) bị xung.'); }
+    if (hai.includes(2)) { love -= 0.5; lw.push('Cung vợ chồng bị hại: dễ hiểu lầm.'); }
+    if (hop.includes(2)) { love += 1; lw.push('Cung vợ chồng được hợp.'); }
+    const body = xung.filter(i => i === 0 || i === 2);
+    if (body.length) { health -= 0.5 * body.length; hw.push(`Trụ ${names(body)} bị xung: giữ giấc ngủ, đi lại cẩn thận.`); }
+    const stars = Math.max(1, Math.min(5, Math.round(3 + total * 0.6)));
+    const verdict = stars >= 4 ? 'Năm thuận, việc đã chuẩn bị thì làm.' : stars === 3 ? 'Năm vừa sức: làm chắc từng việc, chưa dốc hết vốn.' : 'Năm nhiều trở lực: giữ nền, không đánh lớn.';
+    return { year, name: `${can} ${chi}`, god, stars, verdict, why: why.length ? why : ['Can Chi năm này không đụng nhiều tới lá số.'],
+      areas: [area('Công việc', work, ww), area('Tiền bạc', money, mw), area('Tình cảm', love, lw), area('Sức khỏe', health, hw)] };
+  }
+  const STARS = n => '★'.repeat(n) + '☆'.repeat(5 - n);
+  function yearTable(bt, from) {
+    const rows = [0, 1, 2, 3, 4].map(k => scoreYear(bt, from + k));
+    const row = y => `<div class="yr-card"><div class="yr-head"><b>${y.year} · ${y.name}</b><span class="yr-stars">${STARS(y.stars)}</span></div><p>${y.verdict}</p>`
+      + `<div class="yr-areas">${y.areas.map(a => `<span>${a.name} <span class="yr-stars">${STARS(a.stars)}</span></span>`).join('')}</div>`
+      + `<details><summary>Vì sao chấm vậy</summary><ul>${y.why.concat(...y.areas.map(a => a.why.map(t => `${a.name}: ${t}`))).map(t => `<li>${t}</li>`).join('')}</ul></details></div>`;
+    return `<div class="mblock lk-box yr-box"><b>Chấm sao từng năm</b><p class="yr-note">5 sao là thuận, 1 sao là khó. Đây là quy ước của web để bạn cân nhắc, không phải điều chắc chắn xảy ra.</p>${rows.map(row).join('')}</div>`;
   }
 
   // Trẻ dưới 18 tuổi: bỏ lời gợi ý kiểu người lớn (việc làm, tiền bạc, hôn nhân)
@@ -816,23 +906,27 @@
       : (cnt('Thiên Tài') > cnt('Chính Tài') ? 'Bạn có duyên với tiền làm ăn, buôn bán hơn là lương đứng yên.' : 'Tiền của bạn đến từ việc làm đều, tích dần thì khá.');
     const moneyDo = [kiep >= 2 ? 'Tiền chung với bạn bè, anh em phải ghi giấy; bạn dễ mất ở đây.' : 'Trích để dành ngay khi có thu nhập.', weak ? 'Làm ít món mà chắc.' : 'Tính trước lúc nào chốt lời, lúc nào dừng.'];
     const dc = (bt.pillars[2].hidden[0] || {}).tenGod;
-    const clash = (bt.relations || []).some(x => /Xung/.test(x.type) && /\(Ngày\)/.test(x.text));
+    const clash = (bt.relations || []).some(x => /Xung/.test(x.type) && /Ngày/.test(x.text));
     const LOVE = { 'Tỷ Kiên':'Người đi cạnh bạn thường ngang cơ, cá tính; hai cái tôi dễ đụng.', 'Kiếp Tài':'Chuyện tiền dễ thành chuyện cãi trong nhà.', 'Thực Thần':'Bạn hợp người hiền, biết hưởng cuộc sống; nhà dễ ấm.', 'Thương Quan':'Bạn hay soi và nói thẳng với người thân nhất.', 'Chính Tài':'Bạn hợp người thực tế, biết lo toan.', 'Thiên Tài':'Bạn hợp người quảng giao; phải rõ ranh giới.', 'Chính Quan':'Bạn hợp người đàng hoàng, có trách nhiệm.', 'Thất Sát':'Bạn dễ bị hút bởi người mạnh, gắt; vui thì vui mà căng thì căng.', 'Chính Ấn':'Người đi cạnh hay che chở bạn.', 'Thiên Ấn':'Người đi cạnh sâu sắc nhưng kín, phải hỏi mới nói.' };
+    const taiSat = /Phá cách/.test((bt.tuongThan || {}).status || '');
+    const workLead = work[0] + (taiSat ? ' Nhưng tiền làm ra dễ kéo theo trách nhiệm và áp lực nặng hơn sức, đừng coi đường này là chắc ăn.' : '');
+    const dungRoots = bt.pillars.map((p, i) => p.hidden.some(h => h.el === bt.dungThanEl) ? i : -1).filter(i => i >= 0);
+    const dungClashed = dungRoots.length && !bt.pillars.some((p, i) => i !== 2 && p.canEl === bt.dungThanEl)
+      && dungRoots.every(i => bt.pillars.some(q => inPairs(CHI_LUC_XUNG, q.chiName, bt.pillars[i].chiName)));
     const elPct = bt.elPct || {}, weakest = bt.weakestEl, strongest = bt.strongestEl;
-    const now = new Date().getFullYear(), late = new Date().getMonth() >= 10 && bt.liuNien.year === now;
-    const ln = late ? computeBatTu(Object.assign({}, bt.input, { viewYear: now + 1 })).liuNien : bt.liuNien;
+    const ln = bt.liuNien, sc = scoreYear(bt, ln.year), nowY = new Date().getFullYear();
     const g = BT_GOD[ln.tenGod] || ['việc trong năm', 'nhịp bình thường'];
     const age = ln.year - bt.solarYear;
     const dv = (bt.daYun || []).find(d => ln.year >= d.yearFrom && ln.year <= d.yearTo);
     const items = [
-      box('Con người bạn', `${self[0]} Chỗ dở: ${self[1]}. ${strong ? 'Bạn dư sức, không có việc đáng làm thì sinh nóng nảy.' : weak ? 'Sức bạn mỏng so với việc phải gánh: đừng nhận quá tay.' : 'Sức khá cân, giữ nhịp đều là đi xa.'}`, [strong ? 'Đặt một mục tiêu đủ khó để trút sức vào.' : weak ? 'Tìm người đỡ, học thêm trước khi mở rộng.' : 'Giữ nhịp đều, tránh đổi hướng đột ngột.'], `ngày ${bt.pillars[2].canName} ${bt.pillars[2].chiName}, ${s}.`),
-      box('Công việc', work[0], [work[1]], `${bt.patternName}.`),
+      box('Con người bạn', `${self[0]} Chỗ dở: ${self[1]}. ${strong ? 'Bạn dư sức, không có việc đáng làm thì sinh nóng nảy.' : weak ? 'Sức bạn mỏng so với việc phải gánh: đừng nhận quá tay.' : 'Sức khá cân, giữ nhịp đều là đi xa.'}${dungClashed ? ` Chỗ dựa chính của lá là ${bt.dungThanEl} lại đang bị xung, nên lúc mệt khó tự hồi sức.` : ''}`, [strong ? 'Đặt một mục tiêu đủ khó để trút sức vào.' : weak ? 'Tìm người đỡ, học thêm trước khi mở rộng.' : 'Giữ nhịp đều, tránh đổi hướng đột ngột.'], `ngày ${bt.pillars[2].canName} ${bt.pillars[2].chiName}, ${s}.`),
+      box('Công việc', workLead, [work[1]], `${bt.patternName}.`),
       box('Tiền bạc', money, moneyDo, `Tài tinh ${tai}, Tỷ Kiếp ${kiep} trong tứ trụ.`),
       box('Tình cảm', `${LOVE[dc] || ''}${clash ? ' Cung vợ chồng bị xung: dễ có giai đoạn lục đục, xa cách, phải chủ động giữ.' : ''}`, [clash ? 'Chuyện lớn trong nhà bàn lúc bình tĩnh, hẹn giờ mà nói.' : 'Nói ra điều mình ghi nhận ở người kia.'], `cung phối ngẫu (chi ngày) tàng ${dc}${clash ? ', gặp Lục Xung' : ''}.`),
       box('Giữ sức', `Người bạn dư ${strongest}, thiếu ${weakest}.`, [`Hành nên bồi cho lá này là ${bt.dungThanEl}: ${BT_HABIT[bt.dungThanEl] || 'giữ giờ giấc đều'}.`, 'Khám tổng quát mỗi năm; khó chịu trong người thì đi bác sĩ.'], `${strongest} ${elPct[strongest]}%, ${weakest} ${elPct[weakest]}%; dụng thần ${bt.dungThanEl}.`),
-      box(`Năm ${ln.year} (${ln.name})`, `${late ? `Năm ${now} sắp hết. ` : ''}Năm ${ln.year} xoay quanh ${g[0]}: ${g[1]}. ${ln.isGood ? 'Đây là năm thuận, việc đã chuẩn bị thì làm.' : 'Đây là năm nên chắc tay, chưa nên đánh lớn.'}`, [ln.isGood ? 'Chọn một việc lớn và khởi động trong nửa đầu năm.' : 'Giữ khoản dự phòng, làm chắc việc đang có.'], `năm ${ln.name} là ${ln.tenGod}${dv ? `, đang trong đại vận ${dv.name}` : ''}; tuổi ${age}.`)
+      box(`Năm ${ln.year} (${ln.name}) · ${STARS(sc.stars)}`, `${ln.year > nowY ? `Năm ${nowY} sắp hết nên xem ${ln.year}. ` : ''}Năm ${ln.year} xoay quanh ${g[0]}: ${g[1]}. ${sc.verdict}`, [sc.stars >= 4 ? 'Chọn một việc lớn và khởi động trong nửa đầu năm.' : 'Giữ khoản dự phòng, làm chắc việc đang có.'], `năm ${ln.name} là ${ln.tenGod}${dv ? `, đang trong đại vận ${dv.name}` : ''}; tuổi ${age}.`)
     ];
-    return wrap(items.join(''));
+    return wrap(items.join('') + yearTable(bt, ln.year));
   }
 
   function renderBatTuHTML(bt, userName) {
@@ -1096,5 +1190,5 @@
       </div>`;
   }
 
-  global.TKDBatTu = { computeBatTu, renderBatTuHTML, renderCrossCheckHTML, CAN, CHI };
+  global.TKDBatTu = { computeBatTu, scoreYear, renderBatTuHTML, renderCrossCheckHTML, CAN, CHI };
 })(window);

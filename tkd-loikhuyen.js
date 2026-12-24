@@ -213,8 +213,7 @@
     const jobs = job.k.w.split(', ');
 
     // ---- năm và tháng ----
-    let year = r.targetYear, src = r;
-    if (opts.next && opts.now && year === opts.now.year && opts.now.month >= 10) { src = opts.next; year = src.targetYear; }
+    const year = r.targetYear, src = r;
     // chặng hiện tại hết trước năm đang xem thì mốc đích tính theo chặng kế
     const nxt = cur && born + cur.to - 1 < year ? decades.find(d => d.from === cur.to + 1) : null;
     const goal = nxt || cur;
@@ -246,7 +245,7 @@
     const past = cur ? decades.filter(d => d.from < cur.from && d.to >= 15) : [];
     add('Lời phán chung',
       BOX(fate, `${lv(me.c) === 0 ? 'Đường đầu không được lót sẵn, nhưng không phải số bỏ đi.' : 'Không phải số ngồi chờ người cho.'} Cái nuôi được bạn là ${low(traits(r, me.main).edge)}. Cái hại bạn: ${low(me.k.f).replace(/\.$/, '')}${leaky ? ', và cả nể' : ''}.`),
-      TB([['<b>Mạnh</b>', cap(group(2))], ['<b>Vừa</b>', cap(group(1))], ['<b>Yếu</b>', cap(group(0))]]),
+      TB([['<b>Mạnh</b>', cap(group(2)) + (jobWeak && lv(job.c) === 2 ? ' (riêng công việc: mạnh nhưng hay đứt quãng)' : '')], ['<b>Vừa</b>', cap(group(1))], ['<b>Yếu</b>', cap(group(0))]]),
       past.length && `<h4>Nhìn lại đường đã đi</h4><p>Đọc và tự đối chiếu. Đoạn nào sai với đời bạn thì đừng tin lời khuyên dựa trên đoạn đó.</p>` + TB(past.map(d => [`<b>${d.from}–${d.to} tuổi âm</b><br>${years(d)}`, cap(DOM[d.n][[3, 2, 1][d.lv]]) + '.'])));
 
     add('Con người bạn',
@@ -258,7 +257,7 @@
 
     const own = !old && lv(job.c) === 2 && !risky;
     add('Công việc',
-      P('Chuyện của đường nghề bạn', `${job.verdict} ${jobWeak ? 'Đang làm dễ gián đoạn, đang tính dễ bị kéo dài. Đó là chỗ yếu của lá, nên đừng lấy nó đo giá trị mình.' : ''} ${job.extra}`),
+      P('Chuyện của đường nghề bạn', `${job.verdict} ${jobWeak ? (lv(job.c) === 2 ? 'Thế nghề mạnh nhưng có chỗ kẹt: dễ gián đoạn, việc dễ bị kéo dài. Phải tự đặt hạn và giữ nhịp thì thế mạnh mới ra kết quả.' : 'Đang làm dễ gián đoạn, đang tính dễ bị kéo dài. Đừng lấy đó đo giá trị mình.') : ''} ${job.extra}`),
       P('Hợp', cap(job.k.w) + (job.k2 && more(job.k.w, job.k2.w) ? '; ' + more(job.k.w, job.k2.w) : '') + '.'),
       P('Tật dễ làm hỏng việc', job.k.f),
       !old && P('Làm thuê hay làm chủ', own ? 'Bạn làm chủ được. Vẫn nên chạy thử song song, có khách trả tiền thật rồi mới tách.' : risky ? 'Chưa nên bỏ hết để ra riêng bằng vốn lớn. Giữ nguồn đang có, mở một việc nhỏ bên ngoài.' : 'Lúc này làm thuê lợi hơn: lấy nghề, lấy khách, rồi mới tính riêng.'),
@@ -282,7 +281,7 @@
     add('Tình cảm và gia đình',
       P('Vợ chồng, đôi lứa', `${sp.verdict} ${sp.k.lv} ${sp.extra}`),
       P('Nếu đang có đôi', 'Nói trước khi mệt quá: một việc cụ thể, một thời điểm, không kèm trách. Cãi mà nóng thì nghỉ hai mươi phút.'),
-      P('Nếu đang một mình', `${sp.k.lv} Chọn người làm bạn bình tĩnh, đừng chọn người cần bạn cứu.`),
+      P('Nếu đang một mình', `Đừng vội lấp chỗ trống. Chọn người làm bạn bình tĩnh, đừng chọn người cần bạn cứu.`),
       P('Khi nào nên dừng', 'Một mình bạn sửa mãi mà người kia không đổi gì sau ba tháng đã nói rõ. Có đánh đập, đe dọa thì tìm người giúp ngay.'),
       old ? P('Nếp nhà, giấy tờ', 'Sổ đỏ, tiền để dành, ai được gì: ghi rõ ra giấy lúc còn khỏe, con cháu đỡ lục đục. Cha mẹ còn thì dành giờ cho các cụ.') : P('Cha mẹ', `${pa.verdict} ${pa.k.pa}`),
       P('Con cái, người dưới', `${kid.verdict}`),
@@ -291,16 +290,22 @@
     const sorted = [...src.months].sort((a, b) => b.rankScore - a.rankScore || b.score - a.score);
     const good = sorted.slice(0, 3).map(m => m.m), slow = sorted.slice(-3).map(m => m.m);
     add(`Năm ${year}, từng tháng âm lịch`,
-      `<p>${year !== r.targetYear ? `Năm ${r.targetYear} sắp hết nên xem ${year}. ` : ''}Tháng đậm là tháng thuận để làm việc ${old ? 'quan trọng' : 'lớn'}.</p>` +
+      `<p>${opts.now && year > opts.now.year ? `Năm ${opts.now.year} sắp hết nên xem ${year}. ` : ''}Tháng đậm là tháng thuận để làm việc ${old ? 'quan trọng' : 'lớn'}.</p>` +
       TB([['<b>Tháng</b>', '<b>Chuyện dễ nổi lên</b>', '<b>Nên làm</b>'], ...src.months.filter(m => !(opts.now && year === opts.now.year && m.m < opts.now.month)).map(m => {
         const g = good.includes(m.m), s = slow.includes(m.m);
         return [g ? `<b>${m.m}</b>` : m.m, DOM[m.cungName][0], g ? `<b>Thuận. ${m.cungName === 'Tài Bạch' ? 'Thu tiền, chốt hợp đồng.' : m.cungName === 'Mệnh' ? 'Khởi động việc đã chuẩn bị.' : old ? 'Làm việc đã chuẩn bị.' : 'Làm việc đã chuẩn bị, chốt chuyện lớn.'}</b>` : (s ? 'Đi chậm. ' : '') + MONTH_DO[m.cungName]];
       })]));
 
     const rows = (r.matrixRows || []).filter(x => x.year >= year && x.year < year + 5);
-    const word = (x, what) => /sig-hi|sig-good/.test(x.cls) ? `${what} thuận` : /sig-warn|sig-low/.test(x.cls) ? `${what} nên thận trọng` : '';
+    const STARS = n => '★'.repeat(n) + '☆'.repeat(5 - n);
+    const AREAS = [['work', old ? 'Việc đang làm' : 'Công việc'], ['money', 'Tiền bạc'], ['love', 'Tình cảm'], ['home', 'Nhà cửa']];
+    const yearCard = x => {
+      const why = AREAS.flatMap(([k, n]) => (x[k].why.length ? x[k].why : ['Không có sao lưu nào tác động.']).map(t => `${n}: ${t}`));
+      return `<div class="yr-card"><div class="yr-head"><b>${x.year} · ${x.canChi}</b></div><div class="yr-areas">${AREAS.map(([k, n]) => `<span>${n} <span class="yr-stars">${STARS(x[k].stars)}</span></span>`).join('')}</div>`
+        + `<details><summary>Vì sao chấm vậy</summary>${UL(why)}</details></div>`;
+    };
     add('Mấy năm sau',
-      rows.length && TB(rows.map(x => [`<b>${x.year}</b>`, cap([word(x.work, 'việc'), word(x.love, 'tình cảm'), word(x.home, 'nhà cửa')].filter(Boolean).join('; ') || 'đi đều, không có biến động lớn') + '.'])),
+      rows.length && '<p>5 sao là thuận, 1 sao là khó. Đây là quy ước của web để bạn cân nhắc.</p>' + rows.map(yearCard).join(''),
       goal && P(nxt ? `Đích cho chặng mới (${years(nxt)})` : `Đích trước khi hết chặng này (${born + cur.to - 1})`, 'Có một nguồn thu đủ nuôi mình, một khoản để dành không đụng tới, và không còn khoản nợ hay món cho mượn nào mà không có ngày hẹn.'),
       cur && decades.some(d => d.from > cur.from && d.from <= 75) && `<h4>Các chặng sau</h4>` + TB(decades.filter(d => d.from > cur.from && d.from <= Math.max(75, cur.from + 10)).map(d => [`<b>${d.from}–${d.to}</b><br>${years(d)}`, `${cap(DOM[d.n][[3, 2, 1][d.lv]])}. ${DECADE_DO[d.n]}`])));
 
@@ -351,7 +356,6 @@
       const d = new Date(Date.now() + 7 * 3600e3);
       full.now = global.TKD23.solarToLunar(d.getUTCDate(), d.getUTCMonth() + 1, d.getUTCFullYear(), 7);
     }
-    if (!full.next && full.now && r.input && r.targetYear === full.now.year && full.now.month >= 10) full.next = global.TKD23.buildReading(Object.assign({}, r.input, { targetYear: r.targetYear + 1 }));
     const out = { isChild, sections: isChild ? data : adult(r, full) };
     if (!isChild) out.long = longHtml(longRead(r, full));
     return out;

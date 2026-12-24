@@ -141,6 +141,16 @@ header{position:sticky;top:0;z-index:40;background:rgba(242,237,224,.94);backdro
 .arch-grid{display:grid;grid-template-columns:minmax(220px,300px) 1fr;gap:32px;align-items:start;background:var(--card);border:1px solid var(--hair);padding:clamp(22px,4vw,34px)}
 .arch-img{border:2px solid #c9a966;background:#f3ead7;overflow:hidden;box-shadow:0 12px 28px rgba(43,35,28,.12)}
 .arch-img img{display:block;width:100%;height:auto}
+.chk{display:flex;align-items:center;gap:8px;margin:8px 0;font-size:.9rem;cursor:pointer}
+.chk input{width:18px;height:18px}
+#noHour:empty{display:none}
+.yr-card{border:1px solid var(--hair);background:#fbf7ee;padding:10px 12px;margin:10px 0;text-align:left}
+.yr-head{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.yr-areas{display:flex;flex-wrap:wrap;gap:4px 16px;margin:6px 0;font-size:.88rem}
+.yr-stars{color:#a9822f;letter-spacing:1px;white-space:nowrap}
+.yr-card summary{cursor:pointer;font-size:.84rem;color:var(--muted)}
+.yr-card ul{margin:6px 0 0;padding-left:18px;font-size:.84rem}
+.yr-note{font-size:.84rem;color:var(--muted)}
 .bt-portrait{display:block;width:min(240px,100%);height:auto;margin:0 auto 10px;border:2px solid #c9a966}
 .arch-copy .k{font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:var(--bronze);font-weight:700}
 .arch-copy h3{margin:4px 0 6px;font-family:"Cormorant Garamond",Georgia,serif;font-size:2.3rem;font-weight:500}
@@ -549,21 +559,26 @@ html,body{overflow-x:hidden;overflow-x:clip}
           <button type="button" data-v="Nữ">Nữ</button>
         </div>
 
-        <span class="lbl">Ngày sinh (dương lịch)</span>
+        <span class="lbl">Ngày sinh</span>
+        <div class="seg c2" id="calSeg">
+          <button type="button" class="on" data-v="duong">Dương lịch</button>
+          <button type="button" data-v="am">Âm lịch</button>
+        </div>
+        <label class="chk" id="leapRow" style="display:none"><input type="checkbox" id="fLeap"> Sinh vào tháng nhuận</label>
         <div class="date-row">
-          <input class="field" id="fDay" type="number" inputmode="numeric" min="1" max="31" autocomplete="off" placeholder="14">
-          <input class="field" id="fMonth" type="number" inputmode="numeric" min="1" max="12" autocomplete="off" placeholder="03">
-          <input class="field" id="fYear" type="number" inputmode="numeric" min="1920" max="2026" autocomplete="off" placeholder="1990">
+          <input class="field" id="fDay" type="number" inputmode="numeric" min="1" max="31" autocomplete="off" placeholder="Ngày">
+          <input class="field" id="fMonth" type="number" inputmode="numeric" min="1" max="12" autocomplete="off" placeholder="Tháng">
+          <input class="field" id="fYear" type="number" inputmode="numeric" min="1920" autocomplete="off" placeholder="Năm">
         </div>
 
         <span class="lbl">Giờ sinh</span>
+        <label class="chk"><input type="checkbox" id="fNoHour"> Tôi không nhớ giờ sinh</label>
         <div class="hour-row">
           <select class="field" id="fHour"></select>
           <select class="field" id="fMin"><option value="0" selected>00 phút</option><option value="1">01 phút</option><option value="2">02 phút</option><option value="3">03 phút</option><option value="4">04 phút</option><option value="5">05 phút</option><option value="6">06 phút</option><option value="7">07 phút</option><option value="8">08 phút</option><option value="9">09 phút</option><option value="10">10 phút</option><option value="11">11 phút</option><option value="12">12 phút</option><option value="13">13 phút</option><option value="14">14 phút</option><option value="15">15 phút</option><option value="16">16 phút</option><option value="17">17 phút</option><option value="18">18 phút</option><option value="19">19 phút</option><option value="20">20 phút</option><option value="21">21 phút</option><option value="22">22 phút</option><option value="23">23 phút</option><option value="24">24 phút</option><option value="25">25 phút</option><option value="26">26 phút</option><option value="27">27 phút</option><option value="28">28 phút</option><option value="29">29 phút</option><option value="30">30 phút</option><option value="31">31 phút</option><option value="32">32 phút</option><option value="33">33 phút</option><option value="34">34 phút</option><option value="35">35 phút</option><option value="36">36 phút</option><option value="37">37 phút</option><option value="38">38 phút</option><option value="39">39 phút</option><option value="40">40 phút</option><option value="41">41 phút</option><option value="42">42 phút</option><option value="43">43 phút</option><option value="44">44 phút</option><option value="45">45 phút</option><option value="46">46 phút</option><option value="47">47 phút</option><option value="48">48 phút</option><option value="49">49 phút</option><option value="50">50 phút</option><option value="51">51 phút</option><option value="52">52 phút</option><option value="53">53 phút</option><option value="54">54 phút</option><option value="55">55 phút</option><option value="56">56 phút</option><option value="57">57 phút</option><option value="58">58 phút</option><option value="59">59 phút</option></select>
         </div>
-        <p class="hint">Ghi giờ sinh thật; nếu sinh từ 23:00–23:59 hệ thống tự tính sang giờ Tý. Không nhớ chính xác vẫn có thể chọn khung giờ gần nhất để xem trước.</p>
+        <p class="hint">Ghi giờ sinh thật; nếu sinh từ 23:00–23:59 hệ thống tự tính sang giờ Tý. Nhớ áng chừng thì chọn khung giờ gần nhất.</p>
 
-        <button type="button" class="preset" onclick="loadSample()">Dùng lá số mẫu (Nam · 14/03/1990 · 21:00)</button>
         <div id="fErr" role="alert" style="display:none;margin:10px 0 8px;padding:10px 12px;border:1px solid #b5543e;background:#fdf2ef;color:#7a2315;font-size:13px;line-height:1.45;border-radius:6px"></div>
       <button type="button" class="cta" onclick="toReview()">Xem lại một lượt →</button>
       </div>
@@ -612,8 +627,9 @@ html,body{overflow-x:hidden;overflow-x:clip}
   <section class="step-view" id="step3">
     <div class="rep-banner">
       <div class="eyebrow" id="repEyebrow">Bản luận giải Tử Vi</div>
-      <h1 id="repName">Nguyễn Đức Phước</h1>
-      <p id="repMeta">Dương Nam · sinh 14/03/1990 · giờ Quý Hợi (21:00)</p>
+      <h1 id="repName"></h1>
+      <p id="repMeta"></p>
+      <p id="noHour" class="note23"></p>
       <div class="rep-pill" id="repPill">Cung Mệnh Canh Thìn · Vũ Khúc (Miếu)</div>
       <div class="pdf-bar">
         <button type="button" class="pdf-btn primary" id="pdfMainBtn" onclick="downloadPDF()">
@@ -651,7 +667,7 @@ html,body{overflow-x:hidden;overflow-x:clip}
           <span><b>(M)</b> Miếu · <b>(V)</b> Vượng · <b>(Đ)</b> Đắc · <b>(B)</b> Bình · <b>(H)</b> Hãm</span>
         </div>
         <div class="slider-bar">
-          <div class="slider-top"><span>Thước năm xem (Lưu Niên)</span><span id="yrNote">Đang xem: 2026 · Bính Ngọ</span></div>
+          <div class="slider-top"><span>Thước năm xem (Lưu Niên)</span><span id="yrNote"></span></div>
           <div class="years" id="yearsBar"></div>
         </div>
       </div>
@@ -724,9 +740,10 @@ html,body{overflow-x:hidden;overflow-x:clip}
   </div>
 </div>
 
-<script src="tkd-engine-23.js?v=17"></script>
-<script src="tkd-loikhuyen.js?v=6"></script>
-<script src="tkd-battu.js?v=14"></script>
+<script src="tkd-nam.js?v=1"></script>
+<script src="tkd-engine-23.js?v=18"></script>
+<script src="tkd-loikhuyen.js?v=7"></script>
+<script src="tkd-battu.js?v=15"></script>
 <script>
 const PORTRAITS = {"tu-vi": "portraits/tu-vi.jpg", "thien-phu": "portraits/thien-phu.jpg", "thien-co": "portraits/thien-co.jpg", "thai-duong": "portraits/thai-duong.jpg", "vu-khuc": "portraits/vu-khuc.jpg", "liem-trinh": "portraits/liem-trinh.jpg", "thien-dong": "portraits/thien-dong.jpg", "thai-am": "portraits/thai-am.jpg", "tham-lang": "portraits/tham-lang.jpg", "cu-mon": "portraits/cu-mon.jpg", "thien-tuong": "portraits/thien-tuong.jpg", "thien-luong": "portraits/thien-luong.jpg", "that-sat": "portraits/that-sat.jpg", "pha-quan": "portraits/pha-quan.jpg", "vo-chinh-dieu": "portraits/vo-chinh-dieu.jpg", "giap": "portraits/giap.jpg", "dinh": "portraits/dinh.jpg", "tan": "portraits/tan.jpg"};
 const CHI = ['Tý','Sửu','Dần','Mão','Thìn','Tỵ','Ngọ','Mùi','Thân','Dậu','Tuất','Hợi'];
@@ -750,27 +767,12 @@ const ARCHETYPES = {
   'Vô Chính Diệu': { title:'Ẩn Sĩ', img:'vo-chinh-dieu', quote:'Tâm tĩnh như nước lặng, gặp gió thuận tự biết vươn.', desc:'Linh hoạt cao, tiếp thu nhanh và mang màu sắc của môi trường mình gắn bó. Chọn đúng nơi, đúng thầy và đúng bạn là yếu tố quyết định.', good:'Khiêm tốn, học nhanh, thích nghi tốt với nhiều vai trò.', warn:'Dễ bị dao động nếu sống trong môi trường thiếu định hướng.', tip:'Chủ động xây 3 thói quen neo mỗi ngày và chọn cộng đồng chất lượng.' }
 };
 
-// Authentic 1990 sample palaces (arranged on 4x4 outer ring: index -> grid cell)
 const RING_POS = {
   5:[1,1],6:[1,2],7:[1,3],8:[1,4],
   4:[2,1],                9:[2,4],
   3:[3,1],                10:[3,4],
   2:[4,1],1:[4,2],0:[4,3],11:[4,4]
 };
-const SAMPLE_1990 = [
-  {ci:0,can:'M.Tý',h:'Thủy',name:'TÀI BẠCH',age:84,star:'LIÊM TRINH (V) · THIÊN TƯỚNG (V)',col:'hoa',good:['Tướng Quân','Tuế Phá'],bad:['Địa Không','Hỏa Tinh'],dv:'ĐV.NÔ',ln:'LN.HUYNH',note:'Tiền bạc đi liền với uy tín và khả năng đứng ra xử lý việc khó. Nên tách bạch rõ quỹ dự phòng và khoản đầu tư rủi ro.'},
-  {ci:1,can:'K.Sửu',h:'Thổ',name:'TỬ TỨC',age:94,star:'THIÊN LƯƠNG (Đ)',col:'moc',good:['Tấu Thư','Long Đức','Đường Phù'],bad:['Phong Cáo'],dv:'ĐV.DI',ln:'LN.MỆNH',note:'Không khí nuôi dưỡng nghiêng về nề nếp và sự hướng dẫn chín chắn. Càng kiên nhẫn càng dễ gắn kết.'},
-  {ci:2,can:'M.Dần',h:'Mộc',name:'PHU THÊ',age:104,star:'THẤT SÁT (M)',col:'kim',good:['Thiên Việt','Thiên Y','Thiên Trù'],bad:['Phi Liêm','Bạch Hổ','Thiên Diêu'],dv:'ĐV.TẬT',ln:'LN.PHU',than:true,note:'Cung an Thân nằm ở đây: nửa sau cuộc đời chuyện đồng hành, đối tác và gia đình nhỏ ảnh hưởng mạnh đến quyết định lớn. Hợp người độc lập, thẳng thắn.'},
-  {ci:3,can:'K.Mão',h:'Mộc',name:'HUYNH ĐỆ',age:114,star:'THIÊN ĐỒNG (B)',col:'thuy',good:['Hỷ Thần','Văn Khúc','Đào Hoa'],bad:['Hóa Kỵ'],dv:'ĐV.TÀI',ln:'LN.PHÚC',note:'Có duyên kết nối bạn bè, anh em cùng chí hướng. Giữ ranh giới rõ khi bàn chuyện tiền bạc chung.'},
-  {ci:4,can:'C.Thìn',h:'Thổ',name:'MỆNH',age:4,star:'VŨ KHÚC (M)',col:'kim',good:['Phượng Các','Quốc Ấn','Hóa Quyền'],bad:['Bệnh Phù','Điếu Khách','Linh Tinh'],dv:'ĐV.TỬ',ln:'LN.ĐIỀN',menh:true,note:'Vũ Khúc Miếu địa tại Thìn: tư duy thực tế, thẳng thắn, giỏi cầm trịch mục tiêu và tài chính. Hợp vai trò lãnh đạo, vận hành và tạo ra kết quả đo được.'},
-  {ci:5,can:'T.Tỵ',h:'Hỏa',name:'PHỤ MẪU',age:14,star:'THÁI DƯƠNG (V)',col:'hoa',good:['Tả Phù','Thai Phụ','Hóa Lộc'],bad:['Đại Hao','Phá Toái'],dv:'ĐV.PHỐI',ln:'LN.QUAN',note:'Từng được hưởng nhiều bài học thực tế từ gia đình hoặc cấp trên sáng rõ, nguyên tắc.'},
-  {ci:6,can:'N.Ngọ',h:'Hỏa',name:'PHÚC ĐỨC',age:24,star:'PHÁ QUÂN (M)',col:'thuy',good:['Thiên Khôi','Thiên Phúc'],bad:['Phục Binh','Thái Tuế'],dv:'ĐV.HUYNH',ln:'LN.NÔ',note:'Tâm trí hay trăn trở muốn đổi mới, bứt phá. Học cách nghỉ đúng lúc sẽ giữ tinh thần sáng và bền hơn.'},
-  {ci:7,can:'Q.Mùi',h:'Thổ',name:'ĐIỀN TRẠCH',age:34,star:'THIÊN CƠ (Đ)',col:'moc',good:['Thiếu Dương','L.Hóa Quyền'],bad:['Quan Phủ','Thiên Không','Đà La'],dv:'ĐV.MỆNH',ln:'LN.DI',note:'Chặng 34–43 tuổi xoay quanh nền tảng nhà cửa, cơ nghiệp và tối ưu hệ thống làm việc.'},
-  {ci:8,can:'G.Thân',h:'Kim',name:'QUAN LỘC',age:44,star:'TỬ VI (V) · THIÊN PHỦ (Đ)',col:'tho',good:['Lộc Tồn','Bác Sỹ','Thiên Mã'],bad:['Tang Môn','Cô Thần'],dv:'ĐV.PHỤ',ln:'LN.TẬT',note:'Cách cục Tử Phủ tại Quan Lộc rất mạnh: hợp xây sự nghiệp có vị thế rõ, quản lý nguồn lực lớn hoặc điều hành độc lập.'},
-  {ci:9,can:'Ấ.Dậu',h:'Kim',name:'NÔ BỘC',age:54,star:'THÁI ÂM (M)',col:'thuy',good:['Hữu Bật','Hồng Loan','Hóa Khoa'],bad:['Kình Dương','Thiên Thương'],dv:'ĐV.PHÚC',ln:'LN.TÀI',note:'Dễ gặp cộng sự/khách hàng tinh tế, hỗ trợ tốt về chuyên môn và uy tín.'},
-  {ci:10,can:'B.Tuất',h:'Thổ',name:'THIÊN DI',age:64,star:'THAM LANG (V)',col:'thuy',good:['Thanh Long','Long Trì','Hoa Cái'],bad:['Quan Phù','Địa Kiếp','Thiên Hình'],dv:'ĐV.ĐIỀN',ln:'LN.TỬ',note:'Ra ngoài giao tiếp linh hoạt, dễ có cơ hội mới từ đi lại hoặc mở rộng mạng lưới.'},
-  {ci:11,can:'Đ.Hợi',h:'Thủy',name:'TẬT ÁCH',age:74,star:'CỰ MÔN (Đ)',col:'thuy',good:['Nguyệt Đức','Văn Xương','Thiên Quan'],bad:['Tiểu Hao','Kiếp Sát'],dv:'ĐV.QUAN',ln:'LN.PHỐI',note:'Chú ý giấc ngủ, căng thẳng do suy nghĩ nhiều và giữ thói quen vận động đều đặn.'}
-];
 
 const PARTS = [
   { id:'I', title:'Hiểu mình & Nền tính cách' },
@@ -801,11 +803,12 @@ const TOPICS = [
   ['IV',19,'Chất lượng bạn bè & cộng sự',false,'Cung Nô Bộc','Vòng kết nối nâng bạn lên hay kéo năng lượng xuống.','Đầu tư thời gian sâu cho nhóm 3–5 người thật sự đáng tin.'],
   ['IV',20,'Cơ hội đi xa & mở rộng',false,'Cung Thiên Di','Nhịp thuận để công tác, hợp tác liên vùng hoặc học môi trường mới.','Chuẩn bị kỹ ngôn ngữ, mạng lưới và quỹ dự phòng trước mỗi bước xa.'],
   ['V',21,'Đại vận hiện tại (10 năm)',true,'Cung Đại Vận','Chủ đề lớn chi phối cả thập kỷ hiện tại.','Điều chỉnh mục tiêu 3 năm khớp đúng với trọng tâm đại vận.'],
-  ['V',22,'Trọng tâm năm xem (Lưu Niên)',true,'Thước năm xem ở trên','Thứ nên đẩy mạnh và thứ nên giữ nhịp chậm trong năm đang chọn.','Đổi thước năm từ 2024–2036 để so sánh trước khi ra quyết định lớn.'],
+  ['V',22,'Trọng tâm năm xem (Lưu Niên)',true,'Thước năm xem ở trên','Thứ nên đẩy mạnh và thứ nên giữ nhịp chậm trong năm đang chọn.','Đổi thước năm từ các năm để so sánh trước khi ra quyết định lớn.'],
   ['V',23,'3 việc nên làm trong 90 ngày tới',true,'Tổng hợp Mệnh – Quan – Tài','Lộ trình ngắn hạn để chuyển hiểu biết từ lá số thành kết quả thật.','Chốt 1 thói quen sức khỏe, 1 mục tiêu tài chính và 1 cuộc trò chuyện quan trọng.']
 ];
 
-const state = { sys:'Tử Vi', sex:'Nam', name:'Nguyễn Đức Phước', day:14, month:3, year:1990, hour:21, min:'00', lookYear:2026, part:'ALL', chart:[], mainStar:'Vũ Khúc' };
+const NAM = window.TKDNam.years();
+const state = { sys:'Tử Vi', sex:'Nam', name:'', day:1, month:1, year:2000, hour:12, min:'00', cal:'duong', noHour:false, lookYear:NAM.tuVi, viewYear:NAM.batTu, part:'ALL', chart:[], mainStar:'Vũ Khúc' };
 
 // Populate hours
 const hSel = document.getElementById('fHour');
@@ -844,18 +847,6 @@ function syncBook(){
   ['bookSys','bookSys2'].forEach(id=>{ const el = document.getElementById(id); if(el) el.textContent = s; });
 }
 
-function loadSample(){
-  if(typeof clearFormErr==='function') clearFormErr();
-  document.getElementById('fName').value = 'Nguyễn Đức Phước';
-  document.getElementById('fDay').value = '14';
-  document.getElementById('fMonth').value = '3';
-  document.getElementById('fYear').value = '1990';
-  document.getElementById('fHour').value = '21';
-  document.getElementById('fMin').value = '0';
-  document.querySelectorAll('#sexSeg button').forEach(b=>b.classList.toggle('on', b.dataset.v==='Nam'));
-  state.sex='Nam'; syncBook();
-}
-
 function goStep(n){
   document.querySelectorAll('.step-view').forEach((v,i)=>v.classList.toggle('active', i+1===n));
   [1,2,3].forEach(i=>{
@@ -882,6 +873,14 @@ function clearFormErr(){
   if(el) el.addEventListener('input', clearFormErr);
 });
 
+document.querySelectorAll('#calSeg button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('#calSeg button').forEach(x=>x.classList.remove('on'));
+  b.classList.add('on'); state.cal = b.dataset.v; clearFormErr();
+  document.getElementById('leapRow').style.display = state.cal === 'am' ? 'flex' : 'none';
+});
+document.getElementById('fNoHour').onchange = e => {
+  ['fHour','fMin'].forEach(id => document.getElementById(id).disabled = e.target.checked);
+};
 const NOTE_23H = 'Sinh từ 23h đến 24h: các phái tính ngày khác nhau. Web đang giữ đúng ngày bạn nhập (riêng Bát Tự lấy can giờ theo ngày hôm sau).';
 
 function toReview(){
@@ -889,22 +888,31 @@ function toReview(){
   const dRaw = document.getElementById('fDay').value.trim();
   const mRaw = document.getElementById('fMonth').value.trim();
   const yRaw = document.getElementById('fYear').value.trim();
-  const d = Number(dRaw), m = Number(mRaw), y = Number(yRaw);
+  let d = Number(dRaw), m = Number(mRaw), y = Number(yRaw);
+  const am = state.cal === 'am';
+  const amText = am ? `${d}/${m}/${y} âm lịch${document.getElementById('fLeap').checked ? ' (tháng nhuận)' : ''}` : '';
   if(!dRaw || !Number.isInteger(d) || d < 1 || d > 31){
-    return showFormErr('Vui lòng nhập ngày sinh dương lịch hợp lệ (1–31).', 'fDay');
+    return showFormErr('Vui lòng nhập ngày sinh hợp lệ (1–31).', 'fDay');
   }
   if(!mRaw || !Number.isInteger(m) || m < 1 || m > 12){
-    return showFormErr('Vui lòng nhập tháng sinh dương lịch hợp lệ (1–12).', 'fMonth');
+    return showFormErr('Vui lòng nhập tháng sinh hợp lệ (1–12).', 'fMonth');
   }
-  if(!yRaw || !Number.isInteger(y) || y < 1920 || y > 2026){
-    return showFormErr('Vui lòng nhập năm sinh trong khoảng 1920–2026.', 'fYear');
+  if(!yRaw || !Number.isInteger(y) || y < 1920 || y > NAM.today.y){
+    return showFormErr(`Vui lòng nhập năm sinh trong khoảng 1920–${NAM.today.y}.`, 'fYear');
+  }
+  if(am){
+    const sd = window.TKDNam.lunarToSolar(d, m, y, document.getElementById('fLeap').checked);
+    if(!sd) return showFormErr(`Ngày ${amText} không có trong lịch. Bạn kiểm tra lại ngày và ô tháng nhuận.`, 'fDay');
+    if(Date.UTC(sd.y, sd.m - 1, sd.d) > Date.now() + 7 * 3600e3) return showFormErr('Ngày sinh đang ở tương lai.', 'fYear');
+    d = sd.d; m = sd.m; y = sd.y;
   }
   const dtCheck = new Date(y, m - 1, d);
   if(dtCheck.getFullYear() !== y || dtCheck.getMonth() !== (m - 1) || dtCheck.getDate() !== d){
     return showFormErr(`Ngày ${d}/${m}/${y} không tồn tại trong lịch dương. Bạn kiểm tra lại giúp nhé.`, 'fDay');
   }
-  const h = +document.getElementById('fHour').value;
-  const mn = document.getElementById('fMin').value;
+  state.noHour = document.getElementById('fNoHour').checked;
+  const h = state.noHour ? 12 : +document.getElementById('fHour').value;
+  const mn = state.noHour ? '00' : document.getElementById('fMin').value;
   state.name = titleCaseVi(document.getElementById('fName').value.trim()) || 'Bạn đọc';
   state.day = d; state.month = m; state.year = y;
   state.hour = h; state.min = mn;
@@ -915,8 +923,9 @@ function toReview(){
     <div class="rev-row"><span>Hệ xem</span><strong>${state.sys}</strong></div>
     <div class="rev-row"><span>Tên gọi</span><strong>${state.name}</strong></div>
     <div class="rev-row"><span>Giới tính</span><strong>${state.sex}</strong></div>
+    ${am ? `<div class="rev-row"><span>Ngày bạn nhập</span><strong>${amText}</strong></div>` : ''}
     <div class="rev-row"><span>Ngày sinh (dương lịch)</span><strong>${String(state.day).padStart(2,'0')}/${String(state.month).padStart(2,'0')}/${state.year} (${canY} ${chiY})</strong></div>
-    <div class="rev-row"><span>Giờ sinh</span><strong>${String(h).padStart(2,'0')}:${String(mn).padStart(2,'0')} · giờ ${ci}</strong></div>`
+    <div class="rev-row"><span>Giờ sinh</span><strong>${state.noHour ? 'Chưa rõ (tạm lấy 12:00)' : `${String(h).padStart(2,'0')}:${String(mn).padStart(2,'0')} · giờ ${ci}`}</strong></div>`
     + (h === 23 ? `<p class="note23">${NOTE_23H}</p>` : '');
   goStep(2);
 }
@@ -980,18 +989,18 @@ function buildChart(){
     if(!ARCHETYPES[state.mainStar]){
       const mCell = byIdx[r.menhIdx];
       const opp = mCell && mCell.oppStars && mCell.oppStars[0];
-      state.mainStar = (opp && ARCHETYPES[opp]) ? opp : 'Vũ Khúc';
+      state.mainStar = (opp && ARCHETYPES[opp]) ? opp : 'Vô Chính Diệu';
     }
     return;
   }
 
-  // Fallback only if tkd-engine-23.js fails to load
-  state.chart = JSON.parse(JSON.stringify(SAMPLE_1990));
-  state.mainStar = 'Vũ Khúc';
+  // Không tính được thì báo lỗi, không thay bằng dữ liệu mẫu
+  state.chart = [];
 }
 
 function generateReport(){
   buildChart();
+  if(!state.chart.length){ alert('Chưa tính được lá số này. Bạn tải lại trang rồi thử lại.'); return; }
   const lunarY = (state._reading && state._reading.lunar && state._reading.lunar.year) ? state._reading.lunar.year : state.year;
   const canY = CAN[lunarY%10], chiY = CHI[(lunarY+8)%12];
   const yinYang = (lunarY%2===0?'Dương ':'Âm ') + state.sex;
@@ -1010,7 +1019,7 @@ function generateReport(){
   tvEl.style.display = isBT ? 'none' : 'block';
   btEl.style.display = isBT ? 'block' : 'none';
   if (isBT && window.TKDBatTu) {
-    const bt = window.TKDBatTu.computeBatTu({ year: state.year, month: state.month, day: state.day, hour: state.hour, min: parseInt(state.min, 10) || 0, sex: state.sex, viewYear: state.viewYear || 2026 });
+    const bt = window.TKDBatTu.computeBatTu({ year: state.year, month: state.month, day: state.day, hour: state.hour, min: parseInt(state.min, 10) || 0, sex: state.sex, viewYear: state.viewYear });
     btEl.innerHTML = window.TKDBatTu.renderBatTuHTML(bt, state.name);
     addBtPortrait(btEl, bt);
     document.getElementById('repPill').textContent = `Nhật Chủ ${bt.dayMaster.name} · ${bt.patternName} · Dụng thần ${bt.dungThanEl}`;
@@ -1019,14 +1028,17 @@ function generateReport(){
   }
 
   document.getElementById('metaChips').innerHTML = `
-    <span class="chip"><b>MỆNH:</b> ${(state._reading && state._reading.napAm) ? state._reading.napAm : (state.year===1990?'Lộ Bàng Thổ':'—')}</span>
-    <span class="chip"><b>CỤC:</b> ${(state._reading && state._reading.cucName) ? state._reading.cucName : (state.year===1990?'Kim Tứ Cục':'—')}</span>
+    <span class="chip"><b>MỆNH:</b> ${(state._reading && state._reading.napAm) ? state._reading.napAm : '—'}</span>
+    <span class="chip"><b>CỤC:</b> ${(state._reading && state._reading.cucName) ? state._reading.cucName : '—'}</span>
     <span class="chip"><b>SAO THỦ MỆNH:</b> ${(state._reading && state._reading.mainStarName) ? state._reading.mainStarName : state.mainStar}</span>
     <span class="chip"><b>CUNG THÂN:</b> ${(state._reading && state._reading.thanCungName) ? state._reading.thanCungName.toUpperCase() : tCell.name}</span>`;
 
   renderChart();
   renderYears();
   renderLoiGiai();
+  const shown = isBT ? state.viewYear : state.lookYear;
+  document.getElementById('yrNote').textContent = `Đang xem: ${shown} · ${CAN[shown%10]} ${CHI[(shown+8)%12]}`;
+  document.getElementById('noHour').textContent = state.noHour ? 'Chưa rõ giờ sinh: web tạm lấy 12 giờ trưa. Cung Mệnh, các sao và trụ giờ có thể sai, chỉ đọc để tham khảo.' : '';
 
   const arch = ARCHETYPES[state.mainStar] || ARCHETYPES['Vũ Khúc'];
   {
@@ -1051,12 +1063,12 @@ function generateReport(){
     document.getElementById('archTip').textContent = 'Ngủ đủ, học đều, vận động mỗi ngày.';
   }
 
-  const ageNow = (state._reading && state._reading.ageAm) ? state._reading.ageAm : 2026 - state.year + 1;
+  const ageNow = (state._reading && state._reading.ageAm) ? state._reading.ageAm : state.lookYear - state.year + 1;
   document.getElementById('kpiStrip').innerHTML = `
     <div class="kpi"><strong>${state.mainStar}</strong><span>Chính tinh thủ Mệnh</span></div>
     <div class="kpi"><strong>${tCell.name}</strong><span>Cung Thân (hậu vận)</span></div>
     <div class="kpi"><strong>${(state._reading && state._reading.cucName) ? state._reading.cucName.split(' ')[0] + ' ' + state._reading.cucName.split(' ')[1] : '—'}</strong><span>Ngũ hành Cục</span></div>
-    <div class="kpi"><strong>${ageNow} tuổi</strong><span>Tuổi âm năm ${(state._reading && state._reading.targetYear) || 2026}</span></div>`;
+    <div class="kpi"><strong>${ageNow} tuổi</strong><span>Tuổi âm năm ${(state._reading && state._reading.targetYear) || state.lookYear}</span></div>`;
 
   document.getElementById('rareGrid').innerHTML = `
     <div class="rcard"><div class="big">${state.mainStar}</div><h4>Trục tính cách gốc</h4><p>Sao thủ Mệnh quyết định cách bạn nhìn nhận vấn đề và phản xạ đầu tiên khi đứng trước lựa chọn lớn.</p><small>Mệnh an tại ${mCell.can}</small></div>
@@ -1120,23 +1132,16 @@ function renderLoiGiai(){
 function renderYears(){
   const bar = document.getElementById('yearsBar');
   bar.innerHTML = '';
-  for(let y=2024;y<=2036;y++){
+  for(let y=NAM.tuViNow-2;y<=NAM.tuViNow+10;y++){
     const b = document.createElement('button');
     b.className = 'ybtn' + (y===state.lookYear?' on':'');
     b.textContent = y;
     b.onclick = ()=>{
-      state.lookYear = y;
-      state.viewYear = y;
-      document.getElementById('yrNote').textContent = `Đang xem: ${y} · ${CAN[y%10]} ${CHI[(y+8)%12]}`;
-      renderChart(); renderYears();
-      if (state.sys === 'Bát Tự' && window.TKDBatTu) {
-        const btEl = document.getElementById('battuSection');
-        if (btEl) {
-          const bt = window.TKDBatTu.computeBatTu({ year: state.year, month: state.month, day: state.day, hour: state.hour, min: parseInt(state.min, 10) || 0, sex: state.sex, viewYear: y });
-          btEl.innerHTML = window.TKDBatTu.renderBatTuHTML(bt, state.name);
-          addBtPortrait(btEl, bt);
-        }
-      }
+      // đổi năm: lá số, bảng và lời luận cùng tính lại theo một năm
+      state.lookYear = y; state.viewYear = y;
+      const top = window.scrollY;
+      generateReport();
+      setTimeout(()=>window.scrollTo(0, top), 0);
     };
     bar.appendChild(b);
   }
@@ -1185,7 +1190,7 @@ function getReading23(){
       year: Number(state.year),
       hour: hourChi,
       gender: state.sex === 'Nữ' ? 'nu' : 'nam',
-      targetYear: Number(state.lookYear) || 2026
+      targetYear: Number(state.lookYear) || NAM.tuVi
     });
   } catch(e) { return null; }
 }
@@ -1402,6 +1407,10 @@ document.getElementById('topicModal').addEventListener('click',e=>{if(e.target.i
       const lgClone = clone.querySelector('#loiGiai');
       // Bát Tự không kèm Lời giải Tử Vi (khối này chỉ bị ẩn trên web, vẫn còn trong trang)
       const lgParts = lgClone && state.sys !== 'Bát Tự' ? Array.from(lgClone.children) : [];
+      // có lời giải đứng đầu thì khung tên khách phải đứng trên lời giải
+      const banner = lgParts.length ? clone.querySelector('.rep-banner') : null;
+      if (banner) banner.remove();
+      lgParts.concat([clone]).forEach(el => el.querySelectorAll('details').forEach(d => d.open = true));
       if (lgClone) lgClone.remove();
       clone.id = 'step3PdfClone';
       clone.classList.add('pdf-capture-mode');
@@ -1456,6 +1465,17 @@ document.getElementById('topicModal').addEventListener('click',e=>{if(e.target.i
       // Lời giải đứng đầu file; lá số và phần chuyên môn để sau
       const srcNote = step3.querySelector('.src-note');
       if (srcNote && lgParts.length) lgParts[lgParts.length - 1].lastElementChild.insertAdjacentHTML('beforeend', `<p style="font-size:.8rem">${srcNote.innerHTML}</p>`);
+      if (banner) {
+        const head = document.createElement('div');
+        head.className = 'pdf-part-sheet pdf-capture-mode';
+        head.appendChild(banner);
+        cloneWrap.innerHTML = '';
+        cloneWrap.appendChild(head);
+        await new Promise(r => requestAnimationFrame(()=>requestAnimationFrame(r)));
+        const bc = await window.html2canvas(head, { scale: 1.5, useCORS: true, allowTaint: false, backgroundColor: '#f2ede0', windowWidth: 900, logging: false });
+        placeCanvas(pdf, bc, keepRanges(head, bc.width / head.getBoundingClientRect().width), pos, box);
+        pos.y = Math.min(contentH, pos.y + 2);
+      }
       for (const sec of lgParts) {
         const lgBox = document.createElement('div');
         lgBox.className = 'pdf-part-sheet';
@@ -1525,7 +1545,7 @@ document.getElementById('topicModal').addEventListener('click',e=>{if(e.target.i
       }
 
       const st = (typeof state !== 'undefined' && state) ? state : {};
-      const dateTag = String(st.day || 14).padStart(2,'0') + String(st.month || 3).padStart(2,'0') + String(st.year || 1990);
+      const dateTag = String(st.day).padStart(2,'0') + String(st.month).padStart(2,'0') + String(st.year);
       const fname = 'ThoKimDuong-' + slugifyVi(titleCaseVi(st.name || '') || 'la-so') + '-' + dateTag + '-' + slugifyVi(st.sys || 'tu-vi') + '.pdf';
 
       const blob = pdf.output('blob');

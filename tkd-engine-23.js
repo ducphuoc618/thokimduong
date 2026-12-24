@@ -978,7 +978,7 @@
     const yy = Math.max(1920, Math.min(2040, parseInt(input.year, 10) || 1995));
     const hourChi = Math.max(0, Math.min(11, parseInt(input.hour, 10) || 0));
     const gender = input.gender === 'nu' ? 'nu' : 'nam';
-    const targetYear = Math.max(1950, Math.min(2060, parseInt(input.targetYear, 10) || 2026));
+    const targetYear = Math.max(1950, Math.min(2060, parseInt(input.targetYear, 10) || new Date().getFullYear()));
 
     const lunar = isLunar ? { day: dd, month: mm, year: yy, leap: 0 } : solarToLunar(dd, mm, yy, 7);
     const canYear = ((lunar.year - 4) % 10 + 10) % 10;
@@ -1206,23 +1206,25 @@
       const chY = ((y - 4) % 12 + 12) % 12;
       const thY = thOf(cY);
       const hit = (cungObj, baseBias) => {
-        let sc = baseBias;
-        if (cungObj.idx === chY) sc += 2;
-        if ((cungObj.idx + 6) % 12 === chY) sc -= 1;
+        let sc = baseBias; const why = [];
+        if (baseBias) why.push('Nền cung này sẵn tốt.');
+        if (cungObj.idx === chY) { sc += 2; why.push('Lưu Thái Tuế đóng tại cung: năm này mảng đó nổi lên.'); }
+        if ((cungObj.idx + 6) % 12 === chY) { sc -= 1; why.push('Lưu Thái Tuế xung chiếu từ cung đối.'); }
         const allS = cungObj.stars.concat(cungObj.aux);
-        if (allS.includes(thY[0])) sc += 3;
-        if (allS.includes(thY[1])) sc += 2;
-        if (allS.includes(thY[2])) sc += 2;
-        if (allS.includes(thY[3])) sc -= 3;
-        if (cungObj.ttBadges.length) sc = Math.round(sc * 0.6);
-        return sigOf(sc);
+        [['Lộc', 3], ['Quyền', 2], ['Khoa', 2], ['Kỵ', -3]].forEach(([h, v], k) => {
+          if (allS.includes(thY[k])) { sc += v; why.push(`Lưu Hóa ${h} vào ${thY[k]} đang ở cung này.`); }
+        });
+        if (cungObj.ttBadges.length) { sc = Math.round(sc * 0.6); why.push('Cung có Tuần/Triệt: tốt xấu đều giảm bớt.'); }
+        const stars = sc >= 4 ? 5 : sc >= 1 ? 4 : sc === 0 ? 3 : sc >= -2 ? 2 : 1;
+        return Object.assign({ stars, why }, sigOf(sc));
       };
       matrixRows.push({
         year: y,
         canChi: `${CAN[cY]} ${CHI[chY]}`,
         love: hit(phu, phu.score >= 60 ? 1 : 0),
         home: hit(dien, dien.score >= 60 ? 1 : 0),
-        work: hit(quan, quan.score >= 60 ? 1 : 0)
+        work: hit(quan, quan.score >= 60 ? 1 : 0),
+        money: hit(tai, tai.score >= 60 ? 1 : 0)
       });
     }
 
