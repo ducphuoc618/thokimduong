@@ -141,7 +141,7 @@
       4: item(join(`Càng lớn tuổi, bạn càng dồn tâm vào ${td[1]}.`, than.c === me.c ? 'Đời bạn hơn thua ở việc tự sửa được tính mình.' : join(than.verdict, than.extra)), than.c === me.c ? ['Mỗi năm chọn đúng một tật để sửa.'] : [than.k.a, ...than.acts], '', than),
       5: item(join(ph.verdict, `Gốc của nỗi lo: ${ph.k.wr}.`, ph.extra), ['Viết chuyện đang canh cánh ra giấy, ghi rõ làm tới đâu là đủ.', ...ph.acts], '', ph),
       6: item(`Dồn sức vào đúng một hướng: ${job.k.w.split(', ').slice(0, 2).join(' hoặc ')}. Tiền của bạn đi theo hướng ${mo.k.m.split(':')[0].replace(/^từ /, '')}.`, ['Chọn một việc chính cho 12 tháng tới, ghi ra con số phải đạt.', job.k.a], '', job, mo),
-      7: item(join(job.verdict, old ? `Giai đoạn này hợp truyền nghề, cố vấn trong mảng: ${job.k.w}.` : `Nghề hợp: ${job.k.w}.`, job.k2 && `Cũng hợp: ${job.k2.w}.`, job.extra), [old ? 'Làm vừa sức, giờ giấc đều.' : 'Chấm việc đang làm: có dùng đúng sở trường và có lên tay không.', ...job.acts], `Đừng để tật này phá việc: ${low(job.k.f)}`, job),
+      7: item(join(job.verdict, old ? `Giai đoạn này hợp truyền nghề, cố vấn trong mảng: ${job.k.w}.` : `Nghề hợp: ${job.k.w}.`, job.k2 && more(job.k.w, job.k2.w) && `Cũng hợp: ${more(job.k.w, job.k2.w)}.`, job.extra), [old ? 'Làm vừa sức, giờ giấc đều.' : 'Chấm việc đang làm: có dùng đúng sở trường và có lên tay không.', ...job.acts], `Đừng để tật này phá việc: ${low(job.k.f)}`, job),
       8: item(old ? 'Nên giữ việc nhẹ, chắc. Muốn làm riêng thì làm nhỏ.' : own ? 'Bạn làm chủ được. Vẫn nên chạy thử song song rồi mới tách.' : risky ? 'Chưa nên ra riêng bằng vốn lớn: lá số có chỗ dễ hụt tiền. Đi làm, làm thêm nhỏ bên ngoài là đường chắc.' : 'Lúc này làm thuê lợi hơn: lấy nghề, lấy khách, rồi mới tính riêng.',
         old ? ['Giữ riêng khoản dưỡng già, không đụng tới.'] : ['Để dành đủ 6 tháng tiền sống trước khi nghỉ việc.', own ? 'Có khách trả tiền thật rồi mới tách.' : 'Thử việc riêng 6 tháng vào buổi tối, đo lãi thật.'], '', job, mo),
       9: item(join(mo.verdict, `Tiền tới ${mo.k.m}.`, mo.k2 && `Thêm một nguồn: ${mo.k2.m}.`, mo.extra), [mo.k.ma, ...mo.acts], '', mo),
@@ -194,6 +194,9 @@
   const TB = rows => `<table>${rows.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</table>`;
   const BOX = (h, p) => `<div class="lg-box"><b>${h}</b><p>${p}</p></div>`;
 
+  // nghề của sao thứ hai: bỏ mục đã có ở sao thứ nhất
+  const more = (a, b) => { const have = a.split(/[,;] */); return b.split(/; */).map(g => g.split(/, */).filter(x => !have.includes(x)).join(', ')).filter(Boolean).join('; '); };
+
   function longRead(r, opts) {
     const C = r.cungInfo, age = r.ageAm, old = age >= 60, born = r.lunar.year;
     const me = info(C, 'Mệnh', 'self'), job = info(C, 'Quan Lộc', 'work'), mo = info(C, 'Tài Bạch', 'money'), sp = info(C, 'Phu Thê', 'love'),
@@ -209,10 +212,17 @@
     const late = me.has('Tuần') || me.has('Triệt') || lv(me.c) === 0;
     const jobs = job.k.w.split(', ');
 
+    // ---- năm và tháng ----
+    let year = r.targetYear, src = r;
+    if (opts.next && opts.now && year === opts.now.year && opts.now.month >= 10) { src = opts.next; year = src.targetYear; }
+    // chặng hiện tại hết trước năm đang xem thì mốc đích tính theo chặng kế
+    const nxt = cur && born + cur.to - 1 < year ? decades.find(d => d.from === cur.to + 1) : null;
+    const goal = nxt || cur;
+
     // ---- trang lời giải ----
     const where = !cur ? '' : [`Bạn đang trong chặng mười năm (${cur.from}–${cur.to} tuổi âm) phải giữ: ${DOM[cur.n][3]}. Giữ được nền là thắng, chưa phải lúc đánh lớn.`,
       `Bạn đang trong chặng mười năm (${cur.from}–${cur.to} tuổi âm) đi đều: ${DOM[cur.n][2]}. Làm chắc thì có.`,
-      `Bạn đang trong chặng mười năm (${cur.from}–${cur.to} tuổi âm) sáng: ${DOM[cur.n][1]}. Việc lớn nên làm trong quãng này.`][cur.lv];
+      `Bạn đang trong chặng mười năm (${cur.from}–${cur.to} tuổi âm) sáng: ${DOM[cur.n][1]}. ${old ? 'Việc gì còn dang dở, làm cho xong trong quãng này.' : 'Việc lớn nên làm trong quãng này.'}`][cur.lv];
     const knots = [jobWeak ? 'đường công việc hay đứt quãng, dây dưa' : lv(job.c) === 2 ? 'công việc có lối lên nhưng đòi bạn gánh nhiều' : 'công việc đi được mà chậm lên',
       `bạn lại có tật ${low(me.k.f).replace(/\.$/, '')}`,
       leaky ? 'người quen rút của bạn cả tiền lẫn sức' : lv(mo.c) === 0 ? 'tiền vào không đều' : lv(sp.c) === 0 ? 'chuyện trong nhà làm bạn hao tâm' : ''].filter(Boolean);
@@ -223,7 +233,7 @@
 
     add('Lời giải cho bạn',
       P('Bạn là ai', `${me.k.n}${me.k2 ? ' ' + me.k2.n : ''} ${me.verdict}`),
-      where && P('Bạn đang ở đâu', where),
+      where && P('Bạn đang ở đâu', nxt ? `${where} Chặng này hết trong năm ${born + cur.to - 1}; từ ${born + nxt.from - 1} bạn sang chặng ${nxt.from}–${nxt.to} tuổi âm.` : where),
       P('Vì sao vẫn thấy bí', `${cap(knots.join('; '))}. Mấy thứ đó quấn vào nhau nên tưởng là hết đường; gỡ từng cái thì được.`),
       BOX('ĐƯỜNG NÊN ĐI', road),
       P('Thứ phải bỏ', `${cap(mo.k.l)}. ${leaky ? 'Và cả nể với người quen.' : ''}`),
@@ -249,7 +259,7 @@
     const own = !old && lv(job.c) === 2 && !risky;
     add('Công việc',
       P('Chuyện của đường nghề bạn', `${job.verdict} ${jobWeak ? 'Đang làm dễ gián đoạn, đang tính dễ bị kéo dài. Đó là chỗ yếu của lá, nên đừng lấy nó đo giá trị mình.' : ''} ${job.extra}`),
-      P('Hợp', cap(job.k.w) + (job.k2 ? '; ' + job.k2.w : '') + '.'),
+      P('Hợp', cap(job.k.w) + (job.k2 && more(job.k.w, job.k2.w) ? '; ' + more(job.k.w, job.k2.w) : '') + '.'),
       P('Tật dễ làm hỏng việc', job.k.f),
       !old && P('Làm thuê hay làm chủ', own ? 'Bạn làm chủ được. Vẫn nên chạy thử song song, có khách trả tiền thật rồi mới tách.' : risky ? 'Chưa nên bỏ hết để ra riêng bằng vốn lớn. Giữ nguồn đang có, mở một việc nhỏ bên ngoài.' : 'Lúc này làm thuê lợi hơn: lấy nghề, lấy khách, rồi mới tính riêng.'),
       old ? P('Ở tuổi này', 'Làm vừa sức, sống bằng kinh nghiệm: chỉ dạy, cố vấn. Không dốc tiền dưỡng già vào việc mới.')
@@ -278,29 +288,26 @@
       P('Con cái, người dưới', `${kid.verdict}`),
       P('Bạn bè', `${no.verdict} ${no.k.fr} ${no.extra}`));
 
-    // ---- năm và tháng ----
-    let year = r.targetYear, src = r;
-    if (opts.next && opts.now && year === opts.now.year && opts.now.month >= 10) { src = opts.next; year = src.targetYear; }
     const sorted = [...src.months].sort((a, b) => b.rankScore - a.rankScore || b.score - a.score);
     const good = sorted.slice(0, 3).map(m => m.m), slow = sorted.slice(-3).map(m => m.m);
     add(`Năm ${year}, từng tháng âm lịch`,
-      `<p>${year !== r.targetYear ? `Năm ${r.targetYear} sắp hết nên xem ${year}. ` : ''}Tháng đậm là tháng thuận để làm việc lớn.</p>` +
+      `<p>${year !== r.targetYear ? `Năm ${r.targetYear} sắp hết nên xem ${year}. ` : ''}Tháng đậm là tháng thuận để làm việc ${old ? 'quan trọng' : 'lớn'}.</p>` +
       TB([['<b>Tháng</b>', '<b>Chuyện dễ nổi lên</b>', '<b>Nên làm</b>'], ...src.months.filter(m => !(opts.now && year === opts.now.year && m.m < opts.now.month)).map(m => {
         const g = good.includes(m.m), s = slow.includes(m.m);
-        return [g ? `<b>${m.m}</b>` : m.m, DOM[m.cungName][0], g ? `<b>Thuận. ${m.cungName === 'Tài Bạch' ? 'Thu tiền, chốt hợp đồng.' : m.cungName === 'Mệnh' ? 'Khởi động việc đã chuẩn bị.' : 'Làm việc đã chuẩn bị, chốt chuyện lớn.'}</b>` : (s ? 'Đi chậm. ' : '') + MONTH_DO[m.cungName]];
+        return [g ? `<b>${m.m}</b>` : m.m, DOM[m.cungName][0], g ? `<b>Thuận. ${m.cungName === 'Tài Bạch' ? 'Thu tiền, chốt hợp đồng.' : m.cungName === 'Mệnh' ? 'Khởi động việc đã chuẩn bị.' : old ? 'Làm việc đã chuẩn bị.' : 'Làm việc đã chuẩn bị, chốt chuyện lớn.'}</b>` : (s ? 'Đi chậm. ' : '') + MONTH_DO[m.cungName]];
       })]));
 
     const rows = (r.matrixRows || []).filter(x => x.year >= year && x.year < year + 5);
     const word = (x, what) => /sig-hi|sig-good/.test(x.cls) ? `${what} thuận` : /sig-warn|sig-low/.test(x.cls) ? `${what} nên thận trọng` : '';
     add('Mấy năm sau',
       rows.length && TB(rows.map(x => [`<b>${x.year}</b>`, cap([word(x.work, 'việc'), word(x.love, 'tình cảm'), word(x.home, 'nhà cửa')].filter(Boolean).join('; ') || 'đi đều, không có biến động lớn') + '.'])),
-      cur && P(`Đích trước khi hết chặng này (${born + cur.to - 1})`, 'Có một nguồn thu đủ nuôi mình, một khoản để dành không đụng tới, và không còn khoản nợ hay món cho mượn nào mà không có ngày hẹn.'),
+      goal && P(nxt ? `Đích cho chặng mới (${years(nxt)})` : `Đích trước khi hết chặng này (${born + cur.to - 1})`, 'Có một nguồn thu đủ nuôi mình, một khoản để dành không đụng tới, và không còn khoản nợ hay món cho mượn nào mà không có ngày hẹn.'),
       cur && decades.some(d => d.from > cur.from && d.from <= 75) && `<h4>Các chặng sau</h4>` + TB(decades.filter(d => d.from > cur.from && d.from <= Math.max(75, cur.from + 10)).map(d => [`<b>${d.from}–${d.to}</b><br>${years(d)}`, `${cap(DOM[d.n][[3, 2, 1][d.lv]])}. ${DECADE_DO[d.n]}`])));
 
     add('90 ngày tới',
       TB([['<b>Tuần 1</b>', firstAct], ['<b>Tuần 2</b>', 'Nhắn hỏi thăm những người từng giúp mình. Chưa xin, chưa bán gì.'], ['<b>Tuần 3–4</b>', old ? 'Chọn một việc vừa sức để làm đều.' : `Viết một việc mình làm được (${jobs[0]}) trong ba dòng, định giá.`], ['<b>Tuần 5–8</b>', old ? 'Làm đều việc đã chọn, giữ giờ giấc.' : 'Mời ba người dùng và trả tiền. Ghi lại ai từ chối, vì sao.'], ['<b>Tuần 9–10</b>', 'Sửa theo điều nghe được. Bỏ một việc đang làm không công.'], ['<b>Tuần 11–13</b>', 'Đếm lại tiền và sức. Việc nào ra kết quả thì làm tiếp ba tháng nữa; chưa ra thì sửa một chỗ rồi thử lại.']]),
       BOX('Lời gửi bạn', `${late ? 'Bạn không chậm vì kém. Đường của bạn mở muộn.' : 'Bạn có sẵn cái để đi tiếp.'} Làm một bước nhỏ rồi mới thấy bước kế. Lúc nào nghi mình, mở lại trang đầu và làm đúng một việc trong đó.`),
-      P('Giữ sức', `${he.k.s} ${ph.k.wr ? 'Bí thì nói với một người tin được, đừng gồng.' : ''} Khó chịu trong người thì đi khám; lá số không chẩn đoán bệnh.`),
+      P('Giữ sức', `${he.k.s} ${ph.k.wr ? 'Bí thì nói với một người tin được, đừng gồng.' : ''} Khó chịu trong người thì đi khám; lá số không chẩn đoán bệnh.`) +
       `<p class="lg-why">Cơ sở trên lá số (ai rành thì xem): ${[me, job, mo, sp, no].map(x => x.why).join(' ')} Đây là gợi ý để bạn có hướng thử, không phải điều chắc chắn xảy ra.</p>`);
     return sec;
   }

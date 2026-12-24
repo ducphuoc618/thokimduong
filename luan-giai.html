@@ -726,7 +726,7 @@ html,body{overflow-x:hidden;overflow-x:clip}
 </div>
 
 <script src="tkd-engine-23.js?v=17"></script>
-<script src="tkd-loikhuyen.js?v=5"></script>
+<script src="tkd-loikhuyen.js?v=6"></script>
 <script src="tkd-battu.js?v=14"></script>
 <script>
 const PORTRAITS = {"tu-vi": "portraits/tu-vi.jpg", "thien-phu": "portraits/thien-phu.jpg", "thien-co": "portraits/thien-co.jpg", "thai-duong": "portraits/thai-duong.jpg", "vu-khuc": "portraits/vu-khuc.jpg", "liem-trinh": "portraits/liem-trinh.jpg", "thien-dong": "portraits/thien-dong.jpg", "thai-am": "portraits/thai-am.jpg", "tham-lang": "portraits/tham-lang.jpg", "cu-mon": "portraits/cu-mon.jpg", "thien-tuong": "portraits/thien-tuong.jpg", "thien-luong": "portraits/thien-luong.jpg", "that-sat": "portraits/that-sat.jpg", "pha-quan": "portraits/pha-quan.jpg", "vo-chinh-dieu": "portraits/vo-chinh-dieu.jpg", "giap": "portraits/giap.jpg", "dinh": "portraits/dinh.jpg", "tan": "portraits/tan.jpg"};
@@ -1462,7 +1462,7 @@ document.getElementById('topicModal').addEventListener('click',e=>{if(e.target.i
       const mainKeeps = keepRanges(clone, canvas.width / clone.getBoundingClientRect().width);
       // Lời giải đứng đầu file; lá số và phần chuyên môn để sau
       const srcNote = step3.querySelector('.src-note');
-      if (srcNote && lgParts.length) lgParts[lgParts.length - 1].insertAdjacentHTML('beforeend', `<div class="lg-card" style="font-size:.8rem">${srcNote.innerHTML}</div>`);
+      if (srcNote && lgParts.length) lgParts[lgParts.length - 1].lastElementChild.insertAdjacentHTML('beforeend', `<p style="font-size:.8rem">${srcNote.innerHTML}</p>`);
       for (const sec of lgParts) {
         const lgBox = document.createElement('div');
         lgBox.className = 'pdf-part-sheet';
@@ -1472,7 +1472,10 @@ document.getElementById('topicModal').addEventListener('click',e=>{if(e.target.i
         await new Promise(r => requestAnimationFrame(()=>requestAnimationFrame(r)));
         const lc = await window.html2canvas(lgBox, { scale: 1.5, useCORS: true, allowTaint: false, backgroundColor: '#f2ede0', windowWidth: 900, logging: false });
         const lgKeeps = keepRanges(lgBox, lc.width / lgBox.getBoundingClientRect().width);
-        placeCanvas(pdf, lc, lgKeeps, pos, box, Math.max(0, ...lgKeeps.map(k => k[1])));
+        const lgEnd = Math.max(0, ...lgKeeps.map(k => k[1]));
+        const card1 = sec.querySelector('.lg-card');
+        if (card1) lgKeeps.push([0, (card1.getBoundingClientRect().bottom - lgBox.getBoundingClientRect().top) * lc.width / lgBox.getBoundingClientRect().width]);
+        placeCanvas(pdf, lc, lgKeeps, pos, box, lgEnd);
         pos.y = Math.min(contentH, pos.y + 2);
       }
       if (lgParts.length) { pdf.addPage(); pdf.setFillColor(242, 237, 224); pdf.rect(0, 0, pageW, pageH, 'F'); pos.y = 0; }
