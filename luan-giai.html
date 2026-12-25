@@ -713,7 +713,7 @@ html,body{overflow-x:hidden;overflow-x:clip}
         <input class="search-in" id="tocSearch" type="search" placeholder="Tìm nhanh (tiền, hôn nhân, nghề...)" oninput="renderToc()">
       </div>
       <div class="toc-grid" id="tocGrid"></div>
-      <p class="hint src-note" style="margin-top:14px"><i>Nguồn tham khảo:</i> Tử Vi theo Tử Vi Đẩu Số Tân Biên (riêng cách tính tháng nhuận theo Trung Châu). Bát Tự: cách cục theo Tử Bình Chân Thuyên; dụng thần tính theo thân vượng nhược và điều hầu (Cùng Thông Bảo Giám), khác nghĩa “dụng thần” trong Tử Bình Chân Thuyên. Xin xăm theo sách Linh Xăm. Các mục Khí thế, Thần sát, Điều hầu chỉ để tham khảo thêm. Lời khuyên là gợi ý chiêm nghiệm, không phải trích từ sách, không thay cho bác sĩ, luật sư hay chuyên gia tài chính.</p>
+      <p class="hint src-note" style="margin-top:14px"><i>Nguồn tham khảo:</i> Tử Vi theo Tử Vi Đẩu Số Tân Biên (riêng cách tính tháng nhuận theo Trung Châu). Bát Tự: cách cục theo Tử Bình Chân Thuyên; dụng thần tính theo thân vượng nhược và điều hầu (Cùng Thông Bảo Giám), khác nghĩa “dụng thần” trong Tử Bình Chân Thuyên. Xin xăm theo sách Linh Xăm. Các mục Khí thế, Thần sát, Điều hầu chỉ để tham khảo thêm. Lời khuyên là gợi ý chiêm nghiệm, không phải trích từ sách, không thay cho bác sĩ, luật sư hay chuyên gia tài chính. Lời giải lập theo sách và quy ước của Thổ Kim Đường, chỉ để tham khảo, có thể còn sai sót. Tử Vi và Bát Tự là hai phép xem khác nhau nên điểm từng năm có thể không giống nhau. Thấy chỗ nào chưa đúng, nhắn giúp người làm web.</p>
     </div>
     </div><!-- /tuviSections -->
   </section>
@@ -748,9 +748,9 @@ html,body{overflow-x:hidden;overflow-x:clip}
 </div>
 
 <script src="tkd-nam.js?v=1"></script>
-<script src="tkd-engine-23.js?v=19"></script>
-<script src="tkd-loikhuyen.js?v=14"></script>
-<script src="tkd-battu.js?v=21"></script>
+<script src="tkd-engine-23.js?v=20"></script>
+<script src="tkd-loikhuyen.js?v=15"></script>
+<script src="tkd-battu.js?v=22"></script>
 <script>
 const PORTRAITS = {"tu-vi": "portraits/tu-vi.jpg", "thien-phu": "portraits/thien-phu.jpg", "thien-co": "portraits/thien-co.jpg", "thai-duong": "portraits/thai-duong.jpg", "vu-khuc": "portraits/vu-khuc.jpg", "liem-trinh": "portraits/liem-trinh.jpg", "thien-dong": "portraits/thien-dong.jpg", "thai-am": "portraits/thai-am.jpg", "tham-lang": "portraits/tham-lang.jpg", "cu-mon": "portraits/cu-mon.jpg", "thien-tuong": "portraits/thien-tuong.jpg", "thien-luong": "portraits/thien-luong.jpg", "that-sat": "portraits/that-sat.jpg", "pha-quan": "portraits/pha-quan.jpg", "vo-chinh-dieu": "portraits/vo-chinh-dieu.jpg", "giap": "portraits/giap.jpg", "dinh": "portraits/dinh.jpg", "tan": "portraits/tan.jpg"};
 const CHI = ['Tý','Sửu','Dần','Mão','Thìn','Tỵ','Ngọ','Mùi','Thân','Dậu','Tuất','Hợi'];
@@ -1359,6 +1359,9 @@ document.getElementById('topicModal').addEventListener('click',e=>{if(e.target.i
       if(el.matches('.lg-card .lg-box') && el.parentElement === el.closest('.lg-card') && el.nextElementSibling && /Giữ sức/.test(el.nextElementSibling.textContent)) bottom = el.parentElement.getBoundingClientRect().bottom;
       out.push([(start - top) * scale, (bottom - top) * scale]);
     });
+    // dòng nguồn đi cùng khối ngay trên nó, không đứng một mình một trang
+    const note = root.querySelector('.bt-source-note'), prev = note && note.previousElementSibling;
+    if (prev) out.push([(prev.getBoundingClientRect().top - top) * scale, (note.getBoundingClientRect().bottom - top) * scale]);
     return out;
   }
 
@@ -1439,6 +1442,7 @@ document.getElementById('topicModal').addEventListener('click',e=>{if(e.target.i
       // có lời giải đứng đầu thì khung tên khách phải đứng trên lời giải
       const banner = lgParts.length ? clone.querySelector('.rep-banner') : null;
       if (banner) banner.remove();
+      clone.querySelectorAll('.bt-rel-more').forEach(d => d.remove());
       lgParts.concat([clone]).forEach(el => el.querySelectorAll('details').forEach(d => d.open = true));
       if (lgClone) lgClone.remove();
       clone.id = 'step3PdfClone';
@@ -1457,7 +1461,7 @@ document.getElementById('topicModal').addEventListener('click',e=>{if(e.target.i
       // Bản in giấy: bỏ câu hướng dẫn bấm/kéo/lọc và mục lục của web
       const toc = clone.querySelector('#tocGrid');
       if(toc && toc.closest('.sec')) toc.closest('.sec').remove();
-      clone.querySelectorAll('#palaceDetail,.grid12-hint,.slider-bar,.pdf-bar,.toc-bar,#grid12').forEach(el=>{
+      clone.querySelectorAll('.bt-rel-more,#palaceDetail,.grid12-hint,.slider-bar,.pdf-bar,.toc-bar,#grid12').forEach(el=>{
         if(el.id !== 'grid12') el.remove();
       });
       const g12 = clone.querySelector('#grid12');

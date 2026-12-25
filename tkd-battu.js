@@ -432,7 +432,7 @@
     const isYang = dayCan % 2 === 0;
     const qiTrait = isYang
       ? {
-          label: 'Dương Can · Tòng khí bất tòng thế',
+          label: 'Tính chủ động, giữ lập trường',
           text: 'Thiên về chủ động, cương trực và giữ lập trường. Miễn còn gốc rễ hoặc người nâng đỡ thì khó chịu khuất phục trước áp lực.'
         }
       : {
@@ -483,7 +483,7 @@
         name: 'Thiên Đức Quý Nhân',
         tone: 'good',
         pos: tdHits.join(', '),
-        desc: 'Tính hiền lành, cẩn trọng, thành thật — khi gặp trắc trở thường có hướng gỡ nhẹ hơn (tr. 107–108).'
+        desc: 'Tính hiền lành, cẩn trọng, thành thật — khi gặp trắc trở thường có hướng gỡ nhẹ hơn.'
       });
     }
 
@@ -498,7 +498,7 @@
         name: 'Lộc Thần',
         tone: 'good',
         pos: locHits.join(', '),
-        desc: 'Chủ tinh thần tự lập, có năng lực tự tạo nguồn sống và công danh; giữ chữ tín thì lộc bền (tr. 120).'
+        desc: 'Chủ tinh thần tự lập, có năng lực tự tạo nguồn sống và công danh; giữ chữ tín thì lộc bền.'
       });
     }
     return out;
@@ -526,12 +526,12 @@
     const foundRescue = r.rescue.filter(x => gSet.has(x));
 
     const quanThuong = gSet.has('Thương Quan') && gSet.has('Chính Quan') && !gSet.has('Chính Ấn') && !gSet.has('Thiên Ấn');
-    let status = 'Cần vận bổ trợ';
+    let status = 'Cần thời vận đỡ thêm';
     let tone = 'mid';
-    let detail = `Trên Thiên Can chưa thấy đủ Tướng thần (${r.want.slice(0,2).join(' / ')}) hỗ trợ trực tiếp cho ${patternName}.`;
+    let detail = `Lá số chưa lộ đủ yếu tố đỡ (${r.want.slice(0,2).join(' / ')}) cho ${patternName}.`;
     if (quanThuong) {
       const coAn = /Ấn cách/.test(patternName);
-      status = coAn ? 'Trong bại có cứu ứng' : 'Đới kỵ — Thương Quan gặp Quan';
+      status = coAn ? 'Có điểm cản nhưng gỡ được' : 'Có điểm cản: dễ va với cấp trên';
       tone = coAn ? 'mid' : 'warn';
       detail = `<b>Thương Quan</b> và <b>Chính Quan</b> cùng lộ can, hai thứ vốn khắc nhau: dễ va chạm với cấp trên, luật lệ.${coAn ? ' Nhờ Ấn ở lệnh tháng kìm Thương Quan nên đỡ được phần nào.' : ' Cần vận có Ấn đỡ.'}`;
     } else if (/Tài cách/.test(patternName) && gSet.has('Thất Sát') && !gSet.has('Thực Thần')) {
@@ -547,19 +547,19 @@
       tone = 'warn';
       detail = `${patternName} sinh Tài mà kèm <b>Thất Sát</b> lộ can: càng làm ra càng thêm gánh. Cần vận đỡ lại.`;
     } else if (patternName === 'Chính Quan cách' && gSet.has('Thất Sát')) {
-      status = 'Đới kỵ — Quan Sát lẫn lộn';
+      status = 'Có điểm cản: nhiều áp lực chen nhau';
       tone = 'warn';
       detail = `${patternName} lộ thêm <b>Thất Sát</b>: hai thứ quyền lực chen nhau, dễ phân tâm, nhiều chủ. Nên chọn một hướng và giữ.`;
     } else if (foundWant.length && !foundBad.length) {
-      status = 'Thành cách thanh thuần';
+      status = 'Nền lá số thông suốt';
       tone = 'good';
-      detail = `Đã có Tướng thần <b>${foundWant.join(', ')}</b> lộ can trợ lực và chưa bị đới kỵ.`;
+      detail = `Đã có <b>${foundWant.join(', ')}</b> đỡ và chưa bị yếu tố nào cản.`;
     } else if (foundBad.length && foundRescue.length) {
-      status = 'Trong bại có cứu ứng';
+      status = 'Có điểm cản nhưng gỡ được';
       tone = 'mid';
-      detail = `Có yếu tố đới kỵ <b>${foundBad.join(', ')}</b>, nhưng được <b>${foundRescue.join(', ')}</b> cứu ứng hóa giải.`;
+      detail = `Có <b>${foundBad.join(', ')}</b> cản, nhưng được <b>${foundRescue.join(', ')}</b> gỡ.`;
     } else if (foundBad.length) {
-      status = 'Đới kỵ — cần giữ nhịp';
+      status = 'Có điểm cản, cần giữ nhịp';
       tone = 'warn';
       detail = `Gặp yếu tố cản cách <b>${foundBad.join(', ')}</b> trên Thiên Can, cần lưu ý kiểm soát điểm dễ vấp của ${patternName}.`;
     }
@@ -697,6 +697,9 @@
       kyThanEl = KHAC_BY[dungThanEl];
     }
 
+    // Thân quá vượng thì không phù thêm: cả Ấn (sinh mình) lẫn Tỷ Kiếp (cùng hành) đều là kỵ
+    const kyEls = strengthPct >= 58 ? [kyThanEl, dmEl] : [kyThanEl];
+
     // Chốt Cách cục từ Nguyệt lệnh theo Tử Bình Chân Thuyên
     const monthHidden = TANG_CAN[monthChi];
     let patCan = monthHidden[0][0]; // mặc định lấy bản khí Nguyệt lệnh
@@ -750,7 +753,7 @@
       const ageTo = ageFrom + 9;
       const yearFrom = solarYear + ageFrom;
       const isGood = (CAN_EL[c] === dungThanEl || CAN_EL[c] === hyThanEl || CHI_EL[b] === dungThanEl);
-      const isWarn = (CAN_EL[c] === kyThanEl && CHI_EL[b] === kyThanEl);
+      const isWarn = (kyEls.includes(CAN_EL[c]) && kyEls.includes(CHI_EL[b]));
       daYun.push({
         idx: i, can: c, chi: b,
         name: `${CAN[c]} ${CHI[b]}`,
@@ -769,10 +772,10 @@
     const lnGood = (CAN_EL[lnCan] === dungThanEl || CAN_EL[lnCan] === hyThanEl || CHI_EL[lnChi] === dungThanEl);
     const lnNote = lnGood
       ? `Năm ${CAN[lnCan]} ${CHI[lnChi]} mang hành tương trợ Dụng/Hỷ thần (${dungThanEl} / ${hyThanEl}) — nhịp vận khá thuận để đẩy việc chính, nhưng vẫn nên giữ cân bằng sức bền.`
-      : (CAN_EL[lnCan] === kyThanEl && CHI_EL[lnChi] === kyThanEl)
-        ? `Cần đặc biệt lưu ý: năm ${CAN[lnCan]} ${CHI[lnChi]} mang cả Thiên Can lẫn Địa Chi thuộc hành ${kyThanEl} — trùng Kỵ thần của lá số. Nên giữ nhịp chậm, tránh quyết định nóng vội, quản chặt chi tiêu và ưu tiên nghỉ ngơi cân bằng.`
-        : (CAN_EL[lnCan] === kyThanEl || CHI_EL[lnChi] === kyThanEl)
-          ? `Năm ${CAN[lnCan]} ${CHI[lnChi]} có hành ${kyThanEl} trùng Kỵ thần (trụ ${lnGod}) — hợp đi chắc, kiểm soát cảm xúc và chi phí hơn là bung sức quá đà.`
+      : (kyEls.includes(CAN_EL[lnCan]) && kyEls.includes(CHI_EL[lnChi]))
+        ? `Cần đặc biệt lưu ý: năm ${CAN[lnCan]} ${CHI[lnChi]} mang cả Thiên Can lẫn Địa Chi thuộc hành ${kyEls.join(', ')} — trùng Kỵ thần của lá số. Nên giữ nhịp chậm, tránh quyết định nóng vội, quản chặt chi tiêu và ưu tiên nghỉ ngơi cân bằng.`
+        : (kyEls.includes(CAN_EL[lnCan]) || kyEls.includes(CHI_EL[lnChi]))
+          ? `Năm ${CAN[lnCan]} ${CHI[lnChi]} có hành ${kyEls.filter(e => e === CAN_EL[lnCan] || e === CHI_EL[lnChi]).join(', ')} trùng Kỵ thần (trụ ${lnGod}) — hợp đi chắc, kiểm soát cảm xúc và chi phí hơn là bung sức quá đà.`
           : `Năm ${CAN[lnCan]} ${CHI[lnChi]} tác động mạnh lên trụ ${lnGod} (không trùng Dụng thần ${dungThanEl}) — hợp đi chắc, kiểm soát chi phí và giữ thể lực hơn là bung sức quá đà.`;
 
     // Đếm các hành thiếu (0%) hoặc mạnh nhất
@@ -800,10 +803,10 @@
     const tuongThan = checkTuongThan(patternName, exposedGods);
     // cục đủ ba chi ngay trong tứ trụ: nói rõ lợi hay hại, không để lá ghi "thanh thuần" khi kỵ thần thành cục
     for (const x of relations.filter(x => /Cục/.test(x.type) && x.el)) {
-      const vai = x.el === dungThanEl ? 'Dụng thần, có lợi' : x.el === hyThanEl ? 'Hỷ thần, có lợi' : x.el === kyThanEl ? 'Kỵ thần, bất lợi' : '';
+      const vai = x.el === dungThanEl ? 'Dụng thần, có lợi' : x.el === hyThanEl ? 'Hỷ thần, có lợi' : kyEls.includes(x.el) ? 'Kỵ thần, bất lợi' : '';
       if (!vai) continue;
       x.text += ` (${x.el} là ${vai})`;
-      if (x.el === kyThanEl) {
+      if (kyEls.includes(x.el)) {
         x.tone = 'warn';
         if (tuongThan.tone === 'good') { tuongThan.status = 'Thành cách nhưng vướng kỵ thần'; tuongThan.tone = 'mid'; }
         tuongThan.detail += ` Trong tứ trụ lại có cục <b>${x.el}</b> là Kỵ thần, nên không được coi là trọn vẹn.`;
@@ -821,7 +824,7 @@
       dayCan, dayChi,
       elScore, elPct, strongestEl, weakestEl,
       strengthPct, strengthLabel, strengthDesc, dacLenh,
-      dungThanEl, hyThanEl, kyThanEl,
+      dungThanEl, hyThanEl, kyThanEl, kyEls,
       patternName, pattern,
       dieuHau,
       isForward, startAge, daYun,
@@ -841,9 +844,10 @@
   function scoreYear(bt, year) {
     const ci = ((year - 4) % 10 + 10) % 10, zi = ((year - 4) % 12 + 12) % 12;
     const can = CAN[ci], chi = CHI[zi], god = getTenGod(bt.dayCan, ci);
-    const { dungThanEl: dung, hyThanEl: hy, kyThanEl: ky } = bt;
-    const role = el => el === dung ? 'Dụng thần' : el === hy ? 'Hỷ thần' : el === ky ? 'Kỵ thần' : '';
-    const w = el => el === dung ? 1.5 : el === hy ? 1 : el === ky ? -1.5 : 0;
+    const { dungThanEl: dung, hyThanEl: hy, kyEls } = bt;
+    const isKy = el => kyEls.includes(el);
+    const role = el => el === dung ? 'Dụng thần' : el === hy ? 'Hỷ thần' : isKy(el) ? 'Kỵ thần' : '';
+    const w = el => el === dung ? 1.5 : el === hy ? 1 : isKy(el) ? -1.5 : 0;
     const why = [];
     const note = (el, label) => { why.push(role(el) ? `${label} thuộc ${el}, là ${role(el)}.` : `${label} thuộc ${el}, không phải dụng thần hay kỵ thần.`); };
     const natal = bt.pillars.map(p => p.chiName);
@@ -860,7 +864,7 @@
         const el = g[3];
         // cục được lệnh tháng hoặc hành lộ can thì tính đủ lực, không thì một nửa
         const full = lenhDo(natal[1], el) || bt.pillars.map(p => p.canName).concat(can, dvCan || []).some(c => CAN_EL[CAN.indexOf(c)] === el);
-        total += (el === ky ? -3 : el === dung ? 2 : el === hy ? 1 : 0) * (full ? 1 : 0.5);
+        total += (isKy(el) ? -3 : el === dung ? 2 : el === hy ? 1 : 0) * (full ? 1 : 0.5);
         why.push(`${chi} của năm ghép với ${g.slice(0, 3).filter(x => x !== chi).join(', ')} thành ${kind.toLowerCase()} cục ${el}${role(el) ? `, là ${role(el)}` : ''}${full ? '' : ', nhưng chưa đủ điều kiện hóa nên chỉ tính một nửa'}.`);
       }
     } else { total += w(CHI_EL[zi]) * 0.75; note(CHI_EL[zi], `Chi ${chi}`); }
@@ -883,7 +887,13 @@
     if (dungHit) { total -= 1; why.push(`Chi bị xung đang chứa ${dung} (Dụng thần).`); }
 
     const weak = bt.strengthLabel === 'Thân Nhược', strong = bt.strengthLabel === 'Thân Vượng';
-    const area = (name, adj, extra) => ({ name, stars: Math.max(1, Math.min(5, Math.round(3 + total * 0.6 + adj))), why: extra });
+    const area = (name, adj, extra) => {
+      const stars = Math.max(1, Math.min(5, Math.round(3 + total * 0.6 + adj)));
+      const base = Math.round(3 + total * 0.6);
+      if (base < 3) extra.unshift('Mặt bằng chung cả năm đang khó nên kéo điểm mục này xuống.');
+      else if (base > 3) extra.unshift('Mặt bằng chung cả năm đang thuận nên nâng điểm mục này lên.');
+      return { name, stars, why: extra };
+    };
     let work = 0, money = 0, love = 0, health = 0; const ww = [], mw = [], lw = [], hw = [];
     if (['Chính Quan', 'Chính Ấn', 'Thiên Ấn'].includes(god)) { work += 0.5; ww.push(`Năm ${god}: hợp học, thi, nhận vai trò.`); }
     if (god === 'Thất Sát' && weak) { work -= 0.5; ww.push('Năm Thất Sát, sức mỏng: áp lực công việc tăng.'); }
@@ -907,7 +917,7 @@
     const row = y => `<div class="yr-card"><div class="yr-head"><b>${y.year} · ${y.name}</b><span class="yr-stars">${STARS(y.stars)}</span></div><p>${y.verdict}</p>`
       + `<div class="yr-areas">${y.areas.map(a => `<span>${a.name} <span class="yr-stars">${STARS(a.stars)}</span></span>`).join('')}</div>`
       + `<details><summary>Vì sao chấm vậy</summary><ul>${y.why.concat(...y.areas.map(a => a.why.map(t => `${a.name}: ${t}`))).map(t => `<li>${t}</li>`).join('')}</ul></details></div>`;
-    return `<div class="mblock lk-box yr-box"><b>Chấm sao từng năm</b><p class="yr-note">5 sao là thuận, 1 sao là khó. Đây là quy ước của web để bạn cân nhắc, không phải điều chắc chắn xảy ra.</p>${rows.map(row).join('')}</div>`;
+    return `<div class="mblock lk-box yr-box"><b>Chấm sao từng năm</b><p class="yr-note">5 sao là thuận, 1 sao là khó. Đây là quy ước của web để bạn cân nhắc, không phải điều chắc chắn xảy ra. Tử Vi chấm theo sao lưu từng cung, Bát Tự chấm theo ngũ hành, nên hai bản có thể lệch nhau. Chỗ nào lệch thì theo bên thận trọng hơn.</p>${rows.map(row).join('')}</div>`;
   }
 
   // Trẻ dưới 18 tuổi: bỏ lời gợi ý kiểu người lớn (việc làm, tiền bạc, hôn nhân)
@@ -982,7 +992,7 @@
       box('Tiền bạc', money, moneyDo, `Tài tinh ${tai}, Tỷ Kiếp ${kiep} trong tứ trụ.`),
       box('Tình cảm', `${LOVE[dc] || ''}${clash ? ' Cung vợ chồng bị xung: dễ có giai đoạn lục đục, xa cách, phải chủ động giữ.' : ''}`, [clash ? 'Chuyện lớn trong nhà bàn lúc bình tĩnh, hẹn giờ mà nói.' : 'Nói ra điều mình ghi nhận ở người kia.'], `cung phối ngẫu (chi ngày) tàng ${dc}${clash ? ', gặp Lục Xung' : ''}.`),
       box('Giữ sức', `Người bạn dư ${strongest}, thiếu ${weakest}.`, [`Hành nên bồi cho lá này là ${bt.dungThanEl}: ${BT_HABIT[bt.dungThanEl] || 'giữ giờ giấc đều'}.`, 'Khám tổng quát mỗi năm; khó chịu trong người thì đi bác sĩ.'], `${strongest} ${elPct[strongest]}%, ${weakest} ${elPct[weakest]}%; dụng thần ${bt.dungThanEl}.`),
-      box(`Năm ${ln.year} (${ln.name}) · ${STARS(sc.stars)}`, `${ln.year > nowY ? `Năm ${nowY} sắp hết nên xem ${ln.year}. ` : ''}Năm ${ln.year} xoay quanh ${g[0]}${sc.stars >= 4 && !warns.length ? `: ${g[1]}` : ''}. ${sc.verdict}${warns.length ? ` Phải để ý: ${warns.join(' ')}` : ''}`, [sc.stars >= 4 ? 'Chọn một việc lớn và khởi động trong nửa đầu năm.' : 'Giữ khoản dự phòng, làm chắc việc đang có.'], `năm ${ln.name} là ${ln.tenGod}${dv ? `, đang trong đại vận ${dv.name}` : ''}; tuổi ${age}.`)
+      box(`Năm ${ln.year} (${ln.name}) · ${STARS(sc.stars)}`, `${ln.year > nowY ? `Năm ${nowY} sắp hết nên xem ${ln.year}. ` : ''}Năm ${ln.year} xoay quanh ${g[0]}${sc.stars >= 4 && !warns.length ? `: ${g[1]}` : ''}. ${sc.verdict}${warns.length ? ` Phải để ý: ${warns.join(' ')}` : ''}`, [sc.stars >= 4 ? 'Chọn một việc lớn và khởi động trong nửa đầu năm.' : 'Giữ khoản dự phòng, làm chắc việc đang có.'], `năm ${ln.name} là ${ln.tenGod}${dv ? `, đang trong đại vận ${dv.name}` : ''}; ${age} tuổi tây (tuổi âm ${age + 1}).`)
     ];
     const F = { work: ['Công việc', 0], money: ['Tiền bạc', 1], love: ['Tình cảm', 2], health: ['Sức khỏe', 3] }[bt.focus];
     if (F) {
@@ -1087,7 +1097,7 @@
             <span class="chip"><b>CÁCH CỤC:</b> ${bt.patternName}</span>
             <span class="chip"><b>CÂN BẰNG:</b> ${bt.strengthLabel} (${bt.strengthPct}%)</span>
             <span class="chip"><b>DỤNG / HỶ THẦN:</b> ${bt.dungThanEl} · ${bt.hyThanEl}</span>
-            <span class="chip"><b>KỴ THẦN:</b> ${bt.kyThanEl}</span>
+            <span class="chip"><b>KỴ THẦN:</b> ${bt.kyEls.join(' · ')}</span>
           </div>
           <div class="bt-pillars">${pillarCards}</div>
           <div class="bt-dm-note">
@@ -1109,8 +1119,8 @@
           <div class="bt-card">
             <div class="bt-card-k">Cùng Thông Bảo Giám · Điều hầu (${bt.dieuHau.season})</div>
             <h3>Ưu tiên ${bt.dungThanEl} · Phối ${bt.hyThanEl}</h3>
-            <p class="bt-p"><b>Khí hậu tháng sinh:</b> ${bt.dieuHau.climate}. ${bt.dieuHau.reason}</p>
-            <div class="bt-mini"><b>Hành cần tiết giảm:</b> ${bt.kyThanEl}</div>
+            <p class="bt-p"><b>Khí hậu tháng sinh:</b> ${bt.dieuHau.climate}. ${bt.dieuHau.reason.replace(/\s*\(tr\.[^)]*\)/g, '')}</p>
+            <div class="bt-mini"><b>Hành cần tiết giảm:</b> ${bt.kyEls.join(', ')}</div>
             <div class="bt-mini bt-tip"><b>Nhịp sống cân bằng:</b> ${bt.dieuHau.habit}</div>
           </div>
         </div>
@@ -1151,7 +1161,7 @@
               return `<div style="text-align:center;padding:7px 4px;border-radius:3px;border:1px solid ${isCur ? '#913524' : '#e3d7bd'};background:${isCur ? '#f7ece6' : '#f5efe2'};font-size:.78rem;line-height:1.3">
                 <div style="font-size:.66rem;color:${isCur ? '#913524' : '#7a6a55'};font-weight:${isCur ? '700' : '500'}">${yr}</div>
                 <div style="font-weight:700;color:#2d2219">${CAN[ci]} ${CHI[zi]}</div>
-                <div style="font-size:.64rem;color:#7a6a55">${yr - bt.solarYear}t</div>
+                <div style="font-size:.64rem;color:#7a6a55">${yr - bt.solarYear} tuổi tây</div>
               </div>`;
             }).join('')}
           </div>
@@ -1161,17 +1171,17 @@
             <div class="sec">
         <div class="bt-grid2">
           <div class="bt-card">
-            <div class="bt-card-k">Tử Bình Chân Thuyên (Ch. 9 &amp; 15) · Thành – Bại – Cứu Ứng</div>
+            <div class="bt-card-k">Tử Bình Chân Thuyên (Ch. 9 &amp; 15) · Chỗ đỡ và chỗ cản</div>
             <h3>${bt.tuongThan ? bt.tuongThan.status : 'Tham khảo'}</h3>
             <p class="bt-p">${bt.tuongThan ? bt.tuongThan.detail : ''}</p>
-            <div class="bt-mini"><b>Nguyên tắc cổ:</b> Cách cục lấy Nguyệt lệnh làm gốc (<i>Kinh</i>), các thần lộ can hỗ trợ làm <i>Tướng thần</i>.</div>
+            <div class="bt-mini"><b>Cách đọc:</b> tháng sinh là gốc của lá số; các yếu tố khác đỡ hoặc cản cái gốc đó.</div>
           </div>
           <div class="bt-card">
             <div class="bt-card-k">Tử Bình Chân Thuyên (Ch. 4, 5 &amp; 7) · Hình – Xung – Hội – Hợp</div>
-            <h3>${bt.relations && bt.relations.length ? bt.relations.length + ' tổ hợp đáng chú ý' : 'Không có xung/hợp lớn'}</h3>
+            <h3>${bt.relations && bt.relations.length ? 'Các mối hợp và va trong lá số' : 'Không có xung/hợp lớn'}</h3>
             <div class="bt-el-list">
               ${bt.relations && bt.relations.length
-                ? bt.relations.map(r => `<div class="bt-mini ${r.tone==='good'?'bt-tip':''}" style="margin-bottom:4px"><b>${r.type}:</b> ${r.text}</div>`).join('')
+                ? `<p class="bt-p">Có ${bt.relations.filter(r => r.tone === 'good').length} mối hợp (đỡ nhau) và ${bt.relations.filter(r => r.tone !== 'good').length} mối va (dễ căng). Ý chính đã nói trong phần lời khuyên ở trên.</p><details class="bt-rel-more"><summary>Xem chi tiết (cho người rành Bát Tự)</summary>${bt.relations.map(r => `<div class="bt-mini ${r.tone==='good'?'bt-tip':''}" style="margin-bottom:4px"><b>${r.type}:</b> ${r.text}</div>`).join('')}</details>`
                 : '<p class="bt-p">Bốn trụ tương đối tĩnh, ít bị xung khắc mạnh — khí thế ổn định theo mùa sinh.</p>'}
             </div>
           </div>
@@ -1195,13 +1205,13 @@
                 ? bt.thanSat.map(s => `<div class="bt-mini"><b>${s.name}</b> <span style="color:var(--muted)">(${s.pos})</span><br>${s.desc}</div>`).join('')
                 : '<p class="bt-p">Lá số không nhấn mạnh hai cát thần này — và đúng như Nhậm Thiết Tiều nhắc, cốt lõi vẫn là sự cân bằng ngũ hành và cách sống của chính bạn.</p>'}
             </div>
-            <div class="bt-mini"><b>Nguyên tắc tránh mê tín (tr. 61–63, 80):</b> Thần sát chỉ là điểm phụ tham khảo. Vận mệnh không cố định — hiểu mình để giữ tâm sáng và hành xử đúng mới là gốc.</div>
+            <div class="bt-mini"><b>Nhắc để khỏi mê tín:</b> Thần sát chỉ là điểm phụ tham khảo. Vận mệnh không cố định — hiểu mình để giữ tâm sáng và hành xử đúng mới là gốc.</div>
           </div>
         </div>
       </div>
 
       <div class="bt-source-note">
-      <b>Nguồn tham khảo:</b> Tử Vi theo Tử Vi Đẩu Số Tân Biên (riêng cách tính tháng nhuận theo Trung Châu). Bát Tự: cách cục theo Tử Bình Chân Thuyên; dụng thần tính theo thân vượng nhược và điều hầu (Cùng Thông Bảo Giám), khác nghĩa “dụng thần” trong Tử Bình Chân Thuyên. Xin xăm theo sách Linh Xăm. Các mục Khí thế, Thần sát, Điều hầu chỉ để tham khảo thêm. Lời khuyên là gợi ý chiêm nghiệm, không phải trích từ sách, không thay cho bác sĩ, luật sư hay chuyên gia tài chính.
+      <b>Nguồn tham khảo:</b> Tử Vi theo Tử Vi Đẩu Số Tân Biên (riêng cách tính tháng nhuận theo Trung Châu). Bát Tự: cách cục theo Tử Bình Chân Thuyên; dụng thần tính theo thân vượng nhược và điều hầu (Cùng Thông Bảo Giám), khác nghĩa “dụng thần” trong Tử Bình Chân Thuyên. Xin xăm theo sách Linh Xăm. Các mục Khí thế, Thần sát, Điều hầu chỉ để tham khảo thêm. Lời khuyên là gợi ý chiêm nghiệm, không phải trích từ sách, không thay cho bác sĩ, luật sư hay chuyên gia tài chính. Lời giải lập theo sách và quy ước của Thổ Kim Đường, chỉ để tham khảo, có thể còn sai sót. Tử Vi và Bát Tự là hai phép xem khác nhau nên điểm từng năm có thể không giống nhau. Thấy chỗ nào chưa đúng, nhắn giúp người làm web.
       </div>`;
   }
 

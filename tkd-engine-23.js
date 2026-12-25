@@ -1214,6 +1214,11 @@
         [['Lộc', 3], ['Quyền', 2], ['Khoa', 2], ['Kỵ', -3]].forEach(([h, v], k) => {
           if (allS.includes(thY[k])) { sc += v; why.push(`Lưu Hóa ${h} vào ${thY[k]} đang ở cung này.`); }
         });
+        // Lộc, Kỵ lưu ở cung đối và tam hợp chiếu về: tính nhẹ một điểm
+        const chieu = Object.values(cungInfo).filter(c => [4, 6, 8].includes((c.idx - cungObj.idx + 12) % 12))
+          .flatMap(c => c.stars.concat(c.aux));
+        if (chieu.includes(thY[0])) { sc += 1; why.push(`Lưu Hóa Lộc (${thY[0]}) chiếu về cung này.`); }
+        if (chieu.includes(thY[3])) { sc -= 1; why.push(`Lưu Hóa Kỵ (${thY[3]}) chiếu về cung này.`); }
         if (cungObj.ttBadges.length) { sc = Math.round(sc * 0.6); why.push('Cung có Tuần/Triệt: tốt xấu đều giảm bớt.'); }
         const stars = sc >= 4 ? 5 : sc >= 1 ? 4 : sc === 0 ? 3 : sc >= -2 ? 2 : 1;
         return Object.assign({ stars, why }, sigOf(sc));

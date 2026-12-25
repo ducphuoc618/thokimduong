@@ -55,7 +55,7 @@
     ['Hóa Kỵ','Đây là chỗ vướng lặp lại: dễ hiểu lầm, tiếc nuối, làm đi làm lại.','Nói và ghi cho rõ ngay từ đầu, đừng để hiểu ngầm.'],
     ['Hóa Lộc','Riêng chuyện này có lộc, cơ hội dễ tới.','Cơ hội tới thì nhận, nhưng giữ lại một phần.'],
     ['Địa Không','Dễ hụt: tính một đằng ra một nẻo.','Đừng đặt hết vào một chỗ.'],
-    ['Địa Kiếp','Dễ mất mát bất ngờ.','Luôn chừa đường lui và khoản dự phòng.'],
+    ['Địa Kiếp','Có lúc hụt ngoài tính toán; chừa đường lui thì nhẹ hơn.','Luôn chừa đường lui và khoản dự phòng.'],
     ['Kình Dương','Dễ va chạm, tranh giành; nóng là hỏng.','Nóng thì để qua đêm rồi mới trả lời.'],
     ['Đà La','Hay dây dưa, chậm hơn bạn muốn.','Đặt hạn chót cho từng việc.'],
     ['Hỏa Tinh','Chuyện đến nhanh và gắt, dễ quyết vội.','Hoãn một ngày trước khi chốt.'],
@@ -204,7 +204,7 @@
       if (left.length <= 3 && next) { year = next.targetYear; list = next.months; note = `Năm ${now.year} âm lịch sắp hết, nên nhìn sang ${year}. `; }
       else { list = left; note = 'Tính từ tháng này: '; }
     } else if (now && year < now.year) note = 'Năm này đã qua, đọc để đối chiếu. ';
-    const sorted = [...list].sort((a, b) => b.rankScore - a.rankScore || b.score - a.score);
+    const sorted = [...list].filter(x => x.cungName !== 'Tật Ách').sort((a, b) => b.rankScore - a.rankScore || b.score - a.score);
     const n = Math.min(3, Math.ceil(sorted.length / 2));
     const byM = a => a.sort((x, y) => x.m - y.m);
     const best = byM(sorted.slice(0, n)), hard = byM(sorted.slice(n).slice(-2));
@@ -290,7 +290,7 @@
   const BOX = (h, p) => `<div class="lg-box"><b>${h}</b><p>${p}</p></div>`;
 
   // nghề của sao thứ hai: bỏ mục đã có ở sao thứ nhất
-  const more = (a, b) => { const have = a.split(/[,;] */); return b.split(/; */).map(g => g.split(/, */).filter(x => !have.includes(x)).join(', ')).filter(Boolean).join('; '); };
+  const more = (a, b) => { const have = a.split(/[,;] */); return b.split(/; */).map(g => g.split(/, */).filter(x => !have.some(h => h === x || h.startsWith(x + ' '))).join(', ')).filter(Boolean).join('; '); };
 
   function longRead(r, opts) {
     const C = r.cungInfo, age = r.ageAm, old = age >= 60, born = r.lunar.year;
@@ -410,7 +410,8 @@
       P('Bạn bè', `${no.verdict} ${no.k.fr} ${no.extra}`));
 
     const sorted = [...src.months].sort((a, b) => b.rankScore - a.rankScore || b.score - a.score);
-    const good = sorted.slice(0, 3).map(m => m.m), slow = sorted.slice(-3).map(m => m.m);
+    // tháng đi qua cung sức khỏe, trở ngại thì không khuyên chốt chuyện lớn
+    const good = sorted.filter(m => m.cungName !== 'Tật Ách').slice(0, 3).map(m => m.m), slow = sorted.slice(-3).map(m => m.m);
     add(`Năm ${year}, từng tháng âm lịch`,
       `<p>${opts.now && year > opts.now.year ? `Năm ${opts.now.year} sắp hết nên xem ${year}. ` : ''}Tháng đậm là tháng thuận để làm việc ${old ? 'quan trọng' : 'lớn'}.</p>` +
       TB([['<b>Tháng</b>', '<b>Chuyện dễ nổi lên</b>', '<b>Nên làm</b>'], ...src.months.filter(m => !(opts.now && year === opts.now.year && m.m < opts.now.month)).map(m => {
@@ -427,7 +428,7 @@
         + `<details><summary>Vì sao chấm vậy</summary>${UL(why)}</details></div>`;
     };
     add('Mấy năm sau',
-      rows.length && '<p>5 sao là thuận, 1 sao là khó. Đây là quy ước của web để bạn cân nhắc.</p>' + rows.map(yearCard).join(''),
+      rows.length && '<p>5 sao là thuận, 1 sao là khó. Đây là quy ước của web để bạn cân nhắc. Tử Vi chấm theo sao lưu từng cung, Bát Tự chấm theo ngũ hành, nên hai bản có thể lệch nhau. Chỗ nào lệch thì theo bên thận trọng hơn.</p>' + rows.map(yearCard).join(''),
       goal && P(nxt ? `Đích cho chặng mới (${years(nxt)})` : `Đích trước khi hết chặng này (${born + cur.to - 1})`, 'Có một nguồn thu đủ nuôi mình, một khoản để dành không đụng tới, và không còn khoản nợ hay món cho mượn nào mà không có ngày hẹn.'),
       cur && decades.some(d => d.from > cur.from && d.from <= 75) && `<h4>Các chặng sau</h4>` + TB(decades.filter(d => d.from > cur.from && d.from <= Math.max(75, cur.from + 10)).map(d => [`<b>${d.from}–${d.to}</b><br>${years(d)}`, `${cap(DOM[d.n][[3, 2, 1][d.lv]])}. ${DECADE_DO[d.n]}`])));
 
