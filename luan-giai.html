@@ -217,8 +217,6 @@ header{position:sticky;top:0;z-index:40;background:rgba(242,237,224,.94);backdro
 @media(max-width:860px){
   .split,.arch-grid,.rare,.toc-grid,.trio{grid-template-columns:1fr}
   .kpis{grid-template-columns:repeat(2,1fr)}
-  .grid12-hint{display:block}
-  .grid12{grid-template-columns:repeat(4,minmax(156px,1fr));min-width:640px}
   .center-box{grid-column:2/4;grid-row:2/4;order:0}
   .years{grid-template-columns:repeat(7,1fr)}
 }
@@ -236,6 +234,24 @@ header{position:sticky;top:0;z-index:40;background:rgba(242,237,224,.94);backdro
   .mbox-head{padding:12px 14px 10px;border-bottom:1px solid var(--hair)}
   .mbox-head h3{font-size:1.35rem}
   .mbox-body{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:14px 14px 32px}
+}
+.grid12>*{min-width:0;overflow-wrap:anywhere}
+@media screen and (max-width:680px){
+  .chart-shell{padding:6px}
+  .palace{padding:5px 3px 4px;min-height:118px}
+  .p-top{font-size:9px;gap:2px}
+  .p-name{font-size:10px;letter-spacing:0}
+  .p-star{font-size:11px;line-height:1.3;overflow-wrap:normal}
+  .p-sub{display:flex;flex-direction:column;gap:0;font-size:9.5px;text-align:left}
+  .p-sub .bad{text-align:left}
+  .p-bot{flex-wrap:wrap;gap:0 4px;font-size:8.5px}
+  .than-tag,.luu-tag{font-size:8px;padding:0 3px;letter-spacing:0;white-space:nowrap}
+  .center-box{padding:8px 4px}
+  .center-box h3{font-size:1.15rem}
+  .center-box .sub{font-size:8.5px;letter-spacing:.06em;margin-bottom:6px}
+  .kv{gap:3px 6px;font-size:10px;margin-bottom:8px}
+  .yr-badge{padding:5px 8px;font-size:10px}
+  .yr-badge strong{font-size:1rem}
 }
 .pdf-bar{display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap;margin-top:16px}
 .pdf-btn{display:inline-flex;align-items:center;gap:7px;cursor:pointer;padding:10px 18px;font-size:.82rem;font-weight:600;border-radius:3px;border:1px solid var(--hair);transition:all .16s;font-family:Inter,system-ui,sans-serif;line-height:1}
@@ -660,7 +676,7 @@ html,body{overflow-x:hidden;overflow-x:clip}
       </div>
       <div class="chart-shell">
         <div class="chips" id="metaChips"></div>
-        <div class="grid12-hint">Vuốt ngang để xem đủ bàn lá số 4×4 · chạm từng cung để đọc chi tiết</div>
+        <div class="grid12-hint">Chạm từng cung để đọc chi tiết</div>
       <div class="grid12-scroll"><div class="grid12" id="grid12"></div></div>
         <div class="palace-detail" id="palaceDetail">
           <h4>Bấm vào bất kỳ cung nào để xem diễn giải nhanh</h4>
@@ -1395,9 +1411,15 @@ document.getElementById('topicModal').addEventListener('click',e=>{if(e.target.i
   }
 
   // html2canvas dựng lại trang ở khổ 900px, còn điện thoại dàn theo khổ hẹp. Phải đo chỗ ngắt trên chính bản dựng đó.
+  let shotNo = 0;
   async function shot(el){
     let keeps = [], cardEnd = 0;
+    showToast(`Đang tạo PDF, phần ${++shotNo}. Máy đời cũ chạy hơi lâu, đừng tắt màn hình.`, false, 0);
+    await new Promise(r => requestAnimationFrame(()=>requestAnimationFrame(r)));
+    const wrap = el.parentElement;
     const canvas = await window.html2canvas(el, { scale: 1.5, useCORS: true, allowTaint: false, backgroundColor: '#f2ede0', windowWidth: 900, logging: false,
+      // bỏ phần trang web không in, khỏi dựng lại cả trang cho mỗi phần
+      ignoreElements: n => n.parentElement === document.body && n !== wrap && !/^(STYLE|LINK)$/.test(n.tagName),
       onclone: (doc, ce) => {
         keeps = keepRanges(ce, 1.5);
         const card = ce.querySelector('.lg-card');
@@ -1436,8 +1458,10 @@ document.getElementById('topicModal').addEventListener('click',e=>{if(e.target.i
       const h = part.height / pxPerMm;
       pdf.addImage(part.toDataURL('image/jpeg', 0.90), 'JPEG', box.m, box.m + pos.y, box.w, h, undefined, 'FAST');
       pos.y += h; y = cut;
+      part.width = part.height = 0;   // iPhone giới hạn bộ nhớ canvas
       if(canvas.height - y > 24 && !(end && y >= end - 2)) newPage();
     }
+    canvas.width = canvas.height = 0;
   }
 
   let running = false;
@@ -1450,6 +1474,7 @@ document.getElementById('topicModal').addEventListener('click',e=>{if(e.target.i
     }
 
     running = true;
+    shotNo = 0;
     setBusy(true);
     showToast('Đang chuẩn bị bản PDF sắc nét...', false, 0);
 
