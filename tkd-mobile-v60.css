@@ -1,0 +1,23 @@
+/* Trải nghiệm điện thoại: menu một hàng, vùng chạm đủ lớn, chữ dễ đọc */
+@media screen and (max-width:640px){
+  header .navwrap,header .wrap.navwrap{flex-wrap:wrap!important;row-gap:4px!important;height:auto!important}
+  header .brand,header .tkd-brand{min-height:44px;font-size:1.05rem!important;white-space:nowrap}
+  header .navwrap>.brand{flex:0 0 100%!important}
+  header nav:not(.tkd-drawer):not(.tkd-links),header .nav-actions{display:flex!important;flex-wrap:nowrap!important;justify-content:flex-start!important;width:100%!important;overflow-x:auto;gap:6px!important;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  header nav::-webkit-scrollbar,header .nav-actions::-webkit-scrollbar{display:none}
+  header nav:not(.tkd-drawer):not(.tkd-links) a,header nav:not(.tkd-drawer):not(.tkd-links) button,header .nbtn{display:inline-flex!important;align-items:center;justify-content:center;flex:0 0 auto;min-height:44px!important;padding:0 10px!important;font-size:13px!important;white-space:nowrap}
+  header #printTopBtn[style*="none"]{display:none!important}
+  .fbtn,.mbtn,summary,.tkd-foot-donate-btn,.tkd-fc-btn,a.back{min-height:44px!important}
+  summary{display:flex;align-items:center;justify-content:center;gap:6px}
+  a.back{display:inline-flex!important;align-items:center}
+  .eyebrow,.kicker,.story-eyebrow,.tile-kicker,.fbtn,.badge,.sdot,.lbl,.lg-why{font-size:12px!important}
+  .sdot{white-space:nowrap;padding:6px 8px!important;letter-spacing:0!important}
+  .years{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+  .years>*{min-width:0!important;min-height:44px}
+  .tkd-donate-fab{width:46px;height:46px;padding:0!important;justify-content:center;font-size:0!important;gap:0!important;opacity:.92}
+  .tkd-donate-fab svg{width:20px;height:20px}
+  header .nav{flex-wrap:wrap;height:auto!important}
+  header .nav>.brand{flex:0 0 100%}
+  header .nav-links{display:flex!important;flex-wrap:nowrap!important;width:100%;gap:6px!important;margin:0!important;padding-bottom:6px}
+  header .nav-links .nbtn{flex:1 1 0;padding:0 4px!important}
+}
