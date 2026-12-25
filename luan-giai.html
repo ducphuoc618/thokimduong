@@ -766,7 +766,7 @@ html,body{overflow-x:hidden;overflow-x:clip}
 
 <script src="tkd-nam.js?v=1"></script>
 <script src="tkd-engine-23.js?v=20"></script>
-<script src="tkd-loikhuyen.js?v=15"></script>
+<script src="tkd-loikhuyen.js?v=16"></script>
 <script src="tkd-battu.js?v=24"></script>
 <script>
 const PORTRAITS = {"tu-vi": "portraits/tu-vi.jpg", "thien-phu": "portraits/thien-phu.jpg", "thien-co": "portraits/thien-co.jpg", "thai-duong": "portraits/thai-duong.jpg", "vu-khuc": "portraits/vu-khuc.jpg", "liem-trinh": "portraits/liem-trinh.jpg", "thien-dong": "portraits/thien-dong.jpg", "thai-am": "portraits/thai-am.jpg", "tham-lang": "portraits/tham-lang.jpg", "cu-mon": "portraits/cu-mon.jpg", "thien-tuong": "portraits/thien-tuong.jpg", "thien-luong": "portraits/thien-luong.jpg", "that-sat": "portraits/that-sat.jpg", "pha-quan": "portraits/pha-quan.jpg", "vo-chinh-dieu": "portraits/vo-chinh-dieu.jpg", "giap": "portraits/giap.jpg", "dinh": "portraits/dinh.jpg", "tan": "portraits/tan.jpg"};
@@ -1335,7 +1335,7 @@ document.getElementById('topicModal').addEventListener('click',e=>{if(e.target.i
     w.style.cssText = 'position:fixed;inset:0;z-index:995;background:rgba(31,24,18,.6);display:flex;align-items:flex-end;justify-content:center';
     const btn = 'display:block;width:100%;min-height:50px;margin-top:10px;border-radius:8px;font:600 16px Inter,system-ui,sans-serif;cursor:pointer;';
     w.innerHTML = '<div role="dialog" aria-modal="true" aria-label="Lưu bản luận giải" style="background:#fbf7ee;color:#2b231c;width:100%;max-width:520px;border-radius:16px 16px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom,0px));font:15px/1.55 Inter,system-ui,sans-serif">'
-      + '<b style="font-size:17px">Bản luận giải đã xong</b><p style="margin:8px 0 4px">Bấm nút xanh, chọn <b>Zalo</b>, rồi gửi vào <b>Cloud của tôi</b> (hoặc người bạn muốn). Sau này mở Zalo là thấy.</p>'
+      + '<b style="font-size:17px">Bản luận giải đã xong</b><p style="margin:8px 0 4px">Bấm nút xanh, chọn <b>Zalo</b>, rồi gửi vào <b>Cloud của tôi</b> (hoặc người bạn muốn). Sau này mở Zalo là thấy.</p><p style="margin:8px 0 4px;color:#913524;font-weight:600">Đừng bấm vào các nhóm được gợi ý: file có ngày giờ sinh của bạn.</p>'
       + '<button type="button" data-a="send" style="' + btn + 'background:#0068ff;color:#fff;border:0">Gửi vào Zalo</button>'
       + '<button type="button" data-a="save" style="' + btn + 'background:#913524;color:#fff;border:0">Tải về máy</button>'
       + '<button type="button" data-a="close" style="' + btn + 'background:none;color:#2b231c;border:1px solid #c9bea7">Đóng</button></div>';
@@ -1677,5 +1677,5 @@ document.getElementById('topicModal').addEventListener('click',e=>{if(e.target.i
 })();
 </script>
 <script src="tkd-footer.js?v=11" defer></script>
-<script src="tkd-mucluc.js"></script>
+<script src="tkd-mucluc.js?v=2"></script>
 </body></html>

@@ -270,7 +270,7 @@
     'Thiên Di':['việc bên ngoài, đi xa','đi ra ngoài gặp thời','đi lại nhiều, được mất ngang nhau','ra ngoài tốn sức, tốn tiền'],
     'Tật Ách':['sức khỏe, trở ngại','sức bền, qua được khó','có trở ngại nhỏ, giữ sức là qua','nhiều trở ngại, phải giữ sức'],
     'Tài Bạch':['tiền bạc','tiền và việc kiếm sống thuận','kiếm được, phải chăm','tiền chật vật'],
-    'Tử Tức':['con cái, việc mình gây dựng','con cái hoặc việc mình gây dựng có quả','chăm con, gây dựng từng bước','lo nhiều vì con cái, người dưới'],
+    'Tử Tức':['con cái, việc mình gây dựng','con cái hoặc việc mình gây dựng có quả','gây dựng từng bước, chăm lo phần mình vun trồng','lo nhiều vì người dưới hoặc việc mình gây dựng'],
     'Phu Thê':['đôi lứa','chuyện đôi lứa nở ra','nặng chuyện tình cảm, được mất đan nhau','tình cảm nhiều ấm ức, trắc trở'],
     'Huynh Đệ':['anh em, người ngang hàng','anh em, bạn đồng trang lứa đỡ được','tự lo là chính','dễ hụt, mất mát bất ngờ; anh em bạn bè khó nhờ']
   };

@@ -21,6 +21,8 @@
     wrap.classList.add('on');
   };
   wrap.onclick=function(e){if(e.target===wrap) wrap.classList.remove('on');};
-  function sync(){btn.style.display=step.classList.contains('active')?'block':'none';}
+  var modal=document.getElementById('topicModal');
+  function sync(){btn.style.display=step.classList.contains('active')&&!(modal&&modal.classList.contains('open'))?'block':'none';}
+  if(modal) new MutationObserver(sync).observe(modal,{attributes:true,attributeFilter:['class']});
   new MutationObserver(sync).observe(step,{attributes:true,attributeFilter:['class']});sync();
 })();
