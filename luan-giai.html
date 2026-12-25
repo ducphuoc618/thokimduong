@@ -1311,6 +1311,27 @@ document.getElementById('topicModal').addEventListener('click',e=>{if(e.target.i
     return /Zalo|FBAN|FBAV|FB_IAB|Instagram|Line\/|MicroMessenger/i.test(navigator.userAgent || '');
   }
 
+  // Bảng chọn sau khi tạo xong PDF. Lệnh chia sẻ phải gọi ngay khi khách bấm, nên tách thành bước riêng.
+  function showSendSheet(file, saveFile){
+    const old = document.getElementById('pdfSend'); if(old) old.remove();
+    const w = document.createElement('div');
+    w.id = 'pdfSend';
+    w.style.cssText = 'position:fixed;inset:0;z-index:995;background:rgba(31,24,18,.6);display:flex;align-items:flex-end;justify-content:center';
+    const btn = 'display:block;width:100%;min-height:50px;margin-top:10px;border-radius:8px;font:600 16px Inter,system-ui,sans-serif;cursor:pointer;';
+    w.innerHTML = '<div role="dialog" aria-modal="true" aria-label="Lưu bản luận giải" style="background:#fbf7ee;color:#2b231c;width:100%;max-width:520px;border-radius:16px 16px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom,0px));font:15px/1.55 Inter,system-ui,sans-serif">'
+      + '<b style="font-size:17px">Bản luận giải đã xong</b><p style="margin:8px 0 4px">Bấm nút xanh, chọn <b>Zalo</b>, rồi gửi vào <b>Cloud của tôi</b> (hoặc người bạn muốn). Sau này mở Zalo là thấy.</p>'
+      + '<button type="button" data-a="send" style="' + btn + 'background:#0068ff;color:#fff;border:0">Gửi vào Zalo</button>'
+      + '<button type="button" data-a="save" style="' + btn + 'background:#913524;color:#fff;border:0">Tải về máy</button>'
+      + '<button type="button" data-a="close" style="' + btn + 'background:none;color:#2b231c;border:1px solid #c9bea7">Đóng</button></div>';
+    w.addEventListener('click', e=>{
+      const a = e.target === w ? 'close' : e.target.dataset.a;
+      if(a === 'send') navigator.share({ files: [file] }).then(()=>w.remove()).catch(err=>{ if(err && err.name !== 'AbortError') showToast('Máy không mở được mục chia sẻ. Hãy bấm Tải về máy.', true, 4000); });
+      if(a === 'save') { w.remove(); saveFile(); }
+      if(a === 'close') w.remove();
+    });
+    document.body.appendChild(w);
+  }
+
   function setBusy(busy){
     const topBtn = document.getElementById('printTopBtn');
     const mainBtn = document.getElementById('pdfMainBtn');
@@ -1338,7 +1359,7 @@ document.getElementById('topicModal').addEventListener('click',e=>{if(e.target.i
     catch(e){ showToast('Thiết bị không hỗ trợ in trực tiếp. Hãy dùng nút Tải PDF.', true, 4000); }
   };
 
-  const PDF_KEEP = '.lg-card,.rep-banner,.sec-head,.lk-box,.bt-card,.yr-card,.bt-pillars,.bt-dm-note,.bt-cross,.bt-dy-grid,.bt-source-note,.chart-shell,.arch-grid,.kpis,.rare,.pdf-tcard,.pdf-part-head,.lg-card h3,.lg-card h4';
+  const PDF_KEEP = '.lg-card,.rep-banner,.sec-head,.lk-box,.bt-card,.yr-card,.bt-pillars,.bt-dm-note,.bt-cross,.bt-dy-grid,.bt-source-note,.chart-shell,.arch-grid,.kpis,.rare,.pdf-tcard,.pdf-part-head,.lg-card h3,.lg-card h4,.lg-card .lg-box,p,li,tr';
 
   // Đo vị trí các khối không được cắt ngang (đơn vị px của canvas)
   function keepRanges(root, scale){
@@ -1363,7 +1384,26 @@ document.getElementById('topicModal').addEventListener('click',e=>{if(e.target.i
     // dòng nguồn đi cùng khối ngay trên nó, không đứng một mình một trang
     const note = root.querySelector('.bt-source-note'), prev = note && note.previousElementSibling;
     if (prev) out.push([(prev.getBoundingClientRect().top - top) * scale, (note.getBoundingClientRect().bottom - top) * scale]);
+    // không bao giờ cắt ngang một dòng chữ, kể cả trong khối dài hơn một trang
+    const walker = root.ownerDocument.createTreeWalker(root, NodeFilter.SHOW_TEXT), range = root.ownerDocument.createRange();
+    for(let t = walker.nextNode(); t; t = walker.nextNode()){
+      if(!t.nodeValue.trim()) continue;
+      range.selectNodeContents(t);
+      for(const r of range.getClientRects()) if(r.height) out.push([(r.top - 3 - top) * scale, (r.bottom + 3 - top) * scale]);
+    }
     return out;
+  }
+
+  // html2canvas dựng lại trang ở khổ 900px, còn điện thoại dàn theo khổ hẹp. Phải đo chỗ ngắt trên chính bản dựng đó.
+  async function shot(el){
+    let keeps = [], cardEnd = 0;
+    const canvas = await window.html2canvas(el, { scale: 1.5, useCORS: true, allowTaint: false, backgroundColor: '#f2ede0', windowWidth: 900, logging: false,
+      onclone: (doc, ce) => {
+        keeps = keepRanges(ce, 1.5);
+        const card = ce.querySelector('.lg-card');
+        if (card) cardEnd = (card.getBoundingClientRect().bottom - ce.getBoundingClientRect().top) * 1.5;
+      } });
+    return { canvas, keeps, cardEnd };
   }
 
   // Xếp canvas vào PDF, chỉ ngắt ở khe giữa các khối
@@ -1449,16 +1489,6 @@ document.getElementById('topicModal').addEventListener('click',e=>{if(e.target.i
       clone.id = 'step3PdfClone';
       clone.classList.add('pdf-capture-mode');
 
-      // Remove duplicate ids inside clone and skip broken images
-      clone.querySelectorAll('img').forEach(img=>{
-        if(!img.getAttribute('src') || !img.complete || img.naturalWidth === 0){
-          img.removeAttribute('src');
-          img.style.display = 'none';
-        } else {
-          img.setAttribute('crossorigin', 'anonymous');
-        }
-      });
-
       // Bản in giấy: bỏ câu hướng dẫn bấm/kéo/lọc và mục lục của web
       const toc = clone.querySelector('#tocGrid');
       if(toc && toc.closest('.sec')) toc.closest('.sec').remove();
@@ -1472,16 +1502,19 @@ document.getElementById('topicModal').addEventListener('click',e=>{if(e.target.i
       cloneWrap.appendChild(clone);
       document.body.appendChild(cloneWrap);
 
+      // Chờ hình trong bản sao nạp xong rồi mới bỏ hình hỏng. Xét sớm thì điện thoại báo chưa nạp và mất hình chân dung.
+      await Promise.all(Array.from(clone.querySelectorAll('img[src]')).map(img => {
+        img.loading = 'eager';
+        const loaded = img.complete ? Promise.resolve() : new Promise(res => { img.addEventListener('load', res, {once:true}); img.addEventListener('error', res, {once:true}); });
+        return Promise.race([loaded.then(() => img.decode && img.decode()).catch(()=>{}), new Promise(res => setTimeout(res, 5000))]);
+      }));
+      clone.querySelectorAll('img').forEach(img=>{
+        if(!img.getAttribute('src') || !img.complete || img.naturalWidth === 0) img.style.display = 'none';
+      });
+
       await new Promise(r => requestAnimationFrame(()=>requestAnimationFrame(r)));
 
-      const canvas = await window.html2canvas(clone, {
-        scale: 1.5,
-        useCORS: true,
-        allowTaint: false,
-        backgroundColor: '#f2ede0',
-        windowWidth: 900,
-        logging: false
-      });
+      const main = await shot(clone);
 
       const { jsPDF } = window.jspdf;
       const pdf = new jsPDF({ orientation: 'p', unit: 'mm', format: 'a4', compress: true });
@@ -1495,7 +1528,6 @@ document.getElementById('topicModal').addEventListener('click',e=>{if(e.target.i
       const pos = { y: 0 };
       pdf.setFillColor(242, 237, 224);
       pdf.rect(0, 0, pageW, pageH, 'F');
-      const mainKeeps = keepRanges(clone, canvas.width / clone.getBoundingClientRect().width);
       // Lời giải đứng đầu file; lá số và phần chuyên môn để sau
       const srcNote = step3.querySelector('.src-note');
       if (srcNote && lgParts.length) lgParts[lgParts.length - 1].lastElementChild.insertAdjacentHTML('beforeend', `<p style="font-size:.8rem">${srcNote.innerHTML}</p>`);
@@ -1506,8 +1538,8 @@ document.getElementById('topicModal').addEventListener('click',e=>{if(e.target.i
         cloneWrap.innerHTML = '';
         cloneWrap.appendChild(head);
         await new Promise(r => requestAnimationFrame(()=>requestAnimationFrame(r)));
-        const bc = await window.html2canvas(head, { scale: 1.5, useCORS: true, allowTaint: false, backgroundColor: '#f2ede0', windowWidth: 900, logging: false });
-        placeCanvas(pdf, bc, keepRanges(head, bc.width / head.getBoundingClientRect().width), pos, box);
+        const bc = await shot(head);
+        placeCanvas(pdf, bc.canvas, bc.keeps, pos, box);
         pos.y = Math.min(contentH, pos.y + 2);
       }
       for (const sec of lgParts) {
@@ -1517,16 +1549,15 @@ document.getElementById('topicModal').addEventListener('click',e=>{if(e.target.i
         cloneWrap.innerHTML = '';
         cloneWrap.appendChild(lgBox);
         await new Promise(r => requestAnimationFrame(()=>requestAnimationFrame(r)));
-        const lc = await window.html2canvas(lgBox, { scale: 1.5, useCORS: true, allowTaint: false, backgroundColor: '#f2ede0', windowWidth: 900, logging: false });
-        const lgKeeps = keepRanges(lgBox, lc.width / lgBox.getBoundingClientRect().width);
+        const lc = await shot(lgBox);
+        const lgKeeps = lc.keeps;
         const lgEnd = Math.max(0, ...lgKeeps.map(k => k[1]));
-        const card1 = sec.querySelector('.lg-card');
-        if (card1) lgKeeps.push([0, (card1.getBoundingClientRect().bottom - lgBox.getBoundingClientRect().top) * lc.width / lgBox.getBoundingClientRect().width]);
-        placeCanvas(pdf, lc, lgKeeps, pos, box, lgEnd);
+        if (lc.cardEnd) lgKeeps.push([0, lc.cardEnd]);
+        placeCanvas(pdf, lc.canvas, lgKeeps, pos, box, lgEnd);
         pos.y = Math.min(contentH, pos.y + 2);
       }
       if (lgParts.length) { pdf.addPage(); pdf.setFillColor(242, 237, 224); pdf.rect(0, 0, pageW, pageH, 'F'); pos.y = 0; }
-      placeCanvas(pdf, canvas, mainKeeps, pos, box);
+      placeCanvas(pdf, main.canvas, main.keeps, pos, box);
 
       // Append all 23 expanded Tử Vi topic readings (grouped by Part I-V so mobile canvas stays safe)
       const stPre = (typeof state !== 'undefined' && state) ? state : {};
@@ -1564,16 +1595,9 @@ document.getElementById('topicModal').addEventListener('click',e=>{if(e.target.i
               }, { once: true });
               setTimeout(done, 1500);
             })));
-            const pc = await window.html2canvas(pBox, {
-              scale: 1.5,
-              useCORS: true,
-              allowTaint: false,
-              backgroundColor: '#f2ede0',
-              windowWidth: 900,
-              logging: false
-            });
+            const pc = await shot(pBox);
             pos.y = Math.min(contentH, pos.y + 4);
-            placeCanvas(pdf, pc, keepRanges(pBox, pc.width / pBox.getBoundingClientRect().width), pos, box);
+            placeCanvas(pdf, pc.canvas, pc.keeps, pos, box);
           }
         }
       }
@@ -1583,24 +1607,35 @@ document.getElementById('topicModal').addEventListener('click',e=>{if(e.target.i
       const fname = 'ThoKimDuong-' + slugifyVi(titleCaseVi(st.name || '') || 'la-so') + '-' + dateTag + '-' + slugifyVi(st.sys || 'tu-vi') + '.pdf';
 
       const blob = pdf.output('blob');
-      const url = URL.createObjectURL(blob);
+      const saveFile = ()=>{
+        const url = URL.createObjectURL(blob);
 
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = fname;
-      a.rel = 'noopener';
-      a.style.display = 'none';
-      document.body.appendChild(a);
-      a.click();
-      setTimeout(()=>{
-        try { document.body.removeChild(a); } catch(e){}
-        URL.revokeObjectURL(url);
-      }, 2500);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = fname;
+        a.rel = 'noopener';
+        a.style.display = 'none';
+        document.body.appendChild(a);
+        a.click();
+        setTimeout(()=>{
+          try { document.body.removeChild(a); } catch(e){}
+          URL.revokeObjectURL(url);
+        }, 2500);
 
-      if(isInAppBrowser()){
-        showToast('Nếu chưa thấy file, hãy bấm dấu 3 chấm → Mở bằng Safari / Chrome để tải PDF.', false, 5500);
+        if(isInAppBrowser()){
+          showToast('Nếu chưa thấy file, hãy bấm dấu 3 chấm → Mở bằng Safari / Chrome để tải PDF.', false, 5500);
+        } else {
+          showToast('Đã tải xong ' + fname, false, 3800);
+        }
+      };
+      // Điện thoại chia sẻ được file thì để khách tự chọn: gửi Zalo hoặc tải về. File không đi qua máy chủ nào.
+      let file = null;
+      try { file = new File([blob], fname, { type: 'application/pdf' }); } catch(e){}
+      if(file && !isInAppBrowser() && matchMedia('(pointer:coarse)').matches && navigator.canShare && navigator.canShare({ files: [file] })){
+        const tEl = document.getElementById('pdfToast'); if(tEl) tEl.classList.remove('show');
+        showSendSheet(file, saveFile);
       } else {
-        showToast('Đã tải xong ' + fname, false, 3800);
+        saveFile();
       }
     } catch(err){
       console.error('PDF export error:', err);
@@ -1616,6 +1651,6 @@ document.getElementById('topicModal').addEventListener('click',e=>{if(e.target.i
   };
 })();
 </script>
-<script src="tkd-footer.js?v=10" defer></script>
+<script src="tkd-footer.js?v=11" defer></script>
 <script src="tkd-mucluc.js"></script>
 </body></html>

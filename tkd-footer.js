@@ -27,6 +27,12 @@
     '.tkd-foot-bottom{max-width:1160px;margin:28px auto 0;padding-top:16px;border-top:1px solid rgba(201,169,102,.28);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font-size:12.5px;color:#b8ad9b}',
     '@media (max-width:720px){.tkd-foot{padding:32px 18px 20px}.tkd-foot-inner{grid-template-columns:1fr;gap:22px}.tkd-foot-bottom{flex-direction:column;align-items:flex-start}}',
 
+    /* Nút Zalo nổi góc trái */
+    '.tkd-zalo-fab{position:fixed;left:12px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:880;width:52px;height:52px;border-radius:50%;background:#0068ff;color:#fff!important;border:2px solid #fff;box-shadow:0 8px 22px rgba(31,24,18,.3);display:flex;align-items:center;justify-content:center;font:700 14px Inter,system-ui,sans-serif;text-decoration:none}',
+    'body:has(.ml-btn[style*="block"]) .tkd-zalo-fab{bottom:calc(70px + env(safe-area-inset-bottom,0px))}',
+    'body:has(#topicModal.open) .tkd-zalo-fab,.pdf-capture-mode .tkd-zalo-fab{display:none}',
+    '@media print{.tkd-zalo-fab{display:none!important}}',
+
     /* Floating Donate Pill */
     '.tkd-donate-fab{position:fixed;right:18px;bottom:18px;z-index:880;display:inline-flex;align-items:center;gap:7px;cursor:pointer;background:#2d2219;color:#f5ebd6;border:1.5px solid #c9a966;padding:10px 16px;border-radius:999px;font-family:"Inter",system-ui,sans-serif;font-size:13px;font-weight:600;box-shadow:0 8px 24px rgba(31,24,18,.28);transition:all .18s ease}',
     '.tkd-donate-fab:hover{background:#913524;color:#fff;transform:translateY(-2px)}',
@@ -127,6 +133,17 @@
     '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg>' +
     '<span>Ủng hộ</span>';
   document.body.appendChild(fab);
+
+  if (!document.querySelector('.tkd-zalo-fab')) {
+    var za = document.createElement('a');
+    za.className = 'tkd-zalo-fab';
+    za.href = 'https://zalo.me/0335182186';
+    za.target = '_blank';
+    za.rel = 'noopener';
+    za.setAttribute('aria-label', 'Nhắn Zalo cho Thổ Kim Đường');
+    za.textContent = 'Zalo';
+    document.body.appendChild(za);
+  }
 
   var modal = document.createElement('div');
   modal.id = 'tkd-donate-modal';
