@@ -185,6 +185,25 @@ nav a:hover{color:var(--terra)}
 <link rel="stylesheet" href="tkd-footer.css">
 <style>@media(min-width:581px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))!important}}@media(min-width:1000px){.cards{grid-template-columns:repeat(4,minmax(0,1fr))!important}}</style>
 <link rel="stylesheet" href="tkd-mobile-v60.css?v=121">
+<style id="acard-deu">
+/* Bốn khung chuyên mục đều nhau: ảnh cùng tỉ lệ, tiêu đề và chữ thẳng hàng */
+.acard{border-top-width:1px;border-top-color:#e4dcc8}
+.acard-img{height:auto;aspect-ratio:1/1;flex-shrink:0}
+.acard-body{flex-direction:column;align-items:stretch;justify-content:flex-start;gap:10px;padding:18px 20px 16px}
+.acard-body h3{line-height:1.2;min-height:2.4em;margin:0 0 8px;font-size:1.4rem;text-wrap:balance}
+.acard-body .arr{margin-top:auto;align-self:flex-end;line-height:1}
+@media(max-width:999px){.acard-body h3{min-height:0}}
+@media(max-width:580px){
+  .cards{gap:14px}
+  .acard{flex-direction:row;align-items:stretch}
+  .acard-img{width:38%;aspect-ratio:auto;min-height:178px;border-bottom:0;border-right:1px solid #e8e0cf;position:relative}
+  .acard-img img{position:absolute;inset:0}
+  .acard-body{min-width:0;padding:14px 14px 12px;gap:6px}
+  .acard-body h3{min-height:0;font-size:1.22rem;margin:0 0 6px}
+  .acard-body p{font-size:.84rem}
+}
+</style>
+
 </head>
 <body>
 <header><div class="navwrap">
@@ -272,7 +291,7 @@ nav a:hover{color:var(--terra)}
       <div class="acard-body"><div><h3>50 Quẻ Xăm Đức Thánh Trần</h3><p>Rút một quẻ tĩnh tâm khi đang phân vân việc lớn, kèm lời giải đời thường và ảnh sách gốc đối chiếu.</p></div><span class="arr">→</span></div>
     </a>
     <a class="acard" href="the-tu-phu.html">
-      <div class="acard-img"><img src="assets/card-tu-phu.jpg?v=2" alt="Thẻ Tứ Phủ" loading="lazy" decoding="async"></div>
+      <div class="acard-img"><img src="assets/card-tu-phu.jpg?v=3" alt="Thẻ Tứ Phủ" loading="lazy" decoding="async"></div>
       <div class="acard-body"><div><h3>36 Thẻ Tứ Phủ</h3><p>Rút một hoặc ba thẻ thánh điện Mẫu, đọc sự tích, lời phán và việc nên làm.</p></div><span class="arr">→</span></div>
     </a>
   </div>
