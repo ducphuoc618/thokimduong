@@ -79,6 +79,7 @@
       '<div class="tkd-foot-col tkd-foot-brandcol">' +
         '<div class="tkd-foot-brand"><span class="tkd-seal">圖</span><span>Thổ Kim Đường</span></div>' +
         '<p class="tkd-foot-desc">Lưu trữ chân dung cổ phục, luận giải Tử Vi – Bát Tự thực dụng và 50 quẻ xăm gốc Đức Thánh Trần.</p>' +
+        '<p class="tkd-foot-desc">Góp ý, báo lỗi: nhắn Zalo <a href="https://zalo.me/0335182186" target="_blank" rel="noopener" style="color:#f0c979;font-weight:700">0335182186</a></p>' +
         '<button type="button" class="tkd-foot-donate-btn" data-tkd-open-donate>' +
           '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg>' +
           '<span>Gửi duyên trà ủng hộ</span>' +
