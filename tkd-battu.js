@@ -1211,7 +1211,7 @@
       </div>
 
       <div class="bt-source-note">
-      <b>Nguồn tham khảo:</b> Tử Vi theo Tử Vi Đẩu Số Tân Biên (riêng cách tính tháng nhuận theo Trung Châu). Bát Tự: cách cục theo Tử Bình Chân Thuyên; dụng thần tính theo thân vượng nhược và điều hầu (Cùng Thông Bảo Giám), khác nghĩa “dụng thần” trong Tử Bình Chân Thuyên. Xin xăm theo sách Linh Xăm. Các mục Khí thế, Thần sát, Điều hầu chỉ để tham khảo thêm. Lời khuyên là gợi ý chiêm nghiệm, không phải trích từ sách, không thay cho bác sĩ, luật sư hay chuyên gia tài chính. Lời giải lập theo sách và quy ước của Thổ Kim Đường, chỉ để tham khảo, có thể còn sai sót. Tử Vi và Bát Tự là hai phép xem khác nhau nên điểm từng năm có thể không giống nhau. Thấy chỗ nào chưa đúng, nhắn giúp người làm web.
+      <b>TRƯỚC KHI TIN, XIN ĐỌC</b><br><b>Web tính bằng gì:</b> lịch Việt Nam (giờ UTC+7). Tử Vi theo Tử Vi Đẩu Số Tân Biên (tháng nhuận theo Trung Châu). Bát Tự lập cách cục theo Tử Bình Chân Thuyên; dụng thần xét thân mạnh yếu và khí hậu tháng sinh. Lời khuyên do Thổ Kim Đường tự viết, không phải trích nguyên văn từ sách. Số sao là quy ước của web.<br><b>Có thể sai ở đâu:</b> máy lập lời theo quy tắc chung cho rất nhiều lá số, nên có câu không đúng với bạn. Tử Vi và Bát Tự là hai cách xem khác nhau, điểm cùng một năm có thể lệch. Giờ sinh tính theo đồng hồ; sinh sát ranh giờ thì lá số có thể khác. Trang hay ứng dụng dùng lịch Trung Quốc hoặc sách khác có thể cho kết quả khác.<br><b>Xin nhớ:</b> đây là để tham khảo và an ủi, không phải số đã định. Đừng vay nợ, bán nhà, nghỉ việc hay chia tay chỉ vì lá số. Chuyện bệnh, pháp lý, tiền lớn thì hỏi người có chuyên môn. Nếu đang quá mệt mỏi, hãy nói với người bạn tin hoặc đi gặp bác sĩ.
       </div>`;
   }
 

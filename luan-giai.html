@@ -615,6 +615,7 @@ html,body{overflow-x:hidden;overflow-x:clip}
         <h1>Soát lại giờ sinh — <em>đúng nhịp, chuẩn bàn.</em></h1>
         <p class="sheet-sub">Bạn soát lại ngày giờ sinh lần cuối trước khi dựng 12 cung mệnh bàn.</p>
         <div class="rev-list" id="revList"></div>
+        <p class="hint">Lời giải do máy lập theo sách và quy tắc chung, chỉ để tham khảo, có thể có chỗ không đúng với bạn. Cuối bài có ghi rõ cách tính.</p>
         <button type="button" class="cta" onclick="generateReport()">Lập lá số của tôi →</button>
         <button type="button" class="link-back" onclick="goStep(1)">Sửa lại thông tin</button>
       </div>
@@ -713,7 +714,7 @@ html,body{overflow-x:hidden;overflow-x:clip}
         <input class="search-in" id="tocSearch" type="search" placeholder="Tìm nhanh (tiền, hôn nhân, nghề...)" oninput="renderToc()">
       </div>
       <div class="toc-grid" id="tocGrid"></div>
-      <p class="hint src-note" style="margin-top:14px"><i>Nguồn tham khảo:</i> Tử Vi theo Tử Vi Đẩu Số Tân Biên (riêng cách tính tháng nhuận theo Trung Châu). Bát Tự: cách cục theo Tử Bình Chân Thuyên; dụng thần tính theo thân vượng nhược và điều hầu (Cùng Thông Bảo Giám), khác nghĩa “dụng thần” trong Tử Bình Chân Thuyên. Xin xăm theo sách Linh Xăm. Các mục Khí thế, Thần sát, Điều hầu chỉ để tham khảo thêm. Lời khuyên là gợi ý chiêm nghiệm, không phải trích từ sách, không thay cho bác sĩ, luật sư hay chuyên gia tài chính. Lời giải lập theo sách và quy ước của Thổ Kim Đường, chỉ để tham khảo, có thể còn sai sót. Tử Vi và Bát Tự là hai phép xem khác nhau nên điểm từng năm có thể không giống nhau. Thấy chỗ nào chưa đúng, nhắn giúp người làm web.</p>
+      <p class="hint src-note" style="margin-top:14px"><b>TRƯỚC KHI TIN, XIN ĐỌC</b><br><b>Web tính bằng gì:</b> lịch Việt Nam (giờ UTC+7). Tử Vi theo Tử Vi Đẩu Số Tân Biên (tháng nhuận theo Trung Châu). Bát Tự lập cách cục theo Tử Bình Chân Thuyên; dụng thần xét thân mạnh yếu và khí hậu tháng sinh. Lời khuyên do Thổ Kim Đường tự viết, không phải trích nguyên văn từ sách. Số sao là quy ước của web.<br><b>Có thể sai ở đâu:</b> máy lập lời theo quy tắc chung cho rất nhiều lá số, nên có câu không đúng với bạn. Tử Vi và Bát Tự là hai cách xem khác nhau, điểm cùng một năm có thể lệch. Giờ sinh tính theo đồng hồ; sinh sát ranh giờ thì lá số có thể khác. Trang hay ứng dụng dùng lịch Trung Quốc hoặc sách khác có thể cho kết quả khác.<br><b>Xin nhớ:</b> đây là để tham khảo và an ủi, không phải số đã định. Đừng vay nợ, bán nhà, nghỉ việc hay chia tay chỉ vì lá số. Chuyện bệnh, pháp lý, tiền lớn thì hỏi người có chuyên môn. Nếu đang quá mệt mỏi, hãy nói với người bạn tin hoặc đi gặp bác sĩ.</p>
     </div>
     </div><!-- /tuviSections -->
   </section>
@@ -750,7 +751,7 @@ html,body{overflow-x:hidden;overflow-x:clip}
 <script src="tkd-nam.js?v=1"></script>
 <script src="tkd-engine-23.js?v=20"></script>
 <script src="tkd-loikhuyen.js?v=15"></script>
-<script src="tkd-battu.js?v=22"></script>
+<script src="tkd-battu.js?v=23"></script>
 <script>
 const PORTRAITS = {"tu-vi": "portraits/tu-vi.jpg", "thien-phu": "portraits/thien-phu.jpg", "thien-co": "portraits/thien-co.jpg", "thai-duong": "portraits/thai-duong.jpg", "vu-khuc": "portraits/vu-khuc.jpg", "liem-trinh": "portraits/liem-trinh.jpg", "thien-dong": "portraits/thien-dong.jpg", "thai-am": "portraits/thai-am.jpg", "tham-lang": "portraits/tham-lang.jpg", "cu-mon": "portraits/cu-mon.jpg", "thien-tuong": "portraits/thien-tuong.jpg", "thien-luong": "portraits/thien-luong.jpg", "that-sat": "portraits/that-sat.jpg", "pha-quan": "portraits/pha-quan.jpg", "vo-chinh-dieu": "portraits/vo-chinh-dieu.jpg", "giap": "portraits/giap.jpg", "dinh": "portraits/dinh.jpg", "tan": "portraits/tan.jpg"};
 const CHI = ['Tý','Sửu','Dần','Mão','Thìn','Tỵ','Ngọ','Mùi','Thân','Dậu','Tuất','Hợi'];
