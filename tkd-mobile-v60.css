@@ -21,3 +21,12 @@
   header .nav-links{display:flex!important;flex-wrap:nowrap!important;width:100%;gap:6px!important;margin:0!important;padding-bottom:6px}
   header .nav-links .nbtn{flex:1 1 0;padding:0 4px!important}
 }
+
+/* v121: menu không bị cắt, nút chọn hệ ở So sánh, chữ nhãn lớn hơn */
+@media screen and (max-width:640px){
+  header nav:not(.tkd-drawer):not(.tkd-links):not(.nav-links){overflow:visible!important;gap:4px!important}
+  header nav:not(.tkd-drawer):not(.tkd-links):not(.nav-links)>a,header nav:not(.tkd-drawer):not(.tkd-links):not(.nav-links)>button{flex:1 1 0!important;min-width:0!important;padding:4px 2px!important;font-size:12px!important;line-height:1.2!important;text-align:center;white-space:normal!important;letter-spacing:0!important}
+  .mode-tabs{display:flex!important;flex-direction:column;width:100%;box-sizing:border-box;border-radius:14px!important}
+  .mode-tabs .mbtn{width:100%;border-radius:10px!important}
+  .vtag,.book-hint,.tile-q,.tkd-fc-k,.bt-pl-top,.bt-pl-sub,.bt-pl-top small{font-size:12px!important}
+}

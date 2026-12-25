@@ -259,3 +259,16 @@
     }
   });
 })();
+
+/* Nút Zalo và ly trà mờ đi khi đang cuộn để không che chữ */
+(function () {
+  var st = document.createElement('style');
+  st.textContent = '@media (max-width:760px){.tkd-zalo-fab,.tkd-donate-fab{transition:opacity .25s}html.tkd-scrolling .tkd-zalo-fab,html.tkd-scrolling .tkd-donate-fab{opacity:.18}}';
+  document.head.appendChild(st);
+  var t;
+  window.addEventListener('scroll', function () {
+    document.documentElement.classList.add('tkd-scrolling');
+    clearTimeout(t);
+    t = setTimeout(function () { document.documentElement.classList.remove('tkd-scrolling'); }, 500);
+  }, { passive: true });
+})();
