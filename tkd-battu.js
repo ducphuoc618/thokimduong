@@ -818,6 +818,7 @@
     const result = {
       input: { year, month, day, hour, min, sex, viewYear: lnYear },
       relations, tuongThan, ttt, thanSat,
+      birth: { year, month, day },
       solarYear, tietName, sunLong: +sLong.toFixed(2),
       pillars,
       dayMaster: DAY_MASTER_INFO[dayCan],
@@ -890,8 +891,6 @@
     const area = (name, adj, extra) => {
       const stars = Math.max(1, Math.min(5, Math.round(3 + total * 0.6 + adj)));
       const base = Math.round(3 + total * 0.6);
-      if (base < 3) extra.unshift('Mặt bằng chung cả năm đang khó nên kéo điểm mục này xuống.');
-      else if (base > 3) extra.unshift('Mặt bằng chung cả năm đang thuận nên nâng điểm mục này lên.');
       return { name, stars, why: extra };
     };
     let work = 0, money = 0, love = 0, health = 0; const ww = [], mw = [], lw = [], hw = [];
@@ -902,21 +901,24 @@
     if (god === 'Tỷ Kiên' || god === 'Kiếp Tài') { money -= 1; mw.push(`Năm ${god}, tiền chung dễ hao, chớ cho mượn hay hùn miệng.`); }
     if (/Thực Thần|Thương Quan/.test(god) && strong) { money += 0.5; mw.push(`Năm ${god}, tay nghề ra tiền.`); }
     if (xung.includes(2)) { love -= 1.5; lw.push('Cung vợ chồng (chi ngày) bị xung.'); }
-    if (hai.includes(2)) { love -= 0.5; lw.push('Cung vợ chồng bị hại: dễ hiểu lầm.'); }
+    if (hai.includes(2)) { love -= 0.5; lw.push('Cung vợ chồng bị hại, dễ hiểu lầm.'); }
     if (hop.includes(2)) { love += 1; lw.push('Cung vợ chồng được hợp.'); }
     const body = xung.filter(i => i === 0 || i === 2);
     if (body.length) { health -= 0.5 * body.length; hw.push(`Trụ ${names(body)} bị xung: giữ giấc ngủ, đi lại cẩn thận.`); }
+    const areas = [area('Công việc', work, ww), area('Tiền bạc', money, mw), area('Tình cảm', love, lw), area('Sức khỏe', health, hw)];
+    areas.forEach(a => { if (a.stars <= 2) a.why = a.why.map(t => t.replace(/có cửa kiếm tiền\.|tay nghề ra tiền\./, 'có cơ hội kiếm thêm nhưng đừng dốc vốn lớn.')); });
     const stars = Math.max(1, Math.min(5, Math.round(3 + total * 0.6)));
+    if (stars !== 3) why.push(`Mặt bằng chung cả năm đang ${stars > 3 ? 'thuận nên điểm từng mục được nâng' : 'khó nên điểm từng mục bị kéo'} theo.`);
     const verdict = stars >= 4 ? 'Năm thuận, việc đã chuẩn bị thì làm.' : stars === 3 ? 'Năm vừa sức, nên làm chắc từng việc, chưa dốc hết vốn.' : 'Năm nhiều trở lực, nên giữ nền, không đánh lớn.';
     return { year, name: `${can} ${chi}`, god, stars, verdict, why: why.length ? why : ['Can Chi năm này không đụng nhiều tới lá số.'],
-      areas: [area('Công việc', work, ww), area('Tiền bạc', money, mw), area('Tình cảm', love, lw), area('Sức khỏe', health, hw)] };
+      areas };
   }
   const STARS = n => '★'.repeat(n) + '☆'.repeat(5 - n);
   function yearTable(bt, from) {
     const rows = [0, 1, 2, 3, 4].map(k => scoreYear(bt, from + k));
     const row = y => `<div class="yr-card"><div class="yr-head"><b>${y.year} · ${y.name}</b><span class="yr-stars">${STARS(y.stars)}</span></div><p>${y.verdict}</p>`
       + `<div class="yr-areas">${y.areas.map(a => `<span>${a.name} <span class="yr-stars">${STARS(a.stars)}</span></span>`).join('')}</div>`
-      + `<details><summary>Vì sao chấm vậy</summary><ul>${y.why.concat(...y.areas.map(a => a.why.map(t => `${a.name}: ${t}`))).map(t => `<li>${t}</li>`).join('')}</ul></details></div>`;
+      + `<details><summary>Vì sao chấm vậy</summary><ul>${y.why.concat(...y.areas.map(a => a.why.map(t => `${a.name} – ${t}`))).map(t => `<li>${t}</li>`).join('')}</ul></details></div>`;
     return `<div class="mblock lk-box yr-box"><b>Chấm sao từng năm</b><p class="yr-note">5 sao là thuận, 1 sao là khó. Đây là quy ước của web để bạn cân nhắc, không phải điều chắc chắn xảy ra. Tử Vi chấm theo sao lưu từng cung, Bát Tự chấm theo ngũ hành, nên hai bản có thể lệch nhau. Chỗ nào lệch thì theo bên thận trọng hơn.</p>${rows.map(row).join('')}</div>`;
   }
 
@@ -956,6 +958,51 @@
     'Mộc':'đi bộ nơi nhiều cây, đọc và học đều', 'Hỏa':'ra nắng sớm, vận động cho ấm người, gặp người tích cực',
     'Thổ':'ăn ngủ đúng giờ, làm xong việc này mới sang việc khác', 'Kim':'dọn gọn chỗ ở, chỗ làm, đặt quy tắc rõ', 'Thủy':'ngủ đủ, uống đủ nước, mỗi ngày có lúc yên tĩnh' };
 
+  // Tình cảm viết sâu: mình khi yêu theo nhật chủ, người hợp theo sao ẩn ở chi ngày
+  const BT_LOVE = {
+    'Giáp':['thương thì che chở, muốn làm trụ cột','thẳng, có trách nhiệm','mềm lại một chút, đừng bắt người kia theo mình'],
+    'Ất':['mềm mỏng, khéo chiều','biết thích nghi, giữ được hoà khí','nói điều mình muốn, đừng chỉ xuôi theo'],
+    'Bính':['nồng nhiệt, thương ra mặt','ấm áp, hào phóng','giữ lửa đều, đừng hăng rồi nguội'],
+    'Đinh':['ấm và kín, để ý từng chút','tinh ý, biết chăm','buồn thì nói, đừng tự ôm'],
+    'Mậu':['chậm mà chắc, giữ lời','vững, làm người ta yên tâm','chịu đổi ý khi người kia nói có lý'],
+    'Kỷ':['chu đáo, lo từng việc','biết vun vén','bớt lo thay, để người kia tự làm'],
+    'Canh':['dứt khoát, đã thương là bảo vệ','công bằng, rõ ràng','góp ý nhẹ lời hơn'],
+    'Tân':['tinh tế, cần được trân trọng','chỉn chu, biết làm đẹp cho đời sống chung','bớt tự ái, nói rõ điều làm mình buồn'],
+    'Nhâm':['phóng khoáng, cần khoảng thở','vui, rộng lượng','giữ hẹn, cho người kia thấy mình ở đâu'],
+    'Quý':['nhẹ mà sâu, hiểu người','kiên nhẫn, biết lắng nghe','nói thẳng thay vì để người kia đoán']
+  };
+  const BT_MATE = { 'Tỷ Kiên':'người ngang sức, tôn trọng phần riêng của nhau', 'Kiếp Tài':'người sòng phẳng, rõ ràng tiền bạc', 'Thực Thần':'người hiền, biết hưởng cuộc sống', 'Thương Quan':'người chịu nghe lời thẳng và không để bụng', 'Chính Tài':'người thực tế, biết lo toan', 'Thiên Tài':'người quảng giao mà rõ ranh giới', 'Chính Quan':'người đàng hoàng, có trách nhiệm', 'Thất Sát':'người mạnh mẽ nhưng biết dừng lời lúc nóng', 'Chính Ấn':'người biết che chở, điềm đạm', 'Thiên Ấn':'người sâu sắc, chịu mở lòng dần' };
+  const loveDeep = (bt, dc) => {
+    const a = BT_LOVE[bt.pillars[2].canName] || BT_LOVE['Mậu'];
+    return `<div class="mblock lk-box"><b>Tình cảm, nói kỹ hơn</b>`
+      + `<p><b>Bạn khi yêu</b><br>Bạn ${a[0]}. Điểm mạnh: ${a[1]}. Nên sửa: ${a[2]}.</p>`
+      + (BT_MATE[dc] ? `<p><b>Người hợp đi cùng</b><br>Hợp ${BT_MATE[dc]}. Đây là xu hướng để đối chiếu, không phải tiêu chuẩn để loại ai.</p>` : '')
+      + `<p><b>Đang có đôi</b><br>Chuyện vướng thì nói đúng chuyện đó lúc cả hai đã nguội.</p>`
+      + `<p><b>Đang một mình</b><br>Đừng vội lấp chỗ trống. Chọn người làm bạn bình tĩnh.</p></div>`;
+  };
+
+  // Trang trả lời nhanh: đọc khoảng ba phút
+  function topBatTu(bt) {
+    if (isMinor(bt)) return '';
+    const sc = scoreYear(bt, bt.liuNien.year), self = BT_SELF[bt.pillars[2].canName] || BT_SELF['Mậu'];
+    const work = BT_WORK[bt.patternName] || ['Chọn việc đúng sở trường và làm cho sâu.', 'Giữ một hướng ít nhất ba năm.'];
+    const dc = (bt.pillars[2].hidden[0] || {}).tenGod, weak = bt.strengthLabel === 'Thân Nhược';
+    const d = new Date(Date.now() + 7 * 3600e3);
+    const born = bt.birth;
+    let tay = d.getUTCFullYear() - born.year;
+    if (d.getUTCMonth() + 1 < born.month || (d.getUTCMonth() + 1 === born.month && d.getUTCDate() < born.day)) tay--;
+    const line = (h, a, text) => `<p><b>${h}</b> <span class="yr-stars">${STARS(a.stars)}</span><br>${text}</p>`;
+    return `<div class="sec"><div class="mblock lk-box top-box"><b>Trả lời cho bạn · năm ${sc.year}</b>`
+      + `<p class="lk-lead">${sc.verdict}</p>`
+      + `<p><b>Bạn là ai</b><br>${self[0]} Chỗ dở: ${self[1]}.</p>`
+      + line('Công việc', sc.areas[0], `${work[0]} ${work[1]}`)
+      + line('Tiền bạc', sc.areas[1], weak ? 'Làm ít món mà chắc, đừng ôm vốn lớn.' : 'Tiền chung phải ghi giấy; tính trước lúc nào dừng.')
+      + line('Tình cảm', sc.areas[2], `Hợp ${BT_MATE[dc] || 'người làm bạn bình tĩnh'}.`)
+      + line('Sức khỏe', sc.areas[3], `${(BT_HABIT[bt.dungThanEl] || 'giữ giờ giấc đều').replace(/^./, c => c.toUpperCase())}.`)
+      + `<p><b>Tuần này làm đúng một việc</b><br>Ghi ra một việc đang dang dở, đặt ngày làm cho xong.</p>`
+      + `<p class="lk-why">Hiện bạn ${tay} tuổi tây. Năm ${sc.year} là ${sc.year - bt.solarYear + 1} tuổi âm. Nếu xem cả Tử Vi lẫn Bát Tự mà hai bên nói khác nhau: đó là hai cách nhìn khác nhau, chuyện tiền và chuyện lớn thì bạn đi theo bên cẩn thận hơn.</p></div></div>`;
+  }
+
   function loiKhuyenBatTu(bt) {
     const box = (title, lead, todo, why) => `<div class="mblock lk-box"><b>${title}</b><p class="lk-lead">${lead}</p><div class="lk-h">Nên làm</div><ul class="lk-do">${todo.map(x => `<li>${x}</li>`).join('')}</ul>${why ? `<p class="lk-why">Vì sao nói vậy: ${why}</p>` : ''}</div>`;
     const wrap = html => `<div class="sec">${html}</div>`;
@@ -994,6 +1041,7 @@
       box('Giữ sức', `Người bạn dư ${strongest}, thiếu ${weakest}.`, [`Hành nên bồi cho lá này là ${bt.dungThanEl}: ${BT_HABIT[bt.dungThanEl] || 'giữ giờ giấc đều'}.`, 'Khám tổng quát mỗi năm; khó chịu trong người thì đi bác sĩ.'], `${strongest} ${elPct[strongest]}%, ${weakest} ${elPct[weakest]}%; dụng thần ${bt.dungThanEl}.`),
       box(`Năm ${ln.year} (${ln.name}) · ${STARS(sc.stars)}`, `${ln.year > nowY ? `Năm ${nowY} sắp hết nên xem ${ln.year}. ` : ''}Năm ${ln.year} xoay quanh ${g[0]}${sc.stars >= 4 && !warns.length ? `: ${g[1]}` : ''}. ${sc.verdict}${warns.length ? ` Phải để ý: ${warns.join(' ')}` : ''}`, [sc.stars >= 4 ? 'Chọn một việc lớn và khởi động trong nửa đầu năm.' : 'Giữ khoản dự phòng, làm chắc việc đang có.'], `năm ${ln.name} là ${ln.tenGod}${dv ? `, đang trong đại vận ${dv.name}` : ''}; ${age} tuổi tây (tuổi âm ${age + 1}).`)
     ];
+    items.splice(4, 0, loveDeep(bt, dc));
     const F = { work: ['Công việc', 0], money: ['Tiền bạc', 1], love: ['Tình cảm', 2], health: ['Sức khỏe', 3] }[bt.focus];
     if (F) {
       const a = sc.areas[F[1]];
@@ -1084,6 +1132,7 @@
     }).join('');
 
     return `
+      ${topBatTu(bt)}
       <div class="sec">
         <div class="sec-head">
           <div class="eyebrow">Bản đồ gốc · Chuẩn Tiết khí ${bt.tietName}</div>
@@ -1151,6 +1200,7 @@
           <p>${bt.liuNien.note}</p>
         </div>
         <div class="bt-dy-grid">${dyCards}</div>
+        ${(() => { const c = (bt.daYun || []).find(d => bt.liuNien.year >= d.yearFrom && bt.liuNien.year <= d.yearTo); const g = c && BT_GOD[c.tenGod]; return g ? `<p class="bt-p">Chặng đang đi (${c.yearFrom}–${c.yearTo}) xoay quanh ${g[0]}. Đây là nền chung của cả mười năm; từng năm trong đó vẫn có lúc thuận lúc khó, xem ở phần chấm sao.</p>` : ''; })()}
         <div style="margin-top:18px;background:#fbf8f2;border:1px solid #dfd2b6;border-radius:4px;padding:12px 14px">
           <div style="font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:#7a6a55;font-weight:700;margin-bottom:8px">Lưu niên 10 năm lân cận</div>
           <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(84px,1fr));gap:6px">
@@ -1182,7 +1232,7 @@
             <h3>${bt.relations && bt.relations.length ? 'Các mối hợp và va trong lá số' : 'Không có xung/hợp lớn'}</h3>
             <div class="bt-el-list">
               ${bt.relations && bt.relations.length
-                ? `<p class="bt-p">Có ${bt.relations.filter(r => r.tone === 'good').length} mối hợp (đỡ nhau) và ${bt.relations.filter(r => r.tone !== 'good').length} mối va (dễ căng). Ý chính đã nói trong phần lời khuyên ở trên.</p><details class="bt-rel-more"><summary>Xem chi tiết (cho người rành Bát Tự)</summary>${bt.relations.map(r => `<div class="bt-mini ${r.tone==='good'?'bt-tip':''}" style="margin-bottom:4px"><b>${r.type}:</b> ${r.text}</div>`).join('')}</details>`
+                ? `<p class="bt-p">Có ${bt.relations.filter(r => r.tone === 'good').length} mối hợp (đỡ nhau) và ${bt.relations.filter(r => r.tone !== 'good').length} mối va (dễ căng). Nói dễ hiểu: chỗ hợp là nơi dễ có người đỡ, việc dễ xuôi; chỗ va là nơi dễ đổi, dễ cãi, nên chậm lại một nhịp. Ý chính đã nói trong phần lời khuyên ở trên.</p><details class="bt-rel-more"><summary>Xem chi tiết (cho người rành Bát Tự)</summary>${bt.relations.map(r => `<div class="bt-mini ${r.tone==='good'?'bt-tip':''}" style="margin-bottom:4px"><b>${r.type}:</b> ${r.text}</div>`).join('')}</details>`
                 : '<p class="bt-p">Bốn trụ tương đối tĩnh, ít bị xung khắc mạnh — khí thế ổn định theo mùa sinh.</p>'}
             </div>
           </div>

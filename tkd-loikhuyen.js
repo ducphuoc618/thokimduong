@@ -318,9 +318,9 @@
       `Bạn đang trong chặng mười năm (${cur.from}–${cur.to} tuổi âm) đi đều: ${DOM[cur.n][2]}. Làm chắc thì có.`,
       `Bạn đang trong chặng mười năm (${cur.from}–${cur.to} tuổi âm) sáng: ${DOM[cur.n][1]}. ${old ? 'Việc gì còn dang dở, làm cho xong trong quãng này.' : 'Việc lớn nên làm trong quãng này.'}`][cur.lv];
     const knots = [jobWeak ? 'đường công việc hay đứt quãng, dây dưa' : lv(job.c) === 2 ? 'công việc có lối lên nhưng đòi bạn gánh nhiều' : 'công việc đi được mà chậm lên',
-      `bạn lại có tật ${low(me.k.f).replace(/\.$/, '')}`,
+      'cộng thêm cái tật hay vấp của chính bạn',
       leaky ? 'người quen rút của bạn cả tiền lẫn sức' : lv(mo.c) === 0 ? 'tiền vào không đều' : lv(sp.c) === 0 ? 'chuyện trong nhà làm bạn hao tâm' : ''].filter(Boolean);
-    const road = old ? `Đừng mở cuộc làm ăn lớn nữa. Đi bằng cái đã có: nghề, kinh nghiệm, người quen cũ. Dạy lại, cố vấn, làm vừa sức, và giữ cho chắc khoản dưỡng già.` : `Sống bằng đúng cái người ta tin ở bạn: ${jobs.slice(0, 3).join(', ')}. Tiền của bạn đến ${mo.k.m}. ${lv(mo.c) === 0 || risky ? 'Làm nhỏ, thu tiền ngay, không vay để làm.' : 'Làm sâu nguồn đó trước khi mở nguồn khác.'}`;
+    const road = old ? `Đừng mở cuộc làm ăn lớn nữa. Đi bằng cái đã có: nghề, kinh nghiệm, người quen cũ. Dạy lại, cố vấn, làm vừa sức, và giữ cho chắc khoản dưỡng già.` : `Sống bằng đúng cái người ta tin ở bạn: ${jobs.slice(0, 3).join(', ')}. ${lv(mo.c) === 0 || risky ? 'Làm nhỏ, thu tiền ngay, không vay để làm.' : 'Làm sâu nguồn đó trước khi mở nguồn khác.'}`;
     const firstAct = leaky ? 'Ghi ra ai đang nợ bạn tiền hoặc công, hẹn từng người một ngày.' : risky || lv(mo.c) === 0 ? 'Ghi hết thu chi và nợ của ba tháng gần nhất ra một tờ giấy.' : 'Ghi ra năm người từng tìm bạn nhờ việc và trả công đàng hoàng. Nhắn hỏi thăm từng người.';
     const sec = [];
     const add = (title, ...cards) => sec.push({ title, cards: cards.filter(Boolean) });
@@ -345,20 +345,19 @@
       where && P('Bạn đang ở đâu', nxt ? `${where} Chặng này hết trong năm ${born + cur.to - 1}; từ ${born + nxt.from - 1} bạn sang chặng ${nxt.from}–${nxt.to} tuổi âm.` : where),
       P('Vì sao vẫn thấy bí', `${cap(knots.join('; '))}. Mấy thứ đó quấn vào nhau nên tưởng là hết đường; gỡ từng cái thì được.`),
       BOX('ĐƯỜNG NÊN ĐI', road),
-      P('Thứ phải bỏ', `${cap(mo.k.l)}. ${leaky ? 'Và cả nể với người quen.' : ''}`),
-      P('Tuần này làm đúng một việc', firstAct));
+      leaky && P('Thứ phải bỏ', 'Cả nể với người quen.'));
 
     // ---- lời phán chung ----
     const areas = [[old ? 'Việc đang làm' : 'Công việc', job], ['Tiền bạc', mo], ['Đôi lứa', sp], ['Nhà cửa', ho], [old ? 'Giấy tờ, chuyện trong nhà' : 'Cha mẹ', pa], ['Người quanh mình', no], ['Đi xa', go], ['Con cái, người dưới', kid], ['Trong lòng', ph]];
     // mục mạnh mà có sao cản thì ghi rõ, để bảng không đá với lời bên dưới
     const shaky = x => ['Triệt', 'Đà La', 'Hóa Kỵ', 'Địa Không', 'Địa Kiếp'].some(s => x.has(s));
-    const group = k => areas.filter(a => lv(a[1].c) === k).map(a => a[0].toLowerCase() + (k === 2 && shaky(a[1]) ? ' (có chỗ kẹt)' : '')).join(', ') || ['không có mục nào yếu', '—', 'chưa có mục nào trội hẳn'][k];
+    const group = k => areas.filter(a => lv(a[1].c) === k).map(a => a[0].toLowerCase() + (k === 2 && shaky(a[1]) ? ' (tốt nhưng còn chỗ vướng)' : '')).join(', ') || ['không có mục nào phải giữ riêng', '—', 'chưa có mục nào trội hẳn'][k];
     const fate = lv(me.c) === 2 ? (late ? 'Số có nền tốt nhưng mở chậm' : 'Số có nền, tự đi được xa') : lv(me.c) === 1 ? 'Số tự gỡ' : 'Số đi lên từ khó';
     const past = cur ? decades.filter(d => d.from < cur.from && d.to >= 15) : [];
     add('Lời phán chung',
-      BOX(fate, `${lv(me.c) === 0 ? 'Đường đầu không được lót sẵn, nhưng không phải số bỏ đi.' : 'Không phải số ngồi chờ người cho.'} Cái nuôi được bạn là ${low(traits(r, me.main).edge)}. Cái hại bạn: ${low(me.k.f).replace(/\.$/, '')}${leaky ? ', và cả nể' : ''}.`),
-      TB([['<b>Mạnh</b>', cap(group(2))], ['<b>Vừa</b>', cap(group(1))], ['<b>Yếu</b>', cap(group(0))]]),
-      '<p>Bảng này là nền cả đời. Phần “Mấy năm sau” chấm riêng từng năm, nên một mục yếu vẫn có năm dễ thở.</p>',
+      BOX(fate, `${lv(me.c) === 0 ? 'Đường đầu không được lót sẵn, nhưng không phải số bỏ đi.' : 'Không phải số ngồi chờ người cho.'} Cái nuôi được bạn là ${low(traits(r, me.main).edge)}.`),
+      TB([['<b>Mạnh</b>', cap(group(2))], ['<b>Vừa</b>', cap(group(1))], ['<b>Cần giữ</b>', cap(group(0))]]),
+      '<p>Bảng này là nền cả đời. Phần “Mấy năm sau” chấm riêng từng năm, nên mục cần giữ vẫn có năm dễ thở.</p>',
       past.length && `<h4>Nhìn lại đường đã đi</h4><p>Đọc và tự đối chiếu. Đoạn nào sai với đời bạn thì đừng tin lời khuyên dựa trên đoạn đó.</p>` + TB(past.map(d => [`<b>${d.from}–${d.to} tuổi âm</b><br>${years(d)}`, cap(DOM[d.n][[3, 2, 1][d.lv]]) + '.'])));
 
     const vcd = !(C['Mệnh'].stars || []).filter(x => K[x]).length;
@@ -376,6 +375,8 @@
       `<h4>Cách quyết một việc khi đang rối (lời khuyên chung)</h4>` + UL(['Viết ra đúng một câu: tôi đang phải chọn giữa cái gì và cái gì.', 'Ghi mức xấu nhất của mỗi bên. Bên nào xấu nhất mà bạn vẫn chịu được thì chọn được.', 'Đặt ngày chốt, xa nhất bảy ngày. Tới ngày thì chọn, không mở lại.']));
 
     const own = !old && lv(job.c) === 2 && !risky;
+    // khuyên làm thuê thì lộ trình không bảo đi tìm khách trả tiền
+    const hired = !old && age > 25 && age < 50 && !own;
     add('Công việc',
       P('Chuyện của đường nghề bạn', `${job.verdict} ${jobWeak ? (lv(job.c) === 2 ? 'Thế nghề mạnh nhưng có chỗ kẹt: dễ gián đoạn, việc dễ bị kéo dài. Phải tự đặt hạn và giữ nhịp thì thế mạnh mới ra kết quả.' : 'Đang làm dễ gián đoạn, đang tính dễ bị kéo dài. Đừng lấy đó đo giá trị mình.') : ''} ${job.extra}`),
       P('Hợp', cap(job.k.w) + (job.k2 && more(job.k.w, job.k2.w) ? '; ' + more(job.k.w, job.k2.w) : '') + '. Đây là gợi ý theo sao: chọn việc bạn có nghề hoặc chịu học. Nghề cần bằng, giấy phép (y tế, luật, tài chính) thì phải có đủ rồi mới hành nghề.'),
@@ -384,7 +385,7 @@
       old ? P('Ở tuổi này', 'Làm vừa sức, sống bằng kinh nghiệm: chỉ dạy, cố vấn. Không dốc tiền dưỡng già vào việc mới.')
         : age >= 50 ? `<h4>Lộ trình sáu tháng</h4>` + TB([['<b>Tháng 1–2</b>', 'Ghi ra việc đang làm, khoản đang có, khoản đang nợ hoặc đang cho mượn.'], ['<b>Tháng 3–4</b>', 'Gọi lại mối quen cũ. Bỏ bớt một việc tốn sức mà không ra gì.'], ['<b>Tháng 5–6</b>', 'Đếm lại tiền và sức. Giữ cái đang ra kết quả, không dốc vốn vào việc mới.']])
         : age <= 25 ? `<h4>Lộ trình sáu tháng</h4>` + TB([['<b>Tháng 1–2</b>', `Chọn một kỹ năng để học cho ra nghề, trong nhóm: ${jobs.slice(0, 2).join(', ')}. Đang đi học thì gắn với ngành đang học.`], ['<b>Tháng 3–4</b>', 'Đi thực tập, làm thêm hoặc nhận một việc nhỏ để thử sức thật.'], ['<b>Tháng 5–6</b>', 'Xem mình làm việc gì không thấy ngán và được người ta khen. Theo tiếp việc đó.']])
-        : `<h4>Lộ trình sáu tháng</h4>` + TB([['<b>Tháng 1–2</b>', `Chọn một việc trong nhóm: ${jobs.slice(0, 2).join(', ')}. Viết được trong ba dòng: giúp ai, việc gì, giá hoặc lương bao nhiêu.`], ['<b>Tháng 3–4</b>', 'Có ba người trả tiền thật, hoặc ba nơi hẹn gặp.'], ['<b>Tháng 5–6</b>', 'Đếm: thu bao nhiêu, tốn bao nhiêu công, ai quay lại. Được thì làm tiếp; không thì sửa, chưa đổ thêm vốn.']]));
+        : `<h4>Lộ trình sáu tháng</h4>` + TB([['<b>Tháng 1–2</b>', `Chọn một việc trong nhóm: ${jobs.slice(0, 2).join(', ')}. Viết được trong ba dòng: giúp ai, việc gì, giá hoặc lương bao nhiêu.`], ['<b>Tháng 3–4</b>', hired ? 'Gửi hồ sơ hoặc hẹn gặp ba nơi; đang có việc thì xin nhận thêm một phần có trả thêm.' : 'Có ba người trả tiền thật, hoặc ba nơi hẹn gặp.'], ['<b>Tháng 5–6</b>', hired ? 'Đếm: lương và tay nghề lên gì, có được giao việc hơn không. Có thì làm tiếp; không thì đổi cách hoặc đổi chỗ.' : 'Đếm: thu bao nhiêu, tốn bao nhiêu công, ai quay lại. Được thì làm tiếp; không thì sửa, chưa đổ thêm vốn.']]));
 
     add('Tiền bạc',
       P('Đường vào', `${mo.verdict} Tiền tới ${mo.k.m}.${mo.k2 ? ' Còn một nguồn nữa cũng ' + mo.k2.m + '.' : ''} ${mo.extra}`),
@@ -393,22 +394,18 @@
       `<h4>Chia tiền mỗi lần thu</h4>` + TB([['Để dành không đụng', 'trích trước, ngay ngày nhận'], ['Sinh hoạt', 'phần lớn, theo mức đang sống'], ['Giúp người', 'một mức cố định, hết thì thôi']]),
       P('Nhà cửa', `${ho.verdict} ${ho.k.h} Trả góp không quá một phần ba thu nhập.`));
 
-    add('Bạn đang kẹt chỗ nào?', '<p>Phần này là lời khuyên chung, lá số nào cũng dùng được. Chọn đúng chuyện của mình, đọc đoạn đó trước.</p>',
-      !old && P('Mất việc, hoặc việc đang lung lay', 'Đừng đợi tìm được chỗ ưng ý mới làm. Nhận một việc đủ sống trước, song song gọi lại khách và đồng nghiệp cũ: người đã biết mình dễ giúp hơn hồ sơ gửi đại trà.'),
-      `<h4>Đang nợ, thiếu tiền</h4>` + UL(['Ghi hết nợ: nợ ai, bao nhiêu, lãi bao nhiêu, hạn nào.', 'Trả khoản lãi cao nhất trước. Không vay mới để gỡ, không chơi may rủi.', 'Xin giãn trước hạn, đừng tránh mặt.']),
-      P('Buồn chuyện người thương', 'Đừng quyết trong tuần đang giận. Viết ra ba điều mình chịu được và một điều không. Nói đúng điều đó, rồi cho ba tháng và nhìn việc người kia làm.'),
-      P('Không biết mình muốn gì', `Đừng ngồi nghĩ tiếp. Trong một tháng thử ba việc nhỏ ${old ? 'vừa sức mà trước giờ muốn làm' : `quanh: ${jobs.slice(0, 3).join(', ')}`}. Việc nào làm xong còn muốn làm lại là hướng.`),
-      P('Mệt, không còn sức', 'Bớt một gánh trước khi thêm việc. Nếu buồn kéo dài, mất ngủ, không thiết gì thì đi gặp bác sĩ hoặc người làm tâm lý; đó không phải chuyện số.'));
-
     add('Tình cảm và gia đình',
       P('Vợ chồng, đôi lứa', `${sp.verdict} ${sp.k.lv} ${sp.extra}`),
+      ...loveCards(me, sp),
       P('Nếu đang có đôi', 'Nói trước khi mệt quá: một việc cụ thể, một thời điểm, không kèm trách. Cãi mà nóng thì nghỉ hai mươi phút.'),
       P('Nếu đang một mình', `Đừng vội lấp chỗ trống. Chọn người làm bạn bình tĩnh, đừng chọn người cần bạn cứu.`),
       P('Khi nào nên dừng', 'Một mình bạn sửa mãi mà người kia không đổi gì sau ba tháng đã nói rõ. Có đánh đập, đe dọa thì tìm người giúp ngay.'),
       old ? P('Nếp nhà, giấy tờ', 'Sổ đỏ, tiền để dành, ai được gì: ghi rõ ra giấy lúc còn khỏe, con cháu đỡ lục đục. Cha mẹ còn thì dành giờ cho các cụ.') : P('Cha mẹ', `${pa.verdict} ${pa.k.pa}`),
       P('Con cái, người dưới', `${kid.verdict}`),
-      P('Bạn bè', `${no.verdict} ${no.k.fr} ${no.extra}`));
+      P('Bạn bè', `${no.verdict} ${/đỡ đầu|người giúp/.test(no.verdict + no.k.fr) ? no.extra.replace('Hay gặp người trên đỡ đúng lúc.', '') : no.k.fr + ' ' + no.extra}`));
 
+    const homeBad = ((r.matrixRows || []).find(x => x.year === year) || { home: { stars: 3 } }).home.stars <= 2;
+    const GOOD_DO = { 'Mệnh': 'Khởi động việc đã chuẩn bị.', 'Tài Bạch': 'Thu tiền, chốt hợp đồng.', 'Quan Lộc': 'Đẩy việc chính, nhận vai trò.', 'Thiên Di': 'Đi gặp người, mở mối.', 'Phụ Mẫu': 'Làm giấy tờ, nhờ người trên.', 'Phúc Đức': 'Lo việc nhà, gặp họ hàng.', 'Điền Trạch': homeBad ? 'Sửa sang, dọn dẹp chỗ ở. Chưa mua bán.' : 'Xem nhà, tính chuyện chỗ ở.', 'Nô Bộc': 'Bàn việc chung, ghi giấy rõ.', 'Phu Thê': 'Nói chuyện quan trọng của hai người.', 'Tử Tức': 'Ra mắt việc mình gây dựng.', 'Huynh Đệ': 'Gặp anh em, bạn cùng làm.' };
     const sorted = [...src.months].sort((a, b) => b.rankScore - a.rankScore || b.score - a.score);
     // tháng đi qua cung sức khỏe, trở ngại thì không khuyên chốt chuyện lớn
     const good = sorted.filter(m => m.cungName !== 'Tật Ách').slice(0, 3).map(m => m.m), slow = sorted.slice(-3).map(m => m.m);
@@ -416,15 +413,21 @@
       `<p>${opts.now && year > opts.now.year ? `Năm ${opts.now.year} sắp hết nên xem ${year}. ` : ''}Tháng đậm là tháng thuận để làm việc ${old ? 'quan trọng' : 'lớn'}.</p>` +
       TB([['<b>Tháng</b>', '<b>Chuyện dễ nổi lên</b>', '<b>Nên làm</b>'], ...src.months.filter(m => !(opts.now && year === opts.now.year && m.m < opts.now.month)).map(m => {
         const g = good.includes(m.m), s = slow.includes(m.m);
-        return [g ? `<b>${m.m}</b>` : m.m, DOM[m.cungName][0], g ? `<b>Thuận. ${m.cungName === 'Tài Bạch' ? 'Thu tiền, chốt hợp đồng.' : m.cungName === 'Mệnh' ? 'Khởi động việc đã chuẩn bị.' : old ? 'Làm việc đã chuẩn bị.' : 'Làm việc đã chuẩn bị, chốt chuyện lớn.'}</b>` : (s ? 'Đi chậm. ' : '') + MONTH_DO[m.cungName]];
+        return [g ? `<b>${m.m}</b>` : m.m, DOM[m.cungName][0], g ? `<b>Thuận. ${GOOD_DO[m.cungName]}</b>` : (s ? 'Đi chậm. ' : '') + MONTH_DO[m.cungName]];
       })]));
 
     const rows = (r.matrixRows || []).filter(x => x.year >= year && x.year < year + 5);
     const STARS = n => '★'.repeat(n) + '☆'.repeat(5 - n);
     const AREAS = [['work', old ? 'Việc đang làm' : 'Công việc'], ['money', 'Tiền bạc'], ['love', 'Tình cảm'], ['home', 'Nhà cửa']];
+    const say = x => {
+      const v = AREAS.map(([k, n]) => [n.toLowerCase(), x[k].stars]), hi = Math.max(...v.map(a => a[1])), lo = Math.min(...v.map(a => a[1]));
+      const list = n => v.filter(a => a[1] === n).map(a => a[0]).join(', ');
+      return (hi === lo ? 'Các mặt ngang nhau, giữ nhịp đều.' : hi >= 4 ? `Thuận nhất: ${list(hi)}.` : 'Chưa mặt nào nổi trội, làm chắc từng việc.')
+        + (lo <= 2 ? ` Cần giữ: ${list(lo)}.` : '') + (x.home.stars <= 2 ? ' Chưa nên mua bán nhà.' : '');
+    };
     const yearCard = x => {
-      const why = AREAS.flatMap(([k, n]) => (x[k].why.length ? x[k].why : ['Không có sao lưu nào tác động.']).map(t => `${n}: ${t}`));
-      return `<div class="yr-card"><div class="yr-head"><b>${x.year} · ${x.canChi}</b></div><div class="yr-areas">${AREAS.map(([k, n]) => `<span>${n} <span class="yr-stars">${STARS(x[k].stars)}</span></span>`).join('')}</div>`
+      const why = AREAS.flatMap(([k, n]) => (x[k].why.length ? x[k].why : ['Không có sao lưu nào tác động.']).map(t => `${n} – ${t}`));
+      return `<div class="yr-card"><div class="yr-head"><b>${x.year} · ${x.canChi}</b></div><p>${say(x)}</p><div class="yr-areas">${AREAS.map(([k, n]) => `<span>${n} <span class="yr-stars">${STARS(x[k].stars)}</span></span>`).join('')}</div>`
         + `<details><summary>Vì sao chấm vậy</summary>${UL(why)}</details></div>`;
     };
     add('Mấy năm sau',
@@ -432,12 +435,98 @@
       goal && P(nxt ? `Đích cho chặng mới (${years(nxt)})` : `Đích trước khi hết chặng này (${born + cur.to - 1})`, 'Có một nguồn thu đủ nuôi mình, một khoản để dành không đụng tới, và không còn khoản nợ hay món cho mượn nào mà không có ngày hẹn.'),
       cur && decades.some(d => d.from > cur.from && d.from <= 75) && `<h4>Các chặng sau</h4>` + TB(decades.filter(d => d.from > cur.from && d.from <= Math.max(75, cur.from + 10)).map(d => [`<b>${d.from}–${d.to}</b><br>${years(d)}`, `${cap(DOM[d.n][[3, 2, 1][d.lv]])}. ${DECADE_DO[d.n]}`])));
 
+    add('Bạn đang kẹt chỗ nào?', '<p>Phần này là lời khuyên chung, lá số nào cũng dùng được. Chọn đúng chuyện của mình, đọc đoạn đó trước.</p>',
+      !old && P('Mất việc, hoặc việc đang lung lay', 'Đừng đợi tìm được chỗ ưng ý mới làm. Nhận một việc đủ sống trước, song song gọi lại khách và đồng nghiệp cũ: người đã biết mình dễ giúp hơn hồ sơ gửi đại trà.'),
+      `<h4>Đang nợ, thiếu tiền</h4>` + UL(['Ghi hết nợ: nợ ai, bao nhiêu, lãi bao nhiêu, hạn nào.', 'Trả khoản lãi cao nhất trước. Không vay mới để gỡ, không chơi may rủi.', 'Xin giãn trước hạn, đừng tránh mặt.']),
+      P('Buồn chuyện người thương', 'Đừng quyết trong tuần đang giận. Viết ra ba điều mình chịu được và một điều không. Nói đúng điều đó, rồi cho ba tháng và nhìn việc người kia làm.'),
+      P('Không biết mình muốn gì', `Đừng ngồi nghĩ tiếp. Trong một tháng thử ba việc nhỏ ${old ? 'vừa sức mà trước giờ muốn làm' : `quanh: ${jobs.slice(0, 3).join(', ')}`}. Việc nào làm xong còn muốn làm lại là hướng.`),
+      P('Mệt, không còn sức', 'Bớt một gánh trước khi thêm việc. Nếu buồn kéo dài, mất ngủ, không thiết gì thì đi gặp bác sĩ hoặc người làm tâm lý; đó không phải chuyện số.'));
+
     add('90 ngày tới',
-      TB([['<b>Tuần 1</b>', firstAct], ['<b>Tuần 2</b>', 'Nhắn hỏi thăm những người từng giúp mình. Chưa xin, chưa bán gì.'], ['<b>Tuần 3–4</b>', age >= 50 ? 'Chọn một việc vừa sức để làm đều.' : age <= 25 ? `Tìm một người đang làm ${jobs[0]} để hỏi việc thật ra sao.` : `Viết một việc mình đã làm được và được phép làm trong ba dòng (ưu tiên hướng ${jobs[0]}), định giá.`], ['<b>Tuần 5–8</b>', age >= 50 ? 'Làm đều việc đã chọn, giữ giờ giấc.' : age <= 25 ? 'Học và làm thử đều mỗi tuần, lưu lại sản phẩm đã làm.' : 'Mời ba người dùng và trả tiền. Ghi lại ai từ chối, vì sao.'], ['<b>Tuần 9–10</b>', 'Sửa theo điều nghe được. Bỏ một việc đang làm không công.'], ['<b>Tuần 11–13</b>', 'Đếm lại tiền và sức. Việc nào ra kết quả thì làm tiếp ba tháng nữa; chưa ra thì sửa một chỗ rồi thử lại.']]),
+      TB([['<b>Tuần 1</b>', firstAct], ['<b>Tuần 2</b>', 'Nhắn hỏi thăm những người từng giúp mình. Chưa xin, chưa bán gì.'], ['<b>Tuần 3–4</b>', age >= 50 ? 'Chọn một việc vừa sức để làm đều.' : age <= 25 ? `Tìm một người đang làm ${jobs[0]} để hỏi việc thật ra sao.` : `Viết một việc mình đã làm được và được phép làm trong ba dòng (ưu tiên hướng ${jobs[0]}), ${hired ? 'làm hồ sơ xin việc hoặc xin tăng việc' : 'định giá'}.`], ['<b>Tuần 5–8</b>', age >= 50 ? 'Làm đều việc đã chọn, giữ giờ giấc.' : age <= 25 ? 'Học và làm thử đều mỗi tuần, lưu lại sản phẩm đã làm.' : hired ? 'Đưa việc đã viết cho ba người trong nghề xem, hỏi còn thiếu gì. Gửi hồ sơ.' : 'Mời ba người dùng và trả tiền. Ghi lại ai từ chối, vì sao.'], ['<b>Tuần 9–10</b>', 'Sửa theo điều nghe được. Bỏ một việc đang làm không công.'], ['<b>Tuần 11–13</b>', 'Đếm lại tiền và sức. Việc nào ra kết quả thì làm tiếp ba tháng nữa; chưa ra thì sửa một chỗ rồi thử lại.']]),
       BOX('Lời gửi bạn', `${late ? 'Bạn không chậm vì kém. Đường của bạn mở muộn.' : 'Bạn có sẵn cái để đi tiếp.'} Làm một bước nhỏ rồi mới thấy bước kế. Lúc nào nghi mình, mở lại phần Lời giải cho bạn và làm đúng một việc trong đó.`) +
       P('Giữ sức', `${he.k.s} ${ph.k.wr ? 'Bí thì nói với một người tin được, đừng gồng.' : ''} Khó chịu trong người thì đi khám; lá số không chẩn đoán bệnh.`) +
       `<p class="lg-why">Cơ sở trên lá số (ai rành thì xem). ${[me, job, mo, sp, no].map(x => x.why).join(' ')} Đây là gợi ý để bạn có hướng thử, không phải điều chắc chắn xảy ra.</p>`);
     return sec;
+  }
+
+
+  /* ===== Tình cảm viết sâu: mình khi yêu (sao cung Mệnh) và người hợp (sao cung Phu Thê) ===== */
+  // [khi yêu, điểm mạnh, điều nên sửa]
+  const LOVE_SELF = {
+    'Tử Vi':['yêu có chừng mực, muốn được tôn trọng','dám đứng ra lo, là chỗ dựa được','bớt quyết thay người kia; hỏi ý trước'],
+    'Thiên Cơ':['để ý nhiều, hay suy đoán','hiểu ý nhanh, khéo gỡ chuyện','nghĩ gì thì hỏi, đừng tự dựng chuyện trong đầu'],
+    'Thái Dương':['thương là làm, cho đi nhiều','rộng lượng, ấm áp','nói ra lúc mình cần được thương lại'],
+    'Vũ Khúc':['thương bằng việc làm hơn lời nói','thẳng thắn, đáng tin','thêm một câu dịu trước khi góp ý'],
+    'Thiên Đồng':['mềm, thích êm ấm','biết nhường, dễ gần','chuyện khó vẫn phải nói, đừng cười cho qua'],
+    'Liêm Trinh':['yêu đậm, giữ lòng tự trọng','chung tình khi đã tin','bớt để bụng; ghen thì nói thẳng, đừng dò xét'],
+    'Thiên Phủ':['chậm mở lòng nhưng đã thương thì lo lâu dài','chu đáo, biết vun vén','bớt tính được mất; nói lời thương thành tiếng'],
+    'Thái Âm':['tinh tế, nhớ từng chuyện nhỏ','dịu dàng, biết chăm','buồn thì nói, đừng chờ người kia tự hiểu'],
+    'Tham Lang':['nồng nhiệt, thích có nhiều điều mới','vui, biết làm mới chuyện hai người','giữ ranh giới rõ với người ngoài'],
+    'Cự Môn':['quan sát kỹ, lý lẽ','nói chuyện được tới nơi tới chốn','nghe hết câu rồi mới phản bác'],
+    'Thiên Tướng':['đàng hoàng, giữ lời','công bằng, biết điều','đừng cả nể chuyện người ngoài mà bỏ người trong nhà'],
+    'Thiên Lương':['che chở, hay lo cho người kia','chín chắn, bình tĩnh','bớt khuyên, thêm lắng nghe'],
+    'Thất Sát':['thương thật nhưng cần khoảng riêng','dứt khoát, chịu được lúc khó','đang nóng thì đừng quyết chuyện hai người'],
+    'Phá Quân':['yêu mạnh, ghét nhàm','dám đổi để tốt hơn','đợi nguội rồi mới nói chuyện dừng hay tiếp']
+  };
+  // [người hợp, chỗ hai bên hay vấp]
+  const MATE = {
+    'Tử Vi':['người có chính kiến, biết nể nhau mà dám nói thật','ai cũng muốn được nghe theo'],
+    'Thiên Cơ':['người nhanh ý, chịu trò chuyện','nghĩ nhiều, đổi ý làm người kia bất an'],
+    'Thái Dương':['người rộng rãi, ấm, biết ghi nhận công của nhau','lo việc ngoài nhiều hơn việc nhà'],
+    'Vũ Khúc':['người thực tế, giữ chữ tín, biết lo kinh tế','ít lời ngọt, dễ cứng giọng vì chuyện tiền'],
+    'Thiên Đồng':['người hiền, vui, không hơn thua','né chuyện khó rồi để dồn lại'],
+    'Liêm Trinh':['người rõ ràng, minh bạch giờ giấc và tiền bạc','ghen, tự ái, khó làm hoà trước'],
+    'Thiên Phủ':['người chín chắn, ổn định, biết giữ nhà','giữ nếp quá thành gò bó'],
+    'Thái Âm':['người tinh tế, biết để ý và nói nhẹ','đoán bụng nhau, buồn không nói'],
+    'Tham Lang':['người hoạt bát, cùng vui cùng làm','nhiều mối quan hệ dễ sinh nghi'],
+    'Cự Môn':['người nói chuyện được, chịu nghe lý lẽ','lời qua tiếng lại, bắt bẻ từng câu'],
+    'Thiên Tướng':['người đàng hoàng, biết chia việc','chuyện họ hàng, người ngoài chen vào'],
+    'Thiên Lương':['người lớn hơn về suy nghĩ, biết che chở','một bên cứ dạy, bên kia cứ nghe cho qua'],
+    'Thất Sát':['người tự lập, không kiểm soát nhau','nóng tính đụng nhau, dễ xa cách'],
+    'Phá Quân':['người chịu được thay đổi và dám làm lại','đứt rồi nối, khó yên lâu']
+  };
+  const loveCards = (me, sp) => {
+    const a = LOVE_SELF[me.main], b = MATE[sp.main];
+    return [P('Bạn khi yêu', `Bạn ${a[0]}. Điểm mạnh: ${a[1]}.`), P('Nên sửa', `${cap(a[2])}.`),
+      P('Người hợp đi cùng', `Hợp ${b[0]}. Hai người hay vấp ở chỗ ${b[1]}. Đây là xu hướng để bạn đối chiếu, không phải tiêu chuẩn để loại ai.`)];
+  };
+
+  /* ===== Trang trả lời nhanh: đọc khoảng ba phút ===== */
+  const HAI_BEN = 'Nếu xem cả Tử Vi lẫn Bát Tự mà hai bên nói khác nhau: đó là hai cách nhìn khác nhau, chuyện tiền và chuyện lớn thì bạn đi theo bên cẩn thận hơn.';
+  function ageLine(r, opts) {
+    const i = r.input || {}, d = new Date(Date.now() + 7 * 3600e3);
+    let tay = d.getUTCFullYear() - +i.year;
+    if (d.getUTCMonth() + 1 < +i.month || (d.getUTCMonth() + 1 === +i.month && d.getUTCDate() < +i.day)) tay--;
+    return `Hiện bạn ${tay} tuổi tây. Năm ${r.targetYear} là ${r.ageAm} tuổi âm.`;
+  }
+  function yearMonths(r, opts) {
+    const sorted = [...r.months].sort((a, b) => b.rankScore - a.rankScore || b.score - a.score);
+    const good = sorted.filter(m => m.cungName !== 'Tật Ách').slice(0, 3).map(m => m.m), slow = sorted.slice(-3).map(m => m.m);
+    const left = m => !(opts.now && r.targetYear === opts.now.year && m < opts.now.month);
+    return { good: good.filter(left).sort((a, b) => a - b), slow: slow.filter(m => left(m) && !good.includes(m)).sort((a, b) => a - b) };
+  }
+  function topPage(r, opts) {
+    const C = r.cungInfo, old = r.ageAm >= 60;
+    const me = info(C, 'Mệnh', 'self'), job = info(C, 'Quan Lộc', 'work'), mo = info(C, 'Tài Bạch', 'money'), sp = info(C, 'Phu Thê', 'love');
+    const row = (r.matrixRows || []).find(x => x.year === r.targetYear);
+    const st = n => '★'.repeat(n) + '☆'.repeat(5 - n);
+    const avg = row ? (row.work.stars + row.money.stars + row.love.stars + row.home.stars) / 4 : 3;
+    const say = avg >= 3.5 ? 'Năm thuận. Việc đã chuẩn bị thì làm.' : avg >= 2.5 ? 'Năm này đi được. Làm chắc thì có.' : 'Năm nên giữ. Chưa phải lúc đánh lớn.';
+    const home = row && row.home.stars <= 2 ? ' Riêng nhà cửa còn khó: chưa nên mua bán nhà.' : '';
+    const m = yearMonths(r, opts), jobs = job.k.w.split(', ').slice(0, 3).join(', ');
+    const risky = [job, mo].some(x => x.has('Địa Không') || x.has('Địa Kiếp')) || mo.has('Hóa Kỵ');
+    const first = risky || lv(mo.c) === 0 ? 'Ghi hết thu chi và nợ ba tháng gần nhất ra một tờ giấy.' : 'Ghi ra năm người từng nhờ bạn và trả công đàng hoàng, nhắn hỏi thăm từng người.';
+    const line = (h, key, text) => `<p><b>${h}</b>${row ? ` <span class="yr-stars">${st(row[key].stars)}</span>` : ''}<br>${text}</p>`;
+    return `<div class="sec"><div class="mblock lk-box top-box"><b>Trả lời cho bạn · năm ${r.targetYear}</b>`
+      + `<p class="lk-lead">${say}${home}</p>`
+      + `<p><b>Bạn là ai</b><br>${me.k.n} Chỗ hay vấp: ${low(me.k.f)}</p>`
+      + line('Công việc', 'work', `Hợp: ${jobs}.`)
+      + line('Tiền bạc', 'money', `${mo.verdict} ${mo.k.ma}`)
+      + line('Tình cảm', 'love', `${sp.verdict} Hợp ${MATE[sp.main][0]}.`)
+      + `<p><b>Tháng âm lịch</b><br>${m.good.length ? `Thuận: ${m.good.join(', ')}. ` : ''}${m.slow.length ? `Đi chậm: ${m.slow.join(', ')}.` : ''}</p>`
+      + `<p><b>Tuần này làm đúng một việc</b><br>${first}</p>`
+      + `<p class="lk-why">${ageLine(r, opts)} ${HAI_BEN}</p></div></div>`;
   }
 
   function longHtml(sec) {
@@ -480,7 +569,7 @@
       full.now = global.TKD23.solarToLunar(d.getUTCDate(), d.getUTCMonth() + 1, d.getUTCFullYear(), 7);
     }
     const out = { isChild, sections: isChild ? data : adult(r, full) };
-    if (!isChild) out.long = longHtml(longRead(r, full));
+    if (!isChild) { out.long = longHtml(longRead(r, full)); out.top = topPage(r, full); }
     return out;
   }
 
