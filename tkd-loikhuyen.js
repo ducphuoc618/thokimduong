@@ -238,7 +238,7 @@
       7: item(join(job.verdict, old ? `Giai đoạn này hợp truyền nghề, cố vấn trong mảng: ${job.k.w}.` : `Nghề hợp: ${job.k.w}.`, job.k2 && more(job.k.w, job.k2.w) && `Cũng hợp: ${more(job.k.w, job.k2.w)}.`, job.extra), [old ? 'Làm vừa sức, giờ giấc đều.' : 'Chấm việc đang làm: có dùng đúng sở trường và có lên tay không.', ...job.acts], `Đừng để tật này phá việc: ${low(job.k.f)}`, job),
       8: item(old ? 'Nên giữ việc nhẹ, chắc. Muốn làm riêng thì làm nhỏ.' : r.ageAm <= 25 ? 'Giờ chưa cần chọn hẳn. Đi làm để lấy nghề và hiểu người, khi có tay nghề rồi mới tính riêng.' : r.ageAm >= 50 ? 'Ở tuổi này đừng làm lại từ đầu: dùng nghề và mối quen đã có. Muốn làm riêng thì thử nhỏ, không đụng tiền dưỡng già.' : own ? 'Bạn làm chủ được. Vẫn nên chạy thử song song rồi mới tách.' : risky ? 'Chưa nên ra riêng bằng vốn lớn: lá số có chỗ dễ hụt tiền. Đi làm, làm thêm nhỏ bên ngoài là đường chắc.' : 'Lúc này làm thuê lợi hơn: lấy nghề, lấy khách, rồi mới tính riêng.',
         old ? ['Giữ riêng khoản dưỡng già, không đụng tới.'] : ['Để dành đủ 6 tháng tiền sống trước khi nghỉ việc.', own ? 'Có khách trả tiền thật rồi mới tách.' : 'Thử việc riêng 6 tháng vào buổi tối, đo lãi thật.'], '', job, mo),
-      9: item(join(mo.verdict, `Tiền tới ${mo.k.m}.`, mo.k2 && `Thêm một nguồn: ${mo.k2.m}.`, mo.extra), [mo.k.ma, ...mo.acts], '', mo),
+      9: item(join(mo.verdict, `Tiền tới ${mo.k.m}.`, mo.k2 && `Còn một nguồn nữa cũng ${mo.k2.m}.`, mo.extra), [mo.k.ma, ...mo.acts], '', mo),
       10: item(join(`Tiền của bạn dễ mất vì ${mo.k.l}.`, mo.has('Hóa Kỵ') || mo.has('Địa Không') || mo.has('Địa Kiếp') ? 'Lá số báo rõ chuyện hụt tiền, đừng xem thường.' : '', no.has('Hóa Kỵ') ? 'Chỗ rò lớn là người quen: bạn bè, người làm cùng, người nhờ vả.' : ''),
         [no.has('Hóa Kỵ') ? 'Ghi ra ai đang nợ bạn, bao nhiêu, hẹn ngày nào.' : 'Có thu nhập là trích để dành ngay.', 'Món lớn thì chờ 3 ngày rồi mới xuống tiền.', ...mo.acts], 'Đừng cho vay miệng, đừng ham lãi cao bất thường.', mo, no),
       11: item(join(ho.verdict, ho.k.h, ho.extra, goodHome.length ? `Năm dễ tính chuyện nhà: ${goodHome.join(', ')}.` : ''), ['Soát pháp lý trước khi đặt cọc.', 'Trả góp mỗi tháng không quá một phần ba thu nhập.', ...ho.acts], '', ho),
@@ -387,7 +387,7 @@
         : `<h4>Lộ trình sáu tháng</h4>` + TB([['<b>Tháng 1–2</b>', `Chọn một việc trong nhóm: ${jobs.slice(0, 2).join(', ')}. Viết được trong ba dòng: giúp ai, việc gì, giá hoặc lương bao nhiêu.`], ['<b>Tháng 3–4</b>', 'Có ba người trả tiền thật, hoặc ba nơi hẹn gặp.'], ['<b>Tháng 5–6</b>', 'Đếm: thu bao nhiêu, tốn bao nhiêu công, ai quay lại. Được thì làm tiếp; không thì sửa, chưa đổ thêm vốn.']]));
 
     add('Tiền bạc',
-      P('Đường vào', `${mo.verdict} Tiền tới ${mo.k.m}.${mo.k2 ? ' Thêm một nguồn: ' + mo.k2.m + '.' : ''} ${mo.extra}`),
+      P('Đường vào', `${mo.verdict} Tiền tới ${mo.k.m}.${mo.k2 ? ' Còn một nguồn nữa cũng ' + mo.k2.m + '.' : ''} ${mo.extra}`),
       P('Đường ra', `${cap(mo.k.l)}. ${leaky ? 'Chỗ rò lớn nữa là người quen: bạn bè, người làm cùng, người nhờ vả.' : ''}`),
       `<h4>Câu nói sẵn để khỏi nể</h4>` + UL(['Hỏi mượn: “Để mai mình trả lời.”', 'Nhờ làm không: “Việc này mình tính phí, mình gửi giá nhé.”', 'Rủ hùn: “Viết ra giấy rồi mình xem.”']),
       `<h4>Chia tiền mỗi lần thu</h4>` + TB([['Để dành không đụng', 'trích trước, ngay ngày nhận'], ['Sinh hoạt', 'phần lớn, theo mức đang sống'], ['Giúp người', 'một mức cố định, hết thì thôi']]),
@@ -436,7 +436,7 @@
       TB([['<b>Tuần 1</b>', firstAct], ['<b>Tuần 2</b>', 'Nhắn hỏi thăm những người từng giúp mình. Chưa xin, chưa bán gì.'], ['<b>Tuần 3–4</b>', age >= 50 ? 'Chọn một việc vừa sức để làm đều.' : age <= 25 ? `Tìm một người đang làm ${jobs[0]} để hỏi việc thật ra sao.` : `Viết một việc mình đã làm được và được phép làm trong ba dòng (ưu tiên hướng ${jobs[0]}), định giá.`], ['<b>Tuần 5–8</b>', age >= 50 ? 'Làm đều việc đã chọn, giữ giờ giấc.' : age <= 25 ? 'Học và làm thử đều mỗi tuần, lưu lại sản phẩm đã làm.' : 'Mời ba người dùng và trả tiền. Ghi lại ai từ chối, vì sao.'], ['<b>Tuần 9–10</b>', 'Sửa theo điều nghe được. Bỏ một việc đang làm không công.'], ['<b>Tuần 11–13</b>', 'Đếm lại tiền và sức. Việc nào ra kết quả thì làm tiếp ba tháng nữa; chưa ra thì sửa một chỗ rồi thử lại.']]),
       BOX('Lời gửi bạn', `${late ? 'Bạn không chậm vì kém. Đường của bạn mở muộn.' : 'Bạn có sẵn cái để đi tiếp.'} Làm một bước nhỏ rồi mới thấy bước kế. Lúc nào nghi mình, mở lại phần Lời giải cho bạn và làm đúng một việc trong đó.`) +
       P('Giữ sức', `${he.k.s} ${ph.k.wr ? 'Bí thì nói với một người tin được, đừng gồng.' : ''} Khó chịu trong người thì đi khám; lá số không chẩn đoán bệnh.`) +
-      `<p class="lg-why">Cơ sở trên lá số (ai rành thì xem): ${[me, job, mo, sp, no].map(x => x.why).join(' ')} Đây là gợi ý để bạn có hướng thử, không phải điều chắc chắn xảy ra.</p>`);
+      `<p class="lg-why">Cơ sở trên lá số (ai rành thì xem). ${[me, job, mo, sp, no].map(x => x.why).join(' ')} Đây là gợi ý để bạn có hướng thử, không phải điều chắc chắn xảy ra.</p>`);
     return sec;
   }
 

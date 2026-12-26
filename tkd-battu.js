@@ -895,19 +895,19 @@
       return { name, stars, why: extra };
     };
     let work = 0, money = 0, love = 0, health = 0; const ww = [], mw = [], lw = [], hw = [];
-    if (['Chính Quan', 'Chính Ấn', 'Thiên Ấn'].includes(god)) { work += 0.5; ww.push(`Năm ${god}: hợp học, thi, nhận vai trò.`); }
+    if (['Chính Quan', 'Chính Ấn', 'Thiên Ấn'].includes(god)) { work += 0.5; ww.push(`Năm ${god}, hợp học, thi, nhận vai trò.`); }
     if (god === 'Thất Sát' && weak) { work -= 0.5; ww.push('Năm Thất Sát, sức mỏng: áp lực công việc tăng.'); }
     if (xung.includes(1)) { work -= 1; ww.push('Trụ tháng (đường nghề) bị xung: dễ đổi việc, đổi chỗ.'); }
-    if (god === 'Chính Tài' || god === 'Thiên Tài') { money += weak ? -0.5 : 1; mw.push(weak ? `Năm ${god}: thấy tiền mà sức mỏng, dễ ôm quá tay.` : `Năm ${god}: có cửa kiếm tiền.`); }
-    if (god === 'Tỷ Kiên' || god === 'Kiếp Tài') { money -= 1; mw.push(`Năm ${god}: tiền chung dễ hao, chớ cho mượn hay hùn miệng.`); }
-    if (/Thực Thần|Thương Quan/.test(god) && strong) { money += 0.5; mw.push(`Năm ${god}: tay nghề ra tiền.`); }
+    if (god === 'Chính Tài' || god === 'Thiên Tài') { money += weak ? -0.5 : 1; mw.push(weak ? `Năm ${god}, thấy tiền mà sức mỏng, dễ ôm quá tay.` : `Năm ${god}, có cửa kiếm tiền.`); }
+    if (god === 'Tỷ Kiên' || god === 'Kiếp Tài') { money -= 1; mw.push(`Năm ${god}, tiền chung dễ hao, chớ cho mượn hay hùn miệng.`); }
+    if (/Thực Thần|Thương Quan/.test(god) && strong) { money += 0.5; mw.push(`Năm ${god}, tay nghề ra tiền.`); }
     if (xung.includes(2)) { love -= 1.5; lw.push('Cung vợ chồng (chi ngày) bị xung.'); }
     if (hai.includes(2)) { love -= 0.5; lw.push('Cung vợ chồng bị hại: dễ hiểu lầm.'); }
     if (hop.includes(2)) { love += 1; lw.push('Cung vợ chồng được hợp.'); }
     const body = xung.filter(i => i === 0 || i === 2);
     if (body.length) { health -= 0.5 * body.length; hw.push(`Trụ ${names(body)} bị xung: giữ giấc ngủ, đi lại cẩn thận.`); }
     const stars = Math.max(1, Math.min(5, Math.round(3 + total * 0.6)));
-    const verdict = stars >= 4 ? 'Năm thuận, việc đã chuẩn bị thì làm.' : stars === 3 ? 'Năm vừa sức: làm chắc từng việc, chưa dốc hết vốn.' : 'Năm nhiều trở lực: giữ nền, không đánh lớn.';
+    const verdict = stars >= 4 ? 'Năm thuận, việc đã chuẩn bị thì làm.' : stars === 3 ? 'Năm vừa sức, nên làm chắc từng việc, chưa dốc hết vốn.' : 'Năm nhiều trở lực, nên giữ nền, không đánh lớn.';
     return { year, name: `${can} ${chi}`, god, stars, verdict, why: why.length ? why : ['Can Chi năm này không đụng nhiều tới lá số.'],
       areas: [area('Công việc', work, ww), area('Tiền bạc', money, mw), area('Tình cảm', love, lw), area('Sức khỏe', health, hw)] };
   }
@@ -922,7 +922,7 @@
 
   // Trẻ dưới 18 tuổi: bỏ lời gợi ý kiểu người lớn (việc làm, tiền bạc, hôn nhân)
   function isMinor(bt) { return new Date().getFullYear() - bt.solarYear < 18; }
-  const MINOR_NOTE = 'Gợi ý cho cha mẹ: cho con ngủ đủ, học đều, vận động mỗi ngày, khen nỗ lực và không so sánh với bạn khác.';
+  const MINOR_NOTE = 'Cha mẹ nên cho con ngủ đủ, học đều, vận động mỗi ngày, khen nỗ lực và không so sánh với bạn khác.';
 
   // Lời khuyên đời thường cho Bát Tự (đặt trên phần chuyên môn)
   /* ===== Lời khuyên Bát Tự theo từng lá ===== */
