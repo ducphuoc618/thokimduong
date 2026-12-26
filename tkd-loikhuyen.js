@@ -188,7 +188,7 @@
     const why = `Cung ${name}: ` + (own.length ? (c.desc && c.desc.names) || own.join(', ') : `không có chính tinh, mượn ${opp.join(', ')} ở cung đối`)
       + (top.length ? '; có ' + top.map(m => m[0]).join(', ') : '') + '.';
     return { c, main, k, k2, has: n => have.includes(n), verdict: VERDICT[domain][lv(c)],
-      extra: top.length ? top.map((m, i) => /^(Riêng )?(Chuyện|chuyện)/.test(m[1]) ? m[1] : (i ? '' : ({ money: 'Về tiền: ', love: 'Trong đôi lứa: ', work: 'Trong công việc: ' }[domain] || '')) + (i || !['money', 'love', 'work'].includes(domain) ? m[1] : m[1].charAt(0).toLowerCase() + m[1].slice(1))).join(' ') : '', acts: top.filter(m => !['Tuần', 'Triệt'].includes(m[0]) || domain === 'self' || domain === 'work').map(m => m[2]).filter(Boolean), why };
+      extra: top.length ? top.map((m, i) => /^(Riêng )?(Chuyện|chuyện)|:/.test(m[1]) ? m[1] : (i ? '' : ({ money: 'Về tiền: ', love: 'Trong đôi lứa: ', work: 'Trong công việc: ' }[domain] || '')) + (i || !['money', 'love', 'work'].includes(domain) ? m[1] : m[1].charAt(0).toLowerCase() + m[1].slice(1))).join(' ') : '', acts: top.filter(m => !['Tuần', 'Triệt'].includes(m[0]) || domain === 'self' || domain === 'work').map(m => m[2]).filter(Boolean), why };
   }
   const low = s => s.charAt(0).toLowerCase() + s.slice(1);
   const join = (...a) => a.filter(Boolean).join(' ');
@@ -434,7 +434,7 @@
 
     add('90 ngày tới',
       TB([['<b>Tuần 1</b>', firstAct], ['<b>Tuần 2</b>', 'Nhắn hỏi thăm những người từng giúp mình. Chưa xin, chưa bán gì.'], ['<b>Tuần 3–4</b>', age >= 50 ? 'Chọn một việc vừa sức để làm đều.' : age <= 25 ? `Tìm một người đang làm ${jobs[0]} để hỏi việc thật ra sao.` : `Viết một việc mình đã làm được và được phép làm trong ba dòng (ưu tiên hướng ${jobs[0]}), định giá.`], ['<b>Tuần 5–8</b>', age >= 50 ? 'Làm đều việc đã chọn, giữ giờ giấc.' : age <= 25 ? 'Học và làm thử đều mỗi tuần, lưu lại sản phẩm đã làm.' : 'Mời ba người dùng và trả tiền. Ghi lại ai từ chối, vì sao.'], ['<b>Tuần 9–10</b>', 'Sửa theo điều nghe được. Bỏ một việc đang làm không công.'], ['<b>Tuần 11–13</b>', 'Đếm lại tiền và sức. Việc nào ra kết quả thì làm tiếp ba tháng nữa; chưa ra thì sửa một chỗ rồi thử lại.']]),
-      BOX('Lời gửi bạn', `${late ? 'Bạn không chậm vì kém. Đường của bạn mở muộn.' : 'Bạn có sẵn cái để đi tiếp.'} Làm một bước nhỏ rồi mới thấy bước kế. Lúc nào nghi mình, mở lại trang đầu và làm đúng một việc trong đó.`) +
+      BOX('Lời gửi bạn', `${late ? 'Bạn không chậm vì kém. Đường của bạn mở muộn.' : 'Bạn có sẵn cái để đi tiếp.'} Làm một bước nhỏ rồi mới thấy bước kế. Lúc nào nghi mình, mở lại phần Lời giải cho bạn và làm đúng một việc trong đó.`) +
       P('Giữ sức', `${he.k.s} ${ph.k.wr ? 'Bí thì nói với một người tin được, đừng gồng.' : ''} Khó chịu trong người thì đi khám; lá số không chẩn đoán bệnh.`) +
       `<p class="lg-why">Cơ sở trên lá số (ai rành thì xem): ${[me, job, mo, sp, no].map(x => x.why).join(' ')} Đây là gợi ý để bạn có hướng thử, không phải điều chắc chắn xảy ra.</p>`);
     return sec;

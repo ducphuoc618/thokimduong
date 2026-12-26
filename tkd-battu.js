@@ -1084,7 +1084,6 @@
     }).join('');
 
     return `
-      ${loiKhuyenBatTu(bt)}
       <div class="sec">
         <div class="sec-head">
           <div class="eyebrow">Bản đồ gốc · Chuẩn Tiết khí ${bt.tietName}</div>
@@ -1109,6 +1108,25 @@
       <div class="sec">
         <div class="bt-grid2">
           <div class="bt-card">
+            <div class="bt-card-k">Phân bổ Ngũ hành (có trọng số Tàng Can)</div>
+            <h3>Mạnh nhất: ${bt.strongestEl} · Mỏng nhất: ${bt.weakestEl}</h3>
+            <div class="bt-el-list">${elBars}</div>${bt.elPct[bt.dungThanEl] === 0 ? `<p style="margin:10px 0 0;padding:8px 10px;background:#fdf2ef;border-left:3px solid #913524;font-size:12.5px;line-height:1.45;color:#5d1f14"><b>Điểm đáng chú ý nhất:</b> Dụng thần <b>${bt.dungThanEl}</b> đang <b>0%</b> trong 4 trụ gốc — nên chủ động bồi đắp qua môi trường, thói quen sinh hoạt và chọn năm vận có ${bt.dungThanEl} trợ lực.</p>` : ''}
+          </div>
+          <div class="bt-card">
+            <div class="bt-card-k">Cán cân năng lượng · ${bt.strengthLabel}</div>
+            <h3>${bt.strengthPct}% Trợ lực · ${bt.dacLenh ? 'Đắc lệnh mùa sinh' : 'Không đắc lệnh mùa sinh'}</h3>
+            <div class="bt-st-bar"><div class="bt-st-fill" style="width:${bt.strengthPct}%"></div></div>
+            <p class="bt-p">${bt.strengthDesc}</p>
+            <div class="tkd-an-note">* Tỷ lệ Ngũ hành và mức <b>${bt.strengthPct}%</b> là <b>chỉ số quy ước nội bộ</b> để minh họa tương đối mức trợ lực/tiêu hao trên lá số, <b>chưa được kiểm chứng khoa học</b>.</div>
+          </div>
+        </div>
+      </div>
+
+      ${loiKhuyenBatTu(bt)}
+
+      <div class="sec">
+        <div class="bt-grid2">
+          <div class="bt-card">
             <div class="bt-card-k">Tử Bình Chân Thuyên · Cách cục &amp; Thập thần</div>
             <h3>${bt.patternName}</h3>
             <p class="bt-p">${bt.pattern.summary}</p>
@@ -1122,23 +1140,6 @@
             <p class="bt-p"><b>Khí hậu tháng sinh:</b> ${bt.dieuHau.climate}. ${bt.dieuHau.reason.replace(/\s*\(tr\.[^)]*\)/g, '')}</p>
             <div class="bt-mini"><b>Hành cần tiết giảm:</b> ${bt.kyEls.join(', ')}</div>
             <div class="bt-mini bt-tip"><b>Nhịp sống cân bằng:</b> ${bt.dieuHau.habit}</div>
-          </div>
-        </div>
-      </div>
-
-      <div class="sec">
-        <div class="bt-grid2">
-          <div class="bt-card">
-            <div class="bt-card-k">Phân bổ Ngũ hành (có trọng số Tàng Can)</div>
-            <h3>Mạnh nhất: ${bt.strongestEl} · Mỏng nhất: ${bt.weakestEl}</h3>
-            <div class="bt-el-list">${elBars}</div>${bt.elPct[bt.dungThanEl] === 0 ? `<p style="margin:10px 0 0;padding:8px 10px;background:#fdf2ef;border-left:3px solid #913524;font-size:12.5px;line-height:1.45;color:#5d1f14"><b>Điểm đáng chú ý nhất:</b> Dụng thần <b>${bt.dungThanEl}</b> đang <b>0%</b> trong 4 trụ gốc — nên chủ động bồi đắp qua môi trường, thói quen sinh hoạt và chọn năm vận có ${bt.dungThanEl} trợ lực.</p>` : ''}
-          </div>
-          <div class="bt-card">
-            <div class="bt-card-k">Cán cân năng lượng · ${bt.strengthLabel}</div>
-            <h3>${bt.strengthPct}% Trợ lực · ${bt.dacLenh ? 'Đắc lệnh mùa sinh' : 'Không đắc lệnh mùa sinh'}</h3>
-            <div class="bt-st-bar"><div class="bt-st-fill" style="width:${bt.strengthPct}%"></div></div>
-            <p class="bt-p">${bt.strengthDesc}</p>
-            <div class="tkd-an-note">* Tỷ lệ Ngũ hành và mức <b>${bt.strengthPct}%</b> là <b>chỉ số quy ước nội bộ</b> để minh họa tương đối mức trợ lực/tiêu hao trên lá số, <b>chưa được kiểm chứng khoa học</b>.</div>
           </div>
         </div>
       </div>
