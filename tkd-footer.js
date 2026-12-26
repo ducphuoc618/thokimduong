@@ -25,7 +25,7 @@
     '.tkd-foot-col a{color:#e6dfd1;text-decoration:none;font-size:14px;transition:color .18s ease}',
     '.tkd-foot-col a:hover{color:#f0c979;text-decoration:underline}',
     '.tkd-foot-bottom{max-width:1160px;margin:28px auto 0;padding-top:16px;border-top:1px solid rgba(201,169,102,.28);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font-size:12.5px;color:#b8ad9b}',
-    '@media (max-width:720px){.tkd-foot{padding:32px 18px 20px}.tkd-foot-inner{grid-template-columns:1fr;gap:22px}.tkd-foot-bottom{flex-direction:column;align-items:flex-start}}',
+    '@media (max-width:720px){.tkd-foot{padding:32px 18px calc(86px + env(safe-area-inset-bottom,0px))}.tkd-foot-inner{grid-template-columns:1fr;gap:22px}.tkd-foot-bottom{flex-direction:column;align-items:flex-start}}',
 
     /* Nút Zalo nổi góc trái */
     '.tkd-zalo-fab{position:fixed;left:12px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:880;width:52px;height:52px;border-radius:50%;background:#0068ff;color:#fff!important;border:2px solid #fff;box-shadow:0 8px 22px rgba(31,24,18,.3);display:flex;align-items:center;justify-content:center;font:700 14px Inter,system-ui,sans-serif;text-decoration:none}',

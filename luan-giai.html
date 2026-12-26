@@ -772,7 +772,7 @@ html,body{overflow-x:hidden;overflow-x:clip}
 <script src="tkd-nam.js?v=1"></script>
 <script src="tkd-engine-23.js?v=20"></script>
 <script src="tkd-loikhuyen.js?v=19"></script>
-<script src="tkd-battu.js?v=27"></script>
+<script src="tkd-battu.js?v=28"></script>
 <script>
 const PORTRAITS = {"tu-vi": "portraits/tu-vi.jpg", "thien-phu": "portraits/thien-phu.jpg", "thien-co": "portraits/thien-co.jpg", "thai-duong": "portraits/thai-duong.jpg", "vu-khuc": "portraits/vu-khuc.jpg", "liem-trinh": "portraits/liem-trinh.jpg", "thien-dong": "portraits/thien-dong.jpg", "thai-am": "portraits/thai-am.jpg", "tham-lang": "portraits/tham-lang.jpg", "cu-mon": "portraits/cu-mon.jpg", "thien-tuong": "portraits/thien-tuong.jpg", "thien-luong": "portraits/thien-luong.jpg", "that-sat": "portraits/that-sat.jpg", "pha-quan": "portraits/pha-quan.jpg", "vo-chinh-dieu": "portraits/vo-chinh-dieu.jpg", "giap": "portraits/giap.jpg", "dinh": "portraits/dinh.jpg", "tan": "portraits/tan.jpg"};
 const CHI = ['Tý','Sửu','Dần','Mão','Thìn','Tỵ','Ngọ','Mùi','Thân','Dậu','Tuất','Hợi'];
@@ -1400,7 +1400,8 @@ document.getElementById('topicModal').addEventListener('click',e=>{if(e.target.i
         if(n) bottom = (n.querySelector('.yr-card') || n).getBoundingClientRect().bottom;
       }
       if(el.matches('.lg-card .lg-box') && el.parentElement === el.closest('.lg-card') && el.nextElementSibling && /Giữ sức/.test(el.nextElementSibling.textContent)) bottom = el.parentElement.getBoundingClientRect().bottom;
-      out.push([(start - top) * scale, (bottom - top) * scale]);
+      // khung lớn (.lg-card) được phép ngắt giữa hai mục nhỏ nếu giữ nguyên khung sẽ bỏ trống hơn 28% trang
+      out.push([(start - top) * scale, (bottom - top) * scale, el.matches('.lg-card') ? 1 : 0]);
     });
     // dòng nguồn đi cùng khối ngay trên nó, không đứng một mình một trang
     const note = root.querySelector('.bt-source-note'), prev = note && note.previousElementSibling;
@@ -1446,7 +1447,8 @@ document.getElementById('topicModal').addEventListener('click',e=>{if(e.target.i
         let moved = true;
         while(moved){
           moved = false;
-          for(const [t,b] of keeps){
+          for(const [t,b,soft] of keeps){
+            if(soft && pos.y + (t - y) / pxPerMm < box.h * 0.72) continue;
             if(t >= y && t < cut - 1 && b > cut + 1 && b - t <= pagePx){ cut = Math.floor(t); moved = true; }
           }
         }
@@ -1577,7 +1579,7 @@ document.getElementById('topicModal').addEventListener('click',e=>{if(e.target.i
       }
       // chỉ còn lề đáy (32px x 1.5) thì dừng, khỏi sinh trang gần trống
       placeCanvas(pdf, main.canvas, main.keeps, pos, box, main.canvas.height - 48);
-      if (lgParts.length) { pdf.addPage(); pdf.setFillColor(242, 237, 224); pdf.rect(0, 0, pageW, pageH, 'F'); pos.y = 0; }
+      if (lgParts.length) pos.y = Math.min(contentH, pos.y + 4);
       for (const sec of lgParts) {
         const lgBox = document.createElement('div');
         lgBox.className = 'pdf-part-sheet';
@@ -1588,7 +1590,7 @@ document.getElementById('topicModal').addEventListener('click',e=>{if(e.target.i
         const lc = await shot(lgBox);
         const lgKeeps = lc.keeps;
         const lgEnd = Math.max(0, ...lgKeeps.map(k => k[1]));
-        if (lc.cardEnd) lgKeeps.push([0, lc.cardEnd]);
+        if (lc.cardEnd) lgKeeps.push([0, lc.cardEnd, 1]);
         placeCanvas(pdf, lc.canvas, lgKeeps, pos, box, lgEnd);
         pos.y = Math.min(contentH, pos.y + 2);
       }
@@ -1685,6 +1687,6 @@ document.getElementById('topicModal').addEventListener('click',e=>{if(e.target.i
   };
 })();
 </script>
-<script src="tkd-footer.js?v=13" defer></script>
+<script src="tkd-footer.js?v=14" defer></script>
 <script src="tkd-mucluc.js?v=2"></script>
 </body></html>

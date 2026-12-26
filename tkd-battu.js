@@ -842,6 +842,18 @@
   const TAM_HOI = [['Dần','Mão','Thìn','Mộc'], ['Tỵ','Ngọ','Mùi','Hỏa'], ['Thân','Dậu','Tuất','Kim'], ['Hợi','Tý','Sửu','Thủy']];
   const PILLAR = ['Năm', 'Tháng', 'Ngày', 'Giờ'];
   const inPairs = (list, a, b) => list.some(p => (p[0] === a && p[1] === b) || (p[0] === b && p[1] === a));
+  const YEAR_DO = {
+    'Tỷ Kiên':'Tự đứng ra làm phần việc của mình, hùn hạp thì ghi rõ phần.', 'Kiếp Tài':'Làm chung được, nhưng tiền ai nấy giữ sổ.',
+    'Thực Thần':'Đem tay nghề ra làm sản phẩm, làm đều sẽ có người biết.', 'Thương Quan':'Đưa ý mới ra thử, nói khéo với người trên.',
+    'Thiên Tài':'Để ý mối làm thêm, chốt bằng giấy tờ rồi hãy bỏ tiền.', 'Chính Tài':'Lập ngân sách, đòi nợ cũ, tích thành khoản cố định.',
+    'Thất Sát':'Nhận việc khó có thời hạn rõ, làm xong là lên tay.', 'Chính Quan':'Nộp hồ sơ, thi chứng chỉ, xin nhận thêm trách nhiệm.',
+    'Thiên Ấn':'Học sâu một nghề, bớt ôm nhiều hướng.', 'Chính Ấn':'Đi học, lấy bằng, hỏi người đi trước.' };
+  const YEAR_HOLD = {
+    'Tỷ Kiên':'Lo phần việc của mình trước, khoan hùn hạp.', 'Kiếp Tài':'Đừng cho mượn khoản lớn, đừng đứng tên giùm ai.',
+    'Thực Thần':'Giữ nếp ăn ngủ, làm đều việc đang có.', 'Thương Quan':'Nhịn một câu với người trên, đừng nghỉ việc lúc đang giận.',
+    'Thiên Tài':'Tiền đến nhanh cũng đi nhanh, không đánh liều.', 'Chính Tài':'Ghi chi tiêu, để dành trước rồi mới xài.',
+    'Thất Sát':'Áp lực dồn thì chia nhỏ việc, đi khám nếu mất ngủ kéo dài.', 'Chính Quan':'Làm đúng giấy tờ, đúng quy định, đừng đi tắt.',
+    'Thiên Ấn':'Nghĩ ít lại, làm một việc nhỏ cho xong.', 'Chính Ấn':'Dựa vào người lớn tin được, ôn lại nghề.' };
   function scoreYear(bt, year) {
     const ci = ((year - 4) % 10 + 10) % 10, zi = ((year - 4) % 12 + 12) % 12;
     const can = CAN[ci], chi = CHI[zi], god = getTenGod(bt.dayCan, ci);
@@ -909,7 +921,8 @@
     areas.forEach(a => { if (a.stars <= 2) a.why = a.why.map(t => t.replace(/có cửa kiếm tiền\.|tay nghề ra tiền\./, 'có cơ hội kiếm thêm nhưng đừng dốc vốn lớn.')); });
     const stars = Math.max(1, Math.min(5, Math.round(3 + total * 0.6)));
     if (stars !== 3) why.push(`Mặt bằng chung cả năm đang ${stars > 3 ? 'thuận nên điểm từng mục được nâng' : 'khó nên điểm từng mục bị kéo'} theo.`);
-    const verdict = stars >= 4 ? 'Năm thuận, việc đã chuẩn bị thì làm.' : stars === 3 ? 'Năm vừa sức, nên làm chắc từng việc, chưa dốc hết vốn.' : 'Năm nhiều trở lực, nên giữ nền, không đánh lớn.';
+    const lead = stars >= 4 ? 'Năm thuận.' : stars === 3 ? 'Năm vừa sức.' : stars === 2 ? 'Năm hơi nặng, nên giữ nền.' : 'Năm cần giữ mình nhất, chưa mở việc lớn.';
+    const verdict = `${lead} ${(stars >= 3 ? YEAR_DO : YEAR_HOLD)[god] || ''}`.trim();
     return { year, name: `${can} ${chi}`, god, stars, verdict, why: why.length ? why : ['Can Chi năm này không đụng nhiều tới lá số.'],
       areas };
   }
