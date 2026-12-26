@@ -13,7 +13,7 @@
     'body:has(#topicModal.open) .tkd-donate-fab{display:none}',
     '.tkd-foot{background:#1f1812;color:#e6dfd1;border-top:2px solid #c9a966;padding:42px 24px 24px;font-family:"Inter",system-ui,-apple-system,sans-serif;font-size:14px;line-height:1.6;margin-top:0;position:relative;z-index:2;width:100%;box-sizing:border-box}',
     '.tkd-foot *{box-sizing:border-box}',
-    '.tkd-foot-inner{max-width:1160px;margin:0 auto;display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:32px;align-items:start}',
+    '.tkd-foot-inner{max-width:1160px;margin:0 auto;display:grid;grid-template-columns:1.5fr 1fr;gap:32px;align-items:start}',
     '.tkd-foot-brand{display:flex;align-items:center;gap:10px;font-family:"Cormorant Garamond",Georgia,serif;font-size:24px;font-weight:700;color:#f5ebd6;letter-spacing:.02em;margin-bottom:10px}',
     '.tkd-seal{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;border:1.5px solid #c9a966;background:#913524;color:#faf3e3;font-family:"Cormorant Garamond",Georgia,serif;font-size:16px;font-weight:700;line-height:1;flex-shrink:0}',
     '.tkd-foot-desc{margin:0 0 14px;color:#c8beae;font-size:13.5px;line-height:1.65;max-width:340px}',
@@ -98,14 +98,6 @@
           '<li><a href="luan-giai.html">Luận giải lá số</a></li>' +
           '<li><a href="xin-xam.html">Xin xăm Đức Thánh Trần</a></li>' +
           '<li><a href="tra-cuu.html">Tra cứu nhanh</a></li>' +
-        '</ul>' +
-      '</div>' +
-      '<div class="tkd-foot-col">' +
-        '<h4>Chân dung &amp; So sánh</h4>' +
-        '<ul>' +
-          '<li><a href="chan-dung.html">50 Hình Mẫu Cổ Phục</a></li>' +
-          '<li><a href="bo-25-chan-dung.html">Thư viện cặp Nam – Nữ</a></li>' +
-          '<li><a href="so-sanh.html">So sánh 2 nhân vật</a></li>' +
         '</ul>' +
       '</div>' +
     '</div>' +

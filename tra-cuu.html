@@ -48,7 +48,6 @@ html,body{overflow-x:hidden;overflow-x:clip}
     <nav class="tkd-links" aria-label="Điều hướng chính">
       <a href="index.html">Trang chủ</a>
       <a href="tra-cuu.html">Tra chân dung</a>
-      <a href="so-sanh.html">So sánh 2 sao</a>
       <a href="xin-xam.html">Xin xăm</a>
       <a href="bo-25-chan-dung.html">25 Chân dung</a>
     </nav>
@@ -57,7 +56,6 @@ html,body{overflow-x:hidden;overflow-x:clip}
   <nav class="tkd-drawer" id="tkdDrawer" aria-label="Menu di động">
     <a href="index.html">Trang chủ</a>
     <a href="tra-cuu.html">Tra chân dung theo ngày sinh</a>
-    <a href="so-sanh.html">So sánh 2 chân dung</a>
     <a href="xin-xam.html">Xin xăm Đức Thánh Trần</a>
     <a href="bo-25-chan-dung.html">Bộ 25 chân dung</a>
   </nav>
@@ -93,7 +91,6 @@ document.addEventListener('DOMContentLoaded',function(){
       </div>
       <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center">
         <button class="tkd-btn" type="submit">Xem chân dung của tôi →</button>
-        <a class="tkd-btn-outline" href="so-sanh.html">So sánh 2 chân dung</a>
       </div>
     </form>
 
@@ -112,7 +109,6 @@ document.addEventListener('DOMContentLoaded',function(){
           <p id="rPairNote" style="font-size:.88rem;color:var(--muted);margin:8px 0 0"></p>
           <div class="btn-group">
             <button class="tkd-btn" type="button" id="downloadCardBtn">⬇ Tải ảnh thẻ (Share FB / Zalo)</button>
-            <a class="tkd-btn-outline" id="compareWithBtn" href="so-sanh.html">So sánh với người khác</a>
             <a class="tkd-btn-outline" href="xin-xam.html">Xin xăm Đức Thánh Trần</a>
           </div>
         </div>
@@ -172,7 +168,6 @@ function renderResult(dateStr, hourIdx, userName) {
     document.getElementById('rLove').textContent = 'Gia đình và bạn bè tốt là điều quan trọng nhất lúc này.';
   }
   document.getElementById('rPairNote').textContent = 'Gợi ý kết hợp thêm góc nhìn Tử Vi: ' + star.name + ' — ' + star.motto;
-  document.getElementById('compareWithBtn').href = 'so-sanh.html?a=' + encodeURIComponent(stem.slug);
 }
 
 document.getElementById('birthForm').addEventListener('submit', function(e) {
@@ -232,5 +227,5 @@ function wrapText(ctx, text, x, y, maxW, lh) {
   ctx.fillText(line.trim(), x, y);
 }
 </script>
-<script src="tkd-footer.js?v=12" defer></script>
+<script src="tkd-footer.js?v=13" defer></script>
 </body></html>
