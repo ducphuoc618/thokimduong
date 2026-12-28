@@ -6,7 +6,7 @@
 <title>Thổ Kim Đường — Hiểu mình qua cổ học, sống chủ động mỗi ngày</title>
 <meta property="og:type" content="website">
 <meta property="og:title" content="Thổ Kim Đường — Biết mình sớm, bớt chênh vênh">
-<meta property="og:description" content="Mở miễn phí trọn bộ Tử Vi, Bát Tự, 50 hình mẫu cổ phục và 50 quẻ xăm gốc. Giản lược, đời thường, không mê tín.">
+<meta property="og:description" content="Mở miễn phí trọn bộ Tử Vi, Bát Tự, 36 thẻ Tứ Phủ và 50 quẻ xăm gốc. Giản lược, đời thường, không mê tín.">
 <meta property="og:image" content="https://ducphuoc618.github.io/thokimduong/og-image.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://ducphuoc618.github.io/thokimduong/og-image.jpg">
@@ -28,38 +28,22 @@ nav{display:flex;gap:22px;align-items:center}
 nav a{text-decoration:none;color:#4a3f35;font-size:.9rem;font-weight:500}
 nav a:hover{color:var(--terra)}
 
-/* Band 1: Hero */
-.hero{position:relative;padding:clamp(44px,6vw,84px) 24px clamp(50px,6vw,82px);background:radial-gradient(circle at 22% 45%,rgba(255,252,244,.7),transparent 55%),linear-gradient(180deg,#f5f1e6 0%,#ede7d5 100%);border-bottom:1px solid var(--hair);overflow:hidden}
-.hero-grid{max-width:1120px;margin:0 auto;display:grid;grid-template-columns:minmax(290px,1.02fr) minmax(300px,1fr);gap:clamp(32px,6vw,72px);align-items:center}
-.book-stage{position:relative;display:grid;place-items:center;min-height:370px;cursor:pointer}
-.wheel{position:absolute;width:430px;max-width:95%;height:auto;opacity:.42;color:var(--bronze);pointer-events:none}
-.book{position:relative;z-index:2;display:grid;grid-template-columns:1fr 1fr;width:min(420px,92vw);aspect-ratio:4/2.85;background:var(--ivory);border:1px solid #d9ceb5;box-shadow:0 26px 56px rgba(44,36,29,.18);border-radius:2px;transition:transform .2s}
-.book-stage:hover .book{transform:translateY(-3px)}
-.book::after{content:"";position:absolute;top:0;right:6px;width:7px;height:105%;background:linear-gradient(180deg,#8e261b,#6f1b13);clip-path:polygon(0 0,100% 0,100% 100%,50% 94%,0 100%)}
-.page-l{padding:12px 10px 14px;border-right:1px solid #e6decb;background:#f5eedc;display:flex;flex-direction:column;align-items:center;justify-content:space-between}
-.page-l img{width:100%;height:88%;object-fit:cover;border:1px solid #c9a966}
-.page-l span{font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;color:#6c5c46;font-weight:600}
-.page-r{padding:22px 24px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:#faf7f0}
-.page-r .eyebrow{font-size:.64rem;letter-spacing:.18em;text-transform:uppercase;color:#6f614d;margin-bottom:10px}
-.page-r h3{margin:0;font-size:clamp(1.35rem,2.4vw,1.72rem);line-height:1.15;color:var(--espresso);font-weight:600}
-.page-r h3 em{color:var(--bronze);font-style:italic;font-weight:500}
-.rule{width:68px;height:1px;background:#c9a966;margin:14px 0 12px}
-.page-r .subname{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;color:var(--terra);font-size:1.12rem;padding-bottom:6px;border-bottom:1px dashed #c8b896;width:82%}
-.page-r .meta{font-size:.72rem;color:#685b4d;margin-top:8px;letter-spacing:.05em}
-.book-hint{position:relative;z-index:2;margin-top:46px;font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:#6f614d}
-
-.hero-copy .kicker{font-size:.74rem;letter-spacing:.2em;text-transform:uppercase;color:#6f614d;font-weight:600;margin-bottom:14px}
-.hero-copy h1{margin:0;font-size:clamp(2.8rem,5.4vw,4.35rem);line-height:1.03;font-weight:500;color:var(--espresso)}
-.hero-copy h1 em{color:var(--bronze);font-style:italic;font-weight:500}
-.hero-copy p{margin:20px 0 26px;font-size:1.04rem;line-height:1.65;color:#52463a;max-width:44ch}
-.cta-row{display:flex;flex-wrap:wrap;gap:12px}
-.btn-solid,.btn-outline{display:inline-flex;align-items:center;gap:10px;padding:13px 22px;font-size:.76rem;letter-spacing:.1em;text-transform:uppercase;font-weight:700;text-decoration:none;border-radius:2px;transition:all .18s;cursor:pointer}
-.btn-solid{background:var(--terra);color:#fff;border:1px solid var(--terra)}
-.btn-solid:hover{background:#75281a}
-.btn-outline{background:transparent;color:var(--terra);border:1px solid var(--terra)}
-.btn-outline:hover{background:rgba(145,53,36,.07)}
-.hero-foot{margin-top:14px;font-size:.82rem;color:#6b5e50}
-.hero-foot a{color:var(--espresso);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+/* Đầu trang: trống đồng */
+.hero{position:relative;overflow:hidden;color:#f6ead0;background:radial-gradient(ellipse at 50% 0%,#5a2417 0%,#33180f 55%,#21120b 100%);border-bottom:3px solid #c9a966;text-align:center;padding:clamp(28px,4vw,48px) 20px clamp(44px,6vw,68px)}
+.trong{display:block;position:relative;width:min(400px,84vw);aspect-ratio:1;margin:0 auto;border-radius:50%;color:#e2bd6a;background:radial-gradient(circle,#4a2a14 0%,#2c1a0e 62%,#21120b 100%);box-shadow:0 0 0 6px #6b4a1c,0 24px 60px rgba(0,0,0,.5)}
+.trong .drum{position:absolute;inset:0;width:100%;height:100%;animation:quay 90s linear infinite}
+.trong b{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:27%;aspect-ratio:1;border-radius:50%;overflow:hidden;border:2px solid #e2bd6a;box-shadow:0 0 28px rgba(226,189,106,.45)}
+.trong b img{width:100%;height:100%;object-fit:cover;display:block}
+@keyframes quay{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.trong .drum{animation:none}}
+.trong-hint{margin-top:18px;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:#d9bc7a}
+.hero h1{margin:22px auto 0;max-width:24ch;font-size:clamp(2.3rem,5vw,3.8rem);line-height:1.08;font-weight:600;color:#fff6df}
+.hero h1 em{color:#e2bd6a;font-style:italic;font-weight:500}
+.hero p{margin:16px auto 24px;max-width:56ch;font-size:1rem;line-height:1.65;color:#e6d6bb}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.btn-solid,.btn-outline{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:13px 22px;min-height:44px;font-size:.76rem;letter-spacing:.1em;text-transform:uppercase;font-weight:700;text-decoration:none;border-radius:999px;cursor:pointer}
+.btn-solid{background:#e2bd6a;color:#2b170c;border:1px solid #e2bd6a}
+.btn-outline{background:transparent;color:#f3ddab;border:1px solid #c9a966;font-family:inherit}
 
 /* Band 2: Hôm nay bạn cần gì */
 .actions-band{padding:clamp(54px,7vw,84px) 24px;background:var(--parchment)}
@@ -76,66 +60,20 @@ nav a:hover{color:var(--terra)}
 .acard-body p{margin:0;font-size:.86rem;line-height:1.5;color:#685b4d}
 .acard-body .arr{color:var(--bronze);font-size:1.15rem;flex-shrink:0}
 
-/* Band 3: Chân dung & Luận giải — Deep Warm Espresso */
-.gallery-band{background:var(--espresso-band);color:#f3ead7;padding:clamp(60px,8vw,92px) 0 68px;overflow:hidden}
-.gallery-head{text-align:center;padding:0 24px;margin-bottom:38px}
-.gallery-head .kicker{font-size:.7rem;letter-spacing:.22em;text-transform:uppercase;color:#c9b07e;margin-bottom:10px}
-.gallery-head h2{margin:0;font-size:clamp(2.3rem,4.6vw,3.3rem);font-weight:500;color:#efe4c8}
-.gallery-head h2 em{color:#d6b87c;font-style:italic}
-.gallery-head p{margin:10px 0 0;font-size:.92rem;color:#c8baa2}
-
-.mrow{overflow:hidden;margin-bottom:18px}
-.mtrack{display:flex;gap:16px;width:max-content;animation:scrollL 52s linear infinite}
-.mrow.rev .mtrack{animation:scrollR 58s linear infinite}
-.mrow:hover .mtrack{animation-play-state:paused}
-@keyframes scrollL{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-@keyframes scrollR{from{transform:translateX(-50%)}to{transform:translateX(0)}}
-.tile{position:relative;padding:0;border:2px solid #c9a966;background:#241c16;width:184px;aspect-ratio:3/4;cursor:pointer;overflow:hidden;box-shadow:0 10px 26px rgba(0,0,0,.42);transition:transform .22s,border-color .22s;flex-shrink:0;text-align:center}
-.tile:hover{transform:translateY(-4px) scale(1.04);border-color:#fae09f}
-.tile img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block;transform:scale(1.06)}
-.tile-cap{position:absolute;inset:auto 0 0 0;padding:42px 10px 12px;background:linear-gradient(to top,rgba(18,13,9,.95) 0%,rgba(18,13,9,.76) 52%,rgba(18,13,9,0) 100%);pointer-events:none;color:#f6ebd2}
-.tile-kicker{font:700 .62rem/1 Inter,system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#d9bc7a;margin-bottom:4px}
-.tile-role{font:600 1.08rem/1.15 "Cormorant Garamond",Georgia,serif;color:#f8eed8;margin-bottom:4px;text-shadow:0 1px 4px rgba(0,0,0,.6)}
-.tile-q{font:400 .68rem/1.32 Inter,system-ui,sans-serif;color:#e6dac2;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-
-.gallery-foot{text-align:center;padding:24px 24px 0}
-.gallery-foot small{display:block;color:#bcae96;margin-bottom:12px;font-size:.82rem}
-.gallery-foot a{color:#e6cf9c;font-size:.88rem;margin:0 14px;text-decoration:none;border-bottom:1px solid rgba(230,207,156,.45);padding-bottom:3px}
-
-/* Full Reading Modal */
-.modal{position:fixed;inset:0;z-index:60;background:rgba(20,14,10,.78);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:18px}
-.modal.open{display:flex}
-.mbox{max-width:860px;width:100%;max-height:90vh;background:var(--ivory);border:1px solid #c9a966;border-radius:3px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.55);color:var(--espresso);display:grid;grid-template-columns:280px minmax(0,1fr)}
-.mleft{background:#efe4cf;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:18px;border-right:1px solid #dfd2b6}
-.mleft img{width:100%;max-height:360px;object-fit:cover;border:2px solid #c9a966;box-shadow:0 10px 24px rgba(44,36,29,.18)}
-.mleft .mtag{margin-top:12px;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:#6f5b3f;font-weight:700;text-align:center}
-.mright{padding:24px 26px;overflow-y:auto;max-height:90vh}
-.mhead{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;border-bottom:1px solid #e2d8c3;padding-bottom:14px;margin-bottom:16px}
-.mhead h3{margin:0;font-size:2rem;line-height:1.1;color:var(--espresso)}
-.mhead .mrole{font-size:.9rem;color:var(--terra);font-weight:600;margin-top:4px}
-.mclose{cursor:pointer;padding:6px 14px;border:1px solid #c8b896;background:transparent;color:#4a3f35;font-weight:600;border-radius:2px;flex-shrink:0}
-.mclose:hover{border-color:var(--terra);color:var(--terra)}
-.mquote{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-size:1.22rem;line-height:1.45;color:#5a4629;background:#f4ecda;border-left:3px solid #c9a966;padding:12px 16px;margin:0 0 18px}
-.mgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:18px}
-.msec{background:#fffdf8;border:1px solid #e7decb;padding:12px 14px;border-radius:2px}
-.msec h4{margin:0 0 6px;font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:var(--terra);font-family:Inter,sans-serif;font-weight:700}
-.msec p{margin:0;font-size:.88rem;line-height:1.58;color:#44392f}
-.mactions{display:flex;flex-wrap:wrap;gap:10px;padding-top:12px;border-top:1px solid #e2d8c3}
-
-
-
-/* Gender toggle (Nam / Nữ) */
-.g-toggle{display:inline-flex;align-items:center;gap:4px;margin-top:18px;padding:4px;border-radius:999px;background:rgba(255,248,232,.08);border:1px solid rgba(201,169,102,.45)}
-.g-btn{appearance:none;border:0;background:transparent;color:#d6c8b0;font:600 .8rem/1 Inter,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:9px 20px;border-radius:999px;cursor:pointer;transition:all .18s}
-.g-btn:hover{color:#fff}
-.g-btn.active{background:#913524;color:#faf7f0;box-shadow:0 4px 14px rgba(0,0,0,.28)}
-
-@media(max-width:860px){
-  .hero-grid,.cards,.mbox,.mgrid{grid-template-columns:1fr}
-  .mleft{border-right:none;border-bottom:1px solid #dfd2b6;padding:14px}
-  .mleft img{max-height:240px;width:auto}
-  nav{gap:14px;font-size:.84rem}
-}
+/* Điện Mẫu */
+.dien{padding:clamp(48px,7vw,80px) 16px;background:#2f1b10;color:#f3e6c8;border-top:3px solid #c9a966}
+.dien .band-head{margin-bottom:24px}.dien .band-head h2{color:#fff2d2}.dien .band-head h2 em{color:#e2bd6a}.dien .band-head p{margin:10px 0 0;color:#d8c6a4;font-size:.95rem}
+.htabs{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-bottom:26px}
+.htab{min-height:44px;padding:8px 18px;border-radius:999px;border:1px solid rgba(226,189,106,.55);background:transparent;color:#f0dcae;font:600 .88rem Inter,system-ui,sans-serif;cursor:pointer}
+.htab[aria-pressed="true"]{background:#e2bd6a;color:#2b170c}
+.vis{max-width:1080px;margin:0 auto;display:flex;flex-wrap:wrap;justify-content:center;gap:14px}
+.vi{width:calc((100% - 70px)/6);text-decoration:none;color:#f6e8c6;text-align:center}
+.vi[hidden]{display:none}
+.vi img{display:block;width:100%;height:auto;aspect-ratio:414/549;object-fit:cover;border:1px solid #c9a966;border-radius:90px 90px 6px 6px}
+.vi span{display:block;margin-top:8px;font:600 1.02rem/1.2 "Cormorant Garamond",Georgia,serif}
+.dien-foot{text-align:center;margin:30px 0 0}
+@media(max-width:860px){.vi{width:calc((100% - 28px)/3)}}
+@media(max-width:600px){.vis{gap:10px}.vi{width:calc((100% - 20px)/3)}.htab{padding:8px 14px;font-size:.84rem}}
 
 /* Band 2.5: Câu chuyện miễn phí không lợi nhuận */
 .story-band{background:linear-gradient(125deg,#913524 0%,#6f2217 100%);color:#fbf6ec;padding:clamp(46px,6vw,74px) 24px;border-top:1px solid rgba(230,203,142,.35);border-bottom:2px solid #c9a966}
@@ -173,9 +111,7 @@ nav a:hover{color:var(--terra)}
   header nav::-webkit-scrollbar{display:none}
 }
 @media(max-width:600px){
-  .hero{padding:36px 16px 44px}
-  .book-stage{min-height:300px!important}
-  .book-hint{margin-top:34px!important}
+  .hero{padding:28px 16px 44px}
   .story-band{padding:44px 16px}
   .actions-band{padding:44px 16px}
 }
@@ -183,7 +119,7 @@ nav a:hover{color:var(--terra)}
 .brand-logo{width:34px;height:34px;border-radius:50%;object-fit:cover;display:inline-block;vertical-align:middle;margin-right:8px;flex-shrink:0}
 </style>
 <link rel="stylesheet" href="tkd-footer.css">
-<style>@media(min-width:581px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))!important}}@media(min-width:1000px){.cards{grid-template-columns:repeat(4,minmax(0,1fr))!important}}</style>
+<style>@media(min-width:581px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))!important}}@media(min-width:1000px){.cards{grid-template-columns:repeat(3,minmax(0,1fr))!important}}</style>
 <link rel="stylesheet" href="tkd-mobile-v60.css?v=121">
 <style id="acard-deu">
 /* Bốn khung chuyên mục đều nhau: ảnh cùng tỉ lệ, tiêu đề và chữ thẳng hàng */
@@ -210,53 +146,24 @@ nav a:hover{color:var(--terra)}
   <a class="brand" href="#"><img class="brand-logo" src="logo-luc-ma-moi.png" alt="Logo Lục Mã Thổ Kim Đường" decoding="async">Thổ Kim Đường</a>
   <nav>
     <a href="luan-giai.html">Luận giải</a>
-    <a href="chan-dung.html">50 Hình mẫu</a>
+    <a href="the-tu-phu.html">Thẻ Tứ Phủ</a>
     <a href="#cau-chuyen">Câu chuyện</a>
     <a href="#chuyen-muc">Chuyên mục</a>
-    <a href="#chan-dung">Khám phá</a>
+    <a href="#dien-mau">Điện Mẫu</a>
   </nav>
 </div></header>
 
 <section class="hero">
-  <div class="hero-grid">
-    <div style="text-align:center">
-      <div class="book-stage" onclick="location.href='luan-giai.html'">
-        <svg class="wheel" viewBox="0 0 448 448" aria-hidden="true">
-          <g fill="none" stroke="currentColor" stroke-width="1">
-            <circle cx="224" cy="224" r="154"/><circle cx="224" cy="224" r="184"/><circle cx="224" cy="224" r="214"/>
-            <path d="M224,10 L224,70M224,378 L224,438M10,224 L70,224M378,224 L438,224M72,72 L115,115M333,333 L376,376M376,72 L333,115M115,333 L72,376"/>
-          </g>
-          <g fill="currentColor" font-family="Georgia,serif" font-size="13" text-anchor="middle">
-            <text x="224" y="34">Tý</text><text x="322" y="60">Sửu</text><text x="394" y="132">Dần</text>
-            <text x="422" y="228">Mão</text><text x="394" y="324">Thìn</text><text x="322" y="396">Tỵ</text>
-            <text x="224" y="424">Ngọ</text><text x="126" y="396">Mùi</text><text x="54" y="324">Thân</text>
-            <text x="26" y="228">Dậu</text><text x="54" y="132">Tuất</text><text x="126" y="60">Hợi</text>
-          </g>
-        </svg>
-        <div class="book">
-          <div class="page-l"><img src="portraits/tan.jpg" alt="Giám Định Quan" loading="lazy" decoding="async"><span>Giám Định Quan</span></div>
-          <div class="page-r">
-            <div class="eyebrow">Tủ sách tự soi</div>
-            <h3>Sổ Tay<br><em>Đọc Mình</em></h3>
-            <div class="rule"></div>
-            <div class="subname">Tên của bạn</div>
-            <div class="meta">Tử Vi · Bát Tự</div>
-          </div>
-        </div>
-      </div>
-      <div class="book-hint">Chạm để mở lá số</div>
-    </div>
-
-    <div class="hero-copy">
-      <div class="kicker">Cổ học đời thường · Mở miễn phí</div>
-      <h1>Biết mình sớm, <em>bớt chênh vênh</em> trên đường đời</h1>
-      <p>Không phán định số phận, không gieo lo âu. Chỉ đọc lại tính cách, nếp làm ăn, cách giữ tiền và mối quan hệ bằng tiếng Việt giản dị — dựa trên Tử Vi, Bát Tự và 50 quẻ xăm cổ.</p>
-      <div class="cta-row">
-        <a class="btn-solid" href="luan-giai.html">Lập lá số miễn phí</a>
-        <button type="button" class="btn-outline" onclick="openStoryModal()" style="cursor:pointer;background:transparent;font-family:inherit">Vì sao miễn phí? →</button>
-      </div>
-      <div class="hero-foot">Phong thủy tại tâm · <a href="#chan-dung">Chạm một bức tranh để đọc ngay</a></div>
-    </div>
+  <a class="trong" href="luan-giai.html" aria-label="Lập lá số miễn phí">
+    <svg class="drum" viewBox="-200 -200 400 400" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6"><circle r="198"/><circle r="192"/><circle r="170"/><circle r="164"/><circle r="142"/><circle r="104"/><circle r="98"/><circle r="78"/><circle r="72"/><circle r="52"/><circle r="185" stroke-width="5" stroke-dasharray="1.5 8"/><circle r="100.8" stroke-width="4" stroke-dasharray="3 5"/><path d="M0.0,-170.0 L6.3,-180.9 L11.9,-169.6 L18.9,-180.0 L23.7,-168.3 L31.4,-178.3 L35.3,-166.3 L43.8,-175.6 L46.9,-163.4 L55.9,-172.1 L58.1,-159.7 L67.8,-167.8 L69.1,-155.3 L79.3,-162.7 L79.8,-150.1 L90.5,-156.8 L90.1,-144.2 L101.2,-150.1 L99.9,-137.5 L111.4,-142.6 L109.3,-130.2 L121.1,-134.5 L118.1,-122.3 L130.2,-125.7 L126.3,-113.8 L138.7,-116.3 L134.0,-104.7 L146.4,-106.4 L140.9,-95.1 L153.5,-95.9 L147.2,-85.0 L159.8,-85.0 L152.8,-74.5 L165.4,-73.6 L157.6,-63.7 L170.1,-61.9 L161.7,-52.5 L174.0,-49.9 L165.0,-41.1 L177.0,-37.6 L167.4,-29.5 L179.2,-25.2 L169.1,-17.8 L180.6,-12.6 L169.9,-5.9 L181.0,0.0 L169.9,5.9 L180.6,12.6 L169.1,17.8 L179.2,25.2 L167.4,29.5 L177.0,37.6 L165.0,41.1 L174.0,49.9 L161.7,52.5 L170.1,61.9 L157.6,63.7 L165.4,73.6 L152.8,74.5 L159.8,85.0 L147.2,85.0 L153.5,95.9 L140.9,95.1 L146.4,106.4 L134.0,104.7 L138.7,116.3 L126.3,113.8 L130.2,125.7 L118.1,122.3 L121.1,134.5 L109.3,130.2 L111.4,142.6 L99.9,137.5 L101.2,150.1 L90.1,144.2 L90.5,156.8 L79.8,150.1 L79.3,162.7 L69.1,155.3 L67.8,167.8 L58.1,159.7 L55.9,172.1 L46.9,163.4 L43.8,175.6 L35.3,166.3 L31.4,178.3 L23.7,168.3 L18.9,180.0 L11.9,169.6 L6.3,180.9 L0.0,170.0 L-6.3,180.9 L-11.9,169.6 L-18.9,180.0 L-23.7,168.3 L-31.4,178.3 L-35.3,166.3 L-43.8,175.6 L-46.9,163.4 L-55.9,172.1 L-58.1,159.7 L-67.8,167.8 L-69.1,155.3 L-79.3,162.7 L-79.8,150.1 L-90.5,156.8 L-90.1,144.2 L-101.2,150.1 L-99.9,137.5 L-111.4,142.6 L-109.3,130.2 L-121.1,134.5 L-118.1,122.3 L-130.2,125.7 L-126.3,113.8 L-138.7,116.3 L-134.0,104.7 L-146.4,106.4 L-140.9,95.1 L-153.5,95.9 L-147.2,85.0 L-159.8,85.0 L-152.8,74.5 L-165.4,73.6 L-157.6,63.7 L-170.1,61.9 L-161.7,52.5 L-174.0,49.9 L-165.0,41.1 L-177.0,37.6 L-167.4,29.5 L-179.2,25.2 L-169.1,17.8 L-180.6,12.6 L-169.9,5.9 L-181.0,0.0 L-169.9,-5.9 L-180.6,-12.6 L-169.1,-17.8 L-179.2,-25.2 L-167.4,-29.5 L-177.0,-37.6 L-165.0,-41.1 L-174.0,-49.9 L-161.7,-52.5 L-170.1,-61.9 L-157.6,-63.7 L-165.4,-73.6 L-152.8,-74.5 L-159.8,-85.0 L-147.2,-85.0 L-153.5,-95.9 L-140.9,-95.1 L-146.4,-106.4 L-134.0,-104.7 L-138.7,-116.3 L-126.3,-113.8 L-130.2,-125.7 L-118.1,-122.3 L-121.1,-134.5 L-109.3,-130.2 L-111.4,-142.6 L-99.9,-137.5 L-101.2,-150.1 L-90.1,-144.2 L-90.5,-156.8 L-79.8,-150.1 L-79.3,-162.7 L-69.1,-155.3 L-67.8,-167.8 L-58.1,-159.7 L-55.9,-172.1 L-46.9,-163.4 L-43.8,-175.6 L-35.3,-166.3 L-31.4,-178.3 L-23.7,-168.3 L-18.9,-180.0 L-11.9,-169.6 L-6.3,-180.9Z"/><path d="M0.0,-142.0 L6.5,-149.9 L12.4,-141.5 L19.6,-148.7 L24.7,-139.8 L32.5,-146.4 L36.8,-137.2 L45.1,-143.1 L48.6,-133.4 L57.4,-138.6 L60.0,-128.7 L69.3,-133.1 L71.0,-123.0 L80.6,-126.5 L81.4,-116.3 L91.3,-119.0 L91.3,-108.8 L101.3,-110.6 L100.4,-100.4 L110.6,-101.3 L108.8,-91.3 L119.0,-91.3 L116.3,-81.4 L126.5,-80.6 L123.0,-71.0 L133.1,-69.3 L128.7,-60.0 L138.6,-57.4 L133.4,-48.6 L143.1,-45.1 L137.2,-36.8 L146.4,-32.5 L139.8,-24.7 L148.7,-19.6 L141.5,-12.4 L149.9,-6.5 L142.0,0.0 L149.9,6.5 L141.5,12.4 L148.7,19.6 L139.8,24.7 L146.4,32.5 L137.2,36.8 L143.1,45.1 L133.4,48.6 L138.6,57.4 L128.7,60.0 L133.1,69.3 L123.0,71.0 L126.5,80.6 L116.3,81.4 L119.0,91.3 L108.8,91.3 L110.6,101.3 L100.4,100.4 L101.3,110.6 L91.3,108.8 L91.3,119.0 L81.4,116.3 L80.6,126.5 L71.0,123.0 L69.3,133.1 L60.0,128.7 L57.4,138.6 L48.6,133.4 L45.1,143.1 L36.8,137.2 L32.5,146.4 L24.7,139.8 L19.6,148.7 L12.4,141.5 L6.5,149.9 L0.0,142.0 L-6.5,149.9 L-12.4,141.5 L-19.6,148.7 L-24.7,139.8 L-32.5,146.4 L-36.8,137.2 L-45.1,143.1 L-48.6,133.4 L-57.4,138.6 L-60.0,128.7 L-69.3,133.1 L-71.0,123.0 L-80.6,126.5 L-81.4,116.3 L-91.3,119.0 L-91.3,108.8 L-101.3,110.6 L-100.4,100.4 L-110.6,101.3 L-108.8,91.3 L-119.0,91.3 L-116.3,81.4 L-126.5,80.6 L-123.0,71.0 L-133.1,69.3 L-128.7,60.0 L-138.6,57.4 L-133.4,48.6 L-143.1,45.1 L-137.2,36.8 L-146.4,32.5 L-139.8,24.7 L-148.7,19.6 L-141.5,12.4 L-149.9,6.5 L-142.0,0.0 L-149.9,-6.5 L-141.5,-12.4 L-148.7,-19.6 L-139.8,-24.7 L-146.4,-32.5 L-137.2,-36.8 L-143.1,-45.1 L-133.4,-48.6 L-138.6,-57.4 L-128.7,-60.0 L-133.1,-69.3 L-123.0,-71.0 L-126.5,-80.6 L-116.3,-81.4 L-119.0,-91.3 L-108.8,-91.3 L-110.6,-101.3 L-100.4,-100.4 L-101.3,-110.6 L-91.3,-108.8 L-91.3,-119.0 L-81.4,-116.3 L-80.6,-126.5 L-71.0,-123.0 L-69.3,-133.1 L-60.0,-128.7 L-57.4,-138.6 L-48.6,-133.4 L-45.1,-143.1 L-36.8,-137.2 L-32.5,-146.4 L-24.7,-139.8 L-19.6,-148.7 L-12.4,-141.5 L-6.5,-149.9Z"/><path d="M0.0,-72.0 L5.1,-77.8 L9.4,-71.4 L15.2,-76.5 L18.6,-69.5 L25.1,-73.9 L27.6,-66.5 L34.5,-70.0 L36.0,-62.4 L43.3,-64.9 L43.8,-57.1 L51.4,-58.6 L50.9,-50.9 L58.6,-51.4 L57.1,-43.8 L64.9,-43.3 L62.4,-36.0 L70.0,-34.5 L66.5,-27.6 L73.9,-25.1 L69.5,-18.6 L76.5,-15.2 L71.4,-9.4 L77.8,-5.1 L72.0,0.0 L77.8,5.1 L71.4,9.4 L76.5,15.2 L69.5,18.6 L73.9,25.1 L66.5,27.6 L70.0,34.5 L62.4,36.0 L64.9,43.3 L57.1,43.8 L58.6,51.4 L50.9,50.9 L51.4,58.6 L43.8,57.1 L43.3,64.9 L36.0,62.4 L34.5,70.0 L27.6,66.5 L25.1,73.9 L18.6,69.5 L15.2,76.5 L9.4,71.4 L5.1,77.8 L0.0,72.0 L-5.1,77.8 L-9.4,71.4 L-15.2,76.5 L-18.6,69.5 L-25.1,73.9 L-27.6,66.5 L-34.5,70.0 L-36.0,62.4 L-43.3,64.9 L-43.8,57.1 L-51.4,58.6 L-50.9,50.9 L-58.6,51.4 L-57.1,43.8 L-64.9,43.3 L-62.4,36.0 L-70.0,34.5 L-66.5,27.6 L-73.9,25.1 L-69.5,18.6 L-76.5,15.2 L-71.4,9.4 L-77.8,5.1 L-72.0,0.0 L-77.8,-5.1 L-71.4,-9.4 L-76.5,-15.2 L-69.5,-18.6 L-73.9,-25.1 L-66.5,-27.6 L-70.0,-34.5 L-62.4,-36.0 L-64.9,-43.3 L-57.1,-43.8 L-58.6,-51.4 L-50.9,-50.9 L-51.4,-58.6 L-43.8,-57.1 L-43.3,-64.9 L-36.0,-62.4 L-34.5,-70.0 L-27.6,-66.5 L-25.1,-73.9 L-18.6,-69.5 L-15.2,-76.5 L-9.4,-71.4 L-5.1,-77.8Z"/><circle cx="0.0" cy="-157.0" r="4.5"/><circle cx="0.0" cy="-157.0" r="1"/><path d="M6.5,-160.9 L20.5,-151.6"/><circle cx="27.3" cy="-154.6" r="4.5"/><circle cx="27.3" cy="-154.6" r="1"/><path d="M34.3,-157.3 L46.5,-145.8"/><circle cx="53.7" cy="-147.5" r="4.5"/><circle cx="53.7" cy="-147.5" r="1"/><path d="M61.1,-149.0 L71.1,-135.5"/><circle cx="78.5" cy="-136.0" r="4.5"/><circle cx="78.5" cy="-136.0" r="1"/><path d="M86.0,-136.1 L93.6,-121.1"/><circle cx="100.9" cy="-120.3" r="4.5"/><circle cx="100.9" cy="-120.3" r="1"/><path d="M108.4,-119.1 L113.2,-103.0"/><circle cx="120.3" cy="-100.9" r="4.5"/><circle cx="120.3" cy="-100.9" r="1"/><path d="M127.4,-98.5 L129.3,-81.8"/><circle cx="136.0" cy="-78.5" r="4.5"/><circle cx="136.0" cy="-78.5" r="1"/><path d="M142.5,-74.8 L141.6,-58.1"/><circle cx="147.5" cy="-53.7" r="4.5"/><circle cx="147.5" cy="-53.7" r="1"/><path d="M153.4,-48.9 L149.5,-32.6"/><circle cx="154.6" cy="-27.3" r="4.5"/><circle cx="154.6" cy="-27.3" r="1"/><path d="M159.5,-21.6 L152.9,-6.1"/><circle cx="157.0" cy="0.0" r="4.5"/><circle cx="157.0" cy="0.0" r="1"/><path d="M160.9,6.5 L151.6,20.5"/><circle cx="154.6" cy="27.3" r="4.5"/><circle cx="154.6" cy="27.3" r="1"/><path d="M157.3,34.3 L145.8,46.5"/><circle cx="147.5" cy="53.7" r="4.5"/><circle cx="147.5" cy="53.7" r="1"/><path d="M149.0,61.1 L135.5,71.1"/><circle cx="136.0" cy="78.5" r="4.5"/><circle cx="136.0" cy="78.5" r="1"/><path d="M136.1,86.0 L121.1,93.6"/><circle cx="120.3" cy="100.9" r="4.5"/><circle cx="120.3" cy="100.9" r="1"/><path d="M119.1,108.4 L103.0,113.2"/><circle cx="100.9" cy="120.3" r="4.5"/><circle cx="100.9" cy="120.3" r="1"/><path d="M98.5,127.4 L81.8,129.3"/><circle cx="78.5" cy="136.0" r="4.5"/><circle cx="78.5" cy="136.0" r="1"/><path d="M74.8,142.5 L58.1,141.6"/><circle cx="53.7" cy="147.5" r="4.5"/><circle cx="53.7" cy="147.5" r="1"/><path d="M48.9,153.4 L32.6,149.5"/><circle cx="27.3" cy="154.6" r="4.5"/><circle cx="27.3" cy="154.6" r="1"/><path d="M21.6,159.5 L6.1,152.9"/><circle cx="0.0" cy="157.0" r="4.5"/><circle cx="0.0" cy="157.0" r="1"/><path d="M-6.5,160.9 L-20.5,151.6"/><circle cx="-27.3" cy="154.6" r="4.5"/><circle cx="-27.3" cy="154.6" r="1"/><path d="M-34.3,157.3 L-46.5,145.8"/><circle cx="-53.7" cy="147.5" r="4.5"/><circle cx="-53.7" cy="147.5" r="1"/><path d="M-61.1,149.0 L-71.1,135.5"/><circle cx="-78.5" cy="136.0" r="4.5"/><circle cx="-78.5" cy="136.0" r="1"/><path d="M-86.0,136.1 L-93.6,121.1"/><circle cx="-100.9" cy="120.3" r="4.5"/><circle cx="-100.9" cy="120.3" r="1"/><path d="M-108.4,119.1 L-113.2,103.0"/><circle cx="-120.3" cy="100.9" r="4.5"/><circle cx="-120.3" cy="100.9" r="1"/><path d="M-127.4,98.5 L-129.3,81.8"/><circle cx="-136.0" cy="78.5" r="4.5"/><circle cx="-136.0" cy="78.5" r="1"/><path d="M-142.5,74.8 L-141.6,58.1"/><circle cx="-147.5" cy="53.7" r="4.5"/><circle cx="-147.5" cy="53.7" r="1"/><path d="M-153.4,48.9 L-149.5,32.6"/><circle cx="-154.6" cy="27.3" r="4.5"/><circle cx="-154.6" cy="27.3" r="1"/><path d="M-159.5,21.6 L-152.9,6.1"/><circle cx="-157.0" cy="0.0" r="4.5"/><circle cx="-157.0" cy="0.0" r="1"/><path d="M-160.9,-6.5 L-151.6,-20.5"/><circle cx="-154.6" cy="-27.3" r="4.5"/><circle cx="-154.6" cy="-27.3" r="1"/><path d="M-157.3,-34.3 L-145.8,-46.5"/><circle cx="-147.5" cy="-53.7" r="4.5"/><circle cx="-147.5" cy="-53.7" r="1"/><path d="M-149.0,-61.1 L-135.5,-71.1"/><circle cx="-136.0" cy="-78.5" r="4.5"/><circle cx="-136.0" cy="-78.5" r="1"/><path d="M-136.1,-86.0 L-121.1,-93.6"/><circle cx="-120.3" cy="-100.9" r="4.5"/><circle cx="-120.3" cy="-100.9" r="1"/><path d="M-119.1,-108.4 L-103.0,-113.2"/><circle cx="-100.9" cy="-120.3" r="4.5"/><circle cx="-100.9" cy="-120.3" r="1"/><path d="M-98.5,-127.4 L-81.8,-129.3"/><circle cx="-78.5" cy="-136.0" r="4.5"/><circle cx="-78.5" cy="-136.0" r="1"/><path d="M-74.8,-142.5 L-58.1,-141.6"/><circle cx="-53.7" cy="-147.5" r="4.5"/><circle cx="-53.7" cy="-147.5" r="1"/><path d="M-48.9,-153.4 L-32.6,-149.5"/><circle cx="-27.3" cy="-154.6" r="4.5"/><circle cx="-27.3" cy="-154.6" r="1"/><path d="M-21.6,-159.5 L-6.1,-152.9"/><g transform="rotate(0)" fill="currentColor" stroke="none"><path d="M-34,-119 L-8,-123 C-4,-126 2,-127 8,-125 C14,-128 20,-127 22,-123 L44,-121 L22,-120 C18,-116 8,-115 0,-117 L-12,-114 L-30,-108 L-16,-118 Z"/><path d="M-4,-122 C-2,-136 8,-141 20,-140 C10,-135 7,-130 8,-123 Z"/><path d="M-2,-117 L4,-108 L-8,-105 L2,-112 Z"/></g><g transform="rotate(45)" fill="currentColor" stroke="none"><path d="M-34,-119 L-8,-123 C-4,-126 2,-127 8,-125 C14,-128 20,-127 22,-123 L44,-121 L22,-120 C18,-116 8,-115 0,-117 L-12,-114 L-30,-108 L-16,-118 Z"/><path d="M-4,-122 C-2,-136 8,-141 20,-140 C10,-135 7,-130 8,-123 Z"/><path d="M-2,-117 L4,-108 L-8,-105 L2,-112 Z"/></g><g transform="rotate(90)" fill="currentColor" stroke="none"><path d="M-34,-119 L-8,-123 C-4,-126 2,-127 8,-125 C14,-128 20,-127 22,-123 L44,-121 L22,-120 C18,-116 8,-115 0,-117 L-12,-114 L-30,-108 L-16,-118 Z"/><path d="M-4,-122 C-2,-136 8,-141 20,-140 C10,-135 7,-130 8,-123 Z"/><path d="M-2,-117 L4,-108 L-8,-105 L2,-112 Z"/></g><g transform="rotate(135)" fill="currentColor" stroke="none"><path d="M-34,-119 L-8,-123 C-4,-126 2,-127 8,-125 C14,-128 20,-127 22,-123 L44,-121 L22,-120 C18,-116 8,-115 0,-117 L-12,-114 L-30,-108 L-16,-118 Z"/><path d="M-4,-122 C-2,-136 8,-141 20,-140 C10,-135 7,-130 8,-123 Z"/><path d="M-2,-117 L4,-108 L-8,-105 L2,-112 Z"/></g><g transform="rotate(180)" fill="currentColor" stroke="none"><path d="M-34,-119 L-8,-123 C-4,-126 2,-127 8,-125 C14,-128 20,-127 22,-123 L44,-121 L22,-120 C18,-116 8,-115 0,-117 L-12,-114 L-30,-108 L-16,-118 Z"/><path d="M-4,-122 C-2,-136 8,-141 20,-140 C10,-135 7,-130 8,-123 Z"/><path d="M-2,-117 L4,-108 L-8,-105 L2,-112 Z"/></g><g transform="rotate(225)" fill="currentColor" stroke="none"><path d="M-34,-119 L-8,-123 C-4,-126 2,-127 8,-125 C14,-128 20,-127 22,-123 L44,-121 L22,-120 C18,-116 8,-115 0,-117 L-12,-114 L-30,-108 L-16,-118 Z"/><path d="M-4,-122 C-2,-136 8,-141 20,-140 C10,-135 7,-130 8,-123 Z"/><path d="M-2,-117 L4,-108 L-8,-105 L2,-112 Z"/></g><g transform="rotate(270)" fill="currentColor" stroke="none"><path d="M-34,-119 L-8,-123 C-4,-126 2,-127 8,-125 C14,-128 20,-127 22,-123 L44,-121 L22,-120 C18,-116 8,-115 0,-117 L-12,-114 L-30,-108 L-16,-118 Z"/><path d="M-4,-122 C-2,-136 8,-141 20,-140 C10,-135 7,-130 8,-123 Z"/><path d="M-2,-117 L4,-108 L-8,-105 L2,-112 Z"/></g><g transform="rotate(315)" fill="currentColor" stroke="none"><path d="M-34,-119 L-8,-123 C-4,-126 2,-127 8,-125 C14,-128 20,-127 22,-123 L44,-121 L22,-120 C18,-116 8,-115 0,-117 L-12,-114 L-30,-108 L-16,-118 Z"/><path d="M-4,-122 C-2,-136 8,-141 20,-140 C10,-135 7,-130 8,-123 Z"/><path d="M-2,-117 L4,-108 L-8,-105 L2,-112 Z"/></g><path fill="currentColor" stroke="none" d="M0.0,-50.0 L3.1,-13.6 L21.7,-45.0 L8.7,-10.9 L39.1,-31.2 L12.6,-6.1 L48.7,-11.1 L14.0,0.0 L48.7,11.1 L12.6,6.1 L39.1,31.2 L8.7,10.9 L21.7,45.0 L3.1,13.6 L0.0,50.0 L-3.1,13.6 L-21.7,45.0 L-8.7,10.9 L-39.1,31.2 L-12.6,6.1 L-48.7,11.1 L-14.0,0.0 L-48.7,-11.1 L-12.6,-6.1 L-39.1,-31.2 L-8.7,-10.9 L-21.7,-45.0 L-3.1,-13.6Z"/><path d="M4.5,-19.5 L10.7,-46.8"/><path d="M12.5,-15.6 L29.9,-37.5"/><path d="M18.0,-8.7 L43.2,-20.8"/><path d="M20.0,0.0 L48.0,0.0"/><path d="M18.0,8.7 L43.2,20.8"/><path d="M12.5,15.6 L29.9,37.5"/><path d="M4.5,19.5 L10.7,46.8"/><path d="M-4.5,19.5 L-10.7,46.8"/><path d="M-12.5,15.6 L-29.9,37.5"/><path d="M-18.0,8.7 L-43.2,20.8"/><path d="M-20.0,0.0 L-48.0,0.0"/><path d="M-18.0,-8.7 L-43.2,-20.8"/><path d="M-12.5,-15.6 L-29.9,-37.5"/><path d="M-4.5,-19.5 L-10.7,-46.8"/></g></svg>
+    <b><img src="logo-luc-ma-moi.png" alt=""></b>
+  </a>
+  <div class="trong-hint">Chạm mặt trống để lập lá số</div>
+  <h1>Biết mình sớm, <em>bớt chênh vênh</em></h1>
+  <p>Tử Vi, Bát Tự, quẻ xăm và thẻ Tứ Phủ, viết bằng tiếng Việt giản dị. Không phán số phận, không gieo lo âu.</p>
+  <div class="cta-row">
+    <a class="btn-solid" href="luan-giai.html">Lập lá số miễn phí</a>
+    <button type="button" class="btn-outline" onclick="openStoryModal()">Vì sao miễn phí?</button>
   </div>
 </section>
 
@@ -265,7 +172,7 @@ nav a:hover{color:var(--terra)}
     <div class="story-copy">
       <div class="story-eyebrow">/// NGUYỄN VÕ ĐỨC PHƯỚC · THỔ KIM ĐƯỜNG</div>
       <h2>Miễn phí hoàn toàn,<br>không lợi nhuận</h2>
-      <p>Sau nhiều lần chứng kiến mọi người phải trả phí chỉ để mở những mục luận giải cơ bản — thậm chí còn hoang mang vì lời phán mập mờ, mê tín — mình dựng Thổ Kim Đường để mở trọn bộ Tử Vi, Bát Tự, 50 chân dung và 50 quẻ xăm gốc miễn phí. Giản lược, dễ hiểu, giúp bạn hiểu mình và tu tâm dưỡng tính hơn.</p>
+      <p>Sau nhiều lần chứng kiến mọi người phải trả phí chỉ để mở những mục luận giải cơ bản — thậm chí còn hoang mang vì lời phán mập mờ, mê tín — mình dựng Thổ Kim Đường để mở trọn bộ Tử Vi, Bát Tự, 36 thẻ Tứ Phủ và 50 quẻ xăm gốc miễn phí. Giản lược, dễ hiểu, giúp bạn hiểu mình và tu tâm dưỡng tính hơn.</p>
       <div class="story-actions">
         <button type="button" class="story-btn" onclick="openStoryModal()">Đọc thêm về lý do mở miễn phí</button>
       </div>
@@ -282,10 +189,6 @@ nav a:hover{color:var(--terra)}
       <div class="acard-img"><img src="portraits/tu-vi.jpg" alt="Luận giải Tử Vi" loading="lazy" decoding="async"></div>
       <div class="acard-body"><div><h3>Đọc lá số của mình</h3><p>Lập nhanh lá số Tử Vi &amp; Bát Tự ngay trên máy, mở trọn 5 chặng luận giải và tải PDF A4 miễn phí.</p></div><span class="arr">→</span></div>
     </a>
-    <a class="acard" href="chan-dung.html">
-      <div class="acard-img"><img src="portraits/thai-am.jpg" alt="50 Hình Mẫu Cổ Phục" loading="lazy" decoding="async"></div>
-      <div class="acard-body"><div><h3>50 Hình Mẫu Cổ Phục</h3><p>Ngắm 25 cặp chân dung Nam – Nữ ứng với chính tinh và Thiên Can, xem thế mạnh và điểm dễ vấp.</p></div><span class="arr">→</span></div>
-    </a>
     <a class="acard" href="xin-xam.html">
       <div class="acard-img"><img src="assets/card-xin-xam.jpg" alt="Xin xăm Đức Thánh Trần" loading="lazy" decoding="async"></div>
       <div class="acard-body"><div><h3>50 Quẻ Xăm Đức Thánh Trần</h3><p>Rút một quẻ tĩnh tâm khi đang phân vân việc lớn, kèm lời giải đời thường và ảnh sách gốc đối chiếu.</p></div><span class="arr">→</span></div>
@@ -297,171 +200,54 @@ nav a:hover{color:var(--terra)}
   </div>
 </section>
 
-<section class="gallery-band" id="chan-dung">
-  <div class="gallery-head">
-    <div class="kicker">25 cặp hình mẫu Nam – Nữ · Cổ phục Việt</div>
-    <h2>Bạn thấy mình ở <em>hình mẫu nào?</em></h2>
-    <p>Chạm trực tiếp vào bất kỳ bức tranh nào để mở nhanh tính nết, cách làm việc và điều nên rèn thêm.</p>
-    <div class="g-toggle" role="group" aria-label="Chọn bộ chân dung Nam và Nữ">
-      <button type="button" class="g-btn active" id="gAll" onclick="setGender('all')">Tất cả (50 bức)</button>
-      <button type="button" class="g-btn" id="gNam" onclick="setGender('nam')">Nam (25 bức)</button>
-      <button type="button" class="g-btn" id="gNu" onclick="setGender('nu')">Nữ (25 bức)</button>
-    </div>
+<section class="dien" id="dien-mau">
+  <div class="band-head"><h2>36 vị trong <em>điện Mẫu</em></h2><p>Chọn một hàng, chạm một vị để đọc sự tích.</p></div>
+  <div class="htabs" role="group" aria-label="Chọn hàng"><button type="button" class="htab" data-h="0" aria-pressed="true">Thánh Mẫu</button><button type="button" class="htab" data-h="1" aria-pressed="false">Quan Lớn</button><button type="button" class="htab" data-h="2" aria-pressed="false">Chầu Bà</button><button type="button" class="htab" data-h="3" aria-pressed="false">Ông Hoàng</button><button type="button" class="htab" data-h="4" aria-pressed="false">Thánh Cô</button><button type="button" class="htab" data-h="5" aria-pressed="false">Thánh Cậu</button></div>
+  <div class="vis">
+<a class="vi" data-h="0" href="the-tu-phu.html#the-0"><img src="img/tu-phu/00.jpg" alt="Mẫu Liễu Hạnh" loading="lazy" decoding="async" width="414" height="549"><span>Mẫu Liễu Hạnh</span></a>
+<a class="vi" data-h="0" href="the-tu-phu.html#the-1"><img src="img/tu-phu/01.jpg" alt="Mẫu Thượng Ngàn" loading="lazy" decoding="async" width="414" height="549"><span>Mẫu Thượng Ngàn</span></a>
+<a class="vi" data-h="0" href="the-tu-phu.html#the-2"><img src="img/tu-phu/02.jpg" alt="Mẫu Thoải" loading="lazy" decoding="async" width="414" height="549"><span>Mẫu Thoải</span></a>
+<a class="vi" data-h="1" href="the-tu-phu.html#the-3" hidden><img src="img/tu-phu/03.jpg" alt="Quan Lớn Đệ Nhất" loading="lazy" decoding="async" width="414" height="549"><span>Quan Lớn Đệ Nhất</span></a>
+<a class="vi" data-h="1" href="the-tu-phu.html#the-4" hidden><img src="img/tu-phu/04.jpg" alt="Quan Lớn Đệ Nhị" loading="lazy" decoding="async" width="414" height="549"><span>Quan Lớn Đệ Nhị</span></a>
+<a class="vi" data-h="1" href="the-tu-phu.html#the-5" hidden><img src="img/tu-phu/05.jpg" alt="Quan Lớn Đệ Tam" loading="lazy" decoding="async" width="414" height="549"><span>Quan Lớn Đệ Tam</span></a>
+<a class="vi" data-h="1" href="the-tu-phu.html#the-6" hidden><img src="img/tu-phu/06.jpg" alt="Quan Lớn Đệ Tứ" loading="lazy" decoding="async" width="414" height="549"><span>Quan Lớn Đệ Tứ</span></a>
+<a class="vi" data-h="1" href="the-tu-phu.html#the-7" hidden><img src="img/tu-phu/07.jpg" alt="Quan Lớn Đệ Ngũ" loading="lazy" decoding="async" width="414" height="549"><span>Quan Lớn Đệ Ngũ</span></a>
+<a class="vi" data-h="2" href="the-tu-phu.html#the-8" hidden><img src="img/tu-phu/08.jpg" alt="Chầu Đệ Nhất" loading="lazy" decoding="async" width="414" height="549"><span>Chầu Đệ Nhất</span></a>
+<a class="vi" data-h="2" href="the-tu-phu.html#the-9" hidden><img src="img/tu-phu/09.jpg" alt="Chầu Đệ Nhị" loading="lazy" decoding="async" width="414" height="549"><span>Chầu Đệ Nhị</span></a>
+<a class="vi" data-h="2" href="the-tu-phu.html#the-10" hidden><img src="img/tu-phu/10.jpg" alt="Chầu Đệ Tam" loading="lazy" decoding="async" width="414" height="549"><span>Chầu Đệ Tam</span></a>
+<a class="vi" data-h="2" href="the-tu-phu.html#the-11" hidden><img src="img/tu-phu/11.jpg" alt="Chầu Đệ Tứ" loading="lazy" decoding="async" width="414" height="549"><span>Chầu Đệ Tứ</span></a>
+<a class="vi" data-h="2" href="the-tu-phu.html#the-12" hidden><img src="img/tu-phu/12.jpg" alt="Chầu Năm Suối Lân" loading="lazy" decoding="async" width="414" height="549"><span>Chầu Năm Suối Lân</span></a>
+<a class="vi" data-h="2" href="the-tu-phu.html#the-13" hidden><img src="img/tu-phu/13.jpg" alt="Chầu Lục" loading="lazy" decoding="async" width="414" height="549"><span>Chầu Lục</span></a>
+<a class="vi" data-h="2" href="the-tu-phu.html#the-14" hidden><img src="img/tu-phu/14.jpg" alt="Chầu Bảy" loading="lazy" decoding="async" width="414" height="549"><span>Chầu Bảy</span></a>
+<a class="vi" data-h="2" href="the-tu-phu.html#the-15" hidden><img src="img/tu-phu/15.jpg" alt="Chầu Bát" loading="lazy" decoding="async" width="414" height="549"><span>Chầu Bát</span></a>
+<a class="vi" data-h="2" href="the-tu-phu.html#the-16" hidden><img src="img/tu-phu/16.jpg" alt="Chầu Mười Đồng Mỏ" loading="lazy" decoding="async" width="414" height="549"><span>Chầu Mười Đồng Mỏ</span></a>
+<a class="vi" data-h="2" href="the-tu-phu.html#the-17" hidden><img src="img/tu-phu/17.jpg" alt="Chầu Bé Bắc Lệ" loading="lazy" decoding="async" width="414" height="549"><span>Chầu Bé Bắc Lệ</span></a>
+<a class="vi" data-h="3" href="the-tu-phu.html#the-18" hidden><img src="img/tu-phu/18.jpg" alt="Ông Hoàng Cả" loading="lazy" decoding="async" width="414" height="549"><span>Ông Hoàng Cả</span></a>
+<a class="vi" data-h="3" href="the-tu-phu.html#the-19" hidden><img src="img/tu-phu/19.jpg" alt="Ông Hoàng Đôi" loading="lazy" decoding="async" width="414" height="549"><span>Ông Hoàng Đôi</span></a>
+<a class="vi" data-h="3" href="the-tu-phu.html#the-20" hidden><img src="img/tu-phu/20.jpg" alt="Ông Hoàng Bơ" loading="lazy" decoding="async" width="414" height="549"><span>Ông Hoàng Bơ</span></a>
+<a class="vi" data-h="3" href="the-tu-phu.html#the-21" hidden><img src="img/tu-phu/21.jpg" alt="Ông Hoàng Bảy" loading="lazy" decoding="async" width="414" height="549"><span>Ông Hoàng Bảy</span></a>
+<a class="vi" data-h="3" href="the-tu-phu.html#the-22" hidden><img src="img/tu-phu/22.jpg" alt="Ông Hoàng Bát" loading="lazy" decoding="async" width="414" height="549"><span>Ông Hoàng Bát</span></a>
+<a class="vi" data-h="3" href="the-tu-phu.html#the-23" hidden><img src="img/tu-phu/23.jpg" alt="Ông Hoàng Mười" loading="lazy" decoding="async" width="414" height="549"><span>Ông Hoàng Mười</span></a>
+<a class="vi" data-h="4" href="the-tu-phu.html#the-24" hidden><img src="img/tu-phu/24.jpg" alt="Cô Đệ Nhất" loading="lazy" decoding="async" width="414" height="549"><span>Cô Đệ Nhất</span></a>
+<a class="vi" data-h="4" href="the-tu-phu.html#the-25" hidden><img src="img/tu-phu/25.jpg" alt="Cô Đôi Thượng Ngàn" loading="lazy" decoding="async" width="414" height="549"><span>Cô Đôi Thượng Ngàn</span></a>
+<a class="vi" data-h="4" href="the-tu-phu.html#the-26" hidden><img src="img/tu-phu/26.jpg" alt="Cô Bơ" loading="lazy" decoding="async" width="414" height="549"><span>Cô Bơ</span></a>
+<a class="vi" data-h="4" href="the-tu-phu.html#the-27" hidden><img src="img/tu-phu/27.jpg" alt="Cô Tư" loading="lazy" decoding="async" width="414" height="549"><span>Cô Tư</span></a>
+<a class="vi" data-h="4" href="the-tu-phu.html#the-28" hidden><img src="img/tu-phu/28.jpg" alt="Cô Năm Suối Lân" loading="lazy" decoding="async" width="414" height="549"><span>Cô Năm Suối Lân</span></a>
+<a class="vi" data-h="4" href="the-tu-phu.html#the-29" hidden><img src="img/tu-phu/29.jpg" alt="Cô Sáu Sơn Trang" loading="lazy" decoding="async" width="414" height="549"><span>Cô Sáu Sơn Trang</span></a>
+<a class="vi" data-h="4" href="the-tu-phu.html#the-30" hidden><img src="img/tu-phu/30.jpg" alt="Cô Chín" loading="lazy" decoding="async" width="414" height="549"><span>Cô Chín</span></a>
+<a class="vi" data-h="4" href="the-tu-phu.html#the-31" hidden><img src="img/tu-phu/31.jpg" alt="Cô Mười Đồng Mỏ" loading="lazy" decoding="async" width="414" height="549"><span>Cô Mười Đồng Mỏ</span></a>
+<a class="vi" data-h="4" href="the-tu-phu.html#the-32" hidden><img src="img/tu-phu/32.jpg" alt="Cô Bé Thượng Ngàn" loading="lazy" decoding="async" width="414" height="549"><span>Cô Bé Thượng Ngàn</span></a>
+<a class="vi" data-h="5" href="the-tu-phu.html#the-33" hidden><img src="img/tu-phu/33.jpg" alt="Cậu Cả" loading="lazy" decoding="async" width="414" height="549"><span>Cậu Cả</span></a>
+<a class="vi" data-h="5" href="the-tu-phu.html#the-34" hidden><img src="img/tu-phu/34.jpg" alt="Cậu Bơ" loading="lazy" decoding="async" width="414" height="549"><span>Cậu Bơ</span></a>
+<a class="vi" data-h="5" href="the-tu-phu.html#the-35" hidden><img src="img/tu-phu/35.jpg" alt="Cậu Bé" loading="lazy" decoding="async" width="414" height="549"><span>Cậu Bé</span></a>
   </div>
-  <div id="marqueeWrap"></div>
-  <div class="gallery-foot">
-    <small>Chạm một bức bất kỳ để đọc tóm tắt</small>
-    <a href="luan-giai.html">Mở trang luận giải đầy đủ</a>
-    <a href="chan-dung.html">Vào phòng tranh 50 hình mẫu</a>
-  </div>
+  <p class="dien-foot"><a class="btn-solid" href="the-tu-phu.html">Rút một thẻ Tứ Phủ</a></p>
 </section>
-
-
-<div class="modal" id="modal">
-  <div class="mbox">
-    <div class="mleft">
-      <img id="mimg" alt="" loading="lazy" decoding="async">
-      <div class="mtag" id="mtag"></div>
-    </div>
-    <div class="mright">
-      <div class="mhead">
-        <div>
-          <h3 id="mname"></h3>
-          <div class="mrole" id="mrole"></div>
-        </div>
-        <button class="mclose" onclick="closeModal()">Đóng</button>
-      </div>
-      <blockquote class="mquote" id="mquote"></blockquote>
-      <div class="mgrid">
-        <div class="msec"><h4>Điểm nổi bật &amp; Khí chất</h4><p id="mstr"></p></div>
-        <div class="msec"><h4>Nếp dễ lệch cần sửa</h4><p id="mweak"></p></div>
-        <div class="msec"><h4>Làm ăn &amp; Giữ tiền</h4><p id="mwork"></p></div>
-        <div class="msec"><h4>Tình cảm &amp; Đối nhân</h4><p id="mlove"></p></div>
-      </div>
-      <div class="mactions">
-        <a class="btn-solid" id="mfull" href="luan-giai.html">Mở trọn bản luận giải →</a>
-        <a class="btn-outline" href="chan-dung.html">Xem 50 hình mẫu</a>
-      </div>
-    </div>
-  </div>
-</div>
-
 <script>
-const ITEMS = [
-  {s:"tu-vi",n:"Tử Vi",r:"Đế Vương",c:"Tử Vi · Hành Thổ",q:"Không cần tranh phần ồn ào, chỉ cần giữ vững vị thế và trọng tâm của mình.",str:"Có khí độ điều phối, thích nhìn tổng thể và chịu trách nhiệm cuối cùng. Dễ trở thành điểm tựa khi nhóm gặp rối.",weak:"Dễ mang tâm thế ôm hết việc hoặc khó hạ cái tôi khi bị góp ý trực diện.",work:"Hợp quản trị, điều hành, định hướng chiến lược, xây dựng hệ thống hoặc làm chủ.",love:"Coi trọng sự tôn trọng và đồng hành bền vững hơn những lời ngọt ngào ngắn hạn.",link:"chan-dung.html#tu-vi"},
-  {s:"thien-phu",n:"Thiên Phủ",r:"Thủ Khố Đại Thần",c:"Tử Vi · Hành Thổ",q:"Giàu có bền lâu không nằm ở kiếm nhanh, mà ở biết giữ đúng chỗ.",str:"Điềm tĩnh, thực tế, giỏi tích lũy nguồn lực và giữ nhịp ổn định cho cả tập thể.",weak:"Đôi khi quá thận trọng khiến bỏ lỡ cơ hội cần bứt phá sớm.",work:"Hợp tài chính, vận hành, quản lý kho/chuỗi cung ứng, bất động sản, hậu phương điều hành.",love:"Chân thành, chu đáo, thể hiện tình cảm qua sự chăm lo thực tế mỗi ngày.",link:"chan-dung.html#thien-phu"},
-  {s:"thien-co",n:"Thiên Cơ",r:"Quân Sư",c:"Tử Vi · Hành Mộc",q:"Một nước cờ đi sớm hơn ba nhịp đáng giá hơn trăm lần gắng sức.",str:"Tư duy nhanh nhạy, giỏi phân tích hệ thống, lập kế hoạch và xoay chuyển linh hoạt.",weak:"Dễ nghĩ quá nhiều, tự làm rối mình vì cân nhắc quá nhiều kịch bản.",work:"Hợp chiến lược, marketing, công nghệ, tư vấn, sản phẩm, phân tích dữ liệu.",love:"Cần người đồng điệu về suy nghĩ và tôn trọng khoảng không gian riêng tư.",link:"chan-dung.html#thien-co"},
-  {s:"thai-duong",n:"Thái Dương",r:"Minh Chủ",c:"Tử Vi · Hành Hỏa",q:"Ánh sáng thật không cần tự khoe, cứ chiếu đủ rộng tự khắc người tìm về.",str:"Hào sảng, nhiệt huyết, thích cống hiến và truyền năng lượng rõ ràng cho người xung quanh.",weak:"Dễ kiệt sức vì lo cho người khác quá nhiều mà quên giữ lực cho chính mình.",work:"Hợp truyền thông, đối ngoại, thương hiệu, dẫn dắt cộng đồng, kinh doanh dịch vụ.",love:"Rõ ràng, nồng nhiệt, muốn yêu trong sự minh bạch và cùng tiến lên.",link:"chan-dung.html#thai-duong"},
-  {s:"vu-khuc",n:"Vũ Khúc",r:"Quan Chấp Cán",c:"Tử Vi · Hành Kim",q:"Nói ít lại, làm ra kết quả rõ ràng hơn mọi lời hứa.",str:"Quyết đoán, kỷ luật, thực dụng lành mạnh và rất nhạy với giá trị thật – tiền thật.",weak:"Đôi khi cứng rắn quá mức, khó mềm giọng khi giao tiếp chuyện tình cảm.",work:"Hợp kinh doanh, bán hàng B2B, tài chính, vận hành KPI, sản xuất – thương mại.",love:"Thương bằng hành động và trách nhiệm; học cách bộc lộ cảm xúc nhẹ nhàng sẽ ấm hơn.",link:"chan-dung.html#vu-khuc"},
-  {s:"liem-trinh",n:"Liêm Trinh",r:"Quan Giữ Pháp",c:"Tử Vi · Hành Hỏa",q:"Nguyên tắc là ranh giới giữ cho tài năng không bị trượt khỏi đường ray.",str:"Sắc sảo, có gu, giữ chuẩn mực riêng và rất bền bỉ khi đã nhận mục tiêu.",weak:"Dễ căng thẳng nội tâm giữa lý trí chuẩn mực và cảm xúc mãnh liệt.",work:"Hợp quản trị thương hiệu, pháp chế, nghệ thuật ứng dụng, ngoại giao, quản lý chất lượng.",love:"Sâu sắc và trọn vẹn, nhưng cần tránh ghen tuông ngầm hoặc giữ chuyện trong lòng quá lâu.",link:"chan-dung.html#liem-trinh"},
-  {s:"thien-dong",n:"Thiên Đồng",r:"Phúc Vương",c:"Tử Vi · Hành Thủy",q:"Tâm an thì việc khó tự có lối mở nhẹ hơn một nửa.",str:"Dễ gần, giàu cảm thông, thích khám phá điều mới và tạo không khí dễ chịu cho người khác.",weak:"Dễ trì hoãn hoặc đổi hướng khi gặp áp lực kéo dài quá lâu.",work:"Hợp sáng tạo nội dung, trải nghiệm khách hàng, giáo dục, du lịch, thiết kế.",love:"Cần sự dịu dàng, chân thành và cảm giác được lắng nghe thật sự.",link:"chan-dung.html#thien-dong"},
-  {s:"thai-am",n:"Thái Âm",r:"Nguyệt Chủ",c:"Tử Vi · Hành Thủy",q:"Nước lặng mới soi tỏ trăng; tĩnh lại mới thấy rõ đường đi.",str:"Tinh tế, giàu trực giác, giỏi quan sát ngầm và tích lũy bền bỉ theo thời gian.",weak:"Dễ nhạy cảm quá mức, giữ nỗi buồn lâu hơn cần thiết.",work:"Hợp tài chính, bất động sản, thiết kế, nội dung chiều sâu, chăm sóc khách hàng.",love:"Âm thầm mà sâu nặng, rất cần sự an toàn tinh thần và lời khẳng định rõ ràng.",link:"chan-dung.html#thai-am"},
-  {s:"tham-lang",n:"Tham Lang",r:"Lãng Tử Kỳ Tài",c:"Tử Vi · Hành Thủy",q:"Đời người như một khúc đàn muôn điệu, điệu nào cũng muốn hiểu cho thấu.",str:"Tài hoa, linh hoạt, giao tiếp cuốn hút, nhạy với xu hướng mới và kết nối con người giỏi.",weak:"Dễ dàn trải hứng thú, mở nhiều việc cùng lúc mà khó đi sâu tới cuối.",work:"Hợp marketing, sáng tạo, bán hàng, giải trí, thương mại, xây dựng mạng lưới.",love:"Cuốn hút tự nhiên; giữ nhịp chân thành và rõ ràng sẽ giúp gắn bó lâu dài.",link:"chan-dung.html#tham-lang"},
-  {s:"cu-mon",n:"Cự Môn",r:"Ngự Sử Đại Phu",c:"Tử Vi · Hành Thủy",q:"Câu hỏi đúng lúc mở ra sự thật mà mười lời khen không làm được.",str:"Tư duy phản biện sắc, nhìn thấu kẽ hở vấn đề, giỏi lập luận và kiểm chứng thông tin.",weak:"Lời nói thẳng quá dễ gây hiểu lầm nếu thiếu chút mềm mại lúc góp ý.",work:"Hợp nghiên cứu, viết lách, truyền thông, đào tạo, tư vấn, kiểm toán, pháp lý.",love:"Cần sự thẳng thắn và minh bạch; nói rõ mong muốn sớm sẽ tránh tranh cãi vụn vặt.",link:"chan-dung.html#cu-mon"},
-  {s:"thien-tuong",n:"Thiên Tướng",r:"Tể Tướng",c:"Tử Vi · Hành Thủy",q:"Giữ trọn chữ tín là ấn tín mạnh nhất giữa chốn đông người.",str:"Chuẩn mực, chỉn chu, trọng nghĩa khí, giỏi kết nối và điều phối hài hòa giữa nhiều bên.",weak:"Đôi lúc quá lo giữ thể diện hoặc nể nang khiến khó từ chối đúng lúc.",work:"Hợp quản lý dự án, nhân sự, đối tác B2B, dịch vụ cao cấp, trợ lý điều hành.",love:"Lịch thiệp, chung thủy, coi trọng sự tương xứng và cách cư xử tử tế.",link:"chan-dung.html#thien-tuong"},
-  {s:"thien-luong",n:"Thiên Lương",r:"Thái Phó",c:"Tử Vi · Hành Mộc",q:"Người đi trước một bước không chỉ để thắng, mà để che chở cho người theo sau.",str:"Điềm đạm, từng trải, giàu tinh thần hướng dẫn và giữ được sự bình tĩnh trước biến cố.",weak:"Dễ nói nhiều lý lẽ hoặc vô tình đóng vai người dạy bảo với người thân.",work:"Hợp cố vấn, đào tạo, quản trị rủi ro, y tế, giáo dục, hậu cần chuyên sâu.",love:"Ấm áp, bao dung, thiên về đồng hành lâu bền và chăm sóc lẫn nhau.",link:"chan-dung.html#thien-luong"},
-  {s:"that-sat",n:"Thất Sát",r:"Đại Tướng Quân",c:"Tử Vi · Hành Kim",q:"Đứng trước sóng lớn không cần do dự, chỉ cần xác định đúng hướng mà chém.",str:"Dũng cảm, quyết liệt, tự lập cao và rất giỏi xử lý tình huống khó cần ra quyết định nhanh.",weak:"Nóng vội hoặc cô độc khi không quen chia sẻ áp lực cho người bên cạnh.",work:"Hợp kinh doanh đột phá, phát triển thị trường, tái cấu trúc, dự án mới.",love:"Chân thành và mạnh mẽ; cần học cách lắng nghe chậm lại trong những lúc bất đồng.",link:"chan-dung.html#that-sat"},
-  {s:"pha-quan",n:"Phá Quân",r:"Tiên Phong Phá Trận",c:"Tử Vi · Hành Thủy",q:"Muốn xây một trật tự mới thì đôi khi phải dám phá bỏ khuôn cũ trước.",str:"Táo bạo, tiên phong, sức bật lớn, không ngại làm lại từ đầu để tìm con đường tốt hơn.",weak:"Dễ bốc đồng phá cả phần nền tốt đang có chỉ vì thấy chán nhịp cũ.",work:"Hợp khởi nghiệp, đổi mới sản phẩm, chiến dịch tăng trưởng, mở kênh mới.",love:"Cần người bao dung, linh hoạt và đủ vững vàng để đồng hành qua những giai đoạn chuyển đổi.",link:"chan-dung.html#pha-quan"},
-  {s:"vo-chinh-dieu",n:"Vô Chính Diệu",r:"Ẩn Sĩ",c:"Tử Vi · Tự tại",q:"Không mang khuôn cứng sẵn có nghĩa là bạn có quyền tự viết vai diễn của mình.",str:"Thích ứng rất nhanh, dễ tiếp thu tinh hoa xung quanh và nhạy với môi trường sống.",weak:"Dễ mất phương hướng nếu đứng giữa tập thể thiếu định hướng rõ ràng.",work:"Càng hợp môi trường tốt, người thầy giỏi và cộng sự rõ nguyên tắc; tỏa sáng khi chọn đúng hệ sinh thái.",love:"Mềm dẻo và biết thấu hiểu; nên giữ ranh giới cá nhân để không bị cuốn theo người khác.",link:"chan-dung.html#vo-chinh-dieu"},
-  {s:"giap",n:"Giáp",r:"Trụ Quốc",c:"Bát Tự · Mộc Dương",q:"Cây lớn đứng giữa trời không cầu bão dừng, chỉ cần rễ đủ sâu để đứng vững.",str:"Chính trực, bền bỉ, có tinh thần gánh vác và luôn hướng tới sự phát triển dài hạn.",weak:"Khó uốn cong khi cần nhượng bộ chiến thuật.",work:"Hợp vai trò trụ cột dự án, quản trị vận hành, giáo dục, xây dựng nền móng.",love:"Chân thật, đáng tin cậy, yêu bền chứ không ồn ào.",link:"luan-giai.html"},
-  {s:"at",n:"Ất",r:"Thuyết Khách",c:"Bát Tự · Mộc Âm",q:"Mềm mại mà dẻo dai, gió lớn qua đi cỏ trúc vẫn bật dậy xanh nguyên.",str:"Khéo léo, thích nghi cực tốt, giỏi thuyết phục bằng sự mềm mỏng và tinh tế.",weak:"Dễ nhún nhường quá mức để giữ hòa khí.",work:"Hợp quan hệ khách hàng, thương lượng, sáng tạo, nội dung, tư vấn.",love:"Dịu dàng, giàu cảm xúc, rất nhạy với thái độ của đối phương.",link:"luan-giai.html"},
-  {s:"binh",n:"Bính",r:"Tông Chủ",c:"Bát Tự · Hỏa Dương",q:"Nhiệt lượng chân thành luôn có sức lan tỏa xa hơn mọi khẩu hiệu.",str:"Sôi nổi, rộng lượng, thẳng tính và dễ thắp lửa tinh thần cho cả tập thể.",weak:"Cảm xúc lên xuống nhanh, dễ mất kiên nhẫn với việc lặp lại nhàm chán.",work:"Hợp lãnh đạo đội ngũ, kinh doanh, truyền thông, sự kiện, xây dựng cộng đồng.",love:"Nhiệt thành, phóng khoáng, muốn sự rõ ràng và rạng rỡ.",link:"luan-giai.html"},
-  {s:"dinh",n:"Đinh",r:"Trạng Nguyên",c:"Bát Tự · Hỏa Âm",q:"Ngọn đèn nhỏ trong đêm tĩnh đủ soi sáng cả một trang sách lớn.",str:"Tập trung sâu, tinh tế, giàu chiều sâu nội tâm và có năng lực chuyên môn sắc.",weak:"Dễ tự tạo áp lực âm thầm cho chính mình.",work:"Hợp nghiên cứu, viết chuyên sâu, chiến lược thương hiệu, thiết kế, phân tích.",love:"Ấm áp, sâu lắng, coi trọng sự thấu cảm tinh thần hơn hình thức.",link:"luan-giai.html"},
-  {s:"mau",n:"Mậu",r:"Thành Chủ",c:"Bát Tự · Thổ Dương",q:"Tường thành kiên cố không cần ồn ào vẫn giữ bình yên cho cả vùng đất.",str:"Điềm đạm, chắc chắn, giữ chữ tín và mang lại cảm giác an tâm cho mọi người.",weak:"Đôi khi chậm đổi mới khi môi trường biến chuyển gấp.",work:"Hợp quản lý tổng thể, vận hành, hậu cần, tài sản, phát triển bền vững.",love:"Vững chãi, chung thủy, ít nói nhưng làm trọn trách nhiệm.",link:"luan-giai.html"},
-  {s:"ky",n:"Kỷ",r:"Quan Coi Kho Lương",c:"Bát Tự · Thổ Âm",q:"Sự sung túc bền bỉ sinh ra từ việc chăm chút từng chi tiết nhỏ mỗi ngày.",str:"Cẩn thận, chu đáo, giỏi sắp xếp nguồn lực và nuôi dưỡng những điều đang lớn lên.",weak:"Dễ lo nghĩ vụn vặt hoặc ôm việc nhỏ vào người.",work:"Hợp tài chính, vận hành e-commerce, kho vận, kế hoạch chi tiết, dịch vụ.",love:"Ân cần, tinh tế, gắn kết bền chặt qua sự quan tâm đều đặn.",link:"luan-giai.html"},
-  {s:"canh",n:"Canh",r:"Mãnh Tướng",c:"Bát Tự · Kim Dương",q:"Rèn qua lửa lớn mới thành thép sắc; thử thách là nơi bộc lộ bản lĩnh.",str:"Thẳng thắn, trọng công bằng, quyết liệt và chịu được áp lực cường độ cao.",weak:"Dễ cứng lời khi gặp chuyện thiếu minh bạch.",work:"Hợp thực thi mục tiêu khó, bán hàng, quản trị kỷ luật, xử lý khủng hoảng.",love:"Rạch ròi và bảo vệ người mình thương bằng hành động cụ thể.",link:"luan-giai.html"},
-  {s:"tan",n:"Tân",r:"Giám Định Quan",c:"Bát Tự · Kim Âm",q:"Giá trị thật luôn nằm ở đường nét tinh xảo mà người vội vã dễ bỏ qua.",str:"Tinh nhạy, có gu thẩm mỹ, chuẩn xác và đề cao chất lượng trong từng sản phẩm.",weak:"Đôi lúc cầu toàn quá mức khiến tự mệt mỏi.",work:"Hợp kiểm soát chất lượng, định vị sản phẩm cao cấp, quà tặng B2B, sáng tạo.",love:"Kín đáo, tinh tế, trân trọng sự chỉn chu và chân thành.",link:"luan-giai.html"},
-  {s:"nham",n:"Nhâm",r:"Thủy Sư Đô Đốc",c:"Bát Tự · Thủy Dương",q:"Biển rộng không chặn dòng chảy, chỉ điều hướng con sóng theo đúng thế thời.",str:"Phóng khoáng, tầm nhìn rộng, thông minh và rất giỏi nắm bắt cơ hội chuyển dịch.",weak:"Dễ phân tán nếu không có mục tiêu neo giữ rõ ràng.",work:"Hợp mở rộng thị trường, truyền thông, thương mại đa kênh, quản trị linh hoạt.",love:"Tự do, cởi mở, cần người hiểu nhịp phiêu lưu mà vẫn biết neo đậu.",link:"luan-giai.html"},
-  {s:"quy",n:"Quý",r:"Thái Y",c:"Bát Tự · Thủy Âm",q:"Cơn mưa nhỏ thấm sâu vào đất hơn một trận giông ồn ào rồi tạnh ngay.",str:"Mềm mỏng, thấu cảm, giàu trực giác và có năng lực xoa dịu căng thẳng rất tự nhiên.",weak:"Dễ giữ tâm tư riêng mà ít chia sẻ ra ngoài.",work:"Hợp tư vấn, chăm sóc khách hàng, đào tạo, nghiên cứu hành vi, chữa lành.",love:"Nhẹ nhàng, sâu sắc, cần sự lắng nghe chân thành và tin tưởng lẫn nhau.",link:"luan-giai.html"}
-];
-
-const mw = document.getElementById("marqueeWrap");
-const modal = document.getElementById("modal");
-const savedG = localStorage.getItem("tkd_gender");
-let currentGender = (savedG === "nam" || savedG === "nu" || savedG === "all") ? savedG : "all";
-
-function imgSrcOf(slug, g){
-  return g === "nu" ? `portraits/female/${slug}.jpg` : `portraits/${slug}.jpg`;
-}
-
-function buildTiles(mode){
-  if (mode === "nam") return ITEMS.map(it => ({it, g:"nam"}));
-  if (mode === "nu") return ITEMS.map(it => ({it, g:"nu"}));
-  // Trộn đều đủ 50 bức (25 Nam + 25 Nữ) xen kẽ nhau
-  const mixed = [];
-  ITEMS.forEach((it, i) => {
-    if (i % 2 === 0) {
-      mixed.push({it, g:"nam"});
-      mixed.push({it, g:"nu"});
-    } else {
-      mixed.push({it, g:"nu"});
-      mixed.push({it, g:"nam"});
-    }
-  });
-  return mixed;
-}
-
-function renderGallery(){
-  mw.innerHTML = "";
-  const all = buildTiles(currentGender);
-  const perRow = Math.ceil(all.length / 3);
-  const rows = [all.slice(0, perRow), all.slice(perRow, perRow * 2), all.slice(perRow * 2)];
-  rows.forEach((arr, idx) => {
-    const row = document.createElement("div");
-    row.className = "mrow" + (idx === 1 ? " rev" : "");
-    const track = document.createElement("div");
-    track.className = "mtrack";
-    [...arr, ...arr].forEach(entry => {
-      const {it, g} = entry;
-      const gLabel = g === "nu" ? "Nữ" : "Nam";
-      const b = document.createElement("button");
-      b.className = "tile";
-      b.title = `${it.n} — ${it.r} (${gLabel}, bấm để đọc luận giải)`;
-      const catLbl = (it.c || "").split("·")[0].trim() || "Tử Vi";
-      b.innerHTML = `<img src="${imgSrcOf(it.s, g)}" alt="${it.n} (${gLabel})" loading="lazy" decoding="async"><div class="tile-cap"><div class="tile-kicker">${catLbl} · ${gLabel}</div><div class="tile-role">${it.r}</div><div class="tile-q">${it.q}</div></div>`;
-      b.onclick = () => openModal(it, g);
-      track.appendChild(b);
-    });
-    row.appendChild(track);
-    mw.appendChild(row);
-  });
-}
-
-function setGender(g){
-  currentGender = (g === "nam" || g === "nu") ? g : "all";
-  try { localStorage.setItem("tkd_gender", currentGender); } catch(e){}
-  const bAll = document.getElementById("gAll");
-  const bNam = document.getElementById("gNam");
-  const bNu = document.getElementById("gNu");
-  if (bAll) bAll.classList.toggle("active", currentGender === "all");
-  if (bNam) bNam.classList.toggle("active", currentGender === "nam");
-  if (bNu) bNu.classList.toggle("active", currentGender === "nu");
-  const bookImg = document.querySelector(".page-l img");
-  if (bookImg) bookImg.src = imgSrcOf("tan", currentGender === "nu" ? "nu" : "nam");
-  renderGallery();
-}
-
-function openModal(it, g){
-  const useG = g || (currentGender === "nu" ? "nu" : "nam");
-  document.getElementById("mimg").src = imgSrcOf(it.s, useG);
-  document.getElementById("mimg").alt = it.n;
-  document.getElementById("mtag").textContent = it.c + (useG === "nu" ? " · Nữ" : " · Nam");
-  document.getElementById("mname").textContent = it.n;
-  document.getElementById("mrole").textContent = it.r;
-  document.getElementById("mquote").textContent = "“" + it.q + "”";
-  document.getElementById("mstr").textContent = it.str;
-  document.getElementById("mweak").textContent = it.weak;
-  document.getElementById("mwork").textContent = it.work;
-  document.getElementById("mlove").textContent = it.love;
-  document.getElementById("mfull").href = it.link;
-  modal.classList.add("open");
-}
-function closeModal(){ modal.classList.remove("open"); }
-modal.addEventListener("click", e => { if(e.target === modal) closeModal(); });
-document.addEventListener("keydown", e => { if(e.key === "Escape") closeModal(); });
-setGender(currentGender);
+(function(){var b=document.querySelectorAll('.htab'),c=document.querySelectorAll('.vi');b.forEach(function(x){x.onclick=function(){b.forEach(function(y){y.setAttribute('aria-pressed',y===x)});c.forEach(function(v){v.hidden=v.dataset.h!==x.dataset.h})}})})();
 </script>
-<script src="tkd-footer.js?v=14" defer></script>
+
+<script src="tkd-footer.js?v=15" defer></script>
 
 <div class="story-modal" id="storyModal" role="dialog" aria-modal="true" aria-labelledby="storyModalTitle">
   <div class="story-mbox">

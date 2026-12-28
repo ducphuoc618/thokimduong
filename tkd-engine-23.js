@@ -64,7 +64,7 @@
   // Kho 14 Chính Tinh + Vô Chính Diệu (giàu sắc thái, không lặp)
   const STARS = {
     'Tử Vi': {
-      slug: 'tu-vi', role: 'Đế Vương', hanh: 'Thổ', group: 'Nam Bắc Đẩu',
+      slug: 'tu-vi', hanh: 'Thổ', group: 'Nam Bắc Đẩu',
       core: 'Cốt cách dẫn dắt, trọng thể diện và có thiên hướng muốn nắm quyền quyết định tổng thể thay vì làm việc vụn vặt.',
       bright: 'Khi sáng sủa (Miếu/Vượng), bạn có uy tín tự nhiên, dễ quy tụ người giỏi và biết điều phối nguồn lực đúng lúc.',
       dim: 'Khi đứng thế yếu, sự tự tôn dễ hóa thành bảo thủ hoặc ôm đồm một mình, khó giao việc vì sợ người khác làm chưa tới.',
@@ -75,7 +75,7 @@
       brightness: ['Bình', 'Đắc', 'Miếu', 'Bình', 'Vượng', 'Miếu', 'Miếu', 'Đắc', 'Miếu', 'Bình', 'Vượng', 'Bình']
     },
     'Thiên Cơ': {
-      slug: 'thien-co', role: 'Quân Sư', hanh: 'Mộc', group: 'Nam Đẩu',
+      slug: 'thien-co', hanh: 'Mộc', group: 'Nam Đẩu',
       core: 'Đầu óc linh hoạt, nhạy với cơ hội và có năng lực giải quyết bài toán phức tạp bằng mưu lược hơn là sức cơ bắp.',
       bright: 'Ở thế sáng, bạn hoạch định sắc bén, thích ứng nhanh với thay đổi và thường nhìn ra lối tắt thông minh trước người khác.',
       dim: 'Ở thế tối, tâm trí dễ suy nghĩ quá nhiều, nhảy kế hoạch liên tục khiến công sức bị phân tán trước khi kịp ra quả.',
@@ -86,7 +86,7 @@
       brightness: ['Đắc', 'Đắc', 'Hãm', 'Miếu', 'Miếu', 'Vượng', 'Đắc', 'Đắc', 'Vượng', 'Miếu', 'Miếu', 'Hãm']
     },
     'Thái Dương': {
-      slug: 'thai-duong', role: 'Minh Chủ', hanh: 'Hỏa', group: 'Nam Đẩu',
+      slug: 'thai-duong', hanh: 'Hỏa', group: 'Nam Đẩu',
       core: 'Tinh thần quang minh, hào sảng, thích cống hiến và thường gánh việc vì tập thể trước khi nghĩ cho riêng mình.',
       bright: 'Ban ngày hoặc cung sáng giúp danh tiếng lan xa, quý nhân hay tìm tới và sức ảnh hưởng tăng rõ qua thời gian.',
       dim: 'Thế tối dễ vất vả ngầm: cho đi nhiều nhưng người khác ít thấy, làm nhiều việc nặng mà lợi ích ghi nhận không tương xứng.',
@@ -97,7 +97,7 @@
       brightness: ['Hãm', 'Đắc', 'Vượng', 'Vượng', 'Vượng', 'Miếu', 'Miếu', 'Đắc', 'Hãm', 'Hãm', 'Hãm', 'Hãm']
     },
     'Vũ Khúc': {
-      slug: 'vu-khuc', role: 'Quan Chấp Cán', hanh: 'Kim', group: 'Bắc Đẩu',
+      slug: 'vu-khuc', hanh: 'Kim', group: 'Bắc Đẩu',
       core: 'Thực tế, dứt khoát, kỷ luật thép và đánh giá mọi việc bằng kết quả đo đếm được chứ không bằng lời hứa.',
       bright: 'Thế sáng giúp khả năng quản trị tài chính, chốt giao dịch và xây dựng cơ ngơi rất vững chắc.',
       dim: 'Thế yếu dễ khiến bạn cứng nhắc trong giao tiếp, đặt nặng hiệu suất đến mức tự tạo khoảng cách với người thân.',
@@ -108,7 +108,7 @@
       brightness: ['Vượng', 'Miếu', 'Vượng', 'Đắc', 'Miếu', 'Hãm', 'Vượng', 'Miếu', 'Vượng', 'Đắc', 'Miếu', 'Hãm']
     },
     'Thiên Đồng': {
-      slug: 'thien-dong', role: 'Phúc Vương', hanh: 'Thủy', group: 'Nam Đẩu',
+      slug: 'thien-dong', hanh: 'Thủy', group: 'Nam Đẩu',
       core: 'Tâm tính nhân hậu, ưa hòa khí, nhạy cảm với bầu không khí xung quanh và giàu sức hồi phục sau khó khăn.',
       bright: 'Thế sáng mang lại duyên lành, dễ gặp người hỗ trợ lúc chuyển giao và khả năng làm dịu những tình huống căng thẳng.',
       dim: 'Thế yếu dễ trì hoãn, ngại va chạm, để cảm xúc chi phối tiến độ khiến cơ hội đẹp trôi qua trong im lặng.',
@@ -119,7 +119,7 @@
       brightness: ['Vượng', 'Hãm', 'Miếu', 'Đắc', 'Hãm', 'Đắc', 'Hãm', 'Hãm', 'Miếu', 'Hãm', 'Hãm', 'Đắc']
     },
     'Liêm Trinh': {
-      slug: 'liem-trinh', role: 'Quan Giữ Pháp', hanh: 'Hỏa', group: 'Bắc Đẩu',
+      slug: 'liem-trinh', hanh: 'Hỏa', group: 'Bắc Đẩu',
       core: 'Trọng nguyên tắc, tự trọng cao, thẳng tính và có sức hút riêng khiến người khác vừa nể vừa dè.',
       bright: 'Thế sáng tạo nên bản lĩnh làm việc chuẩn chỉnh, dám giữ ranh giới đạo đức và xử lý khủng hoảng quyết đoán.',
       dim: 'Thế yếu dễ biến thành nóng nảy, cực đoan hoặc tự trói mình trong những chuẩn mực quá khắt khe.',
@@ -130,7 +130,7 @@
       brightness: ['Vượng', 'Đắc', 'Vượng', 'Hãm', 'Miếu', 'Hãm', 'Vượng', 'Đắc', 'Vượng', 'Hãm', 'Miếu', 'Hãm']
     },
     'Thiên Phủ': {
-      slug: 'thien-phu', role: 'Thủ Khố Đại Thần', hanh: 'Thổ', group: 'Nam Đẩu',
+      slug: 'thien-phu', hanh: 'Thổ', group: 'Nam Đẩu',
       core: 'Điềm đạm, chắc chắn, giỏi giữ thành quả và biết phân bổ nguồn lực để hệ thống đi đường dài không gãy.',
       bright: 'Thế sáng cho năng lực tích lũy xuất sắc, uy tín dày và khả năng biến nền tảng sẵn có thành tài sản bền.',
       dim: 'Thế yếu dễ an toàn quá mức, chậm chạp trước cơ hội mới hoặc khó dứt bỏ những thứ không còn hiệu quả.',
@@ -141,7 +141,7 @@
       brightness: ['Miếu', 'Bình', 'Miếu', 'Bình', 'Vượng', 'Đắc', 'Miếu', 'Đắc', 'Miếu', 'Bình', 'Vượng', 'Đắc']
     },
     'Thái Âm': {
-      slug: 'thai-am', role: 'Nguyệt Chủ', hanh: 'Thủy', group: 'Bắc Đẩu',
+      slug: 'thai-am', hanh: 'Thủy', group: 'Bắc Đẩu',
       core: 'Tinh tế, sâu sắc, giàu trực giác và có gu thẩm mỹ tốt; thường tạo ra giá trị âm thầm nhưng lâu bền.',
       bright: 'Thế sáng (đặc biệt ban đêm) mang lại duyên tài sản, điền trạch thuận lợi và trí tuệ cảm xúc chín muồi.',
       dim: 'Thế yếu dễ suy nghĩ nhiều về đêm, hay giữ nỗi buồn trong lòng và thiếu quyết đoán khi phải đối đầu trực diện.',
@@ -152,7 +152,7 @@
       brightness: ['Vượng', 'Đắc', 'Hãm', 'Hãm', 'Hãm', 'Hãm', 'Hãm', 'Đắc', 'Vượng', 'Miếu', 'Miếu', 'Miếu']
     },
     'Tham Lang': {
-      slug: 'tham-lang', role: 'Lãng Tử Kỳ Tài', hanh: 'Thủy', group: 'Bắc Đẩu',
+      slug: 'tham-lang', hanh: 'Thủy', group: 'Bắc Đẩu',
       core: 'Đa tài, tò mò vô tận, giao tiếp khéo léo và có sức bật mạnh trong những môi trường năng động, giàu trải nghiệm.',
       bright: 'Thế sáng giúp bạn linh hoạt xoay chuyển giữa nhiều lĩnh vực, đọc tâm lý khách hàng nhanh và dễ bứt phá sau 30 tuổi.',
       dim: 'Thế yếu dễ ham trải nghiệm mới, khó giữ kỷ luật tập trung đủ lâu để biến tài hoa thành kết quả thực tế.',
@@ -163,7 +163,7 @@
       brightness: ['Hãm', 'Miếu', 'Đắc', 'Hãm', 'Vượng', 'Hãm', 'Hãm', 'Miếu', 'Đắc', 'Hãm', 'Vượng', 'Hãm']
     },
     'Cự Môn': {
-      slug: 'cu-mon', role: 'Ngự Sử Đại Phu', hanh: 'Thủy', group: 'Bắc Đẩu',
+      slug: 'cu-mon', hanh: 'Thủy', group: 'Bắc Đẩu',
       core: 'Phản biện sắc sảo, hay đặt câu hỏi đến tận gốc vấn đề và có khả năng bóc tách sự thật ẩn sau bề mặt.',
       bright: 'Thế sáng biến lời nói, lập luận và nghiên cứu thành vũ khí đắc lực tạo dựng danh tiếng và thu nhập.',
       dim: 'Thế yếu dễ vướng hiểu lầm thị phi, nói thẳng quá làm mất lòng người khác hoặc tự nghi ngờ quá mức.',
@@ -174,7 +174,7 @@
       brightness: ['Vượng', 'Hãm', 'Vượng', 'Miếu', 'Hãm', 'Hãm', 'Vượng', 'Hãm', 'Đắc', 'Miếu', 'Hãm', 'Đắc']
     },
     'Thiên Tướng': {
-      slug: 'thien-tuong', role: 'Tể Tướng', hanh: 'Thủy', group: 'Nam Đẩu',
+      slug: 'thien-tuong', hanh: 'Thủy', group: 'Nam Đẩu',
       core: 'Trọng nghĩa khí, chu đáo, công bằng và có khả năng đứng giữa kết nối các bên khác nhau một cách khéo léo.',
       bright: 'Thế sáng giúp bạn luôn được tin tưởng giao giữ vai trò nòng cốt, trợ tá đắc lực và xây dựng uy tín lâu dài.',
       dim: 'Thế yếu dễ cả nể, chịu thiệt vì gánh thay việc người khác hoặc chần chừ khi cần đứng hẳn về một phía.',
@@ -185,7 +185,7 @@
       brightness: ['Vượng', 'Đắc', 'Miếu', 'Hãm', 'Vượng', 'Đắc', 'Vượng', 'Đắc', 'Miếu', 'Hãm', 'Vượng', 'Đắc']
     },
     'Thiên Lương': {
-      slug: 'thien-luong', role: 'Thái Phó', hanh: 'Mộc', group: 'Nam Đẩu',
+      slug: 'thien-luong', hanh: 'Mộc', group: 'Nam Đẩu',
       core: 'Chính trực, điềm tĩnh, thích bảo vệ và chỉ dẫn người khác; thường giữ vai trò điểm tựa đạo lý trong tập thể.',
       bright: 'Thế sáng mang lại khả năng hóa giải sóng gió, quý nhân che chở và sự tôn trọng bền vững càng về hậu vận.',
       dim: 'Thế yếu dễ giáo điều, hay lo xa cho người khác hoặc tự ép mình sống theo chuẩn mực quá nặng.',
@@ -196,7 +196,7 @@
       brightness: ['Vượng', 'Đắc', 'Vượng', 'Vượng', 'Miếu', 'Hãm', 'Miếu', 'Đắc', 'Vượng', 'Hãm', 'Miếu', 'Hãm']
     },
     'Thất Sát': {
-      slug: 'that-sat', role: 'Đại Tướng Quân', hanh: 'Kim', group: 'Nam Đẩu',
+      slug: 'that-sat', hanh: 'Kim', group: 'Nam Đẩu',
       core: 'Quyết liệt, độc lập, chịu áp lực cực tốt và dám chọn đường khó để tự khẳng định bản lĩnh riêng.',
       bright: 'Thế sáng giúp bạn bứt phá mạnh trong môi trường cạnh tranh cao, tạo bước ngoặt rõ rệt bằng hành động thực tế.',
       dim: 'Thế yếu dễ nóng vội, cứng rắn quá mức hoặc tự cô lập vì tin rằng chỉ có mình mới làm được.',
@@ -207,7 +207,7 @@
       brightness: ['Miếu', 'Đắc', 'Miếu', 'Hãm', 'Hãm', 'Vượng', 'Miếu', 'Đắc', 'Miếu', 'Hãm', 'Hãm', 'Vượng']
     },
     'Phá Quân': {
-      slug: 'pha-quan', role: 'Tiên Phong Phá Trận', hanh: 'Thủy', group: 'Bắc Đẩu',
+      slug: 'pha-quan', hanh: 'Thủy', group: 'Bắc Đẩu',
       core: 'Tinh thần tiên phong, dám đập cũ xây mới và không chịu giậm chân tại chỗ trong những khuôn mẫu lỗi thời.',
       bright: 'Thế sáng tạo nên sức đột phá lớn: dám làm điều người khác còn do dự và gặt hái thành quả khi đi trước làn sóng.',
       dim: 'Thế yếu dễ thay đổi đột ngột, tiêu hao lực và tiền bạc khi phá bỏ cái cũ mà chưa kịp chuẩn bị nền mới.',
@@ -218,7 +218,7 @@
       brightness: ['Miếu', 'Vượng', 'Hãm', 'Hãm', 'Đắc', 'Hãm', 'Miếu', 'Vượng', 'Hãm', 'Hãm', 'Đắc', 'Hãm']
     },
     'Vô Chính Diệu': {
-      slug: 'vo-chinh-dieu', role: 'Ẩn Sĩ', hanh: 'Không', group: 'Đắc Cách Riêng',
+      slug: 'vo-chinh-dieu', hanh: 'Không', group: 'Đắc Cách Riêng',
       core: 'Mệnh không có chính tinh cố định nên rất nhạy bén, mềm dẻo, dễ soi chiếu và hấp thu ưu điểm từ môi trường xung quanh.',
       bright: 'Khi được đối cung và tam phương sáng trợ, bạn thích ứng cực giỏi ở mọi hoàn cảnh và tỏa sáng mạnh qua việc chọn đúng người đồng hành.',
       dim: 'Khi thiếu điểm tựa rõ, bạn dễ bị cuốn theo kỳ vọng của người khác hoặc thay đổi mục tiêu theo từng giai đoạn.',

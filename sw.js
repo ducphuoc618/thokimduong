@@ -1,10 +1,9 @@
 'use strict';
-const CACHE = 'thokimduong-v129';
+const CACHE = 'thokimduong-v130';
 const CORE = [
   './',
   'index.html',
   'luan-giai.html',
-  'chan-dung.html',
   'xin-xam.html',
   'the-tu-phu.html',
   'tkd-mobile-v60.css', 'tkd-mucluc.js',
