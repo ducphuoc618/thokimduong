@@ -564,21 +564,26 @@ html,body{overflow-x:hidden;overflow-x:clip}
         <h1>Tự soi lại mình <em>bằng tiếng Việt dễ hiểu</em></h1>
         <p class="sheet-sub">Mở miễn phí toàn bộ, không cần tạo tài khoản hay để lại email. Mọi phép tính chạy ngay trên máy bạn — rõ ràng để hiểu mình, không gieo mê tín.</p>
 
+        <div class="fgrid">
+        <div class="fg">
         <span class="lbl">Xem theo hệ</span>
         <div class="seg c3" id="sysSeg">
           <button type="button" class="on" data-v="Tử Vi">Tử Vi</button>
           <button type="button" data-v="Bát Tự">Bát Tự</button>
         </div>
-
+        </div>
+        <div class="fg">
         <label class="lbl" for="fName">Bạn muốn được gọi là</label>
         <input class="field" id="fName" type="text" placeholder="Ví dụ: Minh Anh (không cần đủ họ tên)" oninput="syncBook()">
-
+        </div>
+        <div class="fg">
         <span class="lbl">Giới tính</span>
         <div class="seg c2" id="sexSeg">
           <button type="button" class="on" data-v="Nam">Nam</button>
           <button type="button" data-v="Nữ">Nữ</button>
         </div>
-
+        </div>
+        <div class="fg">
         <span class="lbl">Bạn đang bận tâm chuyện gì nhất?</span>
         <select id="fFocus" class="focus-sel">
           <option value="">Xem tổng quát</option>
@@ -587,6 +592,8 @@ html,body{overflow-x:hidden;overflow-x:clip}
           <option value="love">Tình cảm</option>
           <option value="health">Sức khỏe</option>
         </select>
+        </div>
+        <div class="fg">
         <span class="lbl">Ngày sinh</span>
         <div class="seg c2" id="calSeg">
           <button type="button" class="on" data-v="duong">Dương lịch</button>
@@ -598,14 +605,16 @@ html,body{overflow-x:hidden;overflow-x:clip}
           <input class="field" id="fMonth" type="number" inputmode="numeric" min="1" max="12" autocomplete="off" placeholder="Tháng">
           <input class="field" id="fYear" type="number" inputmode="numeric" min="1920" autocomplete="off" placeholder="Năm">
         </div>
-
+        </div>
+        <div class="fg">
         <span class="lbl">Giờ sinh</span>
         <div class="hour-row">
           <select class="field" id="fHour"></select>
           <select class="field" id="fMin"><option value="0" selected>00 phút</option><option value="1">01 phút</option><option value="2">02 phút</option><option value="3">03 phút</option><option value="4">04 phút</option><option value="5">05 phút</option><option value="6">06 phút</option><option value="7">07 phút</option><option value="8">08 phút</option><option value="9">09 phút</option><option value="10">10 phút</option><option value="11">11 phút</option><option value="12">12 phút</option><option value="13">13 phút</option><option value="14">14 phút</option><option value="15">15 phút</option><option value="16">16 phút</option><option value="17">17 phút</option><option value="18">18 phút</option><option value="19">19 phút</option><option value="20">20 phút</option><option value="21">21 phút</option><option value="22">22 phút</option><option value="23">23 phút</option><option value="24">24 phút</option><option value="25">25 phút</option><option value="26">26 phút</option><option value="27">27 phút</option><option value="28">28 phút</option><option value="29">29 phút</option><option value="30">30 phút</option><option value="31">31 phút</option><option value="32">32 phút</option><option value="33">33 phút</option><option value="34">34 phút</option><option value="35">35 phút</option><option value="36">36 phút</option><option value="37">37 phút</option><option value="38">38 phút</option><option value="39">39 phút</option><option value="40">40 phút</option><option value="41">41 phút</option><option value="42">42 phút</option><option value="43">43 phút</option><option value="44">44 phút</option><option value="45">45 phút</option><option value="46">46 phút</option><option value="47">47 phút</option><option value="48">48 phút</option><option value="49">49 phút</option><option value="50">50 phút</option><option value="51">51 phút</option><option value="52">52 phút</option><option value="53">53 phút</option><option value="54">54 phút</option><option value="55">55 phút</option><option value="56">56 phút</option><option value="57">57 phút</option><option value="58">58 phút</option><option value="59">59 phút</option></select>
         </div>
         <p class="hint">Ghi giờ sinh thật; nếu sinh từ 23:00–23:59 hệ thống tự tính sang giờ Tý. Nhớ áng chừng thì chọn khung giờ gần nhất.</p>
-
+        </div>
+        </div>
         <div id="fErr" role="alert" style="display:none;margin:10px 0 8px;padding:10px 12px;border:1px solid #b5543e;background:#fdf2ef;color:#7a2315;font-size:13px;line-height:1.45;border-radius:6px"></div>
       <button type="button" class="cta" onclick="toReview()">Xem lại một lượt →</button>
       </div>
@@ -638,16 +647,10 @@ html,body{overflow-x:hidden;overflow-x:clip}
         <button type="button" class="cta" onclick="generateReport()">Lập lá số của tôi →</button>
         <button type="button" class="link-back" onclick="goStep(1)">Sửa lại thông tin</button>
       </div>
-      <div class="book-wrap">
-        <div class="cover">
-          <div class="cover-top">Thổ Kim Đường</div>
-          <div class="cover-emblem">圖</div>
-          <div class="cover-title">Sổ Tay<br><em>Đọc Mình</em></div>
-          <div class="cover-name" id="bookName2">Tên của bạn</div>
-          <div class="cover-sys" id="bookSys2">Hệ Tử Vi · 12 Cung</div>
-        </div>
-        <p class="book-cap">Bấm "Lập lá số của tôi" để mở toàn bộ 12 cung, chân dung cổ phục và mục lục 5 phần.</p>
-      </div>
+      <figure class="me">
+        <img src="phuoc-story.jpg?v=2" alt="Nguyễn Võ Đức Phước, người dựng Thổ Kim Đường">
+        <figcaption><b>Nguyễn Võ Đức Phước</b><span>Bấm "Lập lá số của tôi" để mở toàn bộ 12 cung, chân dung cổ phục và mục lục 5 phần.</span></figcaption>
+      </figure>
     </div>
   </section>
 
@@ -1689,4 +1692,26 @@ document.getElementById('topicModal').addEventListener('click',e=>{if(e.target.i
 </script>
 <script src="tkd-footer.js?v=16" defer></script>
 <script src="tkd-mucluc.js?v=2"></script>
+<style id="to-khai-moi">
+#step1 .split,#step2 .split{grid-template-columns:minmax(260px,.62fr) minmax(0,1.38fr);gap:28px;align-items:start}
+#step1 .split>.sheet,#step2 .split>.sheet{order:2}
+.sheet{background:var(--card);border:1px solid var(--hair);border-top:4px solid var(--terra);border-radius:18px;box-shadow:0 14px 36px rgba(43,35,28,.08)}
+.fgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px 22px;align-items:start}
+.fgrid .lbl{margin-top:14px}
+.fgrid .field,.fgrid .focus-sel{border:1px solid var(--hair);border-radius:10px;background:#fff;padding:0 12px;height:46px;width:100%;margin:0}
+.fgrid .field:focus{border-color:var(--terra)}
+.fgrid .seg.c3{grid-template-columns:repeat(2,1fr)}
+.fgrid .seg button{border-radius:10px;min-height:46px}
+.fgrid .date-row,.fgrid .hour-row{gap:8px}
+.fgrid .date-row{margin-top:8px}
+.sheet .cta{border-radius:999px;min-height:50px}
+.me{margin:0;background:var(--card);border:1px solid var(--hair);border-radius:18px;overflow:hidden}
+.me img{display:block;width:100%;aspect-ratio:4/4.4;object-fit:cover;object-position:center 18%}
+.me figcaption{padding:14px 16px 18px;text-align:center}
+.me b{display:block;font:700 1.3rem "Cormorant Garamond",Georgia,serif;margin-bottom:4px}
+.me span{font-size:.86rem;color:var(--muted)}
+#step1 .tkd-founder-card{border-radius:18px;overflow:hidden}
+@media(max-width:860px){#step1 .split,#step2 .split{grid-template-columns:minmax(0,1fr)}#step1 .split>.sheet,#step2 .split>.sheet{order:0}.me{max-width:420px;margin:0 auto;width:100%}}
+@media(max-width:640px){.fgrid{grid-template-columns:minmax(0,1fr)}}
+</style>
 </body></html>
