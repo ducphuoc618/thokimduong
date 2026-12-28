@@ -214,7 +214,7 @@ nav a:hover{color:var(--terra)}
   </div>
 </section>
 <section class="actions-band" id="chuyen-muc">
-  <div class="band-head"><h2>Chọn điều bạn <em>muốn soi hôm nay</em></h2></div>
+  <div class="band-head"><h2>Bạn muốn xem gì?</h2></div>
   <div class="cards">
     <a class="acard" href="luan-giai.html">
       <div class="acard-img"><img src="portraits/tu-vi.jpg" alt="Luận giải Tử Vi" loading="lazy" decoding="async"></div>
@@ -339,5 +339,18 @@ document.addEventListener("keydown",function(e){if(e.key==="Escape")closeStoryMo
 .hero .btn-outline{color:#913524;border-color:#913524;background:transparent}
 .dien{background:#f1eddf;color:#2c241d}
 .dien .band-head h2{color:#2c241d}.dien .band-head h2 em{color:#913524}.dien .band-head p{color:#685b4d}
+</style>
+<style id="tieu-de-thang">h1 em,h2 em{font-style:normal!important;color:inherit!important}</style>
+<style id="the-hang">
+#chuyen-muc .cards{grid-template-columns:minmax(0,1fr)!important;max-width:760px;gap:12px}
+#chuyen-muc .acard{display:flex!important;flex-direction:row!important;align-items:center;gap:16px;padding:12px;border-radius:14px;min-height:0}
+#chuyen-muc .acard-img{flex:none;align-self:center;width:96px;height:96px!important;min-height:0!important;max-height:96px;aspect-ratio:1!important;border-radius:10px;overflow:hidden;margin:0;border:0}
+#chuyen-muc .acard-img img{width:100%;height:100%;object-fit:cover;object-position:center 18%}
+#chuyen-muc .acard-body{flex:1;min-width:0;display:flex!important;flex-direction:row!important;align-items:center;gap:12px;padding:0!important;min-height:0}
+#chuyen-muc .acard-body>div{flex:1;min-width:0}
+#chuyen-muc .acard-body h3{margin:0 0 4px;min-height:0;font-size:1.15rem}
+#chuyen-muc .acard-body p{margin:0;font-size:.85rem}
+#chuyen-muc .arr{margin:0;align-self:center}
+@media(max-width:580px){#chuyen-muc .acard-img{width:76px;height:76px!important;max-height:76px}#chuyen-muc .acard{gap:12px}#chuyen-muc .acard-body h3{font-size:1.02rem}}
 </style>
 </body></html>
