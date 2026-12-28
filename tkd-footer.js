@@ -11,20 +11,20 @@
     /* Điện thoại: nút đủ to để chạm, ô nhập không làm iPhone tự phóng to */
     '@media (max-width:760px){header button,header nav a,.nbtn,.ybtn,.tab,.pdf-btn,select{min-height:42px}input:not([type=checkbox]):not([type=radio]),select{font-size:16px!important;min-height:42px}.ybtn{min-width:56px}}',
     'body:has(#topicModal.open) .tkd-donate-fab{display:none}',
-    '.tkd-foot{background:#1f1812;color:#e6dfd1;border-top:2px solid #c9a966;padding:42px 24px 24px;font-family:"Inter",system-ui,-apple-system,sans-serif;font-size:14px;line-height:1.6;margin-top:0;position:relative;z-index:2;width:100%;box-sizing:border-box}',
+    '.tkd-foot{background:#e8e2cd;color:#3d332a;border-top:2px solid #c9a966;padding:42px 24px 24px;font-family:"Inter",system-ui,-apple-system,sans-serif;font-size:14px;line-height:1.6;margin-top:0;position:relative;z-index:2;width:100%;box-sizing:border-box}',
     '.tkd-foot *{box-sizing:border-box}',
     '.tkd-foot-inner{max-width:1160px;margin:0 auto;display:grid;grid-template-columns:1.5fr 1fr;gap:32px;align-items:start}',
-    '.tkd-foot-brand{display:flex;align-items:center;gap:10px;font-family:"Cormorant Garamond",Georgia,serif;font-size:24px;font-weight:700;color:#f5ebd6;letter-spacing:.02em;margin-bottom:10px}',
+    '.tkd-foot-brand{display:flex;align-items:center;gap:10px;font-family:"Cormorant Garamond",Georgia,serif;font-size:24px;font-weight:700;color:#2c241d;letter-spacing:.02em;margin-bottom:10px}',
     '.tkd-seal{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;border:1.5px solid #c9a966;background:#913524;color:#faf3e3;font-family:"Cormorant Garamond",Georgia,serif;font-size:16px;font-weight:700;line-height:1;flex-shrink:0}',
-    '.tkd-foot-desc{margin:0 0 14px;color:#c8beae;font-size:13.5px;line-height:1.65;max-width:340px}',
+    '.tkd-foot-desc{margin:0 0 14px;color:#5c5043;font-size:13.5px;line-height:1.65;max-width:340px}',
     '.tkd-foot-donate-btn{display:inline-flex;align-items:center;gap:8px;cursor:pointer;background:#913524;color:#faf3e3;border:1px solid #c9a966;padding:8px 15px;border-radius:999px;font-family:"Inter",system-ui,sans-serif;font-size:13px;font-weight:600;transition:all .18s ease}',
     '.tkd-foot-donate-btn:hover{background:#a83f2c;transform:translateY(-1px)}',
-    '.tkd-foot-col h4{margin:0 0 12px;font-family:"Cormorant Garamond",Georgia,serif;font-size:18px;font-weight:700;color:#d7b97a;letter-spacing:.03em}',
+    '.tkd-foot-col h4{margin:0 0 12px;font-family:"Cormorant Garamond",Georgia,serif;font-size:18px;font-weight:700;color:#913524;letter-spacing:.03em}',
     '.tkd-foot-col ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}',
     '.tkd-foot-col li{margin:0;padding:0;list-style:none}',
-    '.tkd-foot-col a{color:#e6dfd1;text-decoration:none;font-size:14px;transition:color .18s ease}',
-    '.tkd-foot-col a:hover{color:#f0c979;text-decoration:underline}',
-    '.tkd-foot-bottom{max-width:1160px;margin:28px auto 0;padding-top:16px;border-top:1px solid rgba(201,169,102,.28);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font-size:12.5px;color:#b8ad9b}',
+    '.tkd-foot-col a{color:#2c241d;text-decoration:none;font-size:14px;transition:color .18s ease}',
+    '.tkd-foot-col a:hover{color:#913524;text-decoration:underline}',
+    '.tkd-foot-bottom{max-width:1160px;margin:28px auto 0;padding-top:16px;border-top:1px solid rgba(201,169,102,.6);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font-size:12.5px;color:#6b5f50}',
     '@media (max-width:720px){.tkd-foot{padding:32px 18px calc(86px + env(safe-area-inset-bottom,0px))}.tkd-foot-inner{grid-template-columns:1fr;gap:22px}.tkd-foot-bottom{flex-direction:column;align-items:flex-start}}',
 
     /* Nút Zalo nổi góc trái */
@@ -34,7 +34,7 @@
     '@media print{.tkd-zalo-fab{display:none!important}}',
 
     /* Floating Donate Pill */
-    '.tkd-donate-fab{position:fixed;right:18px;bottom:18px;z-index:880;display:inline-flex;align-items:center;gap:7px;cursor:pointer;background:#2d2219;color:#f5ebd6;border:1.5px solid #c9a966;padding:10px 16px;border-radius:999px;font-family:"Inter",system-ui,sans-serif;font-size:13px;font-weight:600;box-shadow:0 8px 24px rgba(31,24,18,.28);transition:all .18s ease}',
+    '.tkd-donate-fab{position:fixed;right:18px;bottom:18px;z-index:880;display:inline-flex;align-items:center;gap:7px;cursor:pointer;background:#913524;color:#fbf6ec;border:1.5px solid #c9a966;padding:10px 16px;border-radius:999px;font-family:"Inter",system-ui,sans-serif;font-size:13px;font-weight:600;box-shadow:0 8px 24px rgba(31,24,18,.28);transition:all .18s ease}',
     '.tkd-donate-fab:hover{background:#913524;color:#fff;transform:translateY(-2px)}',
     '.tkd-donate-fab svg{flex-shrink:0;color:#e6cb8e}',
     '@media (max-width:520px){.tkd-donate-fab{right:12px;bottom:calc(14px + env(safe-area-inset-bottom,0px));padding:9px 13px;font-size:12.5px}}',
@@ -85,7 +85,7 @@
       '<div class="tkd-foot-col tkd-foot-brandcol">' +
         '<div class="tkd-foot-brand"><span class="tkd-seal">圖</span><span>Thổ Kim Đường</span></div>' +
         '<p class="tkd-foot-desc">36 thẻ Tứ Phủ, luận giải Tử Vi – Bát Tự thực dụng và 50 quẻ xăm gốc Đức Thánh Trần.</p>' +
-        '<p class="tkd-foot-desc">Góp ý, báo lỗi: nhắn Zalo <a href="https://zalo.me/0335182186" target="_blank" rel="noopener" style="color:#f0c979;font-weight:700">0335182186</a></p>' +
+        '<p class="tkd-foot-desc">Góp ý, báo lỗi: nhắn Zalo <a href="https://zalo.me/0335182186" target="_blank" rel="noopener" style="color:#913524;font-weight:700">0335182186</a></p>' +
         '<button type="button" class="tkd-foot-donate-btn" data-tkd-open-donate>' +
           '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg>' +
           '<span>Gửi duyên trà ủng hộ</span>' +

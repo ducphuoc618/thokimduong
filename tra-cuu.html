@@ -12,11 +12,11 @@
 <meta name="twitter:image" content="https://ducphuoc618.github.io/thokimduong/og-image.jpg">
 <link rel="icon" type="image/png" sizes="64x64" href="favicon.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
-<meta name="theme-color" content="#f3efe2">
+<meta name="theme-color" content="#f1eddf">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="tkd-mobile-v59.css">
 <style>
-.form-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:18px}
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-bottom:18px}
 .res-grid{display:grid;grid-template-columns:280px minmax(0,1fr);gap:28px;align-items:start;margin-top:26px}
 .res-img-box{background:#efe7d3;border:2px solid #c9a966;padding:8px;border-radius:3px}
 .res-img-box img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block}
@@ -35,7 +35,7 @@
 
 html,body{overflow-x:hidden;overflow-x:clip}
 </style>
-<link rel="stylesheet" href="tkd-footer.css">
+<link rel="stylesheet" href="tkd-footer.css?v=16">
 <link rel="stylesheet" href="tkd-mobile-v60.css?v=121">
 </head>
 <body>
@@ -78,6 +78,7 @@ document.addEventListener('DOMContentLoaded',function(){
       <div class="form-grid">
         <div><label class="tkd-label" for="bName">Tên hiển thị (tùy chọn)</label><input class="tkd-input" id="bName" type="text" placeholder="Ví dụ: Minh Anh"></div>
         <div><label class="tkd-label" for="bDate">Ngày sinh (dương lịch)</label><input class="tkd-input" id="bDate" type="date" value="1998-06-18" required></div>
+        <div><label class="tkd-label" for="bSex">Giới tính</label><select class="tkd-select" id="bSex"><option value="nam">Nam</option><option value="nu">Nữ</option></select></div>
         <div><label class="tkd-label" for="bHour">Giờ sinh</label>
           <select class="tkd-select" id="bHour">
             <option value="0">Tý (23h–01h)</option><option value="1">Sửu (01h–03h)</option>
@@ -129,6 +130,9 @@ function julianDay(y, m, d) {
   let m1 = m + 12 * a - 3;
   return d + Math.floor((153 * m1 + 2) / 5) + 365 * y1 + Math.floor(y1 / 4) - Math.floor(y1 / 100) + Math.floor(y1 / 400) - 32045;
 }
+function currentSex() { return document.getElementById('bSex').value === 'nu' ? 'nu' : 'nam'; }
+function portraitSrc(slug) { return (currentShownSex === 'nu' ? 'portraits/female/' : 'portraits/') + slug + '.jpg'; }
+let currentShownSex = 'nam';
 function bySlug(s) { return ARCH.find(x => x.slug === s) || ARCH[0]; }
 let currentMain = null, currentUser = '';
 
@@ -140,7 +144,7 @@ function renderResult(dateStr, hourIdx, userName) {
   let star = bySlug('vo-chinh-dieu');
   if (window.TKD23 && typeof window.TKD23.buildReading === 'function') {
     try {
-      const r23 = window.TKD23.buildReading({ name: userName || 'Bạn', calendar: 'solar', day: d, month: m, year: y, hour: hourIdx, gender: 'nam', targetYear: new Date().getFullYear() });
+      const r23 = window.TKD23.buildReading({ name: userName || 'Bạn', calendar: 'solar', day: d, month: m, year: y, hour: hourIdx, gender: currentSex(), targetYear: new Date().getFullYear() });
       const norm = s => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').trim().replace(/\s+/g, '-');
       let slug = norm(r23.mainStarName || '');
       let found = ARCH.find(x => x.slug === slug);
@@ -150,10 +154,10 @@ function renderResult(dateStr, hourIdx, userName) {
       if (found) star = found;
     } catch(e) {}
   }
-  currentMain = stem; currentUser = userName || '';
+  currentShownSex = currentSex(); currentMain = stem; currentUser = userName || '';
 
   document.getElementById('resultBox').style.display = 'block';
-  document.getElementById('rImg').src = 'portraits/' + stem.slug + '.jpg';
+  document.getElementById('rImg').src = portraitSrc(stem.slug);
   document.getElementById('rImg').alt = stem.name + ' - ' + stem.role;
   document.getElementById('rCat').textContent = 'Nhật Chủ Bát Tự · ' + stem.name;
   document.getElementById('rElem').textContent = 'Ngũ hành: ' + stem.elem;
@@ -180,7 +184,7 @@ document.getElementById('downloadCardBtn').addEventListener('click', function() 
   const canvas = document.getElementById('shareCanvas');
   const ctx = canvas.getContext('2d');
   const W = 1080, H = 1350;
-  ctx.fillStyle = '#f3efe2';
+  ctx.fillStyle = '#f1eddf';
   ctx.fillRect(0, 0, W, H);
   ctx.strokeStyle = '#c9a966'; ctx.lineWidth = 6; ctx.strokeRect(38, 38, W - 76, H - 76);
   ctx.strokeStyle = '#913524'; ctx.lineWidth = 2; ctx.strokeRect(52, 52, W - 104, H - 104);
@@ -214,7 +218,7 @@ document.getElementById('downloadCardBtn').addEventListener('click', function() 
     a.href = canvas.toDataURL('image/png');
     a.click();
   };
-  img.src = 'portraits/' + currentMain.slug + '.jpg';
+  img.src = portraitSrc(currentMain.slug);
 });
 
 function wrapText(ctx, text, x, y, maxW, lh) {
@@ -227,5 +231,5 @@ function wrapText(ctx, text, x, y, maxW, lh) {
   ctx.fillText(line.trim(), x, y);
 }
 </script>
-<script src="tkd-footer.js?v=15" defer></script>
+<script src="tkd-footer.js?v=16" defer></script>
 </body></html>

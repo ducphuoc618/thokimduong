@@ -14,7 +14,7 @@
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--parchment:#f3efe2;--parchment-2:#ece6d5;--ivory:#faf7f0;--espresso:#2c241d;--espresso-band:#30261e;--muted:#685b4d;--bronze:#8a7347;--terra:#913524;--hair:#dfd6c2}
+:root{--parchment:#f1eddf;--parchment-2:#ece6d5;--ivory:#faf7f0;--espresso:#2c241d;--espresso-band:#30261e;--muted:#685b4d;--bronze:#8a7347;--terra:#913524;--hair:#dfd6c2}
 *{box-sizing:border-box}
 body{margin:0;font-family:Inter,system-ui,sans-serif;background:var(--parchment);color:var(--espresso);overflow-x:hidden}
 h1,h2,h3,h4,.serif{font-family:"Cormorant Garamond",Georgia,serif}
@@ -99,7 +99,7 @@ nav a:hover{color:var(--terra)}
 .story-mk{font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:#8a7246;font-weight:700;margin-bottom:6px}
 .story-mbox h3{margin:0 0 14px;font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(1.75rem,3vw,2.2rem);line-height:1.15;color:#2d2219}
 .story-mbox p{margin:0 0 12px;font-size:.94rem;line-height:1.72;color:#3d332a}
-.story-pledge{background:#f3efe2;border-left:3px solid #913524;padding:12px 14px;margin:14px 0 16px;font-size:.9rem;line-height:1.65;color:#2d2219}
+.story-pledge{background:#f1eddf;border-left:3px solid #913524;padding:12px 14px;margin:14px 0 16px;font-size:.9rem;line-height:1.65;color:#2d2219}
 .story-pledge b{color:#74281a}
 .story-mfoot{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:16px;padding-top:14px;border-top:1px solid #e4dcc8}
 .story-mcta{display:inline-flex;align-items:center;gap:6px;cursor:pointer;background:#913524;color:#fff;border:0;padding:10px 18px;border-radius:3px;font-size:.84rem;font-weight:600;text-decoration:none}
@@ -151,7 +151,7 @@ nav a:hover{color:var(--terra)}
 .hero{min-height:0;padding-top:28px;padding-bottom:28px}
 }
 </style>
-<link rel="stylesheet" href="tkd-footer.css">
+<link rel="stylesheet" href="tkd-footer.css?v=16">
 <style>@media(min-width:581px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))!important}}@media(min-width:1000px){.cards{grid-template-columns:repeat(3,minmax(0,1fr))!important}}</style>
 <link rel="stylesheet" href="tkd-mobile-v60.css?v=121">
 <style id="acard-deu">
@@ -299,7 +299,7 @@ new IntersectionObserver(function(en){var v=en[0].isIntersecting;if(v&&!seen){se
 })();
 </script>
 
-<script src="tkd-footer.js?v=15" defer></script>
+<script src="tkd-footer.js?v=16" defer></script>
 
 <div class="story-modal" id="storyModal" role="dialog" aria-modal="true" aria-labelledby="storyModalTitle">
   <div class="story-mbox">
@@ -329,4 +329,16 @@ function closeStoryModal(){document.getElementById("storyModal").classList.remov
 document.getElementById("storyModal").addEventListener("click",function(e){if(e.target===this)closeStoryModal();});
 document.addEventListener("keydown",function(e){if(e.key==="Escape")closeStoryModal();});
 </script>
+<style id="nen-kem">
+.hero{background:#f1eddf;color:#2c241d}
+.hero .trong,.dien>.trong{color:#8a6a2f;background:none;box-shadow:none}
+.hero .trong{opacity:.16}.dien>.trong{opacity:.10}
+.hero h1{color:#2c241d}.hero h1 em{color:#913524}.hero p{color:#4d4136;text-shadow:none}
+.hero .hv,.dien .vi{color:#2c241d}.hero .hv small{color:#8a6a2f}
+.hero .hv img{box-shadow:0 12px 26px rgba(44,36,29,.18)}
+.hero .btn-solid,.dien .btn-solid{background:#913524;color:#fff6df;border-color:#913524}
+.hero .btn-outline{color:#913524;border-color:#913524;background:transparent}
+.dien{background:#f1eddf;color:#2c241d}
+.dien .band-head h2{color:#2c241d}.dien .band-head h2 em{color:#913524}.dien .band-head p{color:#685b4d}
+</style>
 </body></html>
