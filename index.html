@@ -67,17 +67,17 @@ nav a:hover{color:var(--terra)}
 /* Điện Mẫu */
 .dien{padding:clamp(48px,7vw,80px) 16px;background:#2f1b10;color:#f3e6c8;border-top:3px solid #c9a966}
 .dien .band-head{margin-bottom:24px}.dien .band-head h2{color:#fff2d2}.dien .band-head h2 em{color:#e2bd6a}.dien .band-head p{margin:10px 0 0;color:#d8c6a4;font-size:.95rem}
-.htabs{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-bottom:26px}
-.htab{min-height:44px;padding:8px 18px;border-radius:999px;border:1px solid rgba(226,189,106,.55);background:transparent;color:#f0dcae;font:600 .88rem Inter,system-ui,sans-serif;cursor:pointer}
-.htab[aria-pressed="true"]{background:#e2bd6a;color:#2b170c}
-.vis{max-width:1080px;margin:0 auto;display:flex;flex-wrap:wrap;justify-content:center;gap:14px}
-.vi{width:calc((100% - 70px)/6);text-decoration:none;color:#f6e8c6;text-align:center}
-.vi[hidden]{display:none}
+.dien{position:relative;overflow:hidden;isolation:isolate;padding-left:0;padding-right:0}
+.dien>*:not(.trong){position:relative;z-index:1}
+.dien>.trong{z-index:0;opacity:.11}
+.dien .band-head{padding:0 16px}
+.vis{display:flex;gap:14px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:4px 0}
+.vis::-webkit-scrollbar{display:none}
+.vi{flex:0 0 190px;text-decoration:none;color:#f6e8c6;text-align:center}
 .vi img{display:block;width:100%;height:auto;aspect-ratio:414/549;object-fit:cover;border:1px solid #c9a966;border-radius:90px 90px 6px 6px}
 .vi span{display:block;margin-top:8px;font:600 1.02rem/1.2 "Cormorant Garamond",Georgia,serif}
 .dien-foot{text-align:center;margin:30px 0 0}
-@media(max-width:860px){.vi{width:calc((100% - 28px)/3)}}
-@media(max-width:600px){.vis{gap:10px}.vi{width:calc((100% - 20px)/3)}.htab{padding:8px 14px;font-size:.84rem}}
+@media(max-width:600px){.vis{gap:10px}.vi{flex-basis:118px}.vi span{font-size:.9rem}}
 
 /* Band 2.5: Câu chuyện miễn phí không lợi nhuận */
 .story-band{background:linear-gradient(125deg,#913524 0%,#6f2217 100%);color:#fbf6ec;padding:clamp(46px,6vw,74px) 24px;border-top:1px solid rgba(230,203,142,.35);border-bottom:2px solid #c9a966}
@@ -217,50 +217,70 @@ nav a:hover{color:var(--terra)}
 </section>
 
 <section class="dien" id="dien-mau">
-  <div class="band-head"><h2>36 vị trong <em>điện Mẫu</em></h2><p>Chọn một hàng, chạm một vị để đọc sự tích.</p></div>
-  <div class="htabs" role="group" aria-label="Chọn hàng"><button type="button" class="htab" data-h="0" aria-pressed="true">Thánh Mẫu</button><button type="button" class="htab" data-h="1" aria-pressed="false">Quan Lớn</button><button type="button" class="htab" data-h="2" aria-pressed="false">Chầu Bà</button><button type="button" class="htab" data-h="3" aria-pressed="false">Ông Hoàng</button><button type="button" class="htab" data-h="4" aria-pressed="false">Thánh Cô</button><button type="button" class="htab" data-h="5" aria-pressed="false">Thánh Cậu</button></div>
+  <div class="band-head"><h2>36 vị trong <em>điện Mẫu</em></h2><p>Vuốt ngang để xem, chạm một vị để đọc sự tích.</p></div>
   <div class="vis">
-<a class="vi" data-h="0" href="the-tu-phu.html#the-0"><img src="img/tu-phu/00.jpg" alt="Mẫu Liễu Hạnh" loading="lazy" decoding="async" width="414" height="549"><span>Mẫu Liễu Hạnh</span></a>
-<a class="vi" data-h="0" href="the-tu-phu.html#the-1"><img src="img/tu-phu/01.jpg" alt="Mẫu Thượng Ngàn" loading="lazy" decoding="async" width="414" height="549"><span>Mẫu Thượng Ngàn</span></a>
-<a class="vi" data-h="0" href="the-tu-phu.html#the-2"><img src="img/tu-phu/02.jpg" alt="Mẫu Thoải" loading="lazy" decoding="async" width="414" height="549"><span>Mẫu Thoải</span></a>
-<a class="vi" data-h="1" href="the-tu-phu.html#the-3" hidden><img src="img/tu-phu/03.jpg" alt="Quan Lớn Đệ Nhất" loading="lazy" decoding="async" width="414" height="549"><span>Quan Lớn Đệ Nhất</span></a>
-<a class="vi" data-h="1" href="the-tu-phu.html#the-4" hidden><img src="img/tu-phu/04.jpg" alt="Quan Lớn Đệ Nhị" loading="lazy" decoding="async" width="414" height="549"><span>Quan Lớn Đệ Nhị</span></a>
-<a class="vi" data-h="1" href="the-tu-phu.html#the-5" hidden><img src="img/tu-phu/05.jpg" alt="Quan Lớn Đệ Tam" loading="lazy" decoding="async" width="414" height="549"><span>Quan Lớn Đệ Tam</span></a>
-<a class="vi" data-h="1" href="the-tu-phu.html#the-6" hidden><img src="img/tu-phu/06.jpg" alt="Quan Lớn Đệ Tứ" loading="lazy" decoding="async" width="414" height="549"><span>Quan Lớn Đệ Tứ</span></a>
-<a class="vi" data-h="1" href="the-tu-phu.html#the-7" hidden><img src="img/tu-phu/07.jpg" alt="Quan Lớn Đệ Ngũ" loading="lazy" decoding="async" width="414" height="549"><span>Quan Lớn Đệ Ngũ</span></a>
-<a class="vi" data-h="2" href="the-tu-phu.html#the-8" hidden><img src="img/tu-phu/08.jpg" alt="Chầu Đệ Nhất" loading="lazy" decoding="async" width="414" height="549"><span>Chầu Đệ Nhất</span></a>
-<a class="vi" data-h="2" href="the-tu-phu.html#the-9" hidden><img src="img/tu-phu/09.jpg" alt="Chầu Đệ Nhị" loading="lazy" decoding="async" width="414" height="549"><span>Chầu Đệ Nhị</span></a>
-<a class="vi" data-h="2" href="the-tu-phu.html#the-10" hidden><img src="img/tu-phu/10.jpg" alt="Chầu Đệ Tam" loading="lazy" decoding="async" width="414" height="549"><span>Chầu Đệ Tam</span></a>
-<a class="vi" data-h="2" href="the-tu-phu.html#the-11" hidden><img src="img/tu-phu/11.jpg" alt="Chầu Đệ Tứ" loading="lazy" decoding="async" width="414" height="549"><span>Chầu Đệ Tứ</span></a>
-<a class="vi" data-h="2" href="the-tu-phu.html#the-12" hidden><img src="img/tu-phu/12.jpg" alt="Chầu Năm Suối Lân" loading="lazy" decoding="async" width="414" height="549"><span>Chầu Năm Suối Lân</span></a>
-<a class="vi" data-h="2" href="the-tu-phu.html#the-13" hidden><img src="img/tu-phu/13.jpg" alt="Chầu Lục" loading="lazy" decoding="async" width="414" height="549"><span>Chầu Lục</span></a>
-<a class="vi" data-h="2" href="the-tu-phu.html#the-14" hidden><img src="img/tu-phu/14.jpg" alt="Chầu Bảy" loading="lazy" decoding="async" width="414" height="549"><span>Chầu Bảy</span></a>
-<a class="vi" data-h="2" href="the-tu-phu.html#the-15" hidden><img src="img/tu-phu/15.jpg" alt="Chầu Bát" loading="lazy" decoding="async" width="414" height="549"><span>Chầu Bát</span></a>
-<a class="vi" data-h="2" href="the-tu-phu.html#the-16" hidden><img src="img/tu-phu/16.jpg" alt="Chầu Mười Đồng Mỏ" loading="lazy" decoding="async" width="414" height="549"><span>Chầu Mười Đồng Mỏ</span></a>
-<a class="vi" data-h="2" href="the-tu-phu.html#the-17" hidden><img src="img/tu-phu/17.jpg" alt="Chầu Bé Bắc Lệ" loading="lazy" decoding="async" width="414" height="549"><span>Chầu Bé Bắc Lệ</span></a>
-<a class="vi" data-h="3" href="the-tu-phu.html#the-18" hidden><img src="img/tu-phu/18.jpg" alt="Ông Hoàng Cả" loading="lazy" decoding="async" width="414" height="549"><span>Ông Hoàng Cả</span></a>
-<a class="vi" data-h="3" href="the-tu-phu.html#the-19" hidden><img src="img/tu-phu/19.jpg" alt="Ông Hoàng Đôi" loading="lazy" decoding="async" width="414" height="549"><span>Ông Hoàng Đôi</span></a>
-<a class="vi" data-h="3" href="the-tu-phu.html#the-20" hidden><img src="img/tu-phu/20.jpg" alt="Ông Hoàng Bơ" loading="lazy" decoding="async" width="414" height="549"><span>Ông Hoàng Bơ</span></a>
-<a class="vi" data-h="3" href="the-tu-phu.html#the-21" hidden><img src="img/tu-phu/21.jpg" alt="Ông Hoàng Bảy" loading="lazy" decoding="async" width="414" height="549"><span>Ông Hoàng Bảy</span></a>
-<a class="vi" data-h="3" href="the-tu-phu.html#the-22" hidden><img src="img/tu-phu/22.jpg" alt="Ông Hoàng Bát" loading="lazy" decoding="async" width="414" height="549"><span>Ông Hoàng Bát</span></a>
-<a class="vi" data-h="3" href="the-tu-phu.html#the-23" hidden><img src="img/tu-phu/23.jpg" alt="Ông Hoàng Mười" loading="lazy" decoding="async" width="414" height="549"><span>Ông Hoàng Mười</span></a>
-<a class="vi" data-h="4" href="the-tu-phu.html#the-24" hidden><img src="img/tu-phu/24.jpg" alt="Cô Đệ Nhất" loading="lazy" decoding="async" width="414" height="549"><span>Cô Đệ Nhất</span></a>
-<a class="vi" data-h="4" href="the-tu-phu.html#the-25" hidden><img src="img/tu-phu/25.jpg" alt="Cô Đôi Thượng Ngàn" loading="lazy" decoding="async" width="414" height="549"><span>Cô Đôi Thượng Ngàn</span></a>
-<a class="vi" data-h="4" href="the-tu-phu.html#the-26" hidden><img src="img/tu-phu/26.jpg" alt="Cô Bơ" loading="lazy" decoding="async" width="414" height="549"><span>Cô Bơ</span></a>
-<a class="vi" data-h="4" href="the-tu-phu.html#the-27" hidden><img src="img/tu-phu/27.jpg" alt="Cô Tư" loading="lazy" decoding="async" width="414" height="549"><span>Cô Tư</span></a>
-<a class="vi" data-h="4" href="the-tu-phu.html#the-28" hidden><img src="img/tu-phu/28.jpg" alt="Cô Năm Suối Lân" loading="lazy" decoding="async" width="414" height="549"><span>Cô Năm Suối Lân</span></a>
-<a class="vi" data-h="4" href="the-tu-phu.html#the-29" hidden><img src="img/tu-phu/29.jpg" alt="Cô Sáu Sơn Trang" loading="lazy" decoding="async" width="414" height="549"><span>Cô Sáu Sơn Trang</span></a>
-<a class="vi" data-h="4" href="the-tu-phu.html#the-30" hidden><img src="img/tu-phu/30.jpg" alt="Cô Chín" loading="lazy" decoding="async" width="414" height="549"><span>Cô Chín</span></a>
-<a class="vi" data-h="4" href="the-tu-phu.html#the-31" hidden><img src="img/tu-phu/31.jpg" alt="Cô Mười Đồng Mỏ" loading="lazy" decoding="async" width="414" height="549"><span>Cô Mười Đồng Mỏ</span></a>
-<a class="vi" data-h="4" href="the-tu-phu.html#the-32" hidden><img src="img/tu-phu/32.jpg" alt="Cô Bé Thượng Ngàn" loading="lazy" decoding="async" width="414" height="549"><span>Cô Bé Thượng Ngàn</span></a>
-<a class="vi" data-h="5" href="the-tu-phu.html#the-33" hidden><img src="img/tu-phu/33.jpg" alt="Cậu Cả" loading="lazy" decoding="async" width="414" height="549"><span>Cậu Cả</span></a>
-<a class="vi" data-h="5" href="the-tu-phu.html#the-34" hidden><img src="img/tu-phu/34.jpg" alt="Cậu Bơ" loading="lazy" decoding="async" width="414" height="549"><span>Cậu Bơ</span></a>
-<a class="vi" data-h="5" href="the-tu-phu.html#the-35" hidden><img src="img/tu-phu/35.jpg" alt="Cậu Bé" loading="lazy" decoding="async" width="414" height="549"><span>Cậu Bé</span></a>
+<a class="vi" href="the-tu-phu.html#the-0"><img src="img/tu-phu/00.jpg" alt="Mẫu Liễu Hạnh" loading="lazy" decoding="async" width="414" height="549"><span>Mẫu Liễu Hạnh</span></a>
+<a class="vi" href="the-tu-phu.html#the-1"><img src="img/tu-phu/01.jpg" alt="Mẫu Thượng Ngàn" loading="lazy" decoding="async" width="414" height="549"><span>Mẫu Thượng Ngàn</span></a>
+<a class="vi" href="the-tu-phu.html#the-2"><img src="img/tu-phu/02.jpg" alt="Mẫu Thoải" loading="lazy" decoding="async" width="414" height="549"><span>Mẫu Thoải</span></a>
+<a class="vi" href="the-tu-phu.html#the-3"><img src="img/tu-phu/03.jpg" alt="Quan Lớn Đệ Nhất" loading="lazy" decoding="async" width="414" height="549"><span>Quan Lớn Đệ Nhất</span></a>
+<a class="vi" href="the-tu-phu.html#the-4"><img src="img/tu-phu/04.jpg" alt="Quan Lớn Đệ Nhị" loading="lazy" decoding="async" width="414" height="549"><span>Quan Lớn Đệ Nhị</span></a>
+<a class="vi" href="the-tu-phu.html#the-5"><img src="img/tu-phu/05.jpg" alt="Quan Lớn Đệ Tam" loading="lazy" decoding="async" width="414" height="549"><span>Quan Lớn Đệ Tam</span></a>
+<a class="vi" href="the-tu-phu.html#the-6"><img src="img/tu-phu/06.jpg" alt="Quan Lớn Đệ Tứ" loading="lazy" decoding="async" width="414" height="549"><span>Quan Lớn Đệ Tứ</span></a>
+<a class="vi" href="the-tu-phu.html#the-7"><img src="img/tu-phu/07.jpg" alt="Quan Lớn Đệ Ngũ" loading="lazy" decoding="async" width="414" height="549"><span>Quan Lớn Đệ Ngũ</span></a>
+<a class="vi" href="the-tu-phu.html#the-8"><img src="img/tu-phu/08.jpg" alt="Chầu Đệ Nhất" loading="lazy" decoding="async" width="414" height="549"><span>Chầu Đệ Nhất</span></a>
+<a class="vi" href="the-tu-phu.html#the-9"><img src="img/tu-phu/09.jpg" alt="Chầu Đệ Nhị" loading="lazy" decoding="async" width="414" height="549"><span>Chầu Đệ Nhị</span></a>
+<a class="vi" href="the-tu-phu.html#the-10"><img src="img/tu-phu/10.jpg" alt="Chầu Đệ Tam" loading="lazy" decoding="async" width="414" height="549"><span>Chầu Đệ Tam</span></a>
+<a class="vi" href="the-tu-phu.html#the-11"><img src="img/tu-phu/11.jpg" alt="Chầu Đệ Tứ" loading="lazy" decoding="async" width="414" height="549"><span>Chầu Đệ Tứ</span></a>
+<a class="vi" href="the-tu-phu.html#the-12"><img src="img/tu-phu/12.jpg" alt="Chầu Năm Suối Lân" loading="lazy" decoding="async" width="414" height="549"><span>Chầu Năm Suối Lân</span></a>
+<a class="vi" href="the-tu-phu.html#the-13"><img src="img/tu-phu/13.jpg" alt="Chầu Lục" loading="lazy" decoding="async" width="414" height="549"><span>Chầu Lục</span></a>
+<a class="vi" href="the-tu-phu.html#the-14"><img src="img/tu-phu/14.jpg" alt="Chầu Bảy" loading="lazy" decoding="async" width="414" height="549"><span>Chầu Bảy</span></a>
+<a class="vi" href="the-tu-phu.html#the-15"><img src="img/tu-phu/15.jpg" alt="Chầu Bát" loading="lazy" decoding="async" width="414" height="549"><span>Chầu Bát</span></a>
+<a class="vi" href="the-tu-phu.html#the-16"><img src="img/tu-phu/16.jpg" alt="Chầu Mười Đồng Mỏ" loading="lazy" decoding="async" width="414" height="549"><span>Chầu Mười Đồng Mỏ</span></a>
+<a class="vi" href="the-tu-phu.html#the-17"><img src="img/tu-phu/17.jpg" alt="Chầu Bé Bắc Lệ" loading="lazy" decoding="async" width="414" height="549"><span>Chầu Bé Bắc Lệ</span></a>
+<a class="vi" href="the-tu-phu.html#the-18"><img src="img/tu-phu/18.jpg" alt="Ông Hoàng Cả" loading="lazy" decoding="async" width="414" height="549"><span>Ông Hoàng Cả</span></a>
+<a class="vi" href="the-tu-phu.html#the-19"><img src="img/tu-phu/19.jpg" alt="Ông Hoàng Đôi" loading="lazy" decoding="async" width="414" height="549"><span>Ông Hoàng Đôi</span></a>
+<a class="vi" href="the-tu-phu.html#the-20"><img src="img/tu-phu/20.jpg" alt="Ông Hoàng Bơ" loading="lazy" decoding="async" width="414" height="549"><span>Ông Hoàng Bơ</span></a>
+<a class="vi" href="the-tu-phu.html#the-21"><img src="img/tu-phu/21.jpg" alt="Ông Hoàng Bảy" loading="lazy" decoding="async" width="414" height="549"><span>Ông Hoàng Bảy</span></a>
+<a class="vi" href="the-tu-phu.html#the-22"><img src="img/tu-phu/22.jpg" alt="Ông Hoàng Bát" loading="lazy" decoding="async" width="414" height="549"><span>Ông Hoàng Bát</span></a>
+<a class="vi" href="the-tu-phu.html#the-23"><img src="img/tu-phu/23.jpg" alt="Ông Hoàng Mười" loading="lazy" decoding="async" width="414" height="549"><span>Ông Hoàng Mười</span></a>
+<a class="vi" href="the-tu-phu.html#the-24"><img src="img/tu-phu/24.jpg" alt="Cô Đệ Nhất" loading="lazy" decoding="async" width="414" height="549"><span>Cô Đệ Nhất</span></a>
+<a class="vi" href="the-tu-phu.html#the-25"><img src="img/tu-phu/25.jpg" alt="Cô Đôi Thượng Ngàn" loading="lazy" decoding="async" width="414" height="549"><span>Cô Đôi Thượng Ngàn</span></a>
+<a class="vi" href="the-tu-phu.html#the-26"><img src="img/tu-phu/26.jpg" alt="Cô Bơ" loading="lazy" decoding="async" width="414" height="549"><span>Cô Bơ</span></a>
+<a class="vi" href="the-tu-phu.html#the-27"><img src="img/tu-phu/27.jpg" alt="Cô Tư" loading="lazy" decoding="async" width="414" height="549"><span>Cô Tư</span></a>
+<a class="vi" href="the-tu-phu.html#the-28"><img src="img/tu-phu/28.jpg" alt="Cô Năm Suối Lân" loading="lazy" decoding="async" width="414" height="549"><span>Cô Năm Suối Lân</span></a>
+<a class="vi" href="the-tu-phu.html#the-29"><img src="img/tu-phu/29.jpg" alt="Cô Sáu Sơn Trang" loading="lazy" decoding="async" width="414" height="549"><span>Cô Sáu Sơn Trang</span></a>
+<a class="vi" href="the-tu-phu.html#the-30"><img src="img/tu-phu/30.jpg" alt="Cô Chín" loading="lazy" decoding="async" width="414" height="549"><span>Cô Chín</span></a>
+<a class="vi" href="the-tu-phu.html#the-31"><img src="img/tu-phu/31.jpg" alt="Cô Mười Đồng Mỏ" loading="lazy" decoding="async" width="414" height="549"><span>Cô Mười Đồng Mỏ</span></a>
+<a class="vi" href="the-tu-phu.html#the-32"><img src="img/tu-phu/32.jpg" alt="Cô Bé Thượng Ngàn" loading="lazy" decoding="async" width="414" height="549"><span>Cô Bé Thượng Ngàn</span></a>
+<a class="vi" href="the-tu-phu.html#the-33"><img src="img/tu-phu/33.jpg" alt="Cậu Cả" loading="lazy" decoding="async" width="414" height="549"><span>Cậu Cả</span></a>
+<a class="vi" href="the-tu-phu.html#the-34"><img src="img/tu-phu/34.jpg" alt="Cậu Bơ" loading="lazy" decoding="async" width="414" height="549"><span>Cậu Bơ</span></a>
+<a class="vi" href="the-tu-phu.html#the-35"><img src="img/tu-phu/35.jpg" alt="Cậu Bé" loading="lazy" decoding="async" width="414" height="549"><span>Cậu Bé</span></a>
   </div>
   <p class="dien-foot"><a class="btn-solid" href="the-tu-phu.html">Rút một thẻ Tứ Phủ</a></p>
 </section>
 <script>
-(function(){var b=document.querySelectorAll('.htab'),c=document.querySelectorAll('.vi');b.forEach(function(x){x.onclick=function(){b.forEach(function(y){y.setAttribute('aria-pressed',y===x)});c.forEach(function(v){v.hidden=v.dataset.h!==x.dataset.h})}})})();
+(function(){
+var sec=document.getElementById('dien-mau'),row=sec&&sec.querySelector('.vis'),drum=document.querySelector('.hero .trong');
+if(!row)return;
+if(drum)sec.insertBefore(drum.cloneNode(true),sec.firstChild);
+var items=[].slice.call(row.children);
+items.forEach(function(a){var c=a.cloneNode(true);c.setAttribute('aria-hidden','true');c.tabIndex=-1;row.appendChild(c)});
+if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var x=0,last=0,hold=0,seen=false,hover=false;
+function loop(){return row.children[items.length].offsetLeft-row.children[0].offsetLeft}
+function wait(){hold=performance.now()+2500}
+['pointerdown','touchstart','touchmove','wheel','focusin'].forEach(function(e){row.addEventListener(e,wait,{passive:true})});
+row.addEventListener('pointerenter',function(e){if(e.pointerType==='mouse')hover=true});
+row.addEventListener('pointerleave',function(){hover=false});
+function step(t){
+  var dt=Math.min(64,t-last);last=t;
+  if(!seen)return;
+  if(hover||t<hold){x=row.scrollLeft}
+  else{x+=dt*0.035;var w=loop();if(x>=w)x-=w;row.scrollLeft=x}
+  requestAnimationFrame(step);
+}
+new IntersectionObserver(function(en){var v=en[0].isIntersecting;if(v&&!seen){seen=true;last=performance.now();x=row.scrollLeft;requestAnimationFrame(step)}else if(!v)seen=false}).observe(row);
+})();
 </script>
 
 <script src="tkd-footer.js?v=15" defer></script>
