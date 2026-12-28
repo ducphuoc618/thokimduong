@@ -134,6 +134,22 @@ nav a:hover{color:var(--terra)}
 .hero .cta-row{flex-direction:column;align-items:stretch;gap:8px}
 .hero .cta-row>*{font-size:.62rem;letter-spacing:.03em;padding:0 6px;min-height:40px;display:flex;align-items:center;justify-content:center;text-align:center;width:100%;margin:0}
 }
+@media(min-width:701px){.hero{min-height:470px;padding-top:36px;padding-bottom:40px}}
+.story-band{padding-top:40px;padding-bottom:40px}
+.actions-band{padding-top:36px;padding-bottom:36px}
+.dien{padding-top:36px;padding-bottom:36px}
+.actions-band .band-head{margin-bottom:24px}
+.dien .band-head{margin-bottom:18px}
+.dien-foot{margin-top:20px}
+@media(max-width:700px){
+.story-band{padding-top:26px;padding-bottom:26px}
+.actions-band{padding-top:24px;padding-bottom:24px}
+.dien{padding-top:24px;padding-bottom:24px}
+.actions-band .band-head{margin-bottom:16px}
+.dien .band-head{margin-bottom:14px}
+.dien-foot{margin-top:16px}
+.hero{min-height:0;padding-top:28px;padding-bottom:28px}
+}
 </style>
 <link rel="stylesheet" href="tkd-footer.css">
 <style>@media(min-width:581px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))!important}}@media(min-width:1000px){.cards{grid-template-columns:repeat(3,minmax(0,1fr))!important}}</style>
@@ -147,7 +163,7 @@ nav a:hover{color:var(--terra)}
 .acard-body .arr{margin-top:auto;align-self:flex-end;line-height:1}
 @media(max-width:999px){.acard-body h3{min-height:0}}
 @media(max-width:580px){
-  .cards{gap:14px}
+  .cards{gap:14px;grid-template-columns:minmax(0,1fr)!important}
   .acard{flex-direction:row;align-items:stretch}
   .acard-img{width:38%;aspect-ratio:auto;min-height:178px;border-bottom:0;border-right:1px solid #e8e0cf;position:relative}
   .acard-img img{position:absolute;inset:0}
