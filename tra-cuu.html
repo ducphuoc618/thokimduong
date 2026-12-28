@@ -233,4 +233,12 @@ function wrapText(ctx, text, x, y, maxW, lh) {
 </script>
 <script src="tkd-footer.js?v=16" defer></script>
 <style id="tieu-de-thang">h1 em,h2 em{font-style:normal!important;color:inherit!important}</style>
+<style id="trong-nen">
+html{background:#f1eddf!important}
+body{background:transparent!important}
+body::before{content:"";position:fixed;z-index:-1;left:50%;top:50%;width:min(940px,150vw);aspect-ratio:1;margin:calc(min(940px,150vw)/-2) 0 0 calc(min(940px,150vw)/-2);background:url("assets/trong-dong.svg") center/contain no-repeat;opacity:.14;pointer-events:none;animation:trong-quay 90s linear infinite}
+@keyframes trong-quay{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){body::before{animation:none}}
+@media print{body::before{display:none}}
+</style>
 </body></html>

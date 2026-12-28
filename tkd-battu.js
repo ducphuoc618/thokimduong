@@ -1051,7 +1051,7 @@
       box('Công việc', workLead, [work[1]], `${bt.patternName}.`),
       box('Tiền bạc', money, moneyDo, `Tài tinh ${tai}, Tỷ Kiếp ${kiep} trong tứ trụ.`),
       box('Tình cảm', `${LOVE[dc] || ''}${clash ? ' Cung vợ chồng bị xung: dễ có giai đoạn lục đục, xa cách, phải chủ động giữ.' : ''}`, [clash ? 'Chuyện lớn trong nhà bàn lúc bình tĩnh, hẹn giờ mà nói.' : 'Nói ra điều mình ghi nhận ở người kia.'], `cung phối ngẫu (chi ngày) tàng ${dc}${clash ? ', gặp Lục Xung' : ''}.`),
-      box('Giữ sức', `Người bạn dư ${strongest}, thiếu ${weakest}.`, [`Hành nên bồi cho lá này là ${bt.dungThanEl}: ${BT_HABIT[bt.dungThanEl] || 'giữ giờ giấc đều'}.`, 'Khám tổng quát mỗi năm; khó chịu trong người thì đi bác sĩ.'], `${strongest} ${elPct[strongest]}%, ${weakest} ${elPct[weakest]}%; dụng thần ${bt.dungThanEl}.`),
+      box('Giữ sức', `Lá số của bạn dư ${strongest}, thiếu ${weakest}.`, [`Hành nên bồi cho lá này là ${bt.dungThanEl}: ${BT_HABIT[bt.dungThanEl] || 'giữ giờ giấc đều'}.`, 'Khám tổng quát mỗi năm; khó chịu trong người thì đi bác sĩ.'], `${strongest} ${elPct[strongest]}%, ${weakest} ${elPct[weakest]}%; dụng thần ${bt.dungThanEl}.`),
       box(`Năm ${ln.year} (${ln.name}) · ${STARS(sc.stars)}`, `${ln.year > nowY ? `Năm ${nowY} sắp hết nên xem ${ln.year}. ` : ''}Năm ${ln.year} xoay quanh ${g[0]}${sc.stars >= 4 && !warns.length ? `: ${g[1]}` : ''}. ${sc.verdict}${warns.length ? ` Phải để ý: ${warns.join(' ')}` : ''}`, [sc.stars >= 4 ? 'Chọn một việc lớn và khởi động trong nửa đầu năm.' : 'Giữ khoản dự phòng, làm chắc việc đang có.'], `năm ${ln.name} là ${ln.tenGod}${dv ? `, đang trong đại vận ${dv.name}` : ''}; ${age} tuổi tây (tuổi âm ${age + 1}).`)
     ];
     items.splice(4, 0, loveDeep(bt, dc));
@@ -1213,7 +1213,7 @@
           <p>${bt.liuNien.note}</p>
         </div>
         <div class="bt-dy-grid">${dyCards}</div>
-        ${(() => { const c = (bt.daYun || []).find(d => bt.liuNien.year >= d.yearFrom && bt.liuNien.year <= d.yearTo); const g = c && BT_GOD[c.tenGod]; return g ? `<p class="bt-p">Chặng đang đi (${c.yearFrom}–${c.yearTo}) xoay quanh ${g[0]}. Đây là nền chung của cả mười năm; từng năm trong đó vẫn có lúc thuận lúc khó, xem ở phần chấm sao.</p>` : ''; })()}
+        ${(() => { const c = (bt.daYun || []).find(d => bt.liuNien.year >= d.yearFrom && bt.liuNien.year <= d.yearTo); const g = c && BT_GOD[c.tenGod]; return g ? `<p class="bt-p">Chặng của năm xem (${c.yearFrom}–${c.yearTo}) xoay quanh ${g[0]}. Đây là nền chung của cả mười năm; từng năm trong đó vẫn có lúc thuận lúc khó, xem ở phần chấm sao.</p>` : ''; })()}
         <div style="margin-top:18px;background:#fbf8f2;border:1px solid #dfd2b6;border-radius:4px;padding:12px 14px">
           <div style="font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:#7a6a55;font-weight:700;margin-bottom:8px">Lưu niên 10 năm lân cận</div>
           <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(84px,1fr));gap:6px">
@@ -1245,7 +1245,7 @@
             <h3>${bt.relations && bt.relations.length ? 'Các mối hợp và va trong lá số' : 'Không có xung/hợp lớn'}</h3>
             <div class="bt-el-list">
               ${bt.relations && bt.relations.length
-                ? `<p class="bt-p">Có ${bt.relations.filter(r => r.tone === 'good').length} mối hợp (đỡ nhau) và ${bt.relations.filter(r => r.tone !== 'good').length} mối va (dễ căng). Nói dễ hiểu: chỗ hợp là nơi dễ có người đỡ, việc dễ xuôi; chỗ va là nơi dễ đổi, dễ cãi, nên chậm lại một nhịp. Ý chính đã nói trong phần lời khuyên ở trên.</p><details class="bt-rel-more"><summary>Xem chi tiết (cho người rành Bát Tự)</summary>${bt.relations.map(r => `<div class="bt-mini ${r.tone==='good'?'bt-tip':''}" style="margin-bottom:4px"><b>${r.type}:</b> ${r.text}</div>`).join('')}</details>`
+                ? `<p class="bt-p">${(() => { const g = bt.relations.filter(r => r.tone === 'good').length, x = bt.relations.length - g; return g && x ? `Có ${g} mối hợp (đỡ nhau) và ${x} mối va (dễ căng).` : g ? `Có ${g} mối hợp (đỡ nhau), không có mối va nào.` : `Có ${x} mối va (dễ căng), không có mối hợp nào.`; })()} Nói dễ hiểu: chỗ hợp là nơi dễ có người đỡ, việc dễ xuôi; chỗ va là nơi dễ đổi, dễ cãi, nên chậm lại một nhịp. Ý chính đã nói trong phần lời khuyên ở trên.</p><details class="bt-rel-more"><summary>Xem chi tiết (cho người rành Bát Tự)</summary>${bt.relations.map(r => `<div class="bt-mini ${r.tone==='good'?'bt-tip':''}" style="margin-bottom:4px"><b>${r.type}:</b> ${r.text}</div>`).join('')}</details>`
                 : '<p class="bt-p">Bốn trụ tương đối tĩnh, ít bị xung khắc mạnh — khí thế ổn định theo mùa sinh.</p>'}
             </div>
           </div>

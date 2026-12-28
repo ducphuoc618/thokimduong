@@ -775,7 +775,7 @@ html,body{overflow-x:hidden;overflow-x:clip}
 <script src="tkd-nam.js?v=1"></script>
 <script src="tkd-engine-23.js?v=21"></script>
 <script src="tkd-loikhuyen.js?v=19"></script>
-<script src="tkd-battu.js?v=30"></script>
+<script src="tkd-battu.js?v=31"></script>
 <script>
 const PORTRAITS = {"tu-vi": "portraits/tu-vi.jpg", "thien-phu": "portraits/thien-phu.jpg", "thien-co": "portraits/thien-co.jpg", "thai-duong": "portraits/thai-duong.jpg", "vu-khuc": "portraits/vu-khuc.jpg", "liem-trinh": "portraits/liem-trinh.jpg", "thien-dong": "portraits/thien-dong.jpg", "thai-am": "portraits/thai-am.jpg", "tham-lang": "portraits/tham-lang.jpg", "cu-mon": "portraits/cu-mon.jpg", "thien-tuong": "portraits/thien-tuong.jpg", "thien-luong": "portraits/thien-luong.jpg", "that-sat": "portraits/that-sat.jpg", "pha-quan": "portraits/pha-quan.jpg", "vo-chinh-dieu": "portraits/vo-chinh-dieu.jpg", "giap": "portraits/giap.jpg", "dinh": "portraits/dinh.jpg", "tan": "portraits/tan.jpg"};
 const CHI = ['Tý','Sửu','Dần','Mão','Thìn','Tỵ','Ngọ','Mùi','Thân','Dậu','Tuất','Hợi'];
@@ -1515,7 +1515,7 @@ document.getElementById('topicModal').addEventListener('click',e=>{if(e.target.i
         return `<p class="lk-why">${h.textContent}: ${w.textContent.replace(/^Vì sao nói vậy:\s*/, '')}</p>`;
       }).filter(Boolean);
       const lastNote = clone.querySelector('#battuSection .bt-source-note');
-      if (whys.length && lastNote) lastNote.insertAdjacentHTML('beforebegin', `<div class="sec"><div class="mblock lk-box"><b>Căn cứ trên lá số (ai rành thì xem)</b>${whys.join('')}</div></div>`);
+      if (whys.length && lastNote) (lastNote.closest('details') || lastNote).insertAdjacentHTML('beforebegin', `<div class="sec"><div class="mblock lk-box"><b>Căn cứ trên lá số (ai rành thì xem)</b>${whys.join('')}</div></div>`);
       const lgClone = clone.querySelector('#loiGiai');
       // Bát Tự không kèm Lời giải Tử Vi (khối này chỉ bị ẩn trên web, vẫn còn trong trang)
       const lgParts = lgClone && state.sys !== 'Bát Tự' ? Array.from(lgClone.children) : [];
@@ -1725,4 +1725,12 @@ details.tkd-truoc .tt,details.tkd-truoc .tt+br{display:none}
 details.tkd-truoc>div{margin:0;padding:0 0 14px;border:0;background:none}
 </style>
 <style id="tieu-de-thang">h1 em,h2 em{font-style:normal!important;color:inherit!important}</style>
+<style id="trong-nen">
+html{background:#f1eddf!important}
+body{background:transparent!important}
+body::before{content:"";position:fixed;z-index:-1;left:50%;top:50%;width:min(940px,150vw);aspect-ratio:1;margin:calc(min(940px,150vw)/-2) 0 0 calc(min(940px,150vw)/-2);background:url("assets/trong-dong.svg") center/contain no-repeat;opacity:.14;pointer-events:none;animation:trong-quay 90s linear infinite}
+@keyframes trong-quay{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){body::before{animation:none}}
+@media print{body::before{display:none}}
+</style>
 </body></html>
