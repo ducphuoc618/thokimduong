@@ -738,7 +738,7 @@ html,body{overflow-x:hidden;overflow-x:clip}
         <input class="search-in" id="tocSearch" type="search" placeholder="Tìm nhanh (tiền, hôn nhân, nghề...)" oninput="renderToc()">
       </div>
       <div class="toc-grid" id="tocGrid"></div>
-      <p class="hint src-note" style="margin-top:14px"><b>TRƯỚC KHI TIN, XIN ĐỌC</b><br><b>Web tính bằng gì:</b> lịch Việt Nam (giờ UTC+7). Tử Vi theo Tử Vi Đẩu Số Tân Biên (tháng nhuận theo Trung Châu). Bát Tự lập cách cục theo Tử Bình Chân Thuyên; dụng thần xét thân mạnh yếu và khí hậu tháng sinh. Lời khuyên do Thổ Kim Đường tự viết, không phải trích nguyên văn từ sách. Số sao là quy ước của web.<br><b>Có thể sai ở đâu:</b> máy lập lời theo quy tắc chung cho rất nhiều lá số, nên có câu không đúng với bạn. Tử Vi và Bát Tự là hai cách xem khác nhau, điểm cùng một năm có thể lệch. Giờ sinh tính theo đồng hồ; sinh sát ranh giờ thì lá số có thể khác. Trang hay ứng dụng dùng lịch Trung Quốc hoặc sách khác có thể cho kết quả khác.<br><b>Xin nhớ:</b> đây là để tham khảo và an ủi, không phải số đã định. Đừng vay nợ, bán nhà, nghỉ việc hay chia tay chỉ vì lá số. Chuyện bệnh, pháp lý, tiền lớn thì hỏi người có chuyên môn. Nếu đang quá mệt mỏi, hãy nói với người bạn tin hoặc đi gặp bác sĩ.<br><b>Thấy chỗ sai hoặc muốn hỏi thêm:</b> nhắn Zalo <a href="https://zalo.me/0335182186" target="_blank" rel="noopener" style="color:inherit;font-weight:700;text-decoration:underline">0335182186</a>.</p>
+      <details class="tkd-truoc"><summary>Trước khi tin, xin đọc</summary><div class="hint src-note"><b class="tt">TRƯỚC KHI TIN, XIN ĐỌC</b><br><b>Web tính bằng gì:</b> lịch Việt Nam (giờ UTC+7). Tử Vi theo Tử Vi Đẩu Số Tân Biên (tháng nhuận theo Trung Châu). Bát Tự lập cách cục theo Tử Bình Chân Thuyên; dụng thần xét thân mạnh yếu và khí hậu tháng sinh. Lời khuyên do Thổ Kim Đường tự viết, không phải trích nguyên văn từ sách. Số sao là quy ước của web.<br><b>Có thể sai ở đâu:</b> máy lập lời theo quy tắc chung cho rất nhiều lá số, nên có câu không đúng với bạn. Tử Vi và Bát Tự là hai cách xem khác nhau, điểm cùng một năm có thể lệch. Giờ sinh tính theo đồng hồ; sinh sát ranh giờ thì lá số có thể khác. Trang hay ứng dụng dùng lịch Trung Quốc hoặc sách khác có thể cho kết quả khác.<br><b>Xin nhớ:</b> đây là để tham khảo và an ủi, không phải số đã định. Đừng vay nợ, bán nhà, nghỉ việc hay chia tay chỉ vì lá số. Chuyện bệnh, pháp lý, tiền lớn thì hỏi người có chuyên môn. Nếu đang mệt mỏi quá thì hãy nhớ lại những kỷ niệm đẹp trong cuộc đời bạn, hãy yêu thương cha mẹ hơn, hãy tập nói cảm ơn và biết ơn với những người đã từng giúp đỡ mình, và hãy tha thứ và quay lưng đi dứt khoát.<br><b>Thấy chỗ sai hoặc muốn hỏi thêm:</b> nhắn Zalo <a href="https://zalo.me/0335182186" target="_blank" rel="noopener" style="color:inherit;font-weight:700;text-decoration:underline">0335182186</a>.</div></details>
     </div>
     </div><!-- /tuviSections -->
   </section>
@@ -775,7 +775,7 @@ html,body{overflow-x:hidden;overflow-x:clip}
 <script src="tkd-nam.js?v=1"></script>
 <script src="tkd-engine-23.js?v=21"></script>
 <script src="tkd-loikhuyen.js?v=19"></script>
-<script src="tkd-battu.js?v=28"></script>
+<script src="tkd-battu.js?v=29"></script>
 <script>
 const PORTRAITS = {"tu-vi": "portraits/tu-vi.jpg", "thien-phu": "portraits/thien-phu.jpg", "thien-co": "portraits/thien-co.jpg", "thai-duong": "portraits/thai-duong.jpg", "vu-khuc": "portraits/vu-khuc.jpg", "liem-trinh": "portraits/liem-trinh.jpg", "thien-dong": "portraits/thien-dong.jpg", "thai-am": "portraits/thai-am.jpg", "tham-lang": "portraits/tham-lang.jpg", "cu-mon": "portraits/cu-mon.jpg", "thien-tuong": "portraits/thien-tuong.jpg", "thien-luong": "portraits/thien-luong.jpg", "that-sat": "portraits/that-sat.jpg", "pha-quan": "portraits/pha-quan.jpg", "vo-chinh-dieu": "portraits/vo-chinh-dieu.jpg", "giap": "portraits/giap.jpg", "dinh": "portraits/dinh.jpg", "tan": "portraits/tan.jpg"};
 const CHI = ['Tý','Sửu','Dần','Mão','Thìn','Tỵ','Ngọ','Mùi','Thân','Dậu','Tuất','Hợi'];
@@ -1506,6 +1506,7 @@ document.getElementById('topicModal').addEventListener('click',e=>{if(e.target.i
       cloneWrap.style.pointerEvents = 'none';
 
       const clone = step3.cloneNode(true);
+      clone.querySelectorAll('details.tkd-truoc').forEach(d => d.open = true); // PDF in đủ, không gập
       clone.querySelectorAll('.yr-card details').forEach(d => d.remove());
       const whys = Array.from(clone.querySelectorAll('#battuSection .lk-box')).map(b => {
         const w = b.querySelector('.lk-why'), h = b.querySelector('b');
@@ -1713,5 +1714,14 @@ document.getElementById('topicModal').addEventListener('click',e=>{if(e.target.i
 #step1 .tkd-founder-card{border-radius:18px;overflow:hidden}
 @media(max-width:860px){#step1 .split,#step2 .split{grid-template-columns:minmax(0,1fr)}#step1 .split>.sheet,#step2 .split>.sheet{order:0}.me{max-width:420px;margin:0 auto;width:100%}}
 @media(max-width:640px){.fgrid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<style>
+details.tkd-truoc{margin:14px 0 0;border:1px solid var(--hair);border-radius:12px;background:var(--card);padding:0 16px}
+details.tkd-truoc>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;justify-content:center;gap:8px;font-weight:700;font-size:.86rem;list-style:none}
+details.tkd-truoc>summary::-webkit-details-marker{display:none}
+details.tkd-truoc>summary::after{content:"▾"}
+details.tkd-truoc[open]>summary::after{content:"▴"}
+details.tkd-truoc .tt,details.tkd-truoc .tt+br{display:none}
+details.tkd-truoc>div{margin:0;padding:0 0 14px;border:0;background:none}
 </style>
 </body></html>
