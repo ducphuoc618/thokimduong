@@ -83,7 +83,7 @@
   f.innerHTML =
     '<div class="tkd-foot-inner">' +
       '<div class="tkd-foot-col tkd-foot-brandcol">' +
-        '<div class="tkd-foot-brand"><span class="tkd-seal">圖</span><span>Thổ Kim Đường</span></div>' +
+        '<div class="tkd-foot-brand"><img class="tkd-seal" src="favicon.png" alt="" width="34" height="34" style="background:none;border:0;box-shadow:none;padding:0;object-fit:contain"><span>Thổ Kim Đường</span></div>' +
         '<p class="tkd-foot-desc">36 thẻ Tứ Phủ, luận giải Tử Vi – Bát Tự thực dụng và 50 quẻ xăm gốc Đức Thánh Trần.</p>' +
         '<p class="tkd-foot-desc">Góp ý, báo lỗi: nhắn Zalo <a href="https://zalo.me/0335182186" target="_blank" rel="noopener" style="color:#913524;font-weight:700">0335182186</a></p>' +
         '<button type="button" class="tkd-foot-donate-btn" data-tkd-open-donate>' +
@@ -97,13 +97,14 @@
           '<li><a href="index.html">Trang chủ</a></li>' +
           '<li><a href="luan-giai.html">Luận giải lá số</a></li>' +
           '<li><a href="xin-xam.html">Xin xăm Đức Thánh Trần</a></li>' +
+          '<li><a href="the-tu-phu.html">36 thẻ Tứ Phủ</a></li>' +
           '<li><a href="tra-cuu.html">Tra cứu nhanh</a></li>' +
         '</ul>' +
       '</div>' +
     '</div>' +
     '<div class="tkd-foot-bottom">' +
       '<span>© Thổ Kim Đường</span>' +
-      '<span>Tử Vi · Bát Tự · Đức Thánh Trần</span>' +
+      '<span>Tử Vi · Bát Tự · Tứ Phủ · Đức Thánh Trần</span>' +
     '</div>';
 
   var old = document.querySelector('footer');

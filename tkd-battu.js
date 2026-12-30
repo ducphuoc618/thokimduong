@@ -426,7 +426,7 @@
       phaseMeaning = 'Nền lực đang thấp, nhưng theo sách lại ẩn sinh cơ phục hồi — kiên nhẫn dưỡng lực sẽ bật lại.';
     } else {
       phase = 'Tử';
-      phaseMeaning = 'Chạm đáy theo mùa sinh — cần nương nhờ ấn/tỷ phù trợ và môi trường thuận lợi, không gồng một mình.';
+      phaseMeaning = 'Mùa sinh ít trợ lực cho bạn: nên dựa vào người đỡ đầu, học hành và môi trường thuận, đừng gồng một mình.';
     }
 
     const isYang = dayCan % 2 === 0;
@@ -1256,7 +1256,7 @@
         <div class="bt-grid2">
           <div class="bt-card">
             <div class="bt-card-k">Trích Thiên Tủy · Khí thế &amp; Trung hòa</div>
-            <h3>Mùa khí: ${bt.ttt ? bt.ttt.phase : '—'} · ${bt.ttt ? bt.ttt.balanceLabel : '—'}</h3>
+            <h3>Mùa khí: ${bt.ttt ? (bt.ttt.phase === 'Tử' ? 'Ít trợ lực' : bt.ttt.phase) : '—'} · ${bt.ttt ? bt.ttt.balanceLabel : '—'}</h3>
             <p class="bt-p">${bt.ttt ? bt.ttt.phaseMeaning : ''}</p>
             <div class="bt-mini"><b>${bt.ttt ? bt.ttt.qiTrait.label : ''}:</b> ${bt.ttt ? bt.ttt.qiTrait.text : ''}</div>
             <div class="bt-mini bt-tip"><b>Gợi ý tu tâm:</b> ${bt.ttt ? bt.ttt.balanceAdvice : ''}</div>
