@@ -185,6 +185,16 @@ header{position:sticky;top:0;z-index:40;background:rgba(242,237,224,.94);backdro
 .search-in{padding:8px 12px;border:1px solid var(--hair);background:#fff;font-size:.84rem;min-width:210px;color:var(--ink)}
 .toc-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:0 28px;border-top:1px solid #cbbca0}
 .titem{display:flex;gap:12px;align-items:baseline;padding:11px 6px;border-bottom:1px solid var(--hair);cursor:pointer;text-align:left;background:none;border-left:none;border-right:none;border-top:none;width:100%;font-family:Inter,sans-serif}
+.tkd-doc{border:1px solid #cbbca0;border-radius:12px;background:var(--card)}
+.tkd-doc>summary{display:block;list-style:none;cursor:pointer;text-align:center;padding:18px 14px}
+.tkd-doc>summary::after{content:none}
+.tkd-doc>summary::-webkit-details-marker{display:none}
+.tkd-doc>summary h2{margin:4px 0 12px;font-size:1.45rem}
+.tkd-doc-mo{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 22px;border-radius:999px;background:var(--terra);color:#fff;font-weight:700;font-size:.88rem}
+.tkd-doc-mo::after{content:"Bấm để mở ▾"}
+.tkd-doc[open] .tkd-doc-mo::after{content:"Đóng lại ▴"}
+.tkd-doc .toc-grid{padding:0 14px 10px}
+.tgroup{grid-column:1/-1;margin:16px 0 2px;font-size:1.05rem;color:var(--terra)}
 .titem:hover{background:rgba(201,166,98,.12)}
 .tnum{font-family:"Cormorant Garamond",Georgia,serif;font-weight:700;color:var(--bronze);min-width:26px;font-size:1rem}
 .ttxt{font-size:.9rem;color:var(--ink)}
@@ -727,18 +737,18 @@ html,body{overflow-x:hidden;overflow-x:clip}
     </div>
 
     <div id="loiGiai" class="lg-wrap"></div>
-    <!-- 5-PART CATALOG -->
+    <!-- 23 CÂU HỎI (đóng sẵn) -->
     <div class="sec">
-      <div class="sec-head">
-        <div class="eyebrow">Mục lục có lọc &amp; tra cứu</div>
-        <h2>Năm chặng tự soi — chọn đúng phần bạn quan tâm</h2>
-        <p>Không cần đọc dồn một lúc — lọc theo từng mảng cuộc sống hoặc mở các mục ★ Điểm chốt để dễ nhớ, dễ áp dụng.</p>
-      </div>
-      <div class="toc-bar">
-        <div class="tabs" id="partTabs"></div>
-        <input class="search-in" id="tocSearch" type="search" placeholder="Tìm nhanh (tiền, hôn nhân, nghề...)" oninput="renderToc()">
-      </div>
-      <div class="toc-grid" id="tocGrid"></div>
+      <details class="tkd-doc">
+        <summary>
+          <div class="sec-head" style="margin:0">
+          <div class="eyebrow">Muốn đọc kỹ hơn?</div>
+          <h2>23 câu hỏi về lá số của bạn</h2>
+          </div>
+          <span class="tkd-doc-mo"></span>
+        </summary>
+        <div class="toc-grid" id="tocGrid"></div>
+      </details>
       <details class="tkd-truoc"><summary>Trước khi tin, xin đọc</summary><div class="hint src-note"><b class="tt">TRƯỚC KHI TIN, XIN ĐỌC</b><br><b>Web tính bằng gì:</b> lịch Việt Nam (giờ UTC+7). Tử Vi theo Tử Vi Đẩu Số Tân Biên (tháng nhuận theo Trung Châu). Bát Tự lập cách cục theo Tử Bình Chân Thuyên; dụng thần xét thân mạnh yếu và khí hậu tháng sinh. Lời khuyên do Thổ Kim Đường tự viết, không phải trích nguyên văn từ sách. Số sao là quy ước của web.<br><b>Ghi chú:</b> Tử Vi và Bát Tự là hai cách xem khác nhau, điểm cùng một năm có thể lệch. Giờ sinh tính theo đồng hồ; sinh sát ranh giờ thì lá số có thể khác.<br><b>Xin nhớ:</b> đây là để tham khảo và an ủi, không phải số đã định. Đừng vay nợ, bán nhà, nghỉ việc hay chia tay chỉ vì lá số. Chuyện bệnh, pháp lý, tiền lớn thì hỏi người có chuyên môn. Nếu đang mệt mỏi quá thì hãy nhớ lại những kỷ niệm đẹp trong cuộc đời bạn, hãy yêu thương cha mẹ hơn, hãy tập nói cảm ơn và biết ơn với những người đã từng giúp đỡ mình, và hãy tha thứ và quay lưng đi dứt khoát.<br><b>Thấy chỗ sai hoặc muốn hỏi thêm:</b> nhắn Zalo <a href="https://zalo.me/0335182186" target="_blank" rel="noopener" style="color:inherit;font-weight:700;text-decoration:underline">0335182186</a>.</div></details>
     </div>
     </div><!-- /tuviSections -->
@@ -1110,7 +1120,6 @@ function generateReport(){
   document.getElementById('rareGrid').innerHTML = `
     <div class="rcard"><div class="big">${state.mainStar}</div><h4>Trục tính cách gốc</h4><p>${state.mainStar === 'Vô Chính Diệu' ? 'Cung Mệnh không có chính tinh, nên tính cách đọc theo sao mượn ở cung đối và theo môi trường bạn sống.' : 'Sao thủ Mệnh quyết định cách bạn nhìn nhận vấn đề và phản xạ đầu tiên khi đứng trước lựa chọn lớn.'}</p><small>Mệnh an tại ${mCell.can}</small></div>`;
 
-  renderTabs();
   renderToc();
   goStep(3);
 }
@@ -1153,7 +1162,7 @@ function showPalace(ci){
   const p = state.chart.find(x=>x.ci===ci);
   if(!p) return;
   if(isMinor()){
-    document.getElementById('palaceDetail').innerHTML = `<h4>${p.name} · ${p.can}</h4><p style="margin:0;color:#4a3f35">Lá số trẻ em: không luận từng cung. Phụ huynh xem mục <b>Lời khuyên</b> trong mục lục bên dưới.</p>`;
+    document.getElementById('palaceDetail').innerHTML = `<h4>${p.name} · ${p.can}</h4><p style="margin:0;color:#4a3f35">Lá số trẻ em: không luận từng cung. Phụ huynh xem phần <b>lời khuyên</b> bên dưới.</p>`;
     return;
   }
   document.getElementById('palaceDetail').innerHTML = `<h4>${p.name} · ${p.can} (${p.star})</h4><p style="margin:0;color:#4a3f35">${p.note}</p>`;
@@ -1184,23 +1193,13 @@ function renderYears(){
   }
 }
 
-function renderTabs(){
-  const tabs = document.getElementById('partTabs');
-  const all = [{id:'ALL',title:'Tất cả'},{id:'STAR',title:'★ Trọng điểm'},...PARTS.map(p=>({id:p.id,title:`Phần ${p.id}`}))];
-  tabs.innerHTML = all.map(t=>`<button class="tab ${state.part===t.id?'on':''}" onclick="state.part='${t.id}';renderTabs();renderToc()">${t.title}</button>`).join('');
-}
-
 function renderToc(){
-  const q = (document.getElementById('tocSearch').value||'').trim().toLowerCase();
-  const list = TOPICS.filter(([part,num,title,star])=>{
-    if(state.part==='STAR' && !star) return false;
-    if(state.part!=='ALL' && state.part!=='STAR' && part!==state.part) return false;
-    if(q && !title.toLowerCase().includes(q)) return false;
-    return true;
-  });
-  document.getElementById('tocGrid').innerHTML = list.length ? list.map(([part,num,title,star,basis,meaning,action])=>
-    `<button class="titem" onclick="openTopic(${num})"><span class="tnum">${num}</span><span class="ttxt">${title}${star?'<span class="tstar">★</span>':''}</span></button>`
-  ).join('') : `<p style="color:var(--muted);padding:16px 0">Không tìm thấy mục nào khớp từ khoá.</p>`;
+  const nhom = {I:'Tính cách', II:'Làm ăn & tiền', III:'Gia đình & tình cảm', IV:'Sức khỏe, bạn bè, đi xa', V:'Vận hiện tại & việc nên làm'};
+  document.getElementById('tocGrid').innerHTML = PARTS.map(p =>
+    `<h3 class="tgroup">${nhom[p.id]}</h3>` + TOPICS.filter(t=>t[0]===p.id).map(t=>
+      `<button class="titem" onclick="openTopic(${t[1]})"><span class="tnum">${t[1]}</span><span class="ttxt">${t[2]}</span></button>`
+    ).join('')
+  ).join('');
 }
 
 function addBtPortrait(btEl, bt){
