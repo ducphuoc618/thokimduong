@@ -80,3 +80,36 @@ body{margin:0;background:#f1eddf}
 .ke small{font-weight:500;color:#685b4d;font-size:12px}
 .ke .sau{text-align:right;grid-column:2}
 .ke .tat{grid-column:1/-1;align-items:center;color:#913524}
+.hero{gap:8px;padding:12px 20px 20px}
+.h-top,.h-pic,.h-txt{gap:8px}
+.tho{line-height:1.45;margin:0}
+.tho .bat{margin-bottom:3px}
+.toc{padding-top:12px}
+.phan{padding-top:20px;gap:10px;line-height:1.55}
+.phan:last-of-type{padding-bottom:18px}
+.dau{padding-bottom:6px}
+.dau h2{font-size:32px}
+.muc{margin:2px 0 0;font-size:26px}
+.luoi{gap:10px}
+.minhhoa svg{max-width:220px}
+.chuong{gap:12px}
+.moc{gap:4px}
+.chuong h3{margin:6px 0 2px;font-size:25px}
+.chuong>div:last-child{padding-bottom:4px}
+.ghichu{padding:12px 14px}
+.toi{padding:16px 14px;gap:10px;margin-top:4px}
+.tiec{margin-top:6px;padding-top:14px}
+.chan{padding:14px 20px}
+.ke{padding:12px 16px 16px}
+.luoi>:last-child:nth-child(odd){grid-column:1/-1}
+@media (min-width:900px){
+ .phan{overflow:visible}
+ .phan>.nen{z-index:0}
+ .phan>*:not(.nen){z-index:1}
+ .so{padding-left:calc(50% - 380px);padding-right:calc(50% - 380px)}
+ .phan{font-size:17px}
+ .hero{column-gap:40px;padding:20px 32px 28px}
+ .the{font-size:16px;padding:18px 20px}
+ .phan .the,.phan .ghichu{text-align:left}
+ .hero>.nen{left:calc(50% - 310px)!important;right:auto!important;top:-90px;opacity:.13}
+}
