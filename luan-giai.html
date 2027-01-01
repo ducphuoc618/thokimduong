@@ -1204,14 +1204,14 @@ function renderToc(){
 }
 
 function addBtPortrait(btEl, bt){
-  if(state.sex !== 'Nữ' || !bt || !bt.dayMaster) return;
+  if(!bt || !bt.dayMaster) return;
   const slug = {'Giáp':'giap','Ất':'at','Bính':'binh','Đinh':'dinh','Mậu':'mau','Kỷ':'ky','Canh':'canh','Tân':'tan','Nhâm':'nham','Quý':'quy'}[bt.dayMaster.name.split(' ')[0]];
   const note = btEl.querySelector('.bt-dm-note');
   if(!slug || !note) return;
   const img = document.createElement('img');
   img.className = 'bt-portrait'; img.alt = 'Chân dung Nhật Chủ ' + bt.dayMaster.name;
   img.onerror = () => img.remove();
-  img.src = `portraits/female/${slug}.jpg`;
+  img.src = `portraits/${state.sex === 'Nữ' ? 'female/' : ''}${slug}.jpg`;
   note.prepend(img);
 }
 
