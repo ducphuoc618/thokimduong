@@ -1,0 +1,82 @@
+
+body{margin:0}
+a{color:#913524}a:hover{color:#6f271a}
+@keyframes quay{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+.trong{animation:quay 160s linear infinite}
+.nguoc{animation-direction:reverse}
+@media (prefers-reduced-motion: reduce){.trong{animation:none}}
+
+.khung{max-width:560px;margin:0 auto}
+.hero{position:relative;overflow:hidden;background:#2C241D;color:#F1EDDF;display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px;padding:16px 20px 28px}
+.h-top,.h-pic,.h-txt{position:relative;display:flex;flex-direction:column;align-items:center;gap:12px}
+.tho{display:flex;flex-direction:column;font-family:'Cormorant Garamond',serif;font-size:20px;line-height:1.55;margin:4px 0 6px}
+.tho .bat{margin-bottom:6px}
+.tho small{font-family:Inter,sans-serif;font-size:12px;color:#C9A966;margin-top:4px}
+.toc{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:16px 16px 0}
+.toc a{min-height:44px;display:flex;align-items:center;padding:0 16px;border:1px solid #913524;border-radius:999px;background:#FBF7EE;text-decoration:none;font-size:14px;font-weight:700}
+.phan{position:relative;overflow:hidden;padding:32px 20px 0;display:flex;flex-direction:column;gap:14px;scroll-margin-top:8px}
+.phan:last-of-type{padding-bottom:28px}
+.phan>*:not(.nen){position:relative}
+.phan p{margin:0}
+.nen{position:absolute;top:0;width:620px;height:620px;opacity:.14;pointer-events:none}
+.dau{text-align:center;border-bottom:1px solid #C9A966;padding-bottom:10px}
+.dau span{font-size:12px;font-weight:700;letter-spacing:3px;color:#7a5c24;text-transform:uppercase}
+.dau h2{margin:0;font-family:'Cormorant Garamond',serif;font-size:36px;line-height:1.2}
+.muc{margin:10px 0 0;font-family:'Cormorant Garamond',serif;font-size:28px;line-height:1.2;text-align:center;color:#913524}
+.luoi{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+.toi{overflow:hidden;background:#2C241D;color:#F1EDDF;border-radius:16px;padding:22px 16px;display:flex;flex-direction:column;gap:14px;margin-top:10px}
+.toi>*:not(.nen){position:relative}
+.toi .muc{margin:0;color:#E8CC8A}
+.vang{filter:invert(1) sepia(1) saturate(2)}
+.tiec{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;margin-top:14px;padding-top:24px;border-top:1px solid #C9A966}
+ main svg{max-width:340px;align-self:center}
+.toc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.toc a{justify-content:center}
+@media (min-width:900px){
+ .khung{max-width:none}
+ .toc{display:flex}
+ .h-pic,.h-txt{align-self:center}
+ .hero{display:grid;grid-template-columns:auto minmax(0,420px);justify-content:center;column-gap:64px;row-gap:8px;padding:28px 32px 40px}
+ .h-top{grid-column:1/-1}
+ .phan{padding-left:calc(50% - 380px);padding-right:calc(50% - 380px)}
+ .luoi{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+.tho{font-size:19px}
+.hieu{font-family:'Cormorant Garamond',serif;font-weight:700;font-size:20px}
+.hang{font-size:12px;font-weight:700;letter-spacing:4px;color:#C9A966}
+.tranh{width:290px;height:390px;border-radius:999px 999px 14px 14px;overflow:hidden;border:3px solid #C9A966;box-shadow:0 0 0 8px #2C241D,0 0 0 9px #C9A966;margin:10px 0}
+.tranh img{width:100%;height:100%;object-fit:cover}
+.h-txt h1{margin:6px 0 0;font-family:'Cormorant Garamond',serif;font-size:46px;line-height:1.15;color:#E8CC8A}
+.sub{margin:0;font-family:'Cormorant Garamond',serif;font-size:22px}
+.nut{min-height:48px;padding:0 28px;display:flex;align-items:center;border-radius:999px;background:#913524;color:#fff!important;font-weight:700;text-decoration:none}
+.hero>.nen{top:-20px;opacity:.22}
+.so{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:#913524;color:#F1EDDF;text-align:center}
+.so div{padding:12px 4px;display:flex;flex-direction:column}
+.so span{font-size:12px;color:#F3DFAE}
+.so strong{font-size:14px;line-height:1.4}
+.the{background:#FBF7EE;border:1px solid #d9cba6;border-top:4px solid #913524;border-radius:12px;padding:14px 16px;font-size:15px}
+.the h3,.buoc h3,.chuong h3{margin:0 0 4px;font-family:'Cormorant Garamond',serif;font-size:24px;line-height:1.2;color:#913524}
+.phan .nho{text-align:center;font-size:14px;color:#6b5d4c}
+.minhhoa{display:flex;flex-direction:column;align-items:center}
+.minhhoa svg{width:100%}
+.chuong{display:flex;gap:14px}
+.moc{display:flex;flex-direction:column;align-items:center;gap:8px;width:44px;flex:none}
+.moc b{width:44px;height:44px;border-radius:999px;background:#913524;border:2px solid #C9A966;color:#F1EDDF;display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-size:22px}
+.moc i{flex:1;width:2px;background:#913524}
+.chuong>div:last-child{min-width:0;padding-bottom:16px}
+.chuong h3{font-size:28px;margin:4px 0 8px}
+.ghichu{border:1.5px dashed #913524;border-radius:14px;padding:16px;background:#FBF7EE;font-size:15px}
+.buoc{border-left:3px solid #C9A966;padding:2px 0 2px 16px}
+.buoc h3{color:#E8CC8A}
+.nhan{font-size:13px;font-weight:700;letter-spacing:3px;color:#7a5c24}
+.ngay{font-family:'Cormorant Garamond',serif;font-size:64px;font-weight:700;line-height:1.1;color:#913524}
+.chan{padding:20px;background:#E6DCC2;text-align:center;font-size:13px;color:#4a3f35}
+body{margin:0;background:#f1eddf}
+.dau-trang{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 16px;background:#f1eddf;border-bottom:1px solid #dfd6c2}
+.dau-trang a{min-height:44px;display:flex;align-items:center;text-decoration:none;color:#2c241d;font-weight:600;font-size:14px}
+.dau-trang a:first-child{font:700 21px "Cormorant Garamond",Georgia,serif}
+.ke{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-width:760px;margin:0 auto;padding:18px 16px 26px}
+.ke a{min-height:56px;display:flex;flex-direction:column;justify-content:center;padding:8px 14px;border:1px solid #c9a966;border-radius:12px;background:#faf7f0;text-decoration:none;color:#2c241d;font-weight:700;font-size:14px}
+.ke small{font-weight:500;color:#685b4d;font-size:12px}
+.ke .sau{text-align:right;grid-column:2}
+.ke .tat{grid-column:1/-1;align-items:center;color:#913524}
