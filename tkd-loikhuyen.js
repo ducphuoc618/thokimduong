@@ -404,17 +404,10 @@
       P('Con cái, người dưới', `${kid.verdict}`),
       P('Bạn bè', `${no.verdict} ${/đỡ đầu|người giúp/.test(no.verdict + no.k.fr) ? no.extra.replace('Hay gặp người trên đỡ đúng lúc.', '') : no.k.fr + ' ' + no.extra}`));
 
-    const homeBad = ((r.matrixRows || []).find(x => x.year === year) || { home: { stars: 3 } }).home.stars <= 2;
-    const GOOD_DO = { 'Mệnh': 'Khởi động việc đã chuẩn bị.', 'Tài Bạch': 'Thu tiền, chốt hợp đồng.', 'Quan Lộc': 'Đẩy việc chính, nhận vai trò.', 'Thiên Di': 'Đi gặp người, mở mối.', 'Phụ Mẫu': 'Làm giấy tờ, nhờ người trên.', 'Phúc Đức': 'Lo việc nhà, gặp họ hàng.', 'Điền Trạch': homeBad ? 'Sửa sang, dọn dẹp chỗ ở. Chưa mua bán.' : 'Xem nhà, tính chuyện chỗ ở.', 'Nô Bộc': 'Bàn việc chung, ghi giấy rõ.', 'Phu Thê': 'Nói chuyện quan trọng của hai người.', 'Tử Tức': 'Ra mắt việc mình gây dựng.', 'Huynh Đệ': 'Gặp anh em, bạn cùng làm.' };
-    const sorted = [...src.months].sort((a, b) => b.rankScore - a.rankScore || b.score - a.score);
-    // tháng đi qua cung sức khỏe, trở ngại thì không khuyên chốt chuyện lớn
-    const good = sorted.filter(m => m.cungName !== 'Tật Ách').slice(0, 3).map(m => m.m), slow = sorted.slice(-3).map(m => m.m);
     add(`Năm ${year}, từng tháng âm lịch`,
       `<p>${opts.now && year > opts.now.year ? `Năm ${opts.now.year} sắp hết nên xem ${year}. ` : ''}Tháng đậm là tháng thuận để làm việc ${old ? 'quan trọng' : 'lớn'}.</p>` +
-      TB([['<b>Tháng</b>', '<b>Chuyện dễ nổi lên</b>', '<b>Nên làm</b>'], ...src.months.filter(m => !(opts.now && year === opts.now.year && m.m < opts.now.month)).map(m => {
-        const g = good.includes(m.m), s = slow.includes(m.m);
-        return [g ? `<b>${m.m}</b>` : m.m, DOM[m.cungName][0], g ? `<b>Thuận. ${GOOD_DO[m.cungName]}</b>` : (s ? 'Đi chậm. ' : '') + MONTH_DO[m.cungName]];
-      })]));
+      TB([['<b>Tháng</b>', '<b>Chuyện dễ nổi lên</b>', '<b>Nên làm</b>'], ...monthPlan(src).list.filter(m => !(opts.now && year === opts.now.year && m.m < opts.now.month)).map(m =>
+        [m.good ? `<b>${m.m}</b>` : m.m, DOM[m.cung][0], m.good ? `<b>Thuận. ${m.text}</b>` : (m.slow ? 'Đi chậm. ' : '') + m.text])]));
 
     const rows = (r.matrixRows || []).filter(x => x.year >= year && x.year < year + 5);
     const STARS = n => '★'.repeat(n) + '☆'.repeat(5 - n);
@@ -554,6 +547,37 @@
     };
   }
 
+  /* ===== 12 tháng: mỗi cung 3 câu [thuận, bình thường, đi chậm] — dùng chung cho bảng và ảnh lời khuyên ===== */
+  const MONTH3 = {
+    'Mệnh':      ['Khởi động việc đã chuẩn bị.', 'Xem lại hướng đi của mình.', 'Giữ sức, chưa đổi hướng lớn.'],
+    'Phụ Mẫu':   ['Làm giấy tờ, nhờ người trên.', 'Hỏi thăm, nghe người lớn.', 'Đọc kỹ giấy tờ rồi mới ký.'],
+    'Phúc Đức':  ['Lo việc nhà, gặp họ hàng.', 'Dành một ngày cho gia đình.', 'Bớt ôm việc, ngủ cho đủ.'],
+    'Điền Trạch':['Xem nhà, tính chuyện chỗ ở.', 'Sắp xếp, sửa sang chỗ ở.', 'Chưa vội đặt cọc, mua bán.'],
+    'Quan Lộc':  ['Đẩy việc chính, nhận vai trò.', 'Làm cho xong việc cũ.', 'Giữ việc đang có, chưa nhảy.'],
+    'Nô Bộc':    ['Bàn việc chung, ghi giấy rõ.', 'Giữ lời, bớt hứa thêm.', 'Khoan hùn hạp, đứng tên giùm.'],
+    'Thiên Di':  ['Đi gặp người, mở mối.', 'Gọi lại mối quen cũ.', 'Đi xa thì chuẩn bị kỹ.'],
+    'Tật Ách':   ['Sức ổn, bắt đầu tập đều.', 'Khám sức khỏe định kỳ.', 'Nghỉ ngơi, thấy lạ thì đi khám.'],
+    'Tài Bạch':  ['Thu tiền, chốt hợp đồng.', 'Ghi thu chi, soát sổ.', 'Giữ tiền, không vay thêm.'],
+    'Tử Tức':    ['Ra mắt việc mình gây dựng.', 'Để ý con cháu, người dưới.', 'Nhẹ lời với con, người dưới.'],
+    'Phu Thê':   ['Bàn chuyện lớn của hai người.', 'Dành giờ cho người thương.', 'Đang giận thì khoan quyết.'],
+    'Huynh Đệ':  ['Gặp anh em, bạn cùng làm.', 'Hỏi thăm anh chị em, bạn thân.', 'Tiền với người quen: ghi rõ.']
+  };
+  const OLD_JOB = ['Việc dang dở, làm cho xong.', 'Làm vừa sức, chỉ dạy lại.', 'Giữ việc đang làm, đừng ôm thêm.'];
+  const AREA = { 'Mệnh':'Bản thân', 'Phụ Mẫu':'Giấy tờ', 'Phúc Đức':'Gia đạo', 'Điền Trạch':'Nhà cửa', 'Quan Lộc':'Công việc', 'Nô Bộc':'Hợp tác', 'Thiên Di':'Đi lại', 'Tật Ách':'Sức khỏe', 'Tài Bạch':'Tiền bạc', 'Tử Tức':'Con cái', 'Phu Thê':'Đôi lứa', 'Huynh Đệ':'Anh em' };
+  function monthPlan(r) {
+    const year = r.targetYear, old = r.ageAm >= 60;
+    const homeBad = ((r.matrixRows || []).find(x => x.year === year) || { home: { stars: 3 } }).home.stars <= 2;
+    const sorted = [...r.months].sort((a, b) => b.rankScore - a.rankScore || b.score - a.score);
+    // tháng đi qua cung sức khỏe, trở ngại thì không đánh dấu là tháng để chốt chuyện lớn
+    const good = sorted.filter(m => m.cungName !== 'Tật Ách').slice(0, 3).map(m => m.m), slow = sorted.slice(-3).map(m => m.m), top = sorted.slice(0, 3).map(m => m.m);
+    return { year, list: r.months.map(m => {
+      const g = good.includes(m.m), s = !g && slow.includes(m.m), lv = g || (m.cungName === 'Tật Ách' && top.includes(m.m)) ? 0 : s ? 2 : 1;
+      let text = (old && m.cungName === 'Quan Lộc' ? OLD_JOB : MONTH3[m.cungName])[lv];
+      if (homeBad && m.cungName === 'Điền Trạch' && lv === 0) text = 'Sửa sang, dọn dẹp. Chưa mua bán.';
+      return { m: m.m, cung: m.cungName, area: AREA[m.cungName], good: g, slow: s, text };
+    }) };
+  }
+
   const LOCKED = { locked: true, lead: 'Mục này dành cho người từ 18 tuổi nên không luận cho trẻ em.', do: [], avoid: '' };
 
   function build(r, opts = {}) {
@@ -569,6 +593,7 @@
       full.now = global.TKD23.solarToLunar(d.getUTCDate(), d.getUTCMonth() + 1, d.getUTCFullYear(), 7);
     }
     const out = { isChild, sections: isChild ? data : adult(r, full) };
+    if (!isChild && r.months) out.months = monthPlan(r);
     if (!isChild) { out.long = longHtml(longRead(r, full)); out.top = topPage(r, full); }
     return out;
   }

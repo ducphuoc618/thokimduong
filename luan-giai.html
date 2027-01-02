@@ -677,6 +677,7 @@ html,body{overflow-x:hidden;overflow-x:clip}
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
           <span>Tải PDF (PC &amp; Mobile)</span>
         </button>
+        <button type="button" class="pdf-btn ghost" id="anhBtn" style="display:none" onclick="anhThang()">Lưu ảnh 12 tháng</button>
         <button type="button" class="pdf-btn ghost" onclick="printFallback()">In / Lưu PDF chữ rõ</button>
       </div>
     </div>
@@ -785,7 +786,8 @@ html,body{overflow-x:hidden;overflow-x:clip}
 
 <script src="tkd-nam.js?v=1"></script>
 <script src="tkd-engine-23.js?v=21"></script>
-<script src="tkd-loikhuyen.js?v=19"></script>
+<script src="tkd-loikhuyen.js?v=20"></script>
+<script src="tkd-anh.js?v=1"></script>
 <script src="tkd-battu.js?v=32"></script>
 <script>
 const PORTRAITS = {"tu-vi": "portraits/tu-vi.jpg", "thien-phu": "portraits/thien-phu.jpg", "thien-co": "portraits/thien-co.jpg", "thai-duong": "portraits/thai-duong.jpg", "vu-khuc": "portraits/vu-khuc.jpg", "liem-trinh": "portraits/liem-trinh.jpg", "thien-dong": "portraits/thien-dong.jpg", "thai-am": "portraits/thai-am.jpg", "tham-lang": "portraits/tham-lang.jpg", "cu-mon": "portraits/cu-mon.jpg", "thien-tuong": "portraits/thien-tuong.jpg", "thien-luong": "portraits/thien-luong.jpg", "that-sat": "portraits/that-sat.jpg", "pha-quan": "portraits/pha-quan.jpg", "vo-chinh-dieu": "portraits/vo-chinh-dieu.jpg", "giap": "portraits/giap.jpg", "dinh": "portraits/dinh.jpg", "tan": "portraits/tan.jpg"};
@@ -1174,6 +1176,13 @@ function renderLoiGiai(){
   const lk=window.TKDLoiKhuyen&&rd?window.TKDLoiKhuyen.build(rd,{focus:state.focus}):null;
   box.innerHTML=(lk&&lk.long)||'';
   const top=document.getElementById('topBox'); if(top) top.innerHTML=(lk&&lk.top)||'';
+  // ảnh 12 tháng: chỉ Tử Vi, chỉ người lớn
+  const ab=document.getElementById('anhBtn');
+  state._months=(state.sys==='Tử Vi'&&lk&&lk.months)||null;
+  if(ab) ab.style.display=state._months?'':'none';
+}
+function anhThang(){
+  if(state._months&&window.TKDAnh) window.TKDAnh.open({name:state.name,female:state.sex==='Nữ',plan:state._months});
 }
 function renderYears(){
   const bar = document.getElementById('yearsBar');
