@@ -519,7 +519,7 @@
       + line('Tình cảm', 'love', `${sp.verdict} Hợp ${MATE[sp.main][0]}.`)
       + `<p><b>Tháng âm lịch</b><br>${m.good.length ? `Thuận: ${m.good.join(', ')}. ` : ''}${m.slow.length ? `Đi chậm: ${m.slow.join(', ')}.` : ''}</p>`
       + `<p><b>Tuần này làm đúng một việc</b><br>${first}</p>`
-      + `<p class="lk-why">${ageLine(r, opts)} ${HAI_BEN}</p></div></div>`;
+      + `<p class="lk-why">${ageLine(r, opts)} Ít sao là năm nên đi chậm, không phải điềm xấu. ${HAI_BEN}</p></div></div>`;
   }
 
   function longHtml(sec) {

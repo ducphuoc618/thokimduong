@@ -1013,7 +1013,7 @@
       + line('Tình cảm', sc.areas[2], `Hợp ${BT_MATE[dc] || 'người làm bạn bình tĩnh'}.`)
       + line('Sức khỏe', sc.areas[3], `${(BT_HABIT[bt.dungThanEl] || 'giữ giờ giấc đều').replace(/^./, c => c.toUpperCase())}.`)
       + `<p><b>Tuần này làm đúng một việc</b><br>Ghi ra một việc đang dang dở, đặt ngày làm cho xong.</p>`
-      + `<p class="lk-why">Hiện bạn ${tay} tuổi tây. Năm ${sc.year} là ${sc.year - bt.solarYear + 1} tuổi âm. Nếu xem cả Tử Vi lẫn Bát Tự mà hai bên nói khác nhau: đó là hai cách nhìn khác nhau, chuyện tiền và chuyện lớn thì bạn đi theo bên cẩn thận hơn.</p></div></div>`;
+      + `<p class="lk-why">Hiện bạn ${tay} tuổi tây. Năm ${sc.year} là ${sc.year - bt.solarYear + 1} tuổi âm. Ít sao là năm nên đi chậm, không phải điềm xấu. Nếu xem cả Tử Vi lẫn Bát Tự mà hai bên nói khác nhau: đó là hai cách nhìn khác nhau, chuyện tiền và chuyện lớn thì bạn đi theo bên cẩn thận hơn.</p></div></div>`;
   }
 
   function loiKhuyenBatTu(bt) {

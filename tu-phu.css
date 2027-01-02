@@ -80,6 +80,8 @@ body{margin:0;background:#f1eddf}
 .ke small{font-weight:500;color:#685b4d;font-size:12px}
 .ke .sau{text-align:right;grid-column:2}
 .ke .tat{grid-column:1/-1;align-items:center;color:#913524}
+a[href*="zalo.me"]{display:inline-block;padding:10px 4px;margin:-8px 0}
+a[href="index.html#dien-mau"]{display:inline-flex;align-items:center;min-width:44px;justify-content:center}
 .hero{gap:8px;padding:12px 20px 20px}
 .h-top,.h-pic,.h-txt{gap:8px}
 .tho{line-height:1.45;margin:0}

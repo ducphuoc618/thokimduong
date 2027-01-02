@@ -13,6 +13,7 @@
     'body:has(#topicModal.open) .tkd-donate-fab{display:none}',
     '.tkd-foot{background:#e8e2cd;color:#3d332a;border-top:2px solid #c9a966;padding:42px 24px 24px;font-family:"Inter",system-ui,-apple-system,sans-serif;font-size:14px;line-height:1.6;margin-top:0;position:relative;z-index:2;width:100%;box-sizing:border-box}',
     '.tkd-foot *{box-sizing:border-box}',
+    '.tkd-foot a[href*="zalo"],.tkd-foot a[href^="tel:"]{display:inline-block;padding:10px 4px;margin:-6px 0}',
     '.tkd-foot-inner{max-width:1160px;margin:0 auto;display:grid;grid-template-columns:1.5fr 1fr;gap:32px;align-items:start}',
     '.tkd-foot-brand{display:flex;align-items:center;gap:10px;font-family:"Cormorant Garamond",Georgia,serif;font-size:24px;font-weight:700;color:#2c241d;letter-spacing:.02em;margin-bottom:10px}',
     '.tkd-seal{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;border:1.5px solid #c9a966;background:#913524;color:#faf3e3;font-family:"Cormorant Garamond",Georgia,serif;font-size:16px;font-weight:700;line-height:1;flex-shrink:0}',

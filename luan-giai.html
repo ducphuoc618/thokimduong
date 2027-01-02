@@ -48,8 +48,8 @@ header{position:sticky;top:0;z-index:40;background:rgba(242,237,224,.94);backdro
 .split{display:grid;grid-template-columns:minmax(320px,1.18fr) minmax(260px,.82fr);gap:clamp(28px,5vw,60px);align-items:center}
 .sheet{background:repeating-linear-gradient(180deg,var(--card) 0 31px,#efe9da 31px 32px);border:1px solid var(--hair);padding:clamp(24px,4vw,40px);box-shadow:0 18px 46px rgba(43,35,28,.08);position:relative}
 .eyebrow{font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--bronze);font-weight:700;text-align:center}
-.sheet h1{font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(2rem,4vw,2.75rem);line-height:1.08;font-weight:500;text-align:center;margin:8px 0 10px}
-.sheet h1 em{color:var(--bronze);font-style:italic}
+.sheet h1,.sheet h2{font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(2rem,4vw,2.75rem);line-height:1.08;font-weight:500;text-align:center;margin:8px 0 10px}
+.sheet h1 em,.sheet h2 em{color:var(--bronze);font-style:italic}
 .sheet-sub{text-align:center;font-size:.82rem;color:var(--muted);max-width:46ch;margin:0 auto 22px}
 
 .lbl{display:block;font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:700;margin:16px 0 7px}
@@ -89,7 +89,7 @@ header{position:sticky;top:0;z-index:40;background:rgba(242,237,224,.94);backdro
 /* Report Banner */
 .rep-banner{background:linear-gradient(160deg,var(--espresso2),#221912);color:#f3e7c9;padding:clamp(34px,5vw,56px) 24px;text-align:center;border-radius:3px;box-shadow:0 20px 44px rgba(34,24,16,.2)}
 .rep-banner .eyebrow{color:#c9a662}
-.rep-banner h1{margin:10px 0 8px;font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(2.4rem,5vw,3.6rem);font-weight:500;color:#f5e4bc}
+.rep-banner h1,.rep-banner h2#repName{line-height:1.2;margin:10px 0 8px;font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(2.4rem,5vw,3.6rem);font-weight:500;color:#f5e4bc}
 .rep-banner p{margin:0;color:#d6c7a9;font-size:.94rem}
 .rep-pill{display:inline-block;margin-top:14px;font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:#e6cb8e;border-top:1px solid rgba(230,203,142,.3);padding-top:10px}
 
@@ -530,7 +530,7 @@ html,body{overflow-x:hidden;overflow-x:clip}
 
 /* PDF: gọn phần đầu để bàn lá số nằm cùng trang 1 */
 .pdf-capture-mode .rep-banner{padding:14px 18px!important;margin-bottom:8px!important}
-.pdf-capture-mode .rep-banner h1{margin:4px 0!important;font-size:2rem!important}
+.pdf-capture-mode .rep-banner h2#repName,.pdf-capture-mode .rep-banner h1{margin:4px 0!important;font-size:2rem!important}
 .pdf-capture-mode .rep-banner p{margin:2px 0!important}
 .pdf-capture-mode .sec{margin-top:8px!important}
 .pdf-capture-mode .sec-head{margin-bottom:6px!important}
@@ -546,6 +546,7 @@ html,body{overflow-x:hidden;overflow-x:clip}
 </style>
 <link rel="stylesheet" href="tkd-footer.css?v=16">
 <link rel="stylesheet" href="tkd-mobile-v60.css?v=121">
+<link rel="canonical" href="https://ducphuoc618.github.io/thokimduong/luan-giai.html">
 </head>
 <body>
 <header><div class="nav">
@@ -596,7 +597,7 @@ html,body{overflow-x:hidden;overflow-x:clip}
         </div>
         <div class="fg">
         <span class="lbl">Bạn đang bận tâm chuyện gì nhất?</span>
-        <select id="fFocus" class="focus-sel">
+        <select id="fFocus" aria-label="Chuyện đang bận tâm" class="focus-sel">
           <option value="">Xem tổng quát</option>
           <option value="work">Công việc</option>
           <option value="money">Tiền bạc</option>
@@ -612,16 +613,16 @@ html,body{overflow-x:hidden;overflow-x:clip}
         </div>
         <label class="chk" id="leapRow" style="display:none"><input type="checkbox" id="fLeap"> Sinh vào tháng nhuận</label>
         <div class="date-row">
-          <input class="field" id="fDay" type="number" inputmode="numeric" min="1" max="31" autocomplete="off" placeholder="Ngày">
-          <input class="field" id="fMonth" type="number" inputmode="numeric" min="1" max="12" autocomplete="off" placeholder="Tháng">
-          <input class="field" id="fYear" type="number" inputmode="numeric" min="1920" autocomplete="off" placeholder="Năm">
+          <input class="field" id="fDay" aria-label="Ngày sinh" type="number" inputmode="numeric" min="1" max="31" autocomplete="off" placeholder="Ngày">
+          <input class="field" id="fMonth" aria-label="Tháng sinh" type="number" inputmode="numeric" min="1" max="12" autocomplete="off" placeholder="Tháng">
+          <input class="field" id="fYear" aria-label="Năm sinh" type="number" inputmode="numeric" min="1920" autocomplete="off" placeholder="Năm">
         </div>
         </div>
         <div class="fg">
         <span class="lbl">Giờ sinh</span>
         <div class="hour-row">
-          <select class="field" id="fHour"></select>
-          <select class="field" id="fMin"><option value="0" selected>00 phút</option><option value="1">01 phút</option><option value="2">02 phút</option><option value="3">03 phút</option><option value="4">04 phút</option><option value="5">05 phút</option><option value="6">06 phút</option><option value="7">07 phút</option><option value="8">08 phút</option><option value="9">09 phút</option><option value="10">10 phút</option><option value="11">11 phút</option><option value="12">12 phút</option><option value="13">13 phút</option><option value="14">14 phút</option><option value="15">15 phút</option><option value="16">16 phút</option><option value="17">17 phút</option><option value="18">18 phút</option><option value="19">19 phút</option><option value="20">20 phút</option><option value="21">21 phút</option><option value="22">22 phút</option><option value="23">23 phút</option><option value="24">24 phút</option><option value="25">25 phút</option><option value="26">26 phút</option><option value="27">27 phút</option><option value="28">28 phút</option><option value="29">29 phút</option><option value="30">30 phút</option><option value="31">31 phút</option><option value="32">32 phút</option><option value="33">33 phút</option><option value="34">34 phút</option><option value="35">35 phút</option><option value="36">36 phút</option><option value="37">37 phút</option><option value="38">38 phút</option><option value="39">39 phút</option><option value="40">40 phút</option><option value="41">41 phút</option><option value="42">42 phút</option><option value="43">43 phút</option><option value="44">44 phút</option><option value="45">45 phút</option><option value="46">46 phút</option><option value="47">47 phút</option><option value="48">48 phút</option><option value="49">49 phút</option><option value="50">50 phút</option><option value="51">51 phút</option><option value="52">52 phút</option><option value="53">53 phút</option><option value="54">54 phút</option><option value="55">55 phút</option><option value="56">56 phút</option><option value="57">57 phút</option><option value="58">58 phút</option><option value="59">59 phút</option></select>
+          <select class="field" id="fHour" aria-label="Giờ sinh"></select>
+          <select class="field" id="fMin" aria-label="Phút sinh"><option value="0" selected>00 phút</option><option value="1">01 phút</option><option value="2">02 phút</option><option value="3">03 phút</option><option value="4">04 phút</option><option value="5">05 phút</option><option value="6">06 phút</option><option value="7">07 phút</option><option value="8">08 phút</option><option value="9">09 phút</option><option value="10">10 phút</option><option value="11">11 phút</option><option value="12">12 phút</option><option value="13">13 phút</option><option value="14">14 phút</option><option value="15">15 phút</option><option value="16">16 phút</option><option value="17">17 phút</option><option value="18">18 phút</option><option value="19">19 phút</option><option value="20">20 phút</option><option value="21">21 phút</option><option value="22">22 phút</option><option value="23">23 phút</option><option value="24">24 phút</option><option value="25">25 phút</option><option value="26">26 phút</option><option value="27">27 phút</option><option value="28">28 phút</option><option value="29">29 phút</option><option value="30">30 phút</option><option value="31">31 phút</option><option value="32">32 phút</option><option value="33">33 phút</option><option value="34">34 phút</option><option value="35">35 phút</option><option value="36">36 phút</option><option value="37">37 phút</option><option value="38">38 phút</option><option value="39">39 phút</option><option value="40">40 phút</option><option value="41">41 phút</option><option value="42">42 phút</option><option value="43">43 phút</option><option value="44">44 phút</option><option value="45">45 phút</option><option value="46">46 phút</option><option value="47">47 phút</option><option value="48">48 phút</option><option value="49">49 phút</option><option value="50">50 phút</option><option value="51">51 phút</option><option value="52">52 phút</option><option value="53">53 phút</option><option value="54">54 phút</option><option value="55">55 phút</option><option value="56">56 phút</option><option value="57">57 phút</option><option value="58">58 phút</option><option value="59">59 phút</option></select>
         </div>
         <p class="hint">Ghi giờ sinh thật; nếu sinh từ 23:00–23:59 hệ thống tự tính sang giờ Tý. Nhớ áng chừng thì chọn khung giờ gần nhất.</p>
         </div>
@@ -651,7 +652,7 @@ html,body{overflow-x:hidden;overflow-x:clip}
     <div class="split">
       <div class="sheet">
         <div class="eyebrow">Nhìn lại một lượt</div>
-        <h1>Soát lại giờ sinh — <em>đúng nhịp, chuẩn bàn.</em></h1>
+        <h2>Soát lại giờ sinh — <em>đúng nhịp, chuẩn bàn.</em></h2>
         <p class="sheet-sub">Bạn soát lại ngày giờ sinh lần cuối trước khi lập lá số.</p>
         <div class="rev-list" id="revList"></div>
         <p class="hint">Lời giải do máy lập theo sách và quy tắc chung, chỉ để tham khảo, có thể có chỗ không đúng với bạn. Cuối bài có ghi rõ cách tính.</p>
@@ -669,7 +670,7 @@ html,body{overflow-x:hidden;overflow-x:clip}
   <section class="step-view" id="step3">
     <div class="rep-banner">
       <div class="eyebrow" id="repEyebrow">Bản luận giải Tử Vi</div>
-      <h1 id="repName"></h1>
+      <h2 id="repName"></h2>
       <p id="repMeta"></p>
       <div class="rep-pill" id="repPill">Cung Mệnh Canh Thìn · Vũ Khúc (Miếu)</div>
       <div class="pdf-bar">
@@ -786,9 +787,9 @@ html,body{overflow-x:hidden;overflow-x:clip}
 
 <script src="tkd-nam.js?v=1"></script>
 <script src="tkd-engine-23.js?v=21"></script>
-<script src="tkd-loikhuyen.js?v=20"></script>
+<script src="tkd-loikhuyen.js?v=21"></script>
 <script src="tkd-anh.js?v=1"></script>
-<script src="tkd-battu.js?v=32"></script>
+<script src="tkd-battu.js?v=33"></script>
 <script>
 const PORTRAITS = {"tu-vi": "portraits/tu-vi.jpg", "thien-phu": "portraits/thien-phu.jpg", "thien-co": "portraits/thien-co.jpg", "thai-duong": "portraits/thai-duong.jpg", "vu-khuc": "portraits/vu-khuc.jpg", "liem-trinh": "portraits/liem-trinh.jpg", "thien-dong": "portraits/thien-dong.jpg", "thai-am": "portraits/thai-am.jpg", "tham-lang": "portraits/tham-lang.jpg", "cu-mon": "portraits/cu-mon.jpg", "thien-tuong": "portraits/thien-tuong.jpg", "thien-luong": "portraits/thien-luong.jpg", "that-sat": "portraits/that-sat.jpg", "pha-quan": "portraits/pha-quan.jpg", "vo-chinh-dieu": "portraits/vo-chinh-dieu.jpg", "giap": "portraits/giap.jpg", "dinh": "portraits/dinh.jpg", "tan": "portraits/tan.jpg"};
 const CHI = ['Tý','Sửu','Dần','Mão','Thìn','Tỵ','Ngọ','Mùi','Thân','Dậu','Tuất','Hợi'];
@@ -1063,6 +1064,11 @@ function generateReport(){
   let n23 = document.getElementById('note23');
   if(!n23){ n23 = document.createElement('p'); n23.id = 'note23'; n23.className = 'note23'; document.getElementById('repMeta').after(n23); }
   n23.textContent = Number(state.hour) === 23 ? NOTE_23H : '';
+  let nNam = document.getElementById('noteNam');
+  if(!nNam){ nNam = document.createElement('p'); nNam.id = 'noteNam'; nNam.className = 'note23'; n23.after(nNam); }
+  const ymd = Number(state.year)*10000 + Number(state.month)*100 + Number(state.day);
+  nNam.textContent = (ymd>=19470401 && ymd<=19550630) || (ymd>=19600101 && ymd<=19750612)
+    ? 'Nếu bạn sinh ở miền Nam: thời đó đồng hồ chạy sớm hơn bây giờ 1 tiếng. Hãy lập thêm một lá số lùi 1 giờ rồi so xem lá nào đúng với mình hơn.' : '';
   const isBT = state.sys === 'Bát Tự';
   const btEl = document.getElementById('battuSection');
   const tvEl = document.getElementById('tuviSections');
@@ -1742,4 +1748,5 @@ body::before{content:"";position:fixed;z-index:-1;left:50%;top:50%;width:min(940
 @media(prefers-reduced-motion:reduce){body::before{animation:none}}
 @media print{body::before{display:none}}
 </style>
+<style id="soi-1">.sdot,.eyebrow,.lbl,.tkd-fc-k{font-size:12px!important}.tbox.good{border-top-color:#c9a966!important}.rep-banner .pdf-btn.ghost{background:#f1eddf!important;border-color:#c9a966!important;color:#913524!important}</style>
 </body></html>
