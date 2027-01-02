@@ -786,10 +786,10 @@ html,body{overflow-x:hidden;overflow-x:clip}
 </div>
 
 <script src="tkd-nam.js?v=1"></script>
-<script src="tkd-engine-23.js?v=21"></script>
-<script src="tkd-loikhuyen.js?v=21"></script>
+<script src="tkd-engine-23.js?v=22"></script>
+<script src="tkd-loikhuyen.js?v=22"></script>
 <script src="tkd-anh.js?v=1"></script>
-<script src="tkd-battu.js?v=33"></script>
+<script src="tkd-battu.js?v=34"></script>
 <script>
 const PORTRAITS = {"tu-vi": "portraits/tu-vi.jpg", "thien-phu": "portraits/thien-phu.jpg", "thien-co": "portraits/thien-co.jpg", "thai-duong": "portraits/thai-duong.jpg", "vu-khuc": "portraits/vu-khuc.jpg", "liem-trinh": "portraits/liem-trinh.jpg", "thien-dong": "portraits/thien-dong.jpg", "thai-am": "portraits/thai-am.jpg", "tham-lang": "portraits/tham-lang.jpg", "cu-mon": "portraits/cu-mon.jpg", "thien-tuong": "portraits/thien-tuong.jpg", "thien-luong": "portraits/thien-luong.jpg", "that-sat": "portraits/that-sat.jpg", "pha-quan": "portraits/pha-quan.jpg", "vo-chinh-dieu": "portraits/vo-chinh-dieu.jpg", "giap": "portraits/giap.jpg", "dinh": "portraits/dinh.jpg", "tan": "portraits/tan.jpg"};
 const CHI = ['Tý','Sửu','Dần','Mão','Thìn','Tỵ','Ngọ','Mùi','Thân','Dậu','Tuất','Hợi'];
@@ -954,9 +954,10 @@ function toReview(){
   if(dtCheck.getFullYear() !== y || dtCheck.getMonth() !== (m - 1) || dtCheck.getDate() !== d){
     return showFormErr(`Ngày ${d}/${m}/${y} không tồn tại trong lịch dương. Bạn kiểm tra lại giúp nhé.`, 'fDay');
   }
+  if(Date.UTC(y, m - 1, d) > Date.now() + 7 * 3600e3) return showFormErr('Ngày sinh đang ở tương lai.', 'fYear');
   const h = +document.getElementById('fHour').value;
   const mn = document.getElementById('fMin').value;
-  state.name = titleCaseVi(document.getElementById('fName').value.trim()) || 'Bạn đọc';
+  state.name = titleCaseVi(document.getElementById('fName').value.replace(/[<>&"`]/g,'').trim()) || 'Bạn đọc';
   state.day = d; state.month = m; state.year = y;
   state.hour = h; state.min = mn;
   syncBook();
@@ -1163,8 +1164,7 @@ function renderChart(){
 }
 
 function isMinor(){
-  const ly = (state._reading && state._reading.lunar) ? state._reading.lunar.year : state.year;
-  return new Date().getFullYear() - ly < 18;
+  return (function(y,m,d){const n=new Date(Date.now()+7*3600e3);let t=n.getUTCFullYear()-y;if(n.getUTCMonth()+1<m||(n.getUTCMonth()+1===m&&n.getUTCDate()<d))t--;return t;})(+state.year, +state.month, +state.day) < 18;
 }
 function showPalace(ci){
   const p = state.chart.find(x=>x.ci===ci);

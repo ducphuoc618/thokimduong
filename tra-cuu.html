@@ -62,7 +62,7 @@ html,body{overflow-x:hidden;overflow-x:clip}
     <a href="the-tu-phu.html">36 thẻ Tứ Phủ</a>
   </nav>
 </header>
-<script src="tkd-engine-23.js?v=21"></script>
+<script src="tkd-engine-23.js?v=22"></script>
 <script>
 document.addEventListener('DOMContentLoaded',function(){
   var b=document.getElementById('tkdBurger'),d=document.getElementById('tkdDrawer');
@@ -169,7 +169,7 @@ function renderResult(dateStr, hourIdx, userName) {
   document.getElementById('rMotto').textContent = '“' + stem.motto + '”';
   document.getElementById('rWork').textContent = stem.work;
   document.getElementById('rLove').textContent = stem.love;
-  if (new Date().getFullYear() - y < 18) {
+  if ((function(y,m,d){const n=new Date(Date.now()+7*3600e3);let t=n.getUTCFullYear()-y;if(n.getUTCMonth()+1<m||(n.getUTCMonth()+1===m&&n.getUTCDate()<d))t--;return t;})(y, m, d) < 18) {
     document.getElementById('rWork').textContent = 'Lứa tuổi này nên dồn cho học, thử nhiều hoạt động và nuôi điều con thích.';
     document.getElementById('rLove').textContent = 'Gia đình và bạn bè tốt là điều quan trọng nhất lúc này.';
   }
@@ -178,6 +178,7 @@ function renderResult(dateStr, hourIdx, userName) {
 
 document.getElementById('birthForm').addEventListener('submit', function(e) {
   e.preventDefault();
+  if (Date.parse(document.getElementById('bDate').value) > Date.now() + 7 * 3600e3) return alert('Ngày sinh đang ở tương lai.');
   renderResult(document.getElementById('bDate').value, Number(document.getElementById('bHour').value), document.getElementById('bName').value.trim());
 });
 

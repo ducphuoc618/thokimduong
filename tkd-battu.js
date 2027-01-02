@@ -936,7 +936,7 @@
   }
 
   // Trẻ dưới 18 tuổi: bỏ lời gợi ý kiểu người lớn (việc làm, tiền bạc, hôn nhân)
-  function isMinor(bt) { return new Date().getFullYear() - bt.solarYear < 18; }
+  function isMinor(bt) { return (function(y,m,d){const n=new Date(Date.now()+7*3600e3);let t=n.getUTCFullYear()-y;if(n.getUTCMonth()+1<m||(n.getUTCMonth()+1===m&&n.getUTCDate()<d))t--;return t;})(bt.birth.year, bt.birth.month, bt.birth.day) < 18; }
   const MINOR_NOTE = 'Cha mẹ nên cho con ngủ đủ, học đều, vận động mỗi ngày, khen nỗ lực và không so sánh với bạn khác.';
 
   // Lời khuyên đời thường cho Bát Tự (đặt trên phần chuyên môn)

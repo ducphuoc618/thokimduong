@@ -9,7 +9,8 @@
   const pick = (c, hi, mid, lo) => [lo, mid, hi][lv(c)];
   const ms = a => a.map(m => 'tháng ' + m.m).join(', ');
 
-  const realAge = birthYear => new Date().getFullYear() - birthYear;
+  // Tuổi tây tính đủ ngày, tháng, năm. Nhập thẳng âm lịch thì không đổi được ngày, nên tính theo hướng cẩn thận (coi như chưa tới sinh nhật).
+  const realAge = (y, m, d) => (function(y,m,d){const n=new Date(Date.now()+7*3600e3);let t=n.getUTCFullYear()-y;if(n.getUTCMonth()+1<m||(n.getUTCMonth()+1===m&&n.getUTCDate()<d))t--;return t;})(y, m || 12, d || 31);
 
   // Bản nói dễ hiểu cho lá không có chính tinh ở cung đang xét
   const PLAIN_VCD = { edge: 'linh hoạt, học nhanh cái hay của người khác', trap: 'dễ bị người xung quanh kéo đổi ý', money: 'làm cùng đúng người, ở nơi đã có nền sẵn', work: 'việc phối hợp nhiều bên, trong môi trường tốt', love: 'người đi cạnh ảnh hưởng nhiều tới bạn, nên chọn kỹ' };
@@ -582,7 +583,7 @@
 
   function build(r, opts = {}) {
     if (!r || !r.cungInfo) return null;
-    const age = realAge(r.lunar.year);
+    const i = r.input || {}, age = r.calendar === 'lunar' || !i.year ? realAge(r.lunar.year) : realAge(+i.year, +i.month, +i.day);
     const isChild = age < 18;
     const data = isChild ? child(r, age) : null;
     if (isChild) ADULT_ONLY.forEach(n => { data[n] = LOCKED; });

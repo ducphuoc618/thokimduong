@@ -1155,6 +1155,8 @@
 
     // Tuổi âm & Đại vận hiện tại
     const ageAm = Math.max(1, targetYear - lunar.year + 1);
+    // chưa đủ 18 tuổi tây (tính đủ ngày tháng) thì cũng không luận chuyện người lớn
+    const duoi18 = ageAm < 18 || (!isLunar && (function(y,m,d){const n=new Date(Date.now()+7*3600e3);let t=n.getUTCFullYear()-y;if(n.getUTCMonth()+1<m||(n.getUTCMonth()+1===m&&n.getUTCDate()<d))t--;return t;})(yy, mm, dd) < 18);
     const dvIndex = Math.max(0, Math.min(11, Math.floor((ageAm - cuc.val) / 10)));
     const dvStepFromMenh = isThuan ? dvIndex : ((12 - (dvIndex % 12)) % 12);
     const dvCungName = CUNG_NAMES[dvStepFromMenh];
@@ -1444,8 +1446,8 @@
         num: 14, tag: 'PHU THÊ',
         visual: buildAnatomyCard(phu, 'Giải phẫu cung Phu Thê'),
         body: buildFiveBeats({
-          hook: ageAm < 18 ? `Người hợp để chơi cùng và học cùng ở tuổi ${ageAm} thường là người giúp bạn bình tĩnh và tiến bộ hơn.` : `Bạn đời hợp với lá số không phải người giống hệt bạn — mà là người cân được đúng chỗ bạn thiếu.`,
-          verdict: ageAm < 18 ? `Giai đoạn hiện tại (tuổi ${ageAm}), cung này phản ánh trước hết <b>cách bạn kết bạn và tương tác trong gia đình</b> — chưa cần luận chuyện hôn nhân.` : `Cung Phu Thê <b>${phu.desc.names}</b> hợp với mẫu người: <b>${pB.edge}</b>.`,
+          hook: duoi18 ? `Người hợp để chơi cùng và học cùng ở tuổi ${ageAm} thường là người giúp bạn bình tĩnh và tiến bộ hơn.` : `Bạn đời hợp với lá số không phải người giống hệt bạn — mà là người cân được đúng chỗ bạn thiếu.`,
+          verdict: duoi18 ? `Giai đoạn hiện tại (tuổi ${ageAm}), cung này phản ánh trước hết <b>cách bạn kết bạn và tương tác trong gia đình</b> — chưa cần luận chuyện hôn nhân.` : `Cung Phu Thê <b>${phu.desc.names}</b> hợp với mẫu người: <b>${pB.edge}</b>.`,
           deep: `Đóng tại <b>${phu.chi} (${phu.hanh})</b>, Trường Sinh <b>${phu.truongSinh}</b>${ttText(phu)}, hội <b>${auxText(phu)}</b>. Do Mệnh là ${mainStarName}, bạn cần một mối quan hệ tôn trọng nhịp riêng nhưng vẫn có trục trách nhiệm rõ ràng — ${pB.love}.`,
           twist: `Cái ít ai thấy là người bạn đời tốt nhất của lá số này thường không làm bạn hồi hộp kiểu kịch tính — mà làm bạn <b>nhẹ đầu và muốn tiến lên</b>.`,
           warn: `${phu.satCount >= 2 ? 'Có nhiều sát/ám tinh ở Phu Thê nên càng phải chậm lại ở giai đoạn tìm hiểu; cưới vội dễ vấp chuyện kiểm soát.' : 'Đừng vì quá bận việc ngoài mà bỏ rơi sự kết nối nhỏ mỗi ngày trong nhà.'}`,
@@ -1586,7 +1588,7 @@
       s = s.replace(/,\s*\d{1,3}\/100/g, '');
       s = s.replace(/\s+\d{1,3}\/100/g, '');
       s = s.replace(/\d{1,3}\/100/g, '');
-      if (ageAm < 18) {
+      if (duoi18) {
         s = s.replace(/đời sống hôn nhân|chuyện vợ chồng|bạn đời|cưới vội/gi, 'tình cảm gia đình và bạn bè đồng trang lứa');
       }
       if (isYoung) {

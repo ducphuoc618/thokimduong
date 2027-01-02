@@ -1,5 +1,5 @@
 'use strict';
-const CACHE = 'thokimduong-v155';
+const CACHE = 'thokimduong-v156';
 const CORE = [
   './',
   'index.html',
@@ -24,8 +24,8 @@ const CORE = [
 ];
 
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE).catch(() => {})));
-  self.skipWaiting();
+  // tải thiếu file thì không nhận bản mới, giữ bản cũ đang chạy tốt
+  e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', e => {
